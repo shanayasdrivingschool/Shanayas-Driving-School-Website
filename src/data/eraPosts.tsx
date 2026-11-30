@@ -13,9 +13,9 @@ const common = {
   heroImageWidth: 1600,
   heroImageHeight: 1172,
   author: "Shanaya's Driving School",
-  date: "November 29, 2026",
+  date: "November 30, 2026",
   datePublished: "2026-11-29",
-  dateModified: "2026-11-29",
+  dateModified: "2026-11-30",
   category: "ERA Preparation",
 };
 
@@ -26,7 +26,7 @@ export const eraPreparationPost: BlogPostData = {
   seoTitle: "Enhanced Road Assessment Victoria: ERA Preparation Guide",
   description: "Understand the official ERA process and how Shanaya's Driving School supports drivers in Victoria and Langford with preparation and private assessments.",
   readTime: "3 min read",
-  relatedSlugs: [packagesSlug],
+  relatedSlugs: [packagesSlug, "helping-parent-era-preparation-victoria"],
   content: (
     <>
       <p>
@@ -105,9 +105,18 @@ export const eraPreparationPost: BlogPostData = {
         and a <Link to="/locations/victoria-james-bay">Victoria James Bay campus</Link>; confirm
         the actual meeting location for your session when booking.
       </p>
+      <h2>ERA preparation through our James Bay branch</h2>
+      <p>
+        Our Victoria branch is at <strong>503 Niagara St, Victoria, BC V8V 2G4</strong>.
+        <Link to="/locations/victoria-james-bay#booking-request"> Send a James Bay preparation enquiry</Link>{" "}
+        with your goal and available days. If a family member is helping organise the booking,
+        our <Link to="/blog/helping-parent-era-preparation-victoria">guide to helping a parent arrange ERA preparation</Link>{" "}
+        provides a shared appointment checklist. Confirm your lesson meeting point separately
+        from the location of your official assessment.
+      </p>
       <p>
         This guide was prepared by Shanaya&apos;s Driving School using the linked ICBC and
-        RoadSafetyBC information, checked November 29, 2026. Your official correspondence remains
+        RoadSafetyBC information, checked November 30, 2026. Your official correspondence remains
         the starting point for requirements specific to you.
       </p>
     </>
@@ -121,7 +130,7 @@ export const eraPackagesPost: BlogPostData = {
   seoTitle: "ERA Assessments & Packages in Victoria and Langford",
   description: "Explore ERA preparation, private driving assessments and packages at Shanaya's Driving School in Victoria and Langford, with questions to ask before booking.",
   readTime: "3 min read",
-  relatedSlugs: [guideSlug],
+  relatedSlugs: [guideSlug, "helping-parent-era-preparation-victoria"],
   content: (
     <>
       <p>
@@ -203,9 +212,17 @@ export const eraPackagesPost: BlogPostData = {
         in Victoria or Langford. You can also view the <Link to={course}>ERA course page</Link>.
         Confirm the session details and meeting location with us before making travel arrangements.
       </p>
+      <h2>Discuss your ERA package with the James Bay team</h2>
+      <p>
+        For Victoria enquiries, our <Link to="/locations/victoria-james-bay">James Bay branch</Link>{" "}
+        is at <strong>503 Niagara St, Victoria, BC V8V 2G4</strong>. Mention James Bay and
+        your preparation goal when contacting the school. If you are coordinating for a parent,
+        use our <Link to="/blog/helping-parent-era-preparation-victoria">family booking checklist</Link>{" "}
+        to keep the driver&apos;s preferences and the two appointment types clear.
+      </p>
       <p>
         Published by Shanaya&apos;s Driving School. Official process references were checked
-        November 29, 2026. Package arrangements are confirmed individually with the school.
+        November 30, 2026. Package arrangements are confirmed individually with the school.
       </p>
     </>
   ),

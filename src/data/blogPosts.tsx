@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { jamesBayGettingStartedPost, parentEraSupportPost, victoriaRefresherPost } from "./jamesBayPosts";
 import { eraPackagesPost, eraPreparationPost } from "./eraPosts";
 import { victoriaTransitStrikePost } from "./victoriaTransitStrikePost";
 import { Link } from "react-router-dom";
@@ -68,6 +69,9 @@ export type BlogPostData = {
 };
 
 export const blogPosts: BlogPostData[] = [
+  jamesBayGettingStartedPost,
+  victoriaRefresherPost,
+  parentEraSupportPost,
   eraPreparationPost,
   eraPackagesPost,
   victoriaTransitStrikePost,
