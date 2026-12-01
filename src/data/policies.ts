@@ -35,7 +35,7 @@ export type SitePolicy = {
   installmentPlans?: PolicyInstallmentPlan[];
 };
 
-export const STUDENT_SERVICE_POLICY_VERSION = '2026-10-06';
+export const STUDENT_SERVICE_POLICY_VERSION = '2026-12-02';
 export const STUDENT_SERVICE_POLICY_PATH = '/policies/student-service-and-road-test-policy';
 
 const installmentPlans: PolicyInstallmentPlan[] = [
@@ -56,7 +56,7 @@ const allSitePolicies: SitePolicy[] = [
     cardDescription: 'The school identity, lesson fees and duration disclosures, licence requirements, vehicle occupants, payment and refund rules, and road-test responsibilities that apply before training.',
     intro:
       'This policy summarizes the service information each student needs before training and before paying Shanaya\'s Driving School. Read it with the itemized booking statement, Cancellation & Rescheduling Policy, and Terms & Conditions. The itemized statement for your purchase identifies the exact services, fees, lesson allocation, and applicable terms.',
-    highlights: ['Service and fee disclosure before payment', 'Valid driver licence required for in-car training', 'Clear school and ICBC road-test responsibilities'],
+    highlights: ['Service and fee disclosure before payment', 'Valid driver licence required for in-car training', 'Clear school and ICBC road-test responsibilities', 'Maximum two approved pickup/drop-off addresses in total'],
     sections: [
       {
         title: '1. School identity and contact information',
@@ -117,7 +117,16 @@ const allSitePolicies: SitePolicy[] = [
         ],
       },
       {
-        title: '8. Student acknowledgement and policy version',
+        title: '8. Pickup and drop-off locations',
+        paragraphs: [
+          'Students may nominate a maximum of two school-approved addresses in total, shared between pickup and drop-off, during their course or package. These addresses must remain consistent throughout the training period.',
+          'Each lesson’s pickup and drop-off arrangements must be confirmed when booking. Students may request a change to their nominated addresses, but changes require advance approval from the school and are subject to instructor availability, routing and the service area. Frequent or lesson-by-lesson address changes cannot be accommodated.',
+          'Unless the school confirms a change, the previously agreed pickup and drop-off arrangements remain in effect.',
+        ],
+        note: 'This pickup and drop-off rule takes effect December 2, 2026.',
+      },
+      {
+        title: '9. Student acknowledgement and policy version',
         paragraphs: [
           'Before payment, the student must be able to review this policy, the itemized booking summary or service statement, the Cancellation & Rescheduling Policy, and the Terms & Conditions. Online acceptance records the policy version and acceptance time associated with the booking.',
           'This page is the general school policy. It does not replace the purchase-specific written statement required to show the exact selected services, actual lesson fee, applicable extra charges, practice-driving time, and refund terms before payment.',
@@ -679,7 +688,9 @@ const allSitePolicies: SitePolicy[] = [
           'All rescheduled times are subject to availability. Rescheduling does not guarantee a particular day, time, or location, and the school cannot hold a slot open indefinitely while a new time is agreed.',
           'A rescheduled lesson/package is itself a booking, and this policy applies to it again in full. Cancelling a rescheduled booking is treated the same way as cancelling the original.',
           'Where a booking is rescheduled repeatedly, the school may ask you to confirm a firm date before further bookings are accepted.',
+          'If a requested pickup or drop-off location change requires moving the lesson to a different time, the rescheduling rules in this policy apply. Address limits and approval requirements are set out in the Student Service & Road Test Policy.',
         ],
+        links: [{ label: 'Pickup and drop-off policy', href: STUDENT_SERVICE_POLICY_PATH }],
       },
       {
         title: '13. Repeated late cancellations and missed lessons',

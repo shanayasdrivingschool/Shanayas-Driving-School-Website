@@ -1,3 +1,4 @@
+import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { BRANCH_PHONE, type BranchLocation } from "@/data/branchLocations";
@@ -41,7 +42,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
       lock.current = false;
     } finally { setBusy(false); }
   };
-  if (sent) return <p role="status" className="rounded-xl bg-blue-50 p-6 text-lg text-slate-900">Your request for {branch.label} has been received. We will contact you to confirm availability, lesson details and price. Your lesson is not booked until confirmed.</p>;
+  if (sent) return <div className="rounded-xl bg-blue-50 p-6"><p role="status" className="text-lg text-slate-900">Your request for {branch.label} has been received. We will contact you to confirm availability, lesson details and price. Your lesson is not booked until confirmed.</p><PickupPolicyReminder className="mt-4" /></div>;
   return (
     <form onSubmit={submit} aria-label={`Booking request for ${branch.label}`} className="grid gap-5 sm:grid-cols-2">
       <p className="sm:col-span-2 font-semibold">Requesting: {branch.label}</p>
@@ -51,6 +52,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
       <label className="text-sm font-semibold">Pickup neighbourhood<input name="pickup" maxLength={160} className={inputClass} /></label>
       <label className="text-sm font-semibold">Preferred days and times<input name="times" maxLength={200} className={inputClass} /></label>
       <label className="text-sm font-semibold sm:col-span-2">Licence stage and lesson goals<textarea name="goal" rows={3} maxLength={1000} className={inputClass} placeholder="Tell us your experience and what you would like help with." /></label>
+      <PickupPolicyReminder className="sm:col-span-2" />
       <p className="sm:col-span-2 text-sm leading-relaxed text-slate-600">By sending this request, you ask us to contact you about lessons at this branch. <Link to="/policies/privacy-policy" className="underline">Privacy policy</Link>.</p>
       {error ? <p role="alert" className="sm:col-span-2 text-red-700">{error}</p> : null}
       <button type="submit" disabled={busy} className="rounded-full bg-[#1d52a1] px-6 py-3 font-bold text-white disabled:opacity-60 sm:col-span-2">{busy ? "Sending request…" : "Send booking request"}</button>

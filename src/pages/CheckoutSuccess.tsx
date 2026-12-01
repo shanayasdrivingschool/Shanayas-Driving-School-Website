@@ -1,3 +1,4 @@
+import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Check, Clock3, Copy, CreditCard } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -341,6 +342,7 @@ const CheckoutSuccess = () => {
                   </li>
                 ))}
               </ol>
+              <PickupPolicyReminder className="mt-5" />
             </div>
           </section>
         ) : (

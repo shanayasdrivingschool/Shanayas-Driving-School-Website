@@ -152,6 +152,8 @@ Public policy links exposed in the footer:
 
 Key policy details currently in code:
 
+- Pickup/drop-off rule approved by the owner December 2, 2026: students may nominate a maximum of two school-approved addresses **in total**, shared between pickup and drop-off, during their course or package. Arrangements are confirmed when booking. Address changes require advance school approval, subject to instructor availability, routing and service area; frequent or lesson-by-lesson changes cannot be accommodated. Existing agreed arrangements remain until a change is confirmed. This addition takes effect December 2, 2026; the original policy effective dates below remain historical. See Student Service & Road Test Policy version `2026-12-02`.
+
 - All school policies and Ruley Rewards terms are effective April 1, 2026 (owner confirmation, November 19, 2026). This supersedes older effective-date labels in the site and source drafts.
 - Student Safety Policy SDS-SAF-001 v1.0: adoption confirmed by owner on November 19, 2026, effective April 1, 2026. This confirmation does not establish a legal or instructor review.
 - Installment plans listed: 4-month, 6-month, 8-month, 12-month

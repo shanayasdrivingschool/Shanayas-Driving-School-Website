@@ -1,3 +1,4 @@
+import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { useRef, useState, type KeyboardEvent } from "react";
 import {
   CheckCircle2,
@@ -338,6 +339,7 @@ const Apply = () => {
                 )}{" "}
                 with a tailored recommendation.
               </p>
+              <PickupPolicyReminder className="mt-4" />
               <p className="mt-3 text-sm text-slate-500">
                 Need to update your request? Call us at{" "}
                 <a href="tel:+12505423673" className="font-semibold text-[#1d52a1]">
@@ -770,8 +772,10 @@ const Apply = () => {
                             value={formData.pickupLocation}
                             onChange={(e) => update("pickupLocation", e.target.value)}
                             placeholder="Enter pick-up location"
+                            aria-describedby="pickup-policy-reminder"
                             className={inputClass}
                           />
+                          <div id="pickup-policy-reminder"><PickupPolicyReminder className="mt-3" /></div>
                         </div>
                       ) : null}
                     </div>

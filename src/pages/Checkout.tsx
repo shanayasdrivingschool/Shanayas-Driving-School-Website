@@ -1,3 +1,4 @@
+import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { FINANCING_PAYMENT_METHODS } from "@/lib/financing";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -1185,6 +1186,7 @@ const Checkout = () => {
                         ) : null}
                       </div>
 
+                      <PickupPolicyReminder />
                       <div className="border-t border-slate-200 pt-5">
                         <label htmlFor="checkout-consent" className="flex items-start gap-3">
                           <input
