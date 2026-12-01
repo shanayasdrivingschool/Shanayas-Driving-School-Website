@@ -53,3 +53,40 @@ Expanded copy uses the same owner-confirmed offer and branch records above. Auto
 Revision checks: targeted ESLint and whitespace checks passed; production build generated 100 routes/30 blogs; all five trial form tests passed. Browser checks at 320, 390 and 1440 pixels confirmed no horizontal overflow, accessible form labels, canonical, five working FAQ controls and all three booking anchors reaching the form after scrolling settles. Desktop/mobile hero and mobile form visually inspected. Simulated endpoint failure and successful retry passed without sending a real lead. Evidence: tmp/free-trial-theme-20261202/.
 
 Page quality: **Ready** for this scoped revision. Intent satisfaction: **Ready** — detailed trial information and actionable booking preferences in the existing site theme. Publication: **live confirmed**, December 2, 2026, https://www.shanayasdrivingschool.com/free-trial/. All 119 tests across 18 files passed in the deployment run. Production build and all 408 mirrored files verified. Live HTML, sitemap, entry JS/CSS, trial JS/CSS, lead service, shared hero and CTA bundles matched the tested build byte for byte. Source e7b9b136, build 900a6829, deployment 5e1a4c68. A transient Git temporary-file error interrupted deployment after mirroring; retrying the staging operation succeeded, then the verified build was committed and both branches pushed. No test or build checks skipped.
+
+## Unslop polish — December 2, 2026
+
+Scope: owner explicitly requested unslop with the same colours and vibe. Apply polish mode to `/free-trial/`; preserve the existing features, substantive content, section order, photos, school logo, navigation, footer and booking behaviour. No new service claim or instructional content. Existing dated owner evidence above still applies. Heading punctuation and label case adjusted only; shared content data keeps static HTML consistent.
+
+Method: [unslop](https://heydamir.design/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. Skill: `/Users/muhammadabubakar/.codex/skills/unslop/SKILL.md`. Owner's direction fixes the palette and character; existing shared brand components are deliberately retained.
+
+Audit of original rendered page:
+- Giant low-contrast grey labels compete with the actual section headings in trial details, booking and FAQs.
+- Heavy 800/900 headings and uppercase tracked labels throughout make most text equally prominent.
+- Quick facts, expectations, process and locations repeat the same rounded-card treatment.
+- Decorative badges/icons in facts and locations add emphasis without helping the reader.
+- Booking controls mix 15/18/23/25px spacing and small 11–13px labels; the date/time control pair is uneven.
+- Large corner radii are applied to most surfaces, including subordinate cards.
+- Yellow final-CTA heading on white has weak contrast; redundant background shape competes with the mascot.
+- Heading punctuation, process numbering and receipt labels use inconsistent treatments.
+- Booking anchor offset is smaller than the desktop fixed header.
+
+Direction:
+- Product: free-trial lesson request for Victoria and Westshore learners.
+- Character: friendly, reassuring, practical.
+- World: the school's actual training cars and local driving lessons.
+- Moments: existing car-photo hero and the booking form.
+- Signature: school curved divider, consistent blue headings and red/yellow actions.
+
+Nine passes:
+1. Spacing: regular 4px increments for form spacing/padding; 48px mobile/80px desktop section spacing; aligned labels and control pairs.
+2. Colour: retain brand blue/red/yellow and white/grey sections; use quieter facts/dividers, clearer text roles and blue final heading for contrast. Yellow remains in the hero, process and CTA buttons.
+3. Icons: remove fact/location decoration, align retained Lucide controls/checklist icons at 18px/1.5 stroke. Success indicator remains larger for its distinct status role.
+4. Copy: sentence-case form/status labels, no trailing full stops on hero/caption headings; no changes to offer conditions or service claims.
+5. Type: retain the site's font; 400–600 page-body weights, restrained 28–40px section hierarchy, 14–16px form text and tabular duration/step figures. Shared brand navigation/footer remain unchanged.
+6. Layout: retain all sections, their order and existing column structure; replace repeated enclosing cards with simple rows/dividers; maintain a distinct booking panel.
+7. Details: 16px panels, 8px controls, visible focus outlines; keep branded pill CTAs. Increase booking scroll offset to clear the fixed header.
+8. Visuals: retain the actual school-car photos and mascot; hide the redundant separate CTA background shape. No generated image or prompt needed for this polish.
+9. Motion: local colour/border transitions only; disable local FAQ layout animation and honour reduced motion. No new decorative or looping motion. Shared navigation behaviour preserved.
+
+Scoped checks: ESLint, whitespace and production build passed (100 routes, 30 blogs). Before/after full-page screenshots inspected; mobile hero and anchored booking panel inspected. Browser checks passed at 320/390/1440px: no horizontal overflow, one H1/canonical, required field labels, five FAQ controls, all booking anchors and visible keyboard focus. Intercepted submission failure/retry passed without sending a real lead. Page quality: **Ready** for this scoped visual edit. Intent satisfaction: **Ready** — the same detailed trial information with clearer hierarchy and form readability. Publication: **implemented locally**, awaiting the full deployment suite and live comparison. Evidence: `tmp/free-trial-unslop-20261202/`.

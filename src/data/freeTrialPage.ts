@@ -2,11 +2,11 @@ export const freeTrialPage = {
   path: "/free-trial/",
   title: "Free Trial Driving Lesson in Victoria & Langford",
   description: "Request a free 30–60 minute driving trial with Shanaya’s. Share your pickup address and preferred time; our team will confirm your lesson arrangements.",
-  heading: "Your free trial lesson is waiting for you.",
+  heading: "Your free trial lesson is waiting for you",
   intro: "Meet your instructor, get a feel for learning with us, and talk about the driving skills you want to build. A friendly first step in Victoria and the Westshore.",
   duration: "Your free trial lasts 30–60 minutes, depending on the instructor, circumstances and availability. We’ll confirm the duration and meeting arrangements with you before the lesson.",
   image: "/vehicles/school-car-parked-960-16053d4845.webp",
-  overviewTitle: "Meet your instructor. Find your starting point.",
+  overviewTitle: "Meet your instructor. Find your starting point",
   overview: [
     "Choosing driving lessons is easier when you know what learning with the school feels like. A free trial gives you a chance to meet an instructor, discuss your experience and ask questions about your next step.",
     "Whether you are starting out, returning after a break or feeling nervous, tell us what you want help with. Your instructor will discuss a suitable starting point based on your driving experience, licence stage and the conditions on the day.",
