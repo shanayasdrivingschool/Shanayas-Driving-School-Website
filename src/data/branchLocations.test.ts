@@ -18,7 +18,7 @@ describe("physical branch identity", () => {
     expect(graph.find(node => node["@type"] === "WebPage")).toMatchObject({ mainEntity: { "@id": branchId(branch) } });
     expect(branch.title.length).toBeLessThan(60);
     expect(branch.description.length).toBeLessThan(155);
-    expect(branch.faqs).toHaveLength(4);
+    expect(branch.faqs).toHaveLength(branch.id === "langford" ? 8 : 4);
   });
   it("keeps both locations distinct on shared site pages", () => {
     const nodes = buildBranchGraph("/")["@graph"].filter(node => node["@type"] === "LocalBusiness");
