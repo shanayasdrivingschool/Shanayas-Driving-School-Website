@@ -1,3 +1,6 @@
+import { localLessonPages } from "./localLessonPages";
+import type { SeoLandingPage } from "./seoLandingPages";
+
 export const BRAND_ORIGIN = "https://www.shanayasdrivingschool.com";
 export const BRAND_NAME = "Shanaya's Driving School";
 export const BRANCH_PHONE = "250-542-3673";
@@ -27,6 +30,7 @@ export type BranchLocation = {
   pickupTitle: string;
   pickupText: string;
   areas: string[];
+  lessonGuide?: Pick<SeoLandingPage, "introTitle" | "intro" | "sections" | "lessonStepsTitle" | "lessonSteps">;
   packagesText: string;
   packages: { title: string; text: string }[];
   faqs: { question: string; answer: string; source?: { label: string; href: string } }[];
@@ -37,6 +41,7 @@ export type BranchLocation = {
 export const branchLocations: BranchLocation[] = [
   {
     id: "langford",
+    lessonGuide: localLessonPages.find(page => page.id === "driving-lessons-langford")!,
     label: "Langford Campus (Westshore)",
     footerLabel: "Langford Office",
     path: "/locations/langford/",
@@ -66,8 +71,9 @@ export const branchLocations: BranchLocation[] = [
       { title: "Westshore confidence lessons", text: "Refresh parking, local-road or highway skills for the trips you want to make around Langford and neighbouring communities." },
     ],
     faqs: [
+      ...localLessonPages.find(page => page.id === "driving-lessons-langford")!.faqs!.filter(faq => faq.question !== "Where do Langford lessons start?"),
       { question: "Where is your Langford branch, and is it separate from James Bay?", answer: "Our Langford Campus (Westshore) is at Unit 124, 2770 Leigh Rd, Langford, BC V9B 4G1, Canada. It is a separate physical branch from our Victoria Campus in James Bay. Both use 250-542-3673 and book@drivingschoolbc.ca, so mention Langford when contacting us." },
-      { question: "Do you offer pickup in Colwood, Westhills and Sooke?", answer: "Yes. Our Westshore pickup areas include Colwood, Westhills, View Royal, Metchosin and Sooke, as well as Langford, Goldstream Avenue and Millstream Village. Give us your address and preferred time so we can confirm the pickup point, schedule and any travel charge." },
+      { question: "Do you offer pickup in Colwood, Westhills and Sooke?", answer: "Yes. Our Westshore pickup areas include Colwood, Westhills, View Royal, Metchosin and Sooke, as well as Langford, Goldstream Avenue and Millstream Village. Give us your address and preferred time so we can confirm the pickup point, schedule and any travel charge. Your course or package permits up to two approved pickup/drop-off addresses in total; address changes need advance school approval." },
       { question: "Will I practise the exact ICBC test route around Langford or Colwood?", answer: "We can help with local driving and road-test preparation, but we do not promise an official or exact test route. ICBC does not make its routes available outside ICBC. Tell us the office shown on your appointment so we can plan relevant preparation without treating a practice route as your exam route.", source: { label: "ICBC road-test booking and route information", href: ICBC_BOOKING_URL } },
       { question: "Can I book Class 7 or Class 5 preparation at the Langford Campus?", answer: "Yes. We offer Class 7 learner and novice support and Class 5 road-test preparation where that test is required. Confirm your individual licensing requirements with ICBC, then call 250-542-3673 or email us with your licence stage, goals and test date if booked.", source: { label: "ICBC Graduated Licensing Program changes", href: ICBC_GLP_URL } },
     ],

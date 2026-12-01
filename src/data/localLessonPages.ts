@@ -1,12 +1,13 @@
 import type { SeoLandingPage } from "./seoLandingPages";
 
 const office = "124-2770 Leigh Rd, Langford, BC V9B 4G1";
-const pickupNote = "Tell us your preferred pickup address and lesson time. We will confirm the meeting point, availability and any pickup charge before you book.";
+const pickupNote = "Tell us your preferred pickup address and lesson time. We will confirm the meeting point, availability and any pickup charge before you book. Choose up to two school-approved addresses in total for pickup and drop-off during your course or package. Changes need advance school approval; frequent or lesson-by-lesson changes cannot be accommodated.";
 const bookingChecklist = [
   "Your licence stage and previous driving experience",
   "Your preferred dates, pickup address and lesson goals",
   "Lesson duration, total price, taxes and any additional charges",
   "Cancellation, rescheduling and payment terms before committing",
+  "Klarna or Afterpay eligibility and the repayment terms shown at checkout",
 ];
 const schoolChoiceSource = {
   label: "ICBC: choosing your driving school",
@@ -14,8 +15,8 @@ const schoolChoiceSource = {
 };
 const preparationAnswer = "Ask about a Road Test Prep lesson or Mock Test Evaluation when booking. These are separate course options; a mock test is a practice assessment, not an ICBC test or a guarantee of passing.";
 
-// Adapted from the four supplied DOCX files. Evidence and outstanding review
-// are recorded in SEO Blogs Data/LOCAL_SERVICE_PAGES_IMPLEMENTATION_NOTES.md.
+// Adapted from the four supplied DOCX files, compared again December 2, 2026.
+// See SEO Blogs Data/DEC_2_LOCAL_PAGE_COMPARISON.md for evidence and decisions.
 export const localLessonPages: SeoLandingPage[] = [
   {
     id: "driving-lessons-langford",
@@ -32,14 +33,14 @@ export const localLessonPages: SeoLandingPage[] = [
     serviceAreas: ["Langford", "Colwood", "View Royal", "Metchosin", "Sooke", "Victoria", "Sidney"],
     serviceAreaNote: pickupNote,
     intro: [
-      `Shanaya's Driving School offers lessons for new and returning drivers in Langford. Our office is at ${office}. Tell us whether you are starting from the basics, refreshing your skills or preparing for a road test so we can help you choose a lesson.`,
-      "Your local driving goals might include roundabouts, Goldstream Avenue traffic, parking or joining Highway 1. We plan practice around your current skills and the conditions on the day, with time to discuss what went well and what needs more work.",
+      `Shanaya's Driving School offers lessons for new and returning drivers in Langford. Our Langford Campus is at ${office}. Tell us whether you are starting from the basics, refreshing your skills or preparing for a road test so we can help you choose a lesson.`,
+      "Your local driving goals might include roundabouts, Goldstream Avenue and Veterans Memorial Parkway traffic, parking, hill starts or joining Highway 1. We plan practice around your current skills and the conditions on the day, with time to discuss what went well and what needs more work.",
       "If you feel nervous, say so before the lesson. You can ask for explanations, repetition and a manageable starting point. Progress to more demanding roads depends on your driving skills and the instructor's assessment as well as how comfortable you feel.",
     ],
     sections: [
-      { title: "What Langford lessons cover", body: "Discuss the situations you want help with, then agree on a focus for your lesson.", bullets: ["Vehicle control, observation, turns and parking", "Roundabouts and lane changes", "Hill driving and highway preparation when appropriate"] },
-      { title: "Local roads and roundabouts", body: "Langford's road network includes the Millstream Road roundabout at Bear Mountain Parkway and connections around Goldstream Avenue and Leigh Road. These provide local context for a discussion about the journeys you want to make; your instructor selects suitable practice locations.", source: { label: "City of Langford transportation projects", href: "https://langford.ca/streets-traffic-permits-and-licences/infrastructure-projects/langford-transportation-planning-and-projects/" } },
-      { title: "Starting from our Langford office", body: `Our office address is ${office}. Confirm your meeting point before travelling. A lesson does not have to cover every local road or manoeuvre in one session.` },
+      { title: "What Langford lessons cover", body: "Discuss the situations you want help with, then agree on a focus for your lesson.", bullets: ["Vehicle control, observation, turns and parking", "Roundabouts and lane changes", "Hill starts, Bear Mountain journeys and Highway 1 preparation when appropriate"] },
+      { title: "Local roads and roundabouts", body: "Langford's road network includes the Millstream Road roundabout at Bear Mountain Parkway and connections around Goldstream Avenue, Leigh Road and Jacklin Road. Tell us about the journeys you want to make, including Happy Valley or Bear Mountain. Your instructor selects practice locations for your ability and current conditions; a named neighbourhood is not a guarantee of quiet roads.", source: { label: "City of Langford transportation projects", href: "https://langford.ca/streets-traffic-permits-and-licences/infrastructure-projects/langford-transportation-planning-and-projects/" } },
+      { title: "Starting from our Langford office", body: `Our Langford Campus address is ${office}. Confirm your meeting point before travelling. A lesson does not have to cover every local road or manoeuvre in one session.` },
     ],
     benefitsTitle: "Why learn with Shanaya's in Langford?",
     benefits: [
@@ -56,14 +57,15 @@ export const localLessonPages: SeoLandingPage[] = [
     ],
     booking: { title: "Arrange your Langford lesson", body: "Choose a course or contact us for help deciding. Share the details below so the team can confirm suitable arrangements.", checklist: bookingChecklist },
     faqs: [
-      { question: "Where do Langford lessons start?", answer: `Our office is at ${office}. Confirm whether you will meet there or at another agreed pickup point before your lesson.` },
+      { question: "Where do Langford lessons start?", answer: `Our Langford Campus is at ${office}. Confirm whether you will meet there or at another agreed pickup point before your lesson.` },
       { question: "Can I work on roundabouts and highway merging?", answer: "Yes. Tell us these are your goals when booking. The instructor will decide when and where to introduce each skill based on your driving ability and current conditions; they are not automatically included in every session." },
       { question: "Is this suitable if I am nervous?", answer: "Tell us what feels difficult before you start. We can discuss a manageable starting point, clear explanations and time to repeat skills. There is no fixed timetable for progress." },
       { question: "Can I use a school car for my road test?", answer: "Ask about the Road Test Package and vehicle availability for your test date. Confirm the package inclusions, price and booking conditions before making arrangements; a vehicle is not reserved by a general lesson enquiry." },
-      { question: "How do I book, and are payment plans available?", answer: "Use the lesson enquiry form or contact the team. Payment-plan information is linked below; confirm eligibility and the full payment schedule for your chosen course before booking." },
+      { question: "How do I book, and are payment plans available?", answer: "Use the lesson request form or contact the team. Klarna and Afterpay are available at checkout for eligible purchases, subject to provider approval. Check the repayment schedule, interest and any fees before accepting a plan." },
     ],
     relatedLinksTitle: "Plan your next step",
     relatedLinks: [
+      { label: "Pickup and drop-off policy", href: "/policies/student-service-and-road-test-policy", description: "Check the two-address limit and how to request a change." },
       { label: "Road test preparation", href: "/road-test-prep-victoria", description: "Explore preparation options when a road test is your next goal." },
       { label: "Lessons in Colwood", href: "/driving-lessons-colwood", description: "Discuss commuter-road and neighbourhood driving goals." },
       { label: "Lessons in View Royal", href: "/driving-lessons-view-royal", description: "Explore lessons for connecting roads and local journeys." },
@@ -73,31 +75,32 @@ export const localLessonPages: SeoLandingPage[] = [
     id: "driving-lessons-colwood",
     path: "/driving-lessons-colwood",
     title: "Driving Lessons in Colwood, BC",
-    metaDescription: "Explore driving lessons in Colwood for new and returning drivers. Plan practice around commuter roads, neighbourhood journeys and your current skills.",
+    metaDescription: "Driving lessons in Colwood for beginners and returning drivers. Discuss Royal Bay roundabouts, hill starts, commuter traffic and Westshore pickup.",
     eyebrow: "Colwood driving lessons",
     h1: "Driving lessons in Colwood, BC",
     introTitle: "Lessons for Colwood's commuter roads and neighbourhoods",
-    heroDescription: "Work towards everyday driving in Colwood with patient instruction, a clear lesson focus and practice suited to your experience.",
+    heroDescription: "Build skills for Colwood journeys: Sooke Road traffic, Royal Bay roundabouts, hill starts and parking. Learn with patient feedback in an automatic dual-control car.",
     heroImage: "/landing/driving-lessons-colwood.webp",
     targetKeyword: "driving lessons Colwood BC",
     serviceAreaTitle: "Colwood and the Westshore",
-    serviceAreas: ["Colwood", "Royal Bay", "Langford", "View Royal", "Metchosin", "Victoria"],
+    serviceAreas: ["Colwood", "Royal Bay", "Langford", "View Royal", "Metchosin", "Esquimalt", "Victoria"],
     serviceAreaNote: pickupNote,
     intro: [
-      `Shanaya's Driving School offers driving lessons in Colwood for beginners and drivers refreshing their skills. Our office is at ${office}. Contact us to arrange a meeting point and discuss the kind of driving you want to practise.`,
-      "A trip through Colwood can connect neighbourhood streets, shopping areas and commuter roads. Your goals might include parking near a destination, handling traffic on Sooke Road or becoming more comfortable with hills and roundabouts.",
+      `Shanaya's Driving School offers driving lessons in Colwood for beginners and drivers refreshing their skills. Our Langford Campus is at ${office}. Contact us to arrange a meeting point and discuss the kind of driving you want to practise.`,
+      "A Colwood lesson can focus on the journeys you want to make: Sooke Road and Old Island Highway traffic, Royal Bay streets and roundabouts, parking near shops, or hill starts. Tell us which situations feel difficult so we can plan relevant practice at a suitable level.",
       "We shape the lesson around your starting skills and give feedback on the areas you are practising. Local familiarity is useful, but the aim is to develop skills you can apply beyond a memorised route.",
     ],
     sections: [
-      { title: "What Colwood lessons cover", body: "Agree on a focus that fits your experience and the lesson you book.", bullets: ["Observation, intersections, lane changes and parking", "Roundabouts and driving on slopes", "Preparation for busier roads and highway driving when appropriate"] },
+      { title: "What Colwood lessons cover", body: "Agree on a focus that fits your experience and the lesson you book.", bullets: ["Observation, intersections, lane changes and parking", "Royal Bay roundabouts and hill-start practice", "Preparation for busier roads and highway driving when appropriate"] },
       { title: "Neighbourhoods and everyday journeys", body: "Colwood includes Royal Bay and the hillside neighbourhood of Triangle Mountain. Ocean Boulevard links to the waterfront. Tell us which journeys matter to you so we can discuss relevant practice; these locations are not a fixed lesson route or a promise of quiet conditions.", source: { label: "City of Colwood neighbourhood guide", href: "https://www.colwood.ca/community-services/neighbourhoods" } },
-      { title: "Before choosing a pickup point", body: "Give us your address, preferred time and any travel constraints. Confirm where the lesson starts and ends, whether pickup is available and whether any additional charge applies." },
+      { title: "Before choosing a pickup point", body: "You can request pickup in Colwood or arrange a start from our Langford Campus. Confirm your meeting point and any travel charge before setting out. Your course or package allows up to two approved pickup/drop-off addresses in total; changes require advance school approval." },
     ],
     benefitsTitle: "Why learn with Shanaya's in Colwood?",
     benefits: [
       { title: "A Westshore base", body: "Our Langford office gives you a local contact for planning lessons in Colwood and nearby communities." },
       { title: "An agreed lesson focus", body: "Bring a particular concern, such as commuter traffic or parking, and discuss how it fits your current skills." },
       { title: "Patient feedback", body: "Ask questions and revisit skills that need more work. Progress is individual, without a promised number of lessons." },
+      { title: "Automatic dual-control vehicles", body: "Our training vehicles have instructor backup controls. Ask your instructor to explain the vehicle before you begin." },
     ],
     lessonStepsTitle: "How your Colwood lessons work",
     lessonSteps: [
@@ -108,16 +111,17 @@ export const localLessonPages: SeoLandingPage[] = [
     ],
     booking: { title: "Plan a lesson in Colwood", body: "Send an enquiry with your location and goals. Confirm the lesson arrangements before choosing a time or making travel plans.", checklist: bookingChecklist },
     faqs: [
-      { question: "Can I practise highway merging near Colwood?", answer: "Ask for highway preparation when booking. Your instructor will assess whether it is appropriate for your current skills and choose a suitable location and time. A particular interchange is not guaranteed in every lesson." },
+      { question: "Can I practise the Colwood interchange and highway merging?", answer: "Tell us if the Colwood interchange is part of a journey you want to work towards. Ask for highway preparation when booking. Your instructor will assess whether it is appropriate for your current skills and choose a suitable location and time. A particular interchange is not guaranteed in every lesson." },
       { question: "Can I work on roundabouts and Royal Bay journeys?", answer: "Yes. Tell us which journeys or roundabout situations you want help with. Practice locations depend on the lesson focus, your current ability and road conditions." },
       { question: "Can I practise in commuter traffic?", answer: "Commuter driving can be a lesson goal. Discuss it with the instructor so the amount of traffic and the demands of the route suit your current skills." },
-      { question: "Can I work on hill driving?", answer: "Tell us that slopes or hill starts are a concern. The instructor can discuss suitable practice and decide when to introduce it; no particular hillside route is promised." },
+      { question: "Can I work on hill starts near Triangle Mountain?", answer: "Tell us if Triangle Mountain journeys, slopes or hill starts are a concern. The instructor can discuss suitable practice and decide when to introduce it; no particular hillside route is promised." },
       { question: "What should I check before choosing an instructor?", answer: "Ask to confirm the instructor's professional driver training licence, the course outline, the training vehicle and the school's written services and policies. ICBC's school-selection guidance is linked below." },
       { question: "Can you help with road-test preparation?", answer: preparationAnswer },
     ],
     bookingSource: schoolChoiceSource,
     relatedLinksTitle: "Explore lesson options nearby",
     relatedLinks: [
+      { label: "Pickup and drop-off policy", href: "/policies/student-service-and-road-test-policy", description: "Check the two-address limit and how to request a change." },
       { label: "Lessons in Langford", href: "/locations/langford/", description: "Plan lessons from our Westshore office." },
       { label: "Nervous-driver lessons", href: "/nervous-driver-lessons-victoria", description: "Discuss pacing, communication and a manageable first lesson." },
       { label: "Road test preparation", href: "/road-test-prep-victoria", description: "Compare preparation options for your next test." },
@@ -127,42 +131,43 @@ export const localLessonPages: SeoLandingPage[] = [
     id: "driving-lessons-view-royal",
     path: "/driving-lessons-view-royal",
     title: "Driving Lessons in View Royal, BC",
-    metaDescription: "Plan driving lessons in View Royal with a focus on local journeys, lane changes and connecting roads. Discuss your experience, pickup and preparation goals.",
+    metaDescription: "Driving lessons in View Royal for local roads, lane changes and Highway 1 preparation. Discuss Helmcken Road journeys, pickup and your starting skills.",
     eyebrow: "View Royal driving lessons",
     h1: "Driving lessons in View Royal, BC",
     introTitle: "Lessons for View Royal's connecting roads",
-    heroDescription: "Build skills for local journeys and busier connecting roads, with a lesson focus chosen around your experience and concerns.",
+    heroDescription: "Work on lane changes, highway preparation and awareness of pedestrians and cyclists around View Royal. Start at a level suited to your experience in an automatic dual-control car.",
     heroImage: "/landing/driving-lessons-view-royal.webp",
     targetKeyword: "driving lessons View Royal BC",
     serviceAreaTitle: "View Royal and the Westshore",
-    serviceAreas: ["View Royal", "Langford", "Colwood", "Victoria", "Metchosin"],
+    serviceAreas: ["View Royal", "Langford", "Colwood", "Esquimalt", "Victoria", "Saanich", "Metchosin"],
     serviceAreaNote: pickupNote,
     intro: [
-      `Shanaya's Driving School offers lessons for new and returning drivers in View Royal. Our office is at ${office}. Tell us about your experience and the journeys you want to make so we can discuss a suitable lesson and meeting point.`,
-      "If moving between local streets and connecting roads feels demanding, make that the focus of your enquiry. Lane changes, observation, intersections and highway preparation can be discussed as separate learning goals rather than attempted all at once.",
+      `Shanaya's Driving School offers lessons for new and returning drivers in View Royal. Our Langford Campus is at ${office}. Tell us about your experience and the journeys you want to make so we can discuss a suitable lesson and meeting point.`,
+      "Tell us if your regular journeys involve Island Highway, Admirals Road, Helmcken Road or Burnside Road. Lane changes, intersections and highway preparation can be separate lesson goals, with practice selected for your skills and the conditions on the day.",
       "Your instructor chooses practice to match your skills and current conditions. We aim to give you clear feedback and a useful next step, whether you are returning to driving or working towards a road test.",
     ],
     sections: [
-      { title: "What View Royal lessons cover", body: "Discuss the situations that matter to your everyday journeys.", bullets: ["Local-road observation, turns and lane changes", "Awareness of pedestrians and cyclists", "Highway preparation as a separate step when appropriate"] },
+      { title: "What View Royal lessons cover", body: "Discuss the situations that matter to your everyday journeys.", bullets: ["Local-road observation, turns and lane changes", "Awareness of pedestrians, cyclists and traffic near your destination", "Highway preparation as a separate step when appropriate"] },
       { title: "Plan around current road conditions", body: "View Royal publishes road notices for locations including Island Highway, Helmcken Road and Six Mile Road. Check current notices when arranging a lesson. Roadworks can affect the meeting point or practice area; a named road is not a guaranteed lesson or test route.", source: { label: "Town of View Royal road and public notices", href: "https://www.viewroyal.ca/EN/main/whats-happening/public/2026-public-notices.html" } },
-      { title: "Choose a suitable starting point", body: "Discuss a manageable setting for your first session. Do not assume that a waterfront, park approach or residential street will be quiet at your lesson time; the instructor will assess conditions." },
+      { title: "Hospital journeys and trail connections", body: "If your goal is a journey near Victoria General Hospital or the Galloping Goose corridor, mention it when booking. You can ask to focus on observation and sharing roads with other users. View Royal identifies a Galloping Goose trail tunnel at Helmcken Road. Discuss the road journey you want to practise rather than assuming a particular trail crossing will be included.", source: { label: "View Royal: Galloping Goose at Helmcken Tunnel", href: "https://www.viewroyal.ca/EN/main/discover/photo-galleries/parks-and-trails/galloping-goose-trail-at-helmcken-tunnel.html" } },
     ],
     benefitsTitle: "Why learn with Shanaya's in View Royal?",
     benefits: [
       { title: "Practice with a purpose", body: "Explain the journey or traffic situation you want to become more comfortable with." },
       { title: "Clear explanations", body: "Ask the instructor to explain the lesson focus and how each practice task relates to it." },
       { title: "Gradual progression", body: "Build on your current skills, with room to repeat a task before discussing more demanding roads." },
+      { title: "Automatic dual-control vehicles", body: "Learn with an instructor beside you and backup controls in the training car. Discuss how the lesson will work before setting off." },
     ],
     lessonStepsTitle: "How your View Royal lessons work",
     lessonSteps: [
-      { title: "Discuss experience and goals", body: "Share what you have practised already and what feels difficult. Agree on an appropriate starting point." },
+      { title: "Discuss experience and goals", body: "Share what you have practised already and what feels difficult. You can mention Thetis Lake or Portage Inlet journeys as goals; your instructor chooses a suitable starting point rather than assuming those areas will be quiet." },
       { title: "Work on local-road skills", body: "Focus on observation, turns, lane changes or another agreed task, with feedback as the lesson progresses." },
       { title: "Plan highway preparation", body: "When appropriate, discuss a separate progression to on-ramps and highway driving. Feeling confident alone does not determine readiness." },
       { title: "Review preparation needs", body: "Discuss remaining practice and, if useful, a Road Test Prep lesson or Mock Test Evaluation." },
     ],
     booking: { title: "Arrange your View Royal meeting point", body: "Contact us with your address and preferred times. Confirm availability and the starting location before setting out.", checklist: bookingChecklist },
     faqs: [
-      { question: "Can I work on Highway 1 merging?", answer: "Highway preparation can be a lesson goal. Tell us when booking, and let the instructor assess the appropriate stage, location and conditions for that practice." },
+      { question: "Can I work on Highway 1 merging?", answer: "Yes. Tell us if Highway 1 or the Helmcken interchange is a goal. Your instructor will assess the appropriate stage, location and conditions for highway practice. Island Highway is a separate local-road learning context, not a substitute for highway on-ramp practice." },
       { question: "Can I request pickup near Victoria General Hospital?", answer: "Send the exact address and preferred time to the team. We will check whether a suitable meeting point and lesson are available; pickup is not confirmed until the arrangements are agreed." },
       { question: "Where do View Royal lessons start?", answer: `Confirm your meeting point with the team. Our office is at ${office}, and another starting location may be arranged subject to availability.` },
       { question: "Can I start if busy roads make me nervous?", answer: "Tell us before the lesson so we can discuss pacing and a manageable starting point. Your instructor will consider both your comfort and demonstrated driving skills when planning progression." },
@@ -171,6 +176,7 @@ export const localLessonPages: SeoLandingPage[] = [
     ],
     relatedLinksTitle: "Continue planning your lessons",
     relatedLinks: [
+      { label: "Pickup and drop-off policy", href: "/policies/student-service-and-road-test-policy", description: "Check the two-address limit and how to request a change." },
       { label: "Lessons in Langford", href: "/locations/langford/", description: "Find our office details and Westshore lesson options." },
       { label: "Lessons in Colwood", href: "/driving-lessons-colwood", description: "Discuss neighbourhood and commuter-road goals." },
       { label: "Nervous-driver lessons", href: "/nervous-driver-lessons-victoria", description: "Prepare for a lesson at a manageable pace." },
@@ -184,16 +190,17 @@ export const localLessonPages: SeoLandingPage[] = [
     eyebrow: "Nervous driver lessons",
     h1: "Nervous driver lessons in Victoria, BC",
     introTitle: "Support for nervous beginners and returning drivers",
-    heroDescription: "Start with a conversation about what feels difficult. Build driving skills with patient explanations, time to practise and clear feedback.",
+    heroDescription: "Patient lessons for nervous beginners and returning drivers in Victoria. Discuss what worries you, practise one concern at a time and learn in an automatic dual-control car.",
     heroImage: "/landing/nervous-driver-lessons-victoria.webp",
     targetKeyword: "nervous driver lessons Victoria BC",
     serviceAreaTitle: "Victoria and the Westshore",
-    serviceAreas: ["Victoria", "Langford", "Colwood", "View Royal", "Sidney"],
+    serviceAreas: ["Victoria", "Saanich", "Oak Bay", "Esquimalt", "Langford", "Colwood", "View Royal", "Sidney"],
     serviceAreaNote: pickupNote,
     intro: [
       "Shanaya's Driving School offers lessons for nervous beginners and drivers returning after a break. Tell us about your experience, concerns and goals before booking so we can discuss a suitable starting point in Greater Victoria.",
       "You may want help with a particular situation, such as parking, lane changes or a future road test. You can ask for a clear explanation, repetition or a discussion about breaks. Your instructor considers your skills and the conditions as well as your comfort when planning practice.",
       "There is no promised timetable for confidence or test readiness. The purpose of these lessons is driver education: learning and practising driving skills with support, without pressure to match another learner's progress.",
+      "Lessons use automatic dual-control vehicles. You can arrange lessons through our Langford Campus on Leigh Road or our Victoria Campus at 503 Niagara St in James Bay. Confirm your pickup point, instructor availability and lesson arrangements before booking.",
     ],
     sections: [
       { title: "What would make starting easier?", body: "Before booking, tell us which situations concern you and how you prefer instructions to be explained. You do not need to share a detailed personal history to describe the support you want.", bullets: ["Whether you are new to driving or returning after a break", "A situation you would like help with", "Any communication or accessibility needs to discuss"] },
@@ -205,15 +212,16 @@ export const localLessonPages: SeoLandingPage[] = [
       { title: "A conversation first", body: "Explain your concerns and ask what the first session will involve before committing." },
       { title: "Patient explanations", body: "Ask questions and say when an instruction needs to be explained differently." },
       { title: "A clear next step", body: "Review what you practised and agree on a manageable focus for the next lesson." },
+      { title: "A familiar everyday goal", body: "Tell us about a commute, shopping trip or family visit you want to work towards. We can discuss the driving skills involved without setting a deadline for confidence." },
     ],
     lessonStepsTitle: "How nervous-driver lessons work",
     lessonSteps: [
-      { title: "Meet and discuss the lesson", body: "Talk through your goals, the vehicle and how to communicate concerns or request a break." },
+      { title: "Meet and discuss the lesson", body: "Talk through your goals and concerns, and ask your instructor to explain the automatic dual-control vehicle. Agree on how to communicate questions or request a break." },
       { title: "Begin at a suitable level", body: "Your instructor assesses your starting skills and chooses a setting suited to the lesson and current conditions." },
       { title: "Focus on one concern", body: "Agree on a specific skill to practise, with time for explanations and repetition where appropriate." },
       { title: "Connect practice to your goals", body: "Discuss the journeys you hope to make and the skills still needed. Test preparation can be considered separately when relevant." },
     ],
-    booking: { title: "Talk to us before your first lesson", body: "You can contact the team before choosing a course. Tell us what would help you get started, then confirm the arrangements and terms for your lesson.", checklist: ["Your experience and current licence stage", "The driving situation that concerns you most", "Your preferred meeting area and available times", "Lesson duration, price and cancellation or rescheduling terms"] },
+    booking: { title: "Talk to us before your first lesson", body: "You can contact the team before choosing a course. Tell us what would help you get started, then confirm the arrangements and terms for your lesson.", checklist: ["Your experience and current licence stage", "The driving situation that concerns you most", "Up to two approved pickup/drop-off addresses in total and your available times", "Lesson duration, price and cancellation or rescheduling terms"] },
     bookingSource: schoolChoiceSource,
     faqs: [
       { question: "Can I enquire if I feel very nervous about driving?", answer: "Yes. Tell us about your concerns before booking. We can discuss the available lesson format, pacing and starting point so you can decide whether it suits you." },
@@ -226,9 +234,11 @@ export const localLessonPages: SeoLandingPage[] = [
     ],
     relatedLinksTitle: "Useful next steps",
     relatedLinks: [
+      { label: "Pickup and drop-off policy", href: "/policies/student-service-and-road-test-policy", description: "Check the two-address limit and how to request a change." },
       { label: "Starting as an adult", href: "/blog/learning-to-drive-as-an-adult-victoria", description: "Read the starting guide for adult learners in Victoria." },
       { label: "Student Safety Policy", href: "/policies/student-safety-policy", description: "Read about communication, boundaries and raising a concern." },
       { label: "Lesson planning and costs", href: "/pricing", description: "Explore pricing before choosing a course or package." },
+      { label: "Victoria Campus in James Bay", href: "/locations/victoria-james-bay/", description: "Find our Niagara Street branch and discuss a local starting point." },
     ],
   },
 ];

@@ -35,6 +35,33 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
           </div>
         </section>
       </div>
+      {branch.lessonGuide ? (
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-3xl font-black text-[#1d52a1]">{branch.lessonGuide.introTitle}</h2>
+          <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-slate-600">
+            {branch.lessonGuide.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {branch.lessonGuide.sections.map(section => (
+              <article key={section.title} className="rounded-xl border border-slate-200 p-6">
+                <h3 className="text-xl font-bold">{section.title}</h3>
+                <p className="mt-4 leading-relaxed text-slate-600">{section.body}</p>
+                {section.bullets ? <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">{section.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul> : null}
+                {section.source ? <a href={section.source.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-[#1d52a1] underline">{section.source.label}</a> : null}
+              </article>
+            ))}
+          </div>
+          <h2 className="mt-12 text-3xl font-black text-[#1d52a1]">{branch.lessonGuide.lessonStepsTitle}</h2>
+          <ol className="mt-8 grid list-inside list-decimal gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {branch.lessonGuide.lessonSteps?.map(step => <li key={step.title}><h3 className="inline text-xl font-bold">{step.title}</h3><p className="mt-3 leading-relaxed text-slate-600">{step.body}</p></li>)}
+          </ol>
+          <div className="mt-8 flex flex-wrap gap-5 font-semibold text-[#1d52a1]">
+            <Link to="/courses" className="underline">View courses</Link>
+            <Link to="/payment-plan-options" className="underline">View payment plans</Link>
+            <Link to="/policies/student-service-and-road-test-policy" className="underline">Pickup and drop-off policy</Link>
+          </div>
+        </section>
+      ) : null}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="text-3xl font-black text-[#1d52a1]">{branch.whyTitle}</h2>
         <ul className="mt-8 grid gap-8 md:grid-cols-2">
