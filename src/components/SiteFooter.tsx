@@ -202,6 +202,9 @@ const SiteFooter = () => (
             <li>
               <Link to="/apply">Book Lessons</Link>
             </li>
+            <li>
+              <Link to="/free-trial/">Free Trial Lesson</Link>
+            </li>
           </ul>
         </div>
 

@@ -141,6 +141,10 @@ Base lesson rates defined in code:
 
 The owner confirmed that **Klarna and Afterpay are both enabled and live** in Stripe. Public financing copy should name these providers and retain customer/order eligibility and provider-approval conditions. Repayment schedules, interest and fees depend on the plan offered; do not promise a universal rate, schedule or approval time. This is dated owner confirmation of activation, not an agent-performed payment test. Historical Affirm payment records remain supported.
 
+### Free trial lesson — owner instruction December 2, 2026
+
+A free trial lesson lasts **30–60 minutes**, depending on the instructor, circumstances and availability. The dedicated `/free-trial/` page collects contact details, pickup address and preferred date/time. The current website submits a request; the team confirms the actual appointment, pickup point and duration. No guaranteed 60-minute slot, automatic calendar reservation, offer expiry or new-student-only restriction was authorized. Source: owner’s December 2 request; implementation and verification notes in `SEO Blogs Data/FREE_TRIAL_PAGE_NOTES_20261202.md`.
+
 ## 7. Public Policies and Legal Pages
 
 Public policy links exposed in the footer:

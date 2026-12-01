@@ -426,4 +426,10 @@
   <url>
     <loc>https://www.shanayasdrivingschool.com/locations/victoria-james-bay/</loc>
   </url>
+  <url>
+    <loc>https://www.shanayasdrivingschool.com/free-trial/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

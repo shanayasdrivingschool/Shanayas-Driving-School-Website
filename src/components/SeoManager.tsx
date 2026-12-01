@@ -1,3 +1,4 @@
+import { freeTrialPage } from "@/data/freeTrialPage";
 import { branchByPath, buildBranchGraph } from "@/data/branchLocations";
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
@@ -168,6 +169,7 @@ type SeoDetails = {
 type JsonLdObject = Record<string, unknown>;
 
 const staticRouteSeo: Record<string, Omit<SeoDetails, "path">> = {
+  "/free-trial": { title: freeTrialPage.title, description: freeTrialPage.description, image: freeTrialPage.image, faqs: [...freeTrialPage.faqs] },
   "/": {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,

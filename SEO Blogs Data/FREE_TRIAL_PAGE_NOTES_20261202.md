@@ -1,0 +1,34 @@
+# Free trial booking page — December 2, 2026
+
+## Content brief
+
+- Reader: prospective learners in Victoria and the Westshore looking to try Shanaya’s before choosing lessons.
+- Question/outcome: what the free trial includes, how long it lasts, and how to request a suitable date, time and pickup point.
+- Scope: dedicated `/free-trial/` landing page with contact, pickup and scheduling preferences plus on-page receipt. One primary action: request a free trial. Existing paid landing pages remain callback funnels; `/apply` remains the detailed assessment enquiry.
+- Responsible organization: Shanaya’s Driving School. Original contribution: direct trial-request flow, clear duration/availability conditions and a personalised receipt showing submitted preferences.
+- Evidence: owner’s current offer instruction, dated company branch/vehicle records and December 2 pickup policy. No practical manoeuvre tutorial, instructor credential assertion or clinical anxiety claim.
+- Review needed: functional submission validation, mobile/desktop layout, metadata/static output and publication checks. No instructor/legal review claimed.
+- Next step: send the request; team confirms availability, meeting point and exact duration. No live instructor calendar exists in the inspected booking path. Clarification offered to owner; work proceeds with team-confirmed appointments, not automatic reservations.
+- Maintenance: recheck when offer, service area, pickup arrangements or scheduling process changes. No expiry invented.
+
+## Evidence and decisions
+
+| Claim | Inspected evidence | Conditions / date |
+| --- | --- | --- |
+| Free trial lasts 30–60 minutes | Owner instruction in this conversation, December 2, 2026 | Depends on instructor, circumstances and availability; no guaranteed full hour |
+| Trial request needs name, address, preferred time, phone and email | Same owner instruction | Added preferred date and city to make the time/address actionable; notes optional |
+| Team confirmation, not immediate reserved slot | Existing `leadService.ts` and `supabase/functions/submit-lead/index.ts` inspected December 2 | Saves a student-assessment lead and invokes existing staff notification; no availability/calendar reservation API. On-page success only after save succeeds. No claim of customer email delivery. |
+| No payment details needed | New form collects no payment information and uses lead service only | A request is free; no paid order created |
+| Victoria/Westshore and branches | COMPANY_KNOWLEDGE.md owner confirmation November 23 | Address-specific availability confirmed by staff; no guaranteed pickup address |
+| Two approved pickup/drop-off addresses for a course/package | Owner-approved December 2 policy | Stated in FAQ and linked policy; not misrepresented as two pickups in one trial |
+| Vehicle image | Existing `public/vehicles/school-car-parked-*` assets, visually inspected | Descriptive alt, responsive WebP; no stock instructor testimonial or invented outcome |
+
+## Implementation
+
+Custom responsive page, brand-blue/cream layout, school-car photograph, mobile form shortcut, three-step explanation and five relevant FAQs. Shared offer data drives React metadata, FAQ schema and generated static content. Added sitemap route and footer link. Source offer terms recorded in company knowledge.
+
+Requests use existing free-assessment lead intent, identifiable source `/free-trial/`, structured pickup/date/time fields and a readable note for staff notifications. Times are labelled Victoria, BC and stored as `America/Vancouver`; date minimum uses that timezone. CAPTCHA uses the existing configured provider. Marketing consent remains false; contact consent is required. Duplicate clicks are locked, retry keeps entered details and the client lead ID. No PII is included in analytics events; conversion fires only after successful save.
+
+## Verification and publication
+
+In progress. No live test booking, real customer email or payment performed. Editorial status and publication will be recorded after checks.

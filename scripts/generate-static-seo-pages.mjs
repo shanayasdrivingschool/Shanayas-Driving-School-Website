@@ -1935,6 +1935,9 @@ const renderPageHtml = (template, page, content) => {
     html = replaceFallback(html, page, () => buildBlogBody(post, page));
   } else if (content.branchData.branchByPath(page.canonicalPath ?? page.path)) {
     html = replaceFallback(html, page, () => renderBranchBody(content.branchData.branchByPath(page.canonicalPath ?? page.path), content.branchData));
+  } else if (page.path === content.freeTrialPage.path) {
+    const trial = content.freeTrialPage;
+    html = replaceFallback(html, page, () => `<article><h1>${escapeHtml(trial.heading)}</h1><p>${escapeHtml(trial.intro)}</p><p>${escapeHtml(trial.duration)}</p><p id="trial-form">Request your free trial with your name, phone, email, pickup address and preferred date and time. The team will contact you to confirm availability; a request does not reserve an appointment.</p><a href="#trial-form">Request my free trial</a><h2>How your free trial works</h2>${trial.steps.map(step => `<h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.text)}</p>`).join("")}<h2>Free trial questions</h2>${trial.faqs.map(faq => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join("")}<p>Call <a href="tel:+12505423673">250-542-3673</a> to arrange your trial.</p></article>`);
   } else if (landing) {
     html = replaceFallback(html, page, () => buildLandingBody(landing));
   } else if (product) {
@@ -1983,6 +1986,7 @@ if (!/<p>\s*Shanaya's Driving School provides/i.test(template)) {
 
 const content = await loadSiteContent();
 const { blogPosts: blogContent, landingPages: landingContent } = content;
+pages.push({ ...content.freeTrialPage, faqs: [...content.freeTrialPage.faqs] });
 for (const branch of content.branchData.branchLocations) {
   pages.push({ path: branch.path, title: branch.title, description: branch.description, faqs: branch.faqs,
     breadcrumbs: [{ name: "Home", path: "/" }, { name: branch.label, path: branch.path }] });

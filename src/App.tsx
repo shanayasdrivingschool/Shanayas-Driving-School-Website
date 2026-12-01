@@ -44,6 +44,7 @@ const KnowledgeTestGuide = lazy(() => import("./pages/KnowledgeTestGuide"));
 const Policies = lazy(() => import("./pages/Policies"));
 const PolicyDetail = lazy(() => import("./pages/PolicyDetail"));
 const Careers = lazy(() => import("./pages/Careers"));
+const FreeTrial = lazy(() => import("./pages/FreeTrial"));
 const Apply = lazy(() => import("./pages/Apply"));
 const EmployeeApply = lazy(() => import("./pages/EmployeeApply"));
 const HiringDashboard = lazy(() => import("./pages/HiringDashboard"));
@@ -161,6 +162,7 @@ const App = () => (
                 <Route path="/policies" element={<Policies />} />
                 <Route path="/policies/:policyId" element={<PolicyDetail />} />
                 <Route path="/careers" element={<Careers />} />
+                <Route path="/free-trial" element={<FreeTrial />} />
                 <Route path="/apply" element={<Apply />} />
                 <Route path="/thank-you" element={<Apply />} />
                 <Route path="/careers/apply" element={<EmployeeApply />} />

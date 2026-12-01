@@ -64,6 +64,9 @@ type FreeTrialLeadInput = {
      be told apart in admin without a second lead_type (and therefore no migration). */
   intent: "free_assessment_drive" | "lesson_booking" | "lesson_plan_request";
   sourcePage: string;
+  pickupAddress?: string;
+  preferredDate?: string;
+  preferredTime?: string;
   goal?: string;
   startTiming?: string;
   licenceClass?: string;
@@ -351,6 +354,7 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
     source_page: input.sourcePage,
     payload: {
       request_type: input.intent,
+      ...(input.pickupAddress ? { pickup_address: normalizeSingle(input.pickupAddress), preferred_date: normalizeSingle(input.preferredDate ?? ""), preferred_time: normalizeSingle(input.preferredTime ?? ""), time_zone: "America/Vancouver" } : {}),
       email_provided: Boolean(email),
       note: note || undefined,
       goal: normalizeSingle(input.goal ?? "") || undefined,

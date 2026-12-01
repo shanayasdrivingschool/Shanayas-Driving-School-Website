@@ -71,6 +71,7 @@ export const loadSiteContent = async () => {
       server.ssrLoadModule("/src/data/knowledgeTestPractice.ts"),
     ]);
 
+    const { freeTrialPage } = await server.ssrLoadModule("/src/data/freeTrialPage.ts");
     const branchData = await server.ssrLoadModule("/src/data/branchLocations.ts");
     const renderedCodePosts = activeBlogPosts.map((post) => [
       post.slug,
@@ -107,6 +108,7 @@ export const loadSiteContent = async () => {
          the crawler HTML emits the same Person graph React does rather than a
          second hand-written copy. */
       branchData,
+      freeTrialPage,
       authors: publishedAuthors,
       resolveAuthor,
       authorSchema,
