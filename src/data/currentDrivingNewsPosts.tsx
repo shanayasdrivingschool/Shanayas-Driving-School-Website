@@ -327,92 +327,114 @@ export const letsGetVisiblePost: BlogPostData = {
   ),
 };
 
+const winterCampaignUrl = "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/driving/roadsafetybc/2026_provincial_traffic_enforcement_campaign_calendar_endorsed.pdf";
+const transitSchedules = "https://www.bctransit.com/victoria/schedules-and-maps/";
+
 const redRibbonFaqs = [
   {
-    question: "What should I do if I plan to drink or use cannabis?",
-    answer: "Plan a safe ride before you go out. Leave the car at home, use transit or a taxi or ride-hailing service, stay with a sober designated driver or arrange an overnight stay.",
+    question: "When is B.C.'s winter impaired-driving campaign in 2026?",
+    answer: "The provincial enforcement calendar schedules the Winter Impaired Driving Campaign for December 1–31, 2026. This is separate from MADD Canada's Project Red Ribbon awareness campaign.",
   },
   {
-    question: "Can L and N drivers drive after drinking or using drugs?",
-    answer: "ICBC says learner and novice drivers must have zero alcohol and zero drugs in their blood while driving. If there is any doubt about safety, do not drive.",
+    question: "How should I plan a holiday trip between Langford and Victoria?",
+    answer: "Choose your outward and return transport before leaving, check every transit connection for your travel date, and agree on a backup ride or overnight stay. Do not assume an outward bus connection will still be available late at night.",
   },
   {
-    question: "Does coffee or waiting make an impaired driver safe?",
-    answer: "No. Coffee, food, a short nap or waiting for a particular number of hours does not turn an impaired driver into a safe driver. Arrange another way home.",
+    question: "Does this guide confirm Christmas or New Year's bus departure times?",
+    answer: "No. Use BC Transit's Victoria schedules, holiday information and current alerts for your exact travel date. Confirm taxi or ride-hailing availability directly with the provider.",
   },
 ];
 
 export const projectRedRibbonPost: BlogPostData = {
   slug: "project-red-ribbon-sober-driving-pledge-victoria",
-  title: "Project Red Ribbon: A Sober-Driving Pledge for Victoria Learners and Families",
-  seoTitle: "Project Red Ribbon: Sober Driving in Victoria",
+  title: "Project Red Ribbon and December's Impaired-Driving Campaign: A Victoria Travel Plan",
+  seoTitle: "December Impaired-Driving Campaign: Victoria Travel Plan",
   description:
-    "A practical sober-driving plan for Victoria learners and families, based on MADD Canada’s Project Red Ribbon and current ICBC guidance.",
+    "B.C.'s winter impaired-driving campaign runs December 1–31, 2026. Make a Victoria holiday travel plan with transit checks, a sober ride and a backup.",
   heroImage: "/landing/defensive-driving.webp",
   author: "Shanaya's Driving School",
-  date: "November 1, 2026",
+  date: "December 1, 2026",
   datePublished: "2026-11-01",
-  dateModified: "2026-11-01",
+  dateModified: "2026-12-01",
   readTime: "4 min read",
   category: "Driver Safety",
-  relatedSlugs: ["defensive-driving", "parents-teen-drivers-victoria-bc-guide", "icbc-road-test-tips-victoria"],
+  relatedSlugs: ["parents-teen-drivers-victoria-bc-guide", "free-icbc-reflectors-victoria-schools"],
   faqs: redRibbonFaqs,
   content: (
     <>
       <p>
-        MADD Canada&apos;s Project Red Ribbon is a national holiday-season campaign reminding Canadians to never drive impaired and inviting people
-        to take a sober-driving pledge. The campaign page does not establish a November 1 launch date, so this article uses the confirmed holiday-season
-        message without assigning an unverified launch date.
+        <strong>B.C.&apos;s Winter Impaired Driving Campaign is scheduled for December 1–31, 2026</strong>, according to the{' '}
+        <a href={winterCampaignUrl} target="_blank" rel="noopener noreferrer">provincial enforcement calendar</a>.
+        For a holiday gathering in Victoria or the Westshore, arrange your outward journey, return journey and backup before leaving home.
+      </p>
+      <p>
+        <a href="https://projectredribbon.ca/" target="_blank" rel="noopener noreferrer">MADD Canada&apos;s Project Red Ribbon</a>{' '}
+        is a separate national awareness campaign encouraging people to drive sober during the holiday season.
+        The December enforcement dates belong to the provincial campaign; they are not a statement of MADD&apos;s campaign dates.
+      </p>
+      <p className="text-sm text-slate-600">Campaign information checked December 1, 2026. Check transport services again for your travel date.</p>
+
+      <h2>Choose your return trip before the celebration</h2>
+      <p>
+        ICBC&apos;s <a href="https://www.icbc.com/road-safety/crashes-happen/alcohol-impaired-driving" target="_blank" rel="noopener noreferrer">alcohol-impaired driving guidance</a>{' '}
+        recommends planning ahead: leave the car at home, take transit, use a taxi or ride-hailing service, or choose a driver who will stay sober.
+        A plan should cover everyone travelling with you, including anyone going home earlier or to a different address.
+      </p>
+      <div className="my-6 overflow-x-auto rounded-xl border border-slate-200">
+        <table style={{ minWidth: 0 }}>
+          <caption>Holiday transport planning for Victoria and the Westshore</caption>
+          <thead><tr><th scope="col" style={{ width: "30%" }}>Option</th><th scope="col">What to arrange before leaving</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BC Transit</th><td>Check the route, transfers and return departures for your date. Save the stops and allow time to reach each connection. Check holiday schedules and alerts.</td></tr>
+            <tr><th scope="row">Taxi or ride-hailing</th><td>Confirm the provider serves both addresses. Agree on a pickup point, check booking arrangements and set aside a transport budget. Availability and waiting times must be confirmed directly.</td></tr>
+            <tr><th scope="row">Sober designated driver</th><td>Agree who will stay sober, who needs a lift and when everyone expects to leave. Confirm that the driver and vehicle can legally carry the group.</td></tr>
+            <tr><th scope="row">Overnight stay</th><td>Ask the host or accommodation provider in advance. Arrange the following day&apos;s journey without assuming you will be fit to drive at a particular time.</td></tr>
+            <tr><th scope="row">Backup contact</th><td>Ask someone in advance whether they can help if the original plan falls through. Save their number and agree how to reach them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Start with <a href={transitSchedules} target="_blank" rel="noopener noreferrer">BC Transit&apos;s Victoria schedules and maps</a>, then check the{' '}
+        <a href="https://www.bctransit.com/victoria/schedules-and-maps/holiday/" target="_blank" rel="noopener noreferrer">holiday schedule</a> and{' '}
+        <a href="https://alerts.bctransit.com/victoria/" target="_blank" rel="noopener noreferrer">current service alerts</a>.
+        This table is a planning aid, not a confirmed timetable or a reservation.
       </p>
 
-      <h2>Make the plan before the celebration</h2>
+      <h2>A Langford-to-Victoria planning example</h2>
       <p>
-        If your plans involve alcohol, cannabis or another drug, decide how you will get home before you go out. ICBC recommends leaving the car at home,
-        taking transit or a taxi or ride-hailing service, or choosing a designated driver who will stay sober.
+        Suppose you live in Langford and are meeting friends in downtown Victoria. Finding an outward bus is only the first step.
+        Look up the return trip for the time you expect to leave, including any transfer and the final leg home.
+        If the gathering moves to James Bay or ends later than expected, check the plan again rather than relying on the original connection.
       </p>
       <p>
-        For learners and novice drivers, the decision is even clearer. ICBC says L and N drivers must have zero alcohol and zero drugs in their blood while driving.
-        If there is any doubt about your ability to drive safely, do not drive.
-      </p>
-
-      <h2>A simple sober-driving plan</h2>
-      <ol>
-        <li>Choose the person who will drive before the first drink or other intoxicant.</li>
-        <li>Arrange a backup: transit, a taxi, a ride-hailing service, a friend or an overnight stay.</li>
-        <li>Leave the vehicle at home if you might not be able to drive safely later.</li>
-        <li>Keep the keys away from anyone who is impaired.</li>
-        <li>If a friend has used alcohol, cannabis or another drug, help them find a safe ride without shaming them.</li>
-      </ol>
-      <p>
-        Coffee, food, a short nap or waiting for a particular number of hours does not turn an impaired driver into a safe driver.
+        This is a hypothetical journey, not a route recommendation. The same questions apply to a family dinner in Colwood,
+        a work event downtown or a visit across Greater Victoria: who is travelling, where will you meet, and what happens if plans change?
       </p>
 
-      <h2>The pledge</h2>
-      <blockquote>
-        I will never drive impaired. I will plan a safe ride home, help my friends do the same and keep my keys away from anyone who cannot drive safely.
-      </blockquote>
+      <h2>Save a short plan on your phone</h2>
+      <ul>
+        <li><strong>Destination:</strong> the address and agreed meeting point.</li>
+        <li><strong>Outward trip:</strong> transport, departure time and any booking details.</li>
+        <li><strong>Return trip:</strong> transport, pickup point and the time to leave the gathering.</li>
+        <li><strong>Backup:</strong> an agreed contact, alternative booking or overnight arrangement.</li>
+        <li><strong>Group check:</strong> make sure each person knows their own way home.</li>
+      </ul>
       <p>
-        Take the official pledge through <a href="https://projectredribbon.ca/" target="_blank" rel="noopener noreferrer">MADD Canada&apos;s Project Red Ribbon</a>.
-        For current B.C. guidance, read ICBC&apos;s pages on <a href="https://www.icbc.com/road-safety/crashes-happen/alcohol-impaired-driving" target="_blank" rel="noopener noreferrer">alcohol-impaired driving</a>
-        and <a href="https://www.icbc.com/road-safety/crashes-happen/drug-impaired-driving" target="_blank" rel="noopener noreferrer">drug-impaired driving</a>.
+        Charge your phone before leaving and share the essential details with your group. If you become separated,
+        knowing the destination and backup contact is more useful than having only one person hold the entire plan.
       </p>
 
-      <h2>A learner&apos;s perspective on safe habits</h2>
+      <h2>Make the sober-driving commitment</h2>
       <p>
-        In a saved review snapshot, <strong>Violet Lily</strong> wrote that her instructor helped her “develop safe defensive driving habits.”
-        That is one learner&apos;s experience, not evidence of a typical outcome or a substitute for the sober-driving plan above.
+        Take the <a href="https://projectredribbon.ca/" target="_blank" rel="noopener noreferrer">official Project Red Ribbon pledge</a>{' '}
+        and discuss the journey with friends or family before the event. For alcohol, cannabis and other drug concerns, use ICBC&apos;s{' '}
+        <a href="https://www.icbc.com/road-safety/crashes-happen/drug-impaired-driving" target="_blank" rel="noopener noreferrer">drug-impaired driving information</a>.
+        Do not drive impaired; arrange another way home.
       </p>
-      <figure className="my-7">
-        <blockquote cite={googleReviewsUrl}>“develop safe defensive driving habits.”</blockquote>
-        <figcaption className="text-sm">
-          Violet Lily · saved customer review excerpt ·{" "}
-          <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">Read reviews on Google</a>
-        </figcaption>
-      </figure>
       <p>
-        If you want structured practice with defensive habits, see our <Link to="/courses/defensive-driving-course">defensive-driving course</Link> or{" "}
-        <Link to={contactUrl}>contact the school</Link> with questions about the current service, instructor and availability. No lesson replaces the decision
-        to leave driving to a sober person when you are impaired.
+        Shanaya&apos;s Driving School publishes this guide for local learners and families. For a separate conversation about learning to drive,
+        visit our <Link to="/blog/parents-teen-drivers-victoria-bc-guide">guide for parents of teen drivers</Link> or{' '}
+        <Link to={contactUrl}>contact the school</Link> about lessons. Lesson enquiries do not arrange a holiday ride home.
       </p>
     </>
   ),

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { icbcReflectorsPost } from "./icbcReflectorsPost";
 import { jamesBayGettingStartedPost, parentEraSupportPost, victoriaRefresherPost } from "./jamesBayPosts";
 import { eraPackagesPost, eraPreparationPost } from "./eraPosts";
 import { victoriaTransitStrikePost } from "./victoriaTransitStrikePost";
@@ -69,6 +70,8 @@ export type BlogPostData = {
 };
 
 export const blogPosts: BlogPostData[] = [
+  icbcReflectorsPost,
+  projectRedRibbonPost,
   jamesBayGettingStartedPost,
   victoriaRefresherPost,
   parentEraSupportPost,
@@ -88,7 +91,6 @@ export const blogPosts: BlogPostData[] = [
   sixMilePileupPost,
   drivingLessonCountPost,
   drivingLessonCostsPost,
-  projectRedRibbonPost,
   letsGetVisiblePost,
   malahatFogPost,
   greaterVictoriaRouteAlertsPost,
