@@ -137,6 +137,10 @@ Base lesson rates defined in code:
 - Winter Driving Course: $133.50 standard/regional, $163.50 island
 - Enhanced Road Assessment: $133.50 standard/regional, $163.50 island
 
+### Checkout financing — owner confirmation December 1, 2026
+
+The owner confirmed that **Klarna and Afterpay are both enabled and live** in Stripe. Public financing copy should name these providers and retain customer/order eligibility and provider-approval conditions. Repayment schedules, interest and fees depend on the plan offered; do not promise a universal rate, schedule or approval time. This is dated owner confirmation of activation, not an agent-performed payment test. Historical Affirm payment records remain supported.
+
 ## 7. Public Policies and Legal Pages
 
 Public policy links exposed in the footer:
