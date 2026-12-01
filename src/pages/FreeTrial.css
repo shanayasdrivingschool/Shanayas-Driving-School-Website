@@ -104,3 +104,8 @@
 @media(prefers-reduced-motion:reduce) {
   .trial-fields input,.trial-fields select,.trial-fields textarea,.trial-submit {transition:none}
 }
+
+/* Validation messages stay beside the field they describe. */
+.trial-fields .trial-field-error {margin-top:8px;font-size:14px;font-weight:400;line-height:1.5;color:#b91c1c}
+.trial-fields input[aria-invalid="true"],.trial-fields select[aria-invalid="true"] {border-color:#b91c1c}
+.trial-fields input[aria-invalid="true"]:focus-visible,.trial-fields select[aria-invalid="true"]:focus-visible {outline-color:#b91c1c}

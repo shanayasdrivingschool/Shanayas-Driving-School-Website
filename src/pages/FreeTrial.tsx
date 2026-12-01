@@ -13,6 +13,31 @@ import { branchLocations } from "@/data/branchLocations";
 import "./FreeTrial.css";
 
 const initialValues = { fullName: "", phone: "", email: "", address: "", city: "", date: "", time: "", notes: "", consent: false };
+type TrialValues = typeof initialValues;
+type TrialField = keyof TrialValues;
+type FieldErrors = Partial<Record<TrialField, string>>;
+const validateField = (key: TrialField, values: TrialValues): string => {
+  switch (key) {
+    case "fullName": return /\p{L}/u.test(values.fullName.trim()) ? "" : "Please enter your name.";
+    case "phone": {
+      const phone = values.phone.trim();
+      const digits = phone.replace(/\D/g, "");
+      return /^\+?[\d\s().-]+$/.test(phone) && digits.length >= 10 && digits.length <= 15
+        ? "" : "Enter a valid phone number with 10–15 digits.";
+    }
+    case "email": return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()) ? "" : "Enter a valid email address, like name@example.com.";
+    case "address": return values.address.trim() ? "" : "Please enter your preferred pickup address.";
+    case "city": return /\p{L}/u.test(values.city.trim()) ? "" : "Please enter your city or community.";
+    case "date": {
+      const date = new Date(`${values.date}T12:00:00Z`);
+      const valid = /^\d{4}-\d{2}-\d{2}$/.test(values.date) && !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === values.date;
+      return valid && values.date >= victoriaToday() ? "" : "Choose today or a future date.";
+    }
+    case "time": return trialTimeOptions.some(time => time === values.time) ? "" : "Please choose your preferred time.";
+    case "consent": return values.consent ? "" : "Please agree to be contacted so we can arrange your trial.";
+    default: return "";
+  }
+};
 const readAttribution = (): PaidLeadAttribution => {
   const params = new URLSearchParams(window.location.search);
   const value = (key: string) => params.get(key)?.trim().slice(0, 300) || undefined;
@@ -24,25 +49,49 @@ export default function FreeTrial() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<TrialField, boolean>>>({});
+  const [attempted, setAttempted] = useState(false);
   const lock = useRef(false);
   const leadId = useRef(typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `trial-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
   const successRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
-  const update = (key: keyof typeof initialValues, value: string | boolean) => setValues(current => ({ ...current, [key]: value }));
+  const update = (key: TrialField, value: string | boolean) => {
+    const next = { ...values, [key]: value };
+    setValues(next);
+    if (touched[key] || attempted) setFieldErrors(current => ({ ...current, [key]: validateField(key, next) }));
+  };
+  const fieldProps = (key: TrialField) => ({
+    id: `trial-${key}`,
+    "aria-invalid": Boolean(fieldErrors[key]),
+    "aria-describedby": [fieldErrors[key] ? `trial-${key}-error` : "", key === "date" || key === "time" ? "trial-time-help" : ""].filter(Boolean).join(" ") || undefined,
+    onBlur: () => {
+      setTouched(current => ({ ...current, [key]: true }));
+      setFieldErrors(current => ({ ...current, [key]: validateField(key, values) }));
+    },
+  });
+  const fieldError = (key: TrialField) => fieldErrors[key]
+    ? <p id={`trial-${key}-error`} className="trial-field-error" role="alert">{fieldErrors[key]}</p>
+    : null;
   useEffect(() => { if (sent) successRef.current?.focus(); }, [sent]);
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (lock.current || sent) return;
-    if (!values.fullName.trim() || !values.address.trim() || !values.city.trim()) {
-      setError("Please enter your name, pickup address and city."); return;
+    const errors: FieldErrors = {};
+    for (const key of Object.keys(initialValues) as TrialField[]) {
+      const message = validateField(key, values);
+      if (message) errors[key] = message;
     }
-    if (values.phone.replace(/\D/g, "").length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      setError("Please enter a valid email and a phone number with at least 10 digits."); return;
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date) || values.date < victoriaToday() || !trialTimeOptions.some(time => time === values.time) || !values.consent) {
-      setError("Choose today or a future date, a preferred time, and confirm the contact agreement."); return;
+    setAttempted(true);
+    setFieldErrors(errors);
+    setError("");
+    const firstInvalid = Object.keys(errors)[0];
+    if (firstInvalid) {
+      const control = event.currentTarget.elements.namedItem(firstInvalid);
+      if (control instanceof HTMLElement) control.focus();
+      return;
     }
     lock.current = true; setBusy(true); setError("");
     try {
@@ -120,24 +169,24 @@ export default function FreeTrial() {
           ) : (
             <>
               <div className="trial-form-heading"><span className="trial-ticket">Your free trial</span><h3>Request your free trial lesson</h3><p>Tell us what works for you. We’ll be in touch to confirm the details.</p></div>
-              <form onSubmit={submit} aria-label="Request a free trial lesson" aria-busy={busy}>
+              <form noValidate onSubmit={submit} aria-label="Request a free trial lesson" aria-busy={busy}>
                 <fieldset disabled={busy} className="trial-fields">
                   <legend className="sr-only">Your contact and lesson preferences</legend>
-                  <label>Full name<input name="fullName" autoComplete="name" required maxLength={150} value={values.fullName} onChange={e => update("fullName", e.target.value)} placeholder="Your first and last name" /></label>
+                  <div><label htmlFor="trial-fullName">Full name</label><input {...fieldProps("fullName")} name="fullName" autoComplete="name" required maxLength={150} value={values.fullName} onChange={e => update("fullName", e.target.value)} placeholder="Your first and last name" />{fieldError("fullName")}</div>
                   <div className="trial-pair">
-                    <label>Phone number<input name="phone" type="tel" autoComplete="tel" required maxLength={30} value={values.phone} onChange={e => update("phone", e.target.value)} placeholder="250 555 0123" /></label>
-                    <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={200} value={values.email} onChange={e => update("email", e.target.value)} placeholder="you@example.com" /></label>
+                    <div><label htmlFor="trial-phone">Phone number</label><input {...fieldProps("phone")} name="phone" type="tel" autoComplete="tel" required maxLength={30} value={values.phone} onChange={e => update("phone", e.target.value)} placeholder="250 555 0123" />{fieldError("phone")}</div>
+                    <div><label htmlFor="trial-email">Email address</label><input {...fieldProps("email")} name="email" type="email" autoComplete="email" required maxLength={200} value={values.email} onChange={e => update("email", e.target.value)} placeholder="you@example.com" />{fieldError("email")}</div>
                   </div>
                   <div className="trial-field-divider"><MapPin size={18} strokeWidth={1.5} aria-hidden="true" /><span>Where shall we meet you?</span></div>
-                  <label>Preferred pickup address<input name="address" autoComplete="street-address" required maxLength={200} value={values.address} onChange={e => update("address", e.target.value)} placeholder="Street address, including unit if applicable" /></label>
-                  <label>City or community<input name="city" autoComplete="address-level2" required maxLength={80} value={values.city} onChange={e => update("city", e.target.value)} placeholder="e.g. Langford, Victoria or Colwood" /></label>
+                  <div><label htmlFor="trial-address">Preferred pickup address</label><input {...fieldProps("address")} name="address" autoComplete="street-address" required maxLength={200} value={values.address} onChange={e => update("address", e.target.value)} placeholder="Street address, including unit if applicable" />{fieldError("address")}</div>
+                  <div><label htmlFor="trial-city">City or community</label><input {...fieldProps("city")} name="city" autoComplete="address-level2" required maxLength={80} value={values.city} onChange={e => update("city", e.target.value)} placeholder="e.g. Langford, Victoria or Colwood" />{fieldError("city")}</div>
                   <div className="trial-pair">
-                    <label>Preferred date<input name="date" type="date" min={victoriaToday()} required value={values.date} onChange={e => update("date", e.target.value)} /></label>
-                    <div><label htmlFor="trial-preferred-time">Preferred time</label><select id="trial-preferred-time" name="time" required value={values.time} onChange={e => update("time", e.target.value)}><option value="">Choose a time</option>{trialTimeOptions.map(time => <option key={time}>{time}</option>)}</select></div>
+                    <div><label htmlFor="trial-date">Preferred date</label><input {...fieldProps("date")} name="date" type="date" min={victoriaToday()} required value={values.date} onChange={e => update("date", e.target.value)} />{fieldError("date")}</div>
+                    <div><label htmlFor="trial-time">Preferred time</label><select {...fieldProps("time")} name="time" required value={values.time} onChange={e => update("time", e.target.value)}><option value="">Choose a time</option>{trialTimeOptions.map(time => <option key={time}>{time}</option>)}</select>{fieldError("time")}</div>
                   </div>
-                  <p className="trial-field-help">All times are local to Victoria, BC. This is your preference, not a reserved appointment.</p>
+                  <p id="trial-time-help" className="trial-field-help">All times are local to Victoria, BC. This is your preference, not a reserved appointment.</p>
                   <label>Anything your instructor should know? <span className="trial-optional">Optional</span><textarea name="notes" rows={2} maxLength={1000} value={values.notes} onChange={e => update("notes", e.target.value)} placeholder="New to driving, feeling nervous, or a skill you want to work on…" /></label>
-                  <label className="trial-consent"><input name="consent" type="checkbox" required checked={values.consent} onChange={e => update("consent", e.target.checked)} /><span>I agree to be contacted about my trial and understand that the team must confirm the time, pickup and duration. <Link to="/policies/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</Link></span></label>
+                  <div><label className="trial-consent"><input {...fieldProps("consent")} name="consent" type="checkbox" required checked={values.consent} onChange={e => update("consent", e.target.checked)} /><span>I agree to be contacted about my trial and understand that the team must confirm the time, pickup and duration. <Link to="/policies/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</Link></span></label>{fieldError("consent")}</div>
                 </fieldset>
                 {error ? <p ref={errorRef} tabIndex={-1} role="alert" className="trial-error">{error}</p> : null}
                 <button type="submit" disabled={busy} className="trial-submit">{busy ? "Sending your request…" : "Request my free trial"}<ArrowRight strokeWidth={1.5} size={18} aria-hidden="true" /></button>

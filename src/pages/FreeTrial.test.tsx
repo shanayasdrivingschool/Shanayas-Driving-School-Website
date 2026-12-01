@@ -64,6 +64,45 @@ describe("free trial request", () => {
     expect(mocks.submit).not.toHaveBeenCalled();
     fireEvent.change(screen.getByLabelText("Preferred pickup address"), { target: { value: "123 Example Street" } });
     fireEvent.change(screen.getByLabelText("Phone number"), { target: { value: "123" } }); submit();
-    expect(screen.getByRole("alert")).toHaveTextContent("valid email and a phone number"); expect(mocks.submit).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("phone number with 10–15 digits"); expect(mocks.submit).not.toHaveBeenCalled();
   });
+  it("shows each missing field's error beneath its control and focuses the first invalid field", () => {
+    render(<MemoryRouter><FreeTrial /></MemoryRouter>);
+    submit();
+    expect(screen.getAllByRole("alert")).toHaveLength(8);
+    for (const label of ["Full name", "Phone number", "Email address", "Preferred pickup address", "City or community", "Preferred date", "Preferred time"]) {
+      const control = screen.getByLabelText(label, { exact: true });
+      expect(control).toHaveAttribute("aria-invalid", "true");
+      const errorId = control.getAttribute("aria-describedby")!.split(" ")[0];
+      const error = document.getElementById(errorId)!;
+      expect(error).toHaveClass("trial-field-error");
+      expect(control.parentElement).toContainElement(error);
+    }
+    expect(screen.getByLabelText("Full name", { exact: true })).toHaveFocus();
+    expect(mocks.captcha).not.toHaveBeenCalled();
+    expect(mocks.submit).not.toHaveBeenCalled();
+  });
+  it("validates on blur, clears corrected errors and preserves the other field's error", async () => {
+    setup();
+    const email = screen.getByLabelText("Email address", { exact: true });
+    const phone = screen.getByLabelText("Phone number", { exact: true });
+    fireEvent.change(email, { target: { value: "wrong-email" } });
+    expect(email).toHaveAttribute("aria-invalid", "false");
+    fireEvent.blur(email);
+    expect(email).toHaveAccessibleDescription("Enter a valid email address, like name@example.com.");
+    fireEvent.change(phone, { target: { value: "abcdefghij2505550123" } });
+    submit();
+    expect(screen.getAllByRole("alert")).toHaveLength(2);
+    expect(phone).toHaveFocus();
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.change(email, { target: { value: "learner@example.com" } });
+    expect(email).toHaveAttribute("aria-invalid", "false");
+    expect(email).not.toHaveAttribute("aria-describedby");
+    expect(phone).toHaveAttribute("aria-invalid", "true");
+    fireEvent.change(phone, { target: { value: "+1 (250) 555-0123" } });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    submit();
+    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+  });
+
 });
