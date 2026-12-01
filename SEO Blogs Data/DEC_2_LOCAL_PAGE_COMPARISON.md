@@ -37,4 +37,19 @@ Maintenance: check when branch arrangements, financing, pickup policy or municip
 
 ## Validation and publication
 
-Implementation and checks in progress. Publication not yet verified for this revision. Quality and intent judgments pending rendering and link checks.
+- Targeted ESLint passed for the three changed TypeScript/React source files; whitespace checks passed.
+- Production build and static generation passed (99 routes, 30 existing blog posts).
+- All 114 tests across 17 files passed. An initial run stopped on the existing test’s fixed count of four Langford FAQs; its expectation was updated for the eight intended FAQs, then the complete deployment pipeline passed. No failed build was published.
+- Playwright checked all four pages at 390px and 1440px: one visible H1 each, no horizontal overflow, no broken loaded images or runtime exceptions. Opened all 27 FAQ items at each width and checked answer visibility plus question presence in JSON-LD.
+- Checked 45 internal link destinations and the legacy Langford client redirect. Inspected mobile screenshots of each page’s changed content. No live form, booking or payment submitted; external requests/writes blocked during browser QA.
+- Live verification on December 2, 2026: all four canonical page responses, entry JS/CSS and service/branch page bundles matched the built files byte for byte. Evidence: `tmp/local-pages-20261202/results.json`, `live-results.json`, screenshots and logs.
+- Source commits: `5d20bbb3`, `f7b5aaf6`; build: `79084ed4`; deployment branch: `6cefe5f0`.
+
+| Page | Quality of this content update | Intent satisfaction | Publication |
+| --- | --- | --- | --- |
+| Colwood | **Ready**: supported local topics, owner-confirmed vehicle/coverage details and qualified booking claims | **Ready**: helps a local learner choose lesson goals and enquire | **live confirmed**, December 2, 2026, /driving-lessons-colwood/ |
+| Langford | **Ready**: correct address, canonical branch detail, shared rendering and FAQs checked | **Ready**: restores lesson planning information at the page visitors reach | **live confirmed**, December 2, 2026, /locations/langford/ |
+| View Royal | **Ready**: specific journey goals, source-linked local context and conditional practice arrangements | **Ready**: distinguishes local-road goals from highway preparation and confirms booking expectations | **live confirmed**, December 2, 2026, /driving-lessons-view-royal/ |
+| Nervous drivers | **Ready**: supportive service description without outcome/treatment claims, confirmed branches and vehicles | **Ready**: explains how to discuss concerns, format and practical booking needs | **live confirmed**, December 2, 2026, /nervous-driver-lessons-victoria/ |
+
+These judgments cover the content adaptation and verification performed here. They do not claim a completed instructor review of all historical site content, verified individual credentials/insurance, search indexing or ranking. The earlier implementation notes remain a dated record; no reviewer or approval was invented.
