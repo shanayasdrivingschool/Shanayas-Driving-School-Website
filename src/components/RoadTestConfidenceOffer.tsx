@@ -45,7 +45,7 @@ export function RoadTestConfidencePackages({ onPrimaryCta }: Props) {
           <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-10">
             <div>
               <h3 id="instalments-heading" className="max-w-xl text-2xl font-black leading-tight tracking-tight sm:text-3xl">Prefer to pay in instalments?</h3>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">Ask about eligible instalment options, including Klarna where available.</p>
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">Ask about eligible instalment options, including Klarna and Afterpay where available.</p>
             </div>
             <button type="button" onClick={(event) => onPrimaryCta("confidence-instalments", event.currentTarget)} className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-white px-6 py-4 text-center text-sm font-bold text-[#0B1A33] transition-colors hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 lg:w-auto">Ask about payment options <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></button>
           </div>

@@ -396,8 +396,8 @@ export const siteFaqs: SiteFaq[] = [
     category: "pricing-booking",
     question: "Where are lessons offered, and what payment or cancellation terms apply?",
     answer:
-      "We cover Victoria, Langford, Colwood, Sidney, Metchosin, Sooke, Duncan and Salt Spring Island, all subject to instructor scheduling and routing. Checkout asks for the full displayed total, and Affirm or Afterpay/Clearpay appear only for eligible transactions, which you can read about in [payment plan options](/payment-plan-options) and the [installment policy](/policies/installment-policy). Cancelling with at least 24 hours' notice means a free reschedule with the full fee carried forward; inside 24 hours half the fee is retained and half is credited to the rescheduled booking; inside 2 hours the full fee is retained, as set out in our [cancellation and rescheduling policy](/policies/cancellation-and-rescheduling). [Contact us](/contact) to check availability in your area.",
-    keywords: ["service area", "credit", "cancel a lesson", "afterpay", "affirm", "clearpay", "installments", "Saanich", "areas"],
+      "We cover Victoria, Langford, Colwood, Sidney, Metchosin, Sooke, Duncan and Salt Spring Island, all subject to instructor scheduling and routing. Checkout asks for the full displayed total, and Klarna or Afterpay may appear for eligible transactions, which you can read about in [payment plan options](/payment-plan-options) and the [installment policy](/policies/installment-policy). Cancelling with at least 24 hours' notice means a free reschedule with the full fee carried forward; inside 24 hours half the fee is retained and half is credited to the rescheduled booking; inside 2 hours the full fee is retained, as set out in our [cancellation and rescheduling policy](/policies/cancellation-and-rescheduling). [Contact us](/contact) to check availability in your area.",
+    keywords: ["service area", "credit", "cancel a lesson", "afterpay", "klarna", "installments", "Saanich", "areas"],
   },
 
   /* ─────────────  Newcomers & other licences  ───────────── */

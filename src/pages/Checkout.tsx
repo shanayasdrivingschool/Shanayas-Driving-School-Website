@@ -1,3 +1,4 @@
+import { FINANCING_PAYMENT_METHODS } from "@/lib/financing";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Elements, PaymentElement, PaymentMethodMessagingElement, useElements, useStripe } from "@stripe/react-stripe-js";
@@ -291,7 +292,7 @@ const PaymentFormPreview = ({
           ? "Your payment options will appear here shortly."
           : isBillingDetailsComplete
             ? "Your payment options will appear here when they are ready."
-            : "Card, Affirm, and Afterpay / Clearpay options will appear at checkout when eligible."}
+            : "Pay by card, or choose Klarna or Afterpay when available for your order."}
       </p>
     </div>
   </div>
@@ -406,7 +407,7 @@ const PaymentSubmissionPanel = ({
               amount: paymentAmountCents,
               countryCode: "CA",
               currency: "CAD",
-              paymentMethodTypes: ["affirm", "afterpay_clearpay"],
+              paymentMethodTypes: [...FINANCING_PAYMENT_METHODS],
             }}
           />
         </div>
@@ -415,15 +416,15 @@ const PaymentSubmissionPanel = ({
           <PaymentElement
             options={{
               layout: "accordion",
-              paymentMethodOrder: ["affirm", "afterpay_clearpay", "card"],
+              paymentMethodOrder: [...FINANCING_PAYMENT_METHODS, "card"],
             }}
           />
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="text-sm leading-relaxed text-slate-600">
-            If you choose Affirm or Afterpay / Clearpay, Stripe will open a secure approval step and return you
-            automatically to the confirmation page after payment completes.
+            If you choose Klarna or Afterpay, follow the provider’s approval steps and review the repayment terms
+            before accepting. You will return to the site to complete checkout.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Available payment methods depend on your order and eligibility.
@@ -1252,7 +1253,7 @@ const Checkout = () => {
                     <div>
                       <h2 className={sectionHeadingClassName}>Secure payment</h2>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                        Pay by card, Affirm, or Afterpay / Clearpay inside the same secure Stripe checkout.
+                        Pay by card, or choose Klarna or Afterpay when available in the secure checkout.
                       </p>
                     </div>
                   </div>

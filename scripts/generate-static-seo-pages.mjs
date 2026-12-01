@@ -491,7 +491,7 @@ const publicPages = [
     path: "/payment-plan-options/",
     title: "Driving Lesson Payment Plans in B.C.",
     description:
-      "Explore installment options for eligible driving lesson packages with clear monthly payment choices and predictable scheduling.",
+      "Explore Klarna and Afterpay options for eligible driving lesson purchases. Review provider approval, repayment terms and payment choices at checkout.",
   },
   {
     path: "/courses/beginner-driving-course/",

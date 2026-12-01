@@ -3,7 +3,7 @@
 This checkout uses one Stripe `PaymentElement` for all supported methods:
 
 - `card`
-- `affirm`
+- `klarna`
 - `afterpay_clearpay`
 
 The customer stays in the same checkout UI. Stripe shows only the methods that are eligible for the current order.
@@ -13,7 +13,7 @@ The customer stays in the same checkout UI. Stripe shows only the methods that a
 1. The customer reaches checkout and fills billing details.
 2. The frontend creates or refreshes a Stripe `PaymentIntent`.
 3. Stripe renders the `PaymentElement`.
-4. The customer chooses `card`, `affirm`, or `afterpay_clearpay`.
+4. The customer chooses `card`, `klarna`, or `afterpay_clearpay`.
 5. If the customer chooses a BNPL option, Stripe opens the provider approval step and redirects back to the configured `return_url`.
 6. The success page reads the Stripe result for customer-facing confirmation.
 7. The success page also calls `sync-payment-status`, which verifies the PaymentIntent with Stripe and repairs the order if the webhook is delayed. The signed webhook remains the normal source of truth.
@@ -33,7 +33,7 @@ If an older order is still awaiting payment, an administrator can use **Sync pay
 
 ## Payment method visibility rules
 
-Stripe decides whether `affirm` and `afterpay_clearpay` appear based on eligibility, including:
+Stripe decides whether `klarna` and `afterpay_clearpay` appear based on eligibility, including:
 
 - order amount
 - currency
@@ -49,7 +49,7 @@ Your internal installment flow should continue to exclude BNPL methods.
 
 Reason:
 
-- `affirm` and `afterpay_clearpay` are already installment-style products
+- `klarna` and `afterpay_clearpay` are already installment-style products
 - your internal installment path uses delayed follow-up charging behavior
 - mixing both models creates operational and support issues
 
@@ -57,7 +57,7 @@ Reason:
 
 Enable these methods in Stripe for the exact environment you are using:
 
-- `Affirm`
+- `Klarna`
 - `Afterpay / Clearpay`
 
 Stripe keeps test and live dashboard payment-method settings separate.
@@ -86,24 +86,31 @@ Preferred source order for the actual method used:
 
 Because Stripe dynamic methods can evolve, do not lock `payment_method_type` to an overly narrow list.
 
-Current allowed values in this repo:
+Allowed values after applying `20261201010000_allow_klarna_payment_method.sql` (production application recorded December 1, 2026; see verification note):
 
 - `card`
 - `link`
-- `affirm`
+- `affirm` (historical payments)
+- `klarna`
 - `afterpay_clearpay`
 
 If you later enable more Stripe methods, update the constraint again or remove the constraint entirely.
 
 ## Testing checklist
 
-1. Enable `affirm` and `afterpay_clearpay` in Stripe dashboard for the current mode.
+1. Enable `klarna` and `afterpay_clearpay` in Stripe dashboard for the current mode.
 2. Apply the latest Supabase migrations.
 3. Deploy the updated webhook, payment-intent, and `sync-payment-status` edge functions.
 4. Open checkout with an order that is eligible for BNPL.
 5. Confirm the checkout UI shows the BNPL guidance block and the Stripe messaging element.
 6. Confirm both BNPL methods appear when the order is eligible.
 7. Complete a card payment.
-8. Complete an Affirm payment.
+8. Complete a Klarna payment.
 9. Complete an Afterpay / Clearpay payment.
 10. Confirm the order row stores `payment_provider` and `payment_method_type`.
+
+## Verification boundary — December 1, 2026
+
+The owner identified Klarna and Afterpay as the intended providers. Public wording and frontend messaging/order now use these names, conditional on eligibility. Full-payment PaymentIntents still use Stripe dynamic payment methods; frontend preferences do not activate providers or suppress other enabled Stripe methods. Historical Affirm values and the legacy internal-instalment BNPL exclusion are retained.
+
+The previous database constraint omitted Klarna. The additive migration above was prepared for the linked production project; its application and live constraint inspection are recorded in the financing verification note. Website deployment does not apply Supabase migrations. Live Stripe capability/settings access and end-to-end provider payment tests were unavailable; neither activation nor successful Klarna/Afterpay transactions is claimed.

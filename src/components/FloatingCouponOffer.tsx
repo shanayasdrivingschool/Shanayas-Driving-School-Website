@@ -1,3 +1,4 @@
+import { FINANCING_DESCRIPTION, FINANCING_TERMS } from "@/lib/financing";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CreditCard, Sparkles, X } from "lucide-react";
@@ -64,8 +65,7 @@ const FloatingCouponOffer = () => {
             </div>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
-              Split your course into monthly installments with Affirm - no hidden fees. Choose your plan right inside
-              the secure Stripe checkout.
+              {FINANCING_DESCRIPTION}
             </p>
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -83,7 +83,7 @@ const FloatingCouponOffer = () => {
               </a>
             </div>
 
-            <p className="mt-3 text-xs font-semibold text-slate-500">0% APR options available. Takes 60 seconds to apply.</p>
+            <p className="mt-3 text-xs font-semibold text-slate-500">{FINANCING_TERMS}</p>
           </motion.div>
         ) : (
           <motion.button

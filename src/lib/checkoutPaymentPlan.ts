@@ -37,7 +37,7 @@ export const normalizeCheckoutPaymentSelection = (
 
   return {
     // New checkouts always run as full payment and rely on Stripe for
-    // eligible financing methods such as Klarna or Affirm.
+    // eligible financing methods such as Klarna or Afterpay.
     paymentMode: "full",
     installmentCount,
   };

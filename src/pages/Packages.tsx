@@ -151,7 +151,7 @@ const paymentOptions = [
   { title: "Debit / Credit", icon: CreditCard },
   { title: "E-Transfer", icon: Smartphone },
   { title: "Cash", icon: Banknote },
-  { title: "Klarna / Affirm", icon: Wallet },
+  { title: "Klarna / Afterpay", icon: Wallet },
 ];
 
 const packageHeroBackground =
