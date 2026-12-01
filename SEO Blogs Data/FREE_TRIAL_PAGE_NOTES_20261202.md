@@ -43,3 +43,13 @@ Page quality: **Ready** — owner-supplied offer and conditions accurately discl
 Publication: **live confirmed**, December 2, 2026, https://www.shanayasdrivingschool.com/free-trial/.
 
 Operational limits: no live instructor calendar or automatic appointment reservation was added. Existing staff notification path is reused; no real notification delivery, customer email or production booking was tested. No payment made. No indexing/ranking claim.
+
+## Existing-theme landing page revision — December 2, 2026
+
+Owner requested a full, detailed landing page in the existing website theme. Replaced the initial standalone cream layout with the shared site header, photo hero and curved divider, blue/red/yellow palette, existing heading styles, FAQ accordion, mascot call-to-action and full footer. Added an introduction, four trial expectations, new/nervous/returning learner guidance, three-step process, preparation checklist, branch locations and pickup-policy link. Existing form and request-confirmation behaviour are retained.
+
+Expanded copy uses the same owner-confirmed offer and branch records above. Automatic dual-control vehicles are supported by the November 23 owner record referenced in COMPANY_KNOWLEDGE.md, inspected December 2. New content describes discussion and arrangements; it does not add driving technique instruction, guarantees, testimonials, eligibility promises or unverified credentials. Shared static HTML includes the expanded service copy.
+
+Revision checks: targeted ESLint and whitespace checks passed; production build generated 100 routes/30 blogs; all five trial form tests passed. Browser checks at 320, 390 and 1440 pixels confirmed no horizontal overflow, accessible form labels, canonical, five working FAQ controls and all three booking anchors reaching the form after scrolling settles. Desktop/mobile hero and mobile form visually inspected. Simulated endpoint failure and successful retry passed without sending a real lead. Evidence: tmp/free-trial-theme-20261202/.
+
+Page quality: **Ready** for this scoped revision. Intent satisfaction: **Ready** — detailed trial information and actionable booking preferences in the existing site theme. Publication: **implemented locally**, pending the full deployment checks and live build comparison.

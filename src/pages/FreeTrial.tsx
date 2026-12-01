@@ -5,6 +5,11 @@ import { freeTrialPage as offer, trialTimeOptions, victoriaToday } from "@/data/
 import { getCaptchaVerification } from "@/lib/captcha";
 import { pushLeadConversion } from "@/lib/analytics";
 import type { PaidLeadAttribution } from "@/lib/leadService";
+import PageNameSection from "@/components/PageNameSection";
+import SiteFooter from "@/components/SiteFooter";
+import SiteCtaSection, { siteCtaPrimaryClassName } from "@/components/SiteCtaSection";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { branchLocations } from "@/data/branchLocations";
 import "./FreeTrial.css";
 
 const initialValues = { fullName: "", phone: "", email: "", address: "", city: "", date: "", time: "", notes: "", consent: false };
@@ -63,25 +68,38 @@ export default function FreeTrial() {
   };
 
   return (
-    <main className="trial-page">
-      <header className="trial-header">
-        <Link to="/" aria-label="Shanaya’s Driving School home"><img src="/logos/Driving%20School%20Logo%20Horizontal.png" width="210" height="65" alt="Shanaya’s Driving School" /></Link>
-        <a href="tel:+12505423673" className="trial-phone"><Phone size={17} aria-hidden="true" /><span>250-542-3673</span></a>
-      </header>
-      <section className="trial-hero" aria-labelledby="trial-title">
-        <div className="trial-story">
-          <p className="trial-eyebrow"><span /> YOUR NEXT CHAPTER, BEHIND THE WHEEL</p>
-          <h1 id="trial-title">Your first drive<br />starts with a <em>free trial.</em></h1>
-          <p className="trial-intro">{offer.intro}</p>
-          <div className="trial-offer"><Clock3 size={23} aria-hidden="true" /><div><strong>30–60 minutes. A chance to get started.</strong><p>Duration confirmed with your instructor.</p></div></div>
-          <a href="#trial-form" className="trial-mobile-cta">Request my free trial <ArrowRight size={19} aria-hidden="true" /></a>
-          <figure className="trial-photo">
-            <img src={offer.image} srcSet="/vehicles/school-car-parked-480-4b901a5c95.webp 480w, /vehicles/school-car-parked-960-16053d4845.webp 960w, /vehicles/school-car-parked-1280-89d295d67d.webp 1280w" sizes="(min-width: 1000px) 520px, 100vw" width="960" height="540" decoding="async" alt="Shanaya’s branded driving-school car parked outdoors" />
-            <figcaption><MapPin size={16} aria-hidden="true" /> Victoria &amp; the Westshore <span>Let’s find your starting point.</span></figcaption>
-          </figure>
-          <p className="trial-duration">{offer.duration}</p>
+    <main className="bg-white text-[#202121]">
+      <PageNameSection
+        eyebrow="Free trial driving lessons · Victoria & the Westshore"
+        title={<span className="text-white">Your free trial lesson<br />is <span className="text-[#F5B13A]">waiting for you.</span></span>}
+        description={offer.intro}
+        backgroundImage={offer.image}
+        backgroundImagePosition="center 46%"
+        overlayGradient="linear-gradient(180deg,rgba(10,30,53,0.72),rgba(10,30,53,0.65))"
+        minHeightClassName="min-h-[540px] sm:min-h-[620px]"
+        actions={<><a href="#trial-form" className={siteCtaPrimaryClassName}>Book your free trial <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></a><a href="tel:+12505423673" className="inline-flex items-center justify-center rounded-full border-2 border-white px-7 py-3 text-sm font-bold text-white">Call 250-542-3673</a></>}
+      />
+      <section aria-label="Your free trial at a glance" className="bg-white pb-10 pt-4">
+        <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-3 sm:px-6">
+          {[{ title: "A free first lesson", text: "No payment details to request", icon: CheckCircle2 }, { title: "30–60 minutes", text: "Duration confirmed before your lesson", icon: Clock3 }, { title: "A local starting point", text: "Victoria and the Westshore", icon: MapPin }].map(item => <div key={item.title} className="flex items-center gap-4 rounded-2xl bg-[#F2F2F2] px-5 py-5"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F5B13A]"><item.icon className="h-6 w-6 text-[#1d52a1]" aria-hidden="true" /></span><div><h2 className="font-black text-[#1d52a1]">{item.title}</h2><p className="mt-1 text-xs leading-relaxed text-slate-600">{item.text}</p></div></div>)}
         </div>
-        <div id="trial-form" className="trial-booking">
+      </section>
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14">
+          <div><p className="text-sm font-black uppercase tracking-[0.14em] text-[#E6242A]">Start with Shanaya’s</p><h2 className="mt-3 text-3xl font-black leading-tight text-[#1d52a1] sm:text-4xl">{offer.overviewTitle}</h2><div className="mt-6 space-y-4 leading-relaxed text-slate-600">{offer.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><a href="#trial-form" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#C91F24] px-7 py-3 font-bold text-white hover:bg-[#ac191f]">Book your free trial <ArrowRight size={18} aria-hidden="true" /></a></div>
+          <figure className="overflow-hidden rounded-[28px] bg-[#F2F2F2] shadow-sm"><img src="/vehicles/school-car-street-960-b8406f077b.webp" width="960" height="720" loading="lazy" decoding="async" alt="Shanaya’s branded training car on a local street" className="aspect-[4/3] w-full object-cover" /><figcaption className="p-6"><p className="font-black text-[#1d52a1]">Get to know the school before your next step.</p><p className="mt-2 text-sm leading-relaxed text-slate-600">{offer.duration}</p></figcaption></figure>
+        </div>
+      </section>
+      <section className="bg-[#F2F2F2] py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6"><p className="responsive-section-label text-center font-black text-gray-300/80">Your trial</p><h2 className="responsive-section-title text-center font-black text-[#1d52a1]">What to expect from your free lesson</h2><p className="mx-auto mt-5 max-w-2xl text-center leading-relaxed text-slate-600">The session’s focus is agreed with your instructor within the confirmed time. Here are the things you can discuss when arranging your trial.</p><div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{offer.expectations.map((item, index) => <article key={item.title} className="rounded-[28px] bg-white p-6 shadow-sm"><span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1d52a1] font-black text-white">{index + 1}</span><h3 className="mt-5 text-xl font-black text-slate-900">{item.title}</h3><p className="mt-4 text-sm leading-relaxed text-slate-600">{item.text}</p></article>)}</div></div>
+      </section>
+      <section className="py-14 sm:py-20"><div className="mx-auto max-w-6xl px-4 sm:px-6"><h2 className="text-center text-3xl font-black text-[#1d52a1] sm:text-4xl">A first step that fits where you are</h2><div className="mt-10 grid gap-8 md:grid-cols-3">{offer.audience.map(item => <article key={item.title} className="border-t-4 border-[#F5B13A] pt-5"><h3 className="text-xl font-black text-slate-900">{item.title}</h3><p className="mt-3 leading-relaxed text-slate-600">{item.text}</p></article>)}</div></div></section>
+      <section className="bg-[#1d52a1] py-14 text-white sm:py-20"><div className="mx-auto max-w-6xl px-4 sm:px-6"><p className="text-center text-sm font-bold uppercase tracking-[0.14em] text-[#F5B13A]">Three simple steps</p><h2 className="mt-3 text-center text-3xl font-black sm:text-4xl">How to arrange your free trial</h2><ol className="mt-10 grid gap-8 md:grid-cols-3">{offer.steps.map((step, index) => <li key={step.title} className="rounded-2xl border border-white/25 p-6"><span className="text-4xl font-black text-[#F5B13A]">0{index + 1}</span><h3 className="mt-4 text-xl font-black">{step.title}</h3><p className="mt-3 leading-relaxed text-blue-50">{step.text}</p></li>)}</ol></div></section>
+      <section className="bg-[#F2F2F2] py-14 sm:py-20" aria-labelledby="trial-booking-title">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6"><p className="responsive-section-label text-center font-black text-gray-300/80">Book your trial</p><h2 id="trial-booking-title" className="responsive-section-title text-center font-black text-[#1d52a1]">Let’s plan your first lesson</h2><p className="mx-auto mt-5 max-w-2xl text-center leading-relaxed text-slate-600">Share your details below. Your request goes to our team, who will contact you to confirm instructor availability and the arrangements.</p>
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+          <aside className="space-y-7"><div className="rounded-[28px] bg-[#1d52a1] p-7 text-white"><p className="text-sm font-bold uppercase tracking-widest text-[#F5B13A]">Your free trial</p><p className="mt-3 text-4xl font-black">30–60 minutes</p><p className="mt-4 leading-relaxed text-blue-50">{offer.duration}</p><p className="mt-5 border-t border-white/25 pt-5 text-sm leading-relaxed">No payment details are needed. Your preferred time remains a request until the team confirms it.</p></div><div className="rounded-[28px] bg-white p-7"><h3 className="text-xl font-black text-[#1d52a1]">Before you send your request</h3><ul className="mt-5 space-y-4">{offer.preparation.map(item => <li key={item} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#C91F24]" aria-hidden="true" />{item}</li>)}</ul><a href="tel:+12505423673" className="mt-6 inline-flex items-center gap-2 font-bold text-[#1d52a1]"><Phone size={17} aria-hidden="true" /> Questions? 250-542-3673</a></div></aside>
+        <div id="trial-form" className="trial-booking scroll-mt-28">
           {sent ? (
             <div ref={successRef} tabIndex={-1} role="status" className="trial-success">
               <CheckCircle2 size={52} strokeWidth={1.5} aria-hidden="true" />
@@ -99,7 +117,7 @@ export default function FreeTrial() {
             </div>
           ) : (
             <>
-              <div className="trial-form-heading"><span className="trial-ticket">YOUR FREE TRIAL</span><h2>Let’s make room<br />for your first drive.</h2><p>Tell us what works for you. We’ll be in touch to confirm the details.</p></div>
+              <div className="trial-form-heading"><span className="trial-ticket">YOUR FREE TRIAL</span><h3>Request your free trial lesson</h3><p>Tell us what works for you. We’ll be in touch to confirm the details.</p></div>
               <form onSubmit={submit} aria-label="Request a free trial lesson" aria-busy={busy}>
                 <fieldset disabled={busy} className="trial-fields">
                   <legend className="sr-only">Your contact and lesson preferences</legend>
@@ -126,13 +144,12 @@ export default function FreeTrial() {
             </>
           )}
         </div>
+        </div></div>
       </section>
-      <section className="trial-how" aria-labelledby="trial-how-title">
-        <div className="trial-section-heading"><p className="trial-eyebrow">A SIMPLE START</p><h2 id="trial-how-title">From “maybe” to your first lesson.</h2></div>
-        <ol>{offer.steps.map((step, index) => <li key={step.title}><span className="trial-step-number">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
-      </section>
-      <section className="trial-faq" aria-labelledby="trial-faq-title"><div><p className="trial-eyebrow">BEFORE YOU START</p><h2 id="trial-faq-title">A few things<br />you might wonder.</h2><a href="tel:+12505423673">We’re here to help: 250-542-3673</a></div><div>{offer.faqs.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
-      <footer className="trial-footer"><p>Shanaya’s Driving School<br /><span>Victoria &amp; the Westshore, British Columbia</span></p><nav aria-label="Trial page links"><Link to="/locations/langford/">Langford Campus</Link><Link to="/locations/victoria-james-bay/">Victoria Campus</Link><Link to="/policies/student-service-and-road-test-policy">Lesson &amp; pickup policy</Link><Link to="/policies/privacy-policy">Privacy</Link></nav></footer>
+      <section className="py-14 sm:py-20"><div className="mx-auto max-w-6xl px-4 sm:px-6"><p className="text-center text-sm font-black uppercase tracking-[0.14em] text-[#E6242A]">Close to home</p><h2 className="mt-3 text-center text-3xl font-black text-[#1d52a1] sm:text-4xl">Victoria &amp; Westshore pickup</h2><p className="mx-auto mt-5 max-w-2xl text-center leading-relaxed text-slate-600">Tell us your preferred pickup address and city. We’ll check availability and agree on a suitable meeting point before your trial.</p><div className="mt-9 grid gap-6 md:grid-cols-2">{branchLocations.map(branch => <article key={branch.id} className="rounded-[28px] border border-slate-200 p-7"><MapPin className="h-7 w-7 text-[#C91F24]" aria-hidden="true" /><h3 className="mt-4 text-xl font-black text-[#1d52a1]">{branch.label}</h3><p className="mt-3 leading-relaxed text-slate-600">{branch.street}, {branch.city}, BC {branch.postalCode}</p><Link to={branch.path} className="mt-5 inline-flex items-center gap-2 font-bold text-[#1d52a1]">View campus details <ArrowRight size={17} aria-hidden="true" /></Link></article>)}</div><p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-slate-600">If you continue with a course or package, you may choose up to two approved pickup/drop-off addresses in total. Changes need advance school approval. <Link to="/policies/student-service-and-road-test-policy" className="font-bold text-[#1d52a1] underline">Read the pickup policy.</Link></p></div></section>
+      <section className="bg-[#F2F2F2] py-14 sm:py-20"><div className="mx-auto max-w-4xl px-4 sm:px-6"><p className="responsive-section-label text-center font-black text-gray-300/80">FAQ</p><h2 className="responsive-section-title text-center font-black text-[#1d52a1]">Your free trial questions, answered</h2><Accordion type="single" collapsible className="mt-10 space-y-4">{offer.faqs.map((faq, index) => <AccordionItem key={faq.question} value={`trial-${index}`} className="rounded-2xl border border-slate-200 bg-white px-5"><AccordionTrigger className="text-left font-black text-slate-900 hover:no-underline">{faq.question}</AccordionTrigger><AccordionContent className="leading-relaxed text-slate-600">{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
+      <SiteCtaSection eyebrow="Ready for your first step?" title={<>Start with a <span className="text-[#F5B13A]">free trial lesson.</span></>} description="Meet your instructor and discuss a starting point that suits your experience. Send your preferred date, time and pickup address to get started." supportingCopy="30–60 minutes, depending on the instructor, circumstances and availability. Final arrangements confirmed by our team." actions={<><a href="#trial-form" className={siteCtaPrimaryClassName}>Book your free trial</a><a href="tel:+12505423673" className="inline-flex items-center justify-center rounded-full border-2 border-[#1d52a1] px-7 py-3 text-sm font-bold text-[#1d52a1]">Call 250-542-3673</a></>} />
+      <SiteFooter />
     </main>
   );
 }

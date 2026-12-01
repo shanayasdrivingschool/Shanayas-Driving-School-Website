@@ -3,6 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 
 type PageNameSectionProps = {
   title: ReactNode;
+  actions?: ReactNode;
   eyebrow: string;
   description: string;
   backgroundImage: string;
@@ -18,6 +19,7 @@ type PageNameSectionProps = {
 
 const PageNameSection = ({
   title,
+  actions,
   eyebrow,
   description,
   backgroundImage,
@@ -80,6 +82,7 @@ const PageNameSection = ({
           >
             {description}
           </p>
+          {actions ? <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">{actions}</div> : null}
         </div>
       </div>
     </div>

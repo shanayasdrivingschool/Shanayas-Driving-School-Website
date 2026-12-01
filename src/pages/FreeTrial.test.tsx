@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({ submit: vi.fn(), conversion: vi.fn(), captcha:
 vi.mock("@/lib/leadService", () => ({ submitFreeTrialLead: mocks.submit }));
 vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion }));
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: mocks.captcha }));
+vi.mock("@/components/SiteHeader", () => ({ default: () => <header /> }));
+vi.mock("@/components/SiteFooter", () => ({ default: () => <footer /> }));
 afterEach(cleanup);
 beforeEach(() => { vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined); });
 const setup = () => {
