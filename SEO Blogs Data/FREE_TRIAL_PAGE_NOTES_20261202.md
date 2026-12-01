@@ -31,4 +31,15 @@ Requests use existing free-assessment lead intent, identifiable source `/free-tr
 
 ## Verification and publication
 
-In progress. No live test booking, real customer email or payment performed. Editorial status and publication will be recorded after checks.
+- Targeted ESLint and whitespace checks passed. Production build generated 100 routes (30 existing blog posts).
+- All 119 tests across 18 files passed, including five new trial-form tests covering payload fields, successful receipt, retry retention, duplicate-click lock, invalid contacts/past dates and consent. The first full run hit a five-second timeout in an existing paid landing page test; an unchanged full rerun passed. No checks were skipped.
+- Browser checks at 320, 390 and 1440 pixels: no horizontal overflow; all required fields have accessible labels; canonical URL and five FAQs checked. Visually inspected desktop/mobile hero, mobile form and personalised receipt.
+- Simulated browser transport test intercepted the actual lead endpoint: failed response preserved input and generated no conversion; successful retry sent structured pickup address/date/time/timezone with the same client ID, then displayed the receipt and one conversion without PII. CAPTCHA was simulated if configured. No actual lead was sent.
+- Live verification December 2, 2026: `/free-trial/`, sitemap, entry JS/CSS, trial JS/CSS and lead-service bundle matched the tested build byte for byte. Evidence in `tmp/free-trial-20261202/`: `results.json`, `submission-results.json`, `live-results.json`, screenshots and build/test logs.
+- Source commit `b3664f04`; build `c2585ee2`; deployed branch `51b6f210`.
+
+Page quality: **Ready** — owner-supplied offer and conditions accurately disclosed, no invented credentials/testimonials, functional and responsive checks passed. Intent satisfaction: **Ready** — visitors can request a trial with actionable preferences and see an accurate request receipt.
+
+Publication: **live confirmed**, December 2, 2026, https://www.shanayasdrivingschool.com/free-trial/.
+
+Operational limits: no live instructor calendar or automatic appointment reservation was added. Existing staff notification path is reused; no real notification delivery, customer email or production booking was tested. No payment made. No indexing/ranking claim.
