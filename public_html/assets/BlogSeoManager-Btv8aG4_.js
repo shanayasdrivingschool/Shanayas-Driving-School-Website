@@ -1,0 +1,1 @@
+import{j as t,bR as s}from"./index-BteN1tio.js";import{u as r}from"./publicBlog-BB1X8V0b.js";import"./useQuery-COkxBpRD.js";import"./blogPosts-C-PUp_jX.js";import"./beginnerCourseLanding-Q34l_stc.js";import"./blogHtml-BWBqK1ql.js";function u(){const{posts:o}=r();return t.jsx(s,{blogPosts:o})}export{u as default};
