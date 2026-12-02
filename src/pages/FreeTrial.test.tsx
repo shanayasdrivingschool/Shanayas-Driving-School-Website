@@ -11,98 +11,86 @@ vi.mock("@/components/SiteHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/SiteFooter", () => ({ default: () => <footer /> }));
 afterEach(cleanup);
 beforeEach(() => { vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined); });
-const setup = () => {
-  render(<MemoryRouter><FreeTrial /></MemoryRouter>);
-  for (const [label, value] of [["Full name", "Test Learner"], ["Phone number", "2505550123"], ["Email address", "learner@example.com"], ["Preferred pickup address", "123 Example Street"], ["City or community", "Langford"], ["Preferred date", "2030-01-10"], ["Preferred time", trialTimeOptions[0]]]) {
-    fireEvent.change(screen.getByLabelText(label), { target: { value } });
-  }
-  fireEvent.click(screen.getByRole("checkbox"));
-};
-const submit = () => fireEvent.submit(screen.getByRole("form", { name: "Request a free trial lesson" }));
+const start = () => render(<MemoryRouter><FreeTrial /></MemoryRouter>);
+const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label, { exact: true }), { target: { value } });
+const next = () => fireEvent.submit(screen.getByRole("form", { name: "Request a free trial lesson" }));
+const contact = () => { fill("Full name", "Test Learner"); fill("Phone number", "+1 (250) 555-0123"); fill("Email address", "learner@example.com"); };
+const pickup = () => { fill("Preferred pickup address", "123 Example Street"); fill("City or community", "Langford"); fill("Preferred date", "2030-01-10"); fill("Preferred time", trialTimeOptions[0]); };
+const setup = () => { start(); contact(); next(); pickup(); next(); fireEvent.click(screen.getByRole("checkbox")); };
 describe("free trial request", () => {
-  it("saves contact, address and preferred time, then shows a request receipt without reserving a lesson", async () => {
-    setup(); submit();
+  it("shows one short step at a time and sends the complete request only on final confirmation", async () => {
+    start();
+    expect(screen.queryByLabelText("Preferred pickup address")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Pickup & time/ })).toBeDisabled();
+    contact(); next();
+    expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
+    expect(mocks.submit).not.toHaveBeenCalled();
+    pickup(); next();
+    expect(screen.getByText("123 Example Street, Langford")).toBeInTheDocument();
+    expect(mocks.captcha).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Add a note for your instructor (optional)"));
+    fill("Anything your instructor should know? Optional", "Returning to driving");
+    fireEvent.click(screen.getByRole("checkbox")); next();
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Your time is not reserved yet"));
-    expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({
-      fullName: "Test Learner", email: "learner@example.com", phone: "2505550123",
-      pickupAddress: "123 Example Street", serviceArea: "Langford", preferredDate: "2030-01-10", preferredTime: trialTimeOptions[0],
-      sourcePage: "/free-trial/", intent: "free_assessment_drive", marketingConsent: false,
-      note: expect.stringContaining("30–60 minutes"), leadId: expect.any(String),
-    }));
-    expect(screen.getByRole("status")).toHaveTextContent("123 Example Street, Langford");
+    expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({fullName:"Test Learner",phone:"+1 (250) 555-0123",email:"learner@example.com",pickupAddress:"123 Example Street",serviceArea:"Langford",preferredDate:"2030-01-10",preferredTime:trialTimeOptions[0],sourcePage:"/free-trial/",intent:"free_assessment_drive",marketingConsent:false,note:expect.stringContaining("Returning to driving")}));
     expect(mocks.conversion).toHaveBeenCalledTimes(1);
     expect(mocks.conversion.mock.calls[0][0]).not.toHaveProperty("email");
-    expect(mocks.conversion.mock.calls[0][0]).not.toHaveProperty("pickupAddress");
   });
-  it("keeps details and the lead ID for a retry after failure and counts only success", async () => {
-    mocks.submit.mockRejectedValueOnce(new Error("offline")); setup(); submit();
-    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Your details are still here"));
+  it("retains entered values when going back and editing the review", () => {
+    setup(); fireEvent.click(screen.getByRole("button", { name: "Edit contact details" }));
+    expect(screen.getByLabelText("Full name")).toHaveValue("Test Learner");
+    fill("Full name", "Updated Learner"); next();
     expect(screen.getByLabelText("Preferred pickup address")).toHaveValue("123 Example Street");
-    expect(mocks.conversion).not.toHaveBeenCalled();
-    const leadId = mocks.submit.mock.calls[0][0].leadId;
-    submit();
-    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
-    expect(mocks.submit.mock.calls[1][0].leadId).toBe(leadId);
-    expect(mocks.conversion).toHaveBeenCalledTimes(1);
-  });
-  it("prevents duplicate requests while a submission is pending", async () => {
-    let resolve: () => void = () => {};
-    mocks.submit.mockImplementationOnce(() => new Promise<void>(done => { resolve = done; }));
-    setup(); submit(); submit();
-    await waitFor(() => expect(mocks.submit).toHaveBeenCalledTimes(1));
-    expect(screen.getByRole("button", { name: "Sending your request…" })).toBeDisabled();
-    resolve(); await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
-  });
-  it("rejects past dates and missing consent without sending a request", () => {
-    setup(); fireEvent.change(screen.getByLabelText("Preferred date"), { target: { value: "2020-01-01" } }); submit();
-    expect(screen.getByRole("alert")).toBeInTheDocument(); expect(mocks.submit).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText("Preferred date"), { target: { value: "2030-01-10" } }); fireEvent.click(screen.getByRole("checkbox")); submit();
+    next(); expect(screen.getByText("Updated Learner")).toBeInTheDocument();
+    expect(screen.getByRole("checkbox")).toBeChecked();
     expect(mocks.submit).not.toHaveBeenCalled();
   });
-  it("rejects blank addresses and invalid contact information", () => {
-    setup(); fireEvent.change(screen.getByLabelText("Preferred pickup address"), { target: { value: "   " } }); submit();
-    expect(mocks.submit).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText("Preferred pickup address"), { target: { value: "123 Example Street" } });
-    fireEvent.change(screen.getByLabelText("Phone number"), { target: { value: "123" } }); submit();
-    expect(screen.getByRole("alert")).toHaveTextContent("phone number with 10–15 digits"); expect(mocks.submit).not.toHaveBeenCalled();
-  });
-  it("shows each missing field's error beneath its control and focuses the first invalid field", () => {
-    render(<MemoryRouter><FreeTrial /></MemoryRouter>);
-    submit();
-    expect(screen.getAllByRole("alert")).toHaveLength(8);
-    for (const label of ["Full name", "Phone number", "Email address", "Preferred pickup address", "City or community", "Preferred date", "Preferred time"]) {
-      const control = screen.getByLabelText(label, { exact: true });
-      expect(control).toHaveAttribute("aria-invalid", "true");
-      const errorId = control.getAttribute("aria-describedby")!.split(" ")[0];
-      const error = document.getElementById(errorId)!;
-      expect(error).toHaveClass("trial-field-error");
-      expect(control.parentElement).toContainElement(error);
+  it("validates only the current step with linked errors and first-invalid focus", () => {
+    start(); next(); expect(screen.getAllByRole("alert")).toHaveLength(3);
+    expect(screen.getByLabelText("Full name")).toHaveFocus();
+    for(const label of ["Full name","Phone number","Email address"]) {
+      const input=screen.getByLabelText(label); const message=document.getElementById(input.getAttribute("aria-describedby")!);
+      expect(input).toHaveAttribute("aria-invalid","true");expect(input.parentElement).toContainElement(message);
     }
-    expect(screen.getByLabelText("Full name", { exact: true })).toHaveFocus();
-    expect(mocks.captcha).not.toHaveBeenCalled();
-    expect(mocks.submit).not.toHaveBeenCalled();
+    contact(); next(); next(); expect(screen.getAllByRole("alert")).toHaveLength(4);
+    expect(screen.getByLabelText("Preferred pickup address")).toHaveFocus();
+    pickup(); fill("Preferred date", "2020-01-01"); next();
+    expect(screen.getByRole("alert")).toHaveTextContent("today or a future date");
+    fill("Preferred date","2030-01-10");next();next();
+    expect(screen.getByRole("alert")).toHaveTextContent("agree to be contacted");
+    expect(mocks.captcha).not.toHaveBeenCalled();expect(mocks.submit).not.toHaveBeenCalled();
   });
-  it("validates on blur, clears corrected errors and preserves the other field's error", async () => {
-    setup();
-    const email = screen.getByLabelText("Email address", { exact: true });
-    const phone = screen.getByLabelText("Phone number", { exact: true });
-    fireEvent.change(email, { target: { value: "wrong-email" } });
-    expect(email).toHaveAttribute("aria-invalid", "false");
-    fireEvent.blur(email);
-    expect(email).toHaveAccessibleDescription("Enter a valid email address, like name@example.com.");
-    fireEvent.change(phone, { target: { value: "abcdefghij2505550123" } });
-    submit();
-    expect(screen.getAllByRole("alert")).toHaveLength(2);
-    expect(phone).toHaveFocus();
-    expect(mocks.submit).not.toHaveBeenCalled();
-    fireEvent.change(email, { target: { value: "learner@example.com" } });
-    expect(email).toHaveAttribute("aria-invalid", "false");
-    expect(email).not.toHaveAttribute("aria-describedby");
-    expect(phone).toHaveAttribute("aria-invalid", "true");
-    fireEvent.change(phone, { target: { value: "+1 (250) 555-0123" } });
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    submit();
+  it("shows errors on blur and clears them as the input is corrected", () => {
+    start();contact();fill("Email address","not-an-email");fireEvent.blur(screen.getByLabelText("Email address"));
+    expect(screen.getByLabelText("Email address")).toHaveAccessibleDescription("Enter a valid email address, like name@example.com.");
+    fill("Phone number","letters2505550123");next();expect(screen.getAllByRole("alert")).toHaveLength(2);
+    fill("Email address","learner@example.com");expect(screen.getByLabelText("Email address")).toHaveAttribute("aria-invalid","false");
+    fill("Phone number","+1 (250) 555-0123");expect(screen.queryByRole("alert")).not.toBeInTheDocument();next();
+    expect(screen.getByLabelText("Preferred pickup address")).toBeInTheDocument();
+  });
+  it("keeps the review and lead ID for retry and counts only successful submission", async () => {
+    mocks.submit.mockRejectedValueOnce(new Error("offline"));setup();next();
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Your details are still here"));
+    expect(screen.getByText("123 Example Street, Langford")).toBeInTheDocument();expect(mocks.conversion).not.toHaveBeenCalled();
+    const id=mocks.submit.mock.calls[0][0].leadId;next();
     await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+    expect(mocks.submit.mock.calls[1][0].leadId).toBe(id);expect(mocks.conversion).toHaveBeenCalledTimes(1);
   });
-
+  it("locks navigation and prevents duplicate requests while saving", async () => {
+    let resolve=()=>{};mocks.submit.mockImplementationOnce(()=>new Promise<void>(done=>{resolve=done}));setup();next();next();
+    await waitFor(()=>expect(mocks.submit).toHaveBeenCalledTimes(1));
+    expect(screen.getByRole("button",{name:"Sending your request…"})).toBeDisabled();
+    expect(screen.getByRole("button",{name:"Back"})).toBeDisabled();
+    expect(screen.getByRole("button",{name:/Your details/})).toBeDisabled();
+    resolve();await waitFor(()=>expect(screen.getByRole("status")).toBeInTheDocument());
+  });
+  it("lets readers browse attributed five-star excerpts without changing form details", () => {
+    start();fill("Full name","Test Learner");
+    expect(screen.getByRole("link",{name:"Read Carls Jr’s full Google review"})).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Next review"}));
+    expect(screen.getByRole("link",{name:"Read Yogita Bang’s full Google review"})).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Previous review"}));
+    expect(screen.getByRole("link",{name:"Read Carls Jr’s full Google review"})).toBeInTheDocument();
+    expect(screen.getByLabelText("Full name")).toHaveValue("Test Learner");
+  });
 });

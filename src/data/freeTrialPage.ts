@@ -1,4 +1,28 @@
 export const freeTrialPage = {
+  // Selected verbatim excerpts from the saved Google Maps snapshot, captured November 23, 2026.
+  reviews: [
+    {
+        "name": "Carls Jr",
+        "quote": "Great free trial lesson! The instructor explained the basics clearly, gave helpful feedback, and was very kind and patient.",
+        "stars": 5,
+        "publishedAtDate": "2026-09-09T02:50:56.733Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT20xa1ExOW9ibXBsUjNKUGRqSTBWMlE0WkVKRldrRRAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOm1kQ19obmplR3JPdjI0V2Q4ZEJFWkE%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Yogita Bang",
+        "quote": "I took a trial lesson and had a great experience. The instructor was patient, knowledgeable, and made me feel comfortable even though I was nervous.",
+        "stars": 5,
+        "publishedAtDate": "2026-07-27T07:15:19.253Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25kYVZETTBWbXBhWkdreWRVbDRiMDAxTkRSV2MyYxAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOndaVDM0VmpaZGkydUl4b001NDRWc2c%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Alden Caldo",
+        "quote": "It was a great way to experience the lessons before committing.",
+        "stars": 5,
+        "publishedAtDate": "2026-08-06T16:02:47.220Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tSUlJWTktNRUp0ZDA1U1NXVXRWRFp6VjFabU1VRRAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOkRRRVNKMEJtd05SSWUtVDZzV1ZmMUE%7C%7C?hl=en-US"
+    }
+],
   path: "/free-trial/",
   title: "Free Trial Driving Lesson in Victoria & Langford",
   description: "Request a free 30–60 minute driving trial with Shanaya’s. Share your pickup address and preferred time; our team will confirm your lesson arrangements.",
