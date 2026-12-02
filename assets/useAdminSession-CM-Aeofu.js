@@ -1,0 +1,1 @@
+import{u as n}from"./useQuery-DF8Wm7h3.js";import{b as o}from"./index-BUWBJmfV.js";import{getAdminSession as s}from"./affiliateApi-D2oTnfYV.js";const m=()=>{const{user:e}=o();return n({queryKey:["admin-session",e==null?void 0:e.id],queryFn:s,enabled:!!e,staleTime:5*6e4,refetchInterval:5*6e4,refetchOnWindowFocus:!0})};export{m as u};
