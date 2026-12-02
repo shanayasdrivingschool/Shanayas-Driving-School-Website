@@ -203,7 +203,7 @@ describe("paid landing callbacks", () => {
     expect(cards).toHaveLength(3);
     expect(within(cards[0]).getByText("$133.50")).toBeInTheDocument();
     expect(within(cards[1]).getByText("$120")).toBeInTheDocument();
-    expect(within(cards[1]).getByText(/\$150 CAD.*90 minutes/)).toBeInTheDocument();
+    expect(within(cards[1]).getByText(/\$99 CAD.*90 minutes/)).toBeInTheDocument();
     expect(within(cards[2]).getByText("$250")).toBeInTheDocument();
     expect(within(cards[2]).getByText(/Optional 60-minute practice lessons: \$89/)).toBeInTheDocument();
     const callLink = screen.getAllByRole("link", { name: /Call \(250\)/ })[0];
