@@ -131,7 +131,7 @@ Base lesson rates defined in code:
 - New to Canada: $400.50 standard/regional, $490.50 island
 - Defensive Driving Course: $667.50 standard/regional, $817.50 island
 - Refresher Driving Course: $267 standard/regional, $327 island
-- Mock Test Evaluation: $120 for 60 minutes or $150 for 90 minutes
+- Mock Test Evaluation: $120 CAD + GST for 60 minutes; promotional 90-minute road-test assessment is $99 CAD + GST (owner confirmation December 2, 2026). The 90-minute session includes the school dual-control car, one session report, instructor feedback and discussion.
 - Confidence Booster Course: $1,068 standard/regional, $1,308 island
 - Advanced Driving Course: $667.50 standard/regional, $817.50 island
 - Winter Driving Course: $133.50 standard/regional, $163.50 island

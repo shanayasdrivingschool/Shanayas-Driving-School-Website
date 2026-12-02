@@ -50,7 +50,7 @@ const coursePricingById = {
   "new-to-canada": { ninetyMinuteClasses: 3 },
   "defensive-driving-course": { ninetyMinuteClasses: 5 },
   "refresher-driving-course": { ninetyMinuteClasses: 2 },
-  "mock-test-evaluation": { sixtyMinuteClasses: 1, sixtyMinutePrice: 120, ninetyMinutePrice: 150 },
+  "mock-test-evaluation": { sixtyMinuteClasses: 1, sixtyMinutePrice: 120, ninetyMinutePrice: 99 },
   "confidence-booster-course": { ninetyMinuteClasses: 8 },
   "advanced-driving-course": { ninetyMinuteClasses: 5 },
   "winter-driving-course": { ninetyMinuteClasses: 1 },

@@ -1,0 +1,27 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import RoadTestAssessment from "./RoadTestAssessment";
+const mocks = vi.hoisted(() => ({ submit: vi.fn(), conversion: vi.fn() }));
+vi.mock("@/lib/leadService", () => ({ submitFreeTrialLead: mocks.submit }));
+vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion }));
+vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: vi.fn(async () => ({})) }));
+vi.mock("@/components/SiteHeader", () => ({ default: () => <header /> }));
+vi.mock("@/components/SiteFooter", () => ({ default: () => <footer /> }));
+afterEach(cleanup);
+beforeEach(() => { vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined); });
+it("sends the assessment callback to Admin with the dedicated offer and source instead of the free trial", async () => {
+  render(<MemoryRouter><RoadTestAssessment /></MemoryRouter>);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Road Test AssessmentOnly $99 + GST");
+  fireEvent.click(screen.getAllByRole("button", { name: /Request a Callback/ })[0]);
+  const dialog = within(screen.getByRole("dialog"));
+  expect(dialog.getByText(/about the 90-minute, \$99 \+ GST road-test assessment/)).toBeInTheDocument();
+  fireEvent.submit(dialog.getByRole("form"));
+  expect(dialog.getAllByRole("alert")).toHaveLength(3);
+  expect(mocks.submit).not.toHaveBeenCalled();
+  for (const [label,value] of [["Full name","Test Assessment"],["Phone number","2505550123"],["Email address","test@example.com"]]) fireEvent.change(dialog.getByLabelText(label),{target:{value}});
+  fireEvent.submit(dialog.getByRole("form"));
+  await waitFor(() => expect(dialog.getByRole("status")).toHaveTextContent("No lesson time has been reserved"));
+  expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({intent:"lesson_plan_request",sourcePage:"/lp/road-test-assessment/",goal:"$99 road-test assessment — 90 minutes + GST",note:expect.stringContaining("$99 CAD + GST, 90-minute"),marketingConsent:false,attribution:expect.objectContaining({landingPageId:"road-test-assessment"})}));
+  expect(mocks.conversion).toHaveBeenCalledWith(expect.objectContaining({sourcePage:"/lp/road-test-assessment/",landingPageId:"road-test-assessment"}));
+});

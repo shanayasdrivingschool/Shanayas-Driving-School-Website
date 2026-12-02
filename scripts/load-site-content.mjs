@@ -71,6 +71,7 @@ export const loadSiteContent = async () => {
       server.ssrLoadModule("/src/data/knowledgeTestPractice.ts"),
     ]);
 
+    const { roadTestAssessment } = await server.ssrLoadModule("/src/data/roadTestAssessment.ts");
     const { freeTrialPage } = await server.ssrLoadModule("/src/data/freeTrialPage.ts");
     const branchData = await server.ssrLoadModule("/src/data/branchLocations.ts");
     const renderedCodePosts = activeBlogPosts.map((post) => [
@@ -109,6 +110,7 @@ export const loadSiteContent = async () => {
          second hand-written copy. */
       branchData,
       freeTrialPage,
+      roadTestAssessment,
       authors: publishedAuthors,
       resolveAuthor,
       authorSchema,

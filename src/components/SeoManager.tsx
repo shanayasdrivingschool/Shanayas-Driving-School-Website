@@ -1,3 +1,4 @@
+import { roadTestAssessment } from "@/data/roadTestAssessment";
 import { freeTrialPage } from "@/data/freeTrialPage";
 import { branchByPath, buildBranchGraph } from "@/data/branchLocations";
 import { useEffect, useMemo } from "react";
@@ -169,6 +170,7 @@ type SeoDetails = {
 type JsonLdObject = Record<string, unknown>;
 
 const staticRouteSeo: Record<string, Omit<SeoDetails, "path">> = {
+  "/lp/road-test-assessment": { title: roadTestAssessment.title, description: roadTestAssessment.description, image: roadTestAssessment.image, faqs: [...roadTestAssessment.faqs], robots: "noindex, follow" },
   "/free-trial": { title: freeTrialPage.title, description: freeTrialPage.description, image: freeTrialPage.image, faqs: [...freeTrialPage.faqs] },
   "/": {
     title: DEFAULT_TITLE,

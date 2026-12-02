@@ -16,7 +16,20 @@ const validate = (key: Field, value: string) => {
   return /^\+?[\d\s().-]+$/.test(value.trim()) && value.replace(/\D/g, "").length >= 10 && value.replace(/\D/g, "").length <= 15 ? "" : "Enter a valid phone number with 10–15 digits.";
 };
 
-export default function FreeTrialCallback({ open, onOpenChange, triggerRef }: { triggerRef: RefObject<HTMLButtonElement>; open: boolean; onOpenChange: (open: boolean) => void }) {
+type CallbackContext = {
+  sourcePage: string;
+  landingPageId: string;
+  goal: string;
+  description: string;
+  note: string;
+};
+const freeTrialContext: CallbackContext = {
+  sourcePage: "/free-trial/", landingPageId: "free-trial", goal: "Free trial callback",
+  description: "Leave your details and we’ll contact you about your free trial.",
+  note: "Callback requested about a free trial lesson. No appointment has been booked.",
+};
+
+export default function FreeTrialCallback({ open, onOpenChange, triggerRef, context = freeTrialContext }: { context?: CallbackContext; triggerRef: RefObject<HTMLButtonElement>; open: boolean; onOpenChange: (open: boolean) => void }) {
   const [values, setValues] = useState({ fullName: "", phone: "", email: "" });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [busy, setBusy] = useState(false);
@@ -40,14 +53,14 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef }: { 
       const params = new URLSearchParams(window.location.search);
       const param = (key: string) => params.get(key)?.trim().slice(0, 300) || undefined;
       await submitFreeTrialLead({
-        ...values, intent: "lesson_plan_request", sourcePage: "/free-trial/", goal: "Free trial callback",
-        note: "Callback requested about a free trial lesson. No appointment has been booked.",
+        ...values, intent: "lesson_plan_request", sourcePage: context.sourcePage, goal: context.goal,
+        note: context.note,
         marketingConsent: false, consentTimestamp: new Date().toISOString(), leadId: leadId.current,
-        attribution: { landingPageId: "free-trial", gclid: param("gclid"), utmSource: param("utm_source"), utmMedium: param("utm_medium"), utmCampaign: param("utm_campaign"), utmContent: param("utm_content"), utmTerm: param("utm_term"), campaign: param("campaign"), adGroup: param("adgroup") },
+        attribution: { landingPageId: context.landingPageId, gclid: param("gclid"), utmSource: param("utm_source"), utmMedium: param("utm_medium"), utmCampaign: param("utm_campaign"), utmContent: param("utm_content"), utmTerm: param("utm_term"), campaign: param("campaign"), adGroup: param("adgroup") },
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
       setSent(true);
-      pushLeadConversion({ intent: "lesson_plan_request", sourcePage: "/free-trial/", emailProvided: true, leadId: leadId.current, landingPageId: "free-trial" });
+      pushLeadConversion({ intent: "lesson_plan_request", sourcePage: context.sourcePage, emailProvided: true, leadId: leadId.current, landingPageId: context.landingPageId });
     } catch {
       lock.current = false;
       setError("Your request couldn’t be sent. Please try again or call 250-542-3673.");
@@ -56,7 +69,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef }: { 
   return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent className="free-trial-page trial-callback-dialog" onCloseAutoFocus={event => { event.preventDefault(); triggerRef.current?.focus(); }} onOpenAutoFocus={event => { if (sent) { event.preventDefault(); resultRef.current?.focus(); } }}>
       <DialogTitle className="pr-6 text-2xl font-black text-[#1d52a1]">{sent ? "Callback request received" : "Request a Callback"}</DialogTitle>
-      <DialogDescription>{sent ? "Thank you for contacting Shanaya’s Driving School." : "Leave your details and we’ll contact you about your free trial."}</DialogDescription>
+      <DialogDescription>{sent ? "Thank you for contacting Shanaya’s Driving School." : context.description}</DialogDescription>
       {sent ? <p ref={resultRef} tabIndex={-1} role="status" className="text-sm leading-relaxed">Our team will call you to discuss availability and arrange the next step. No lesson time has been reserved.</p> :
       <form aria-label="Request a callback" noValidate onSubmit={submit} aria-busy={busy}>
         <fieldset disabled={busy} className="trial-fields">

@@ -80,3 +80,16 @@ describe("limited-time lesson offers", () => {
     expect(customClasses.subtotal).toBe(467.25);
   });
 });
+
+describe("90-minute mock assessment promotion", () => {
+  it("charges $99 plus GST consistently in cart and server pricing", () => {
+    const items = [{ itemType: "course" as const, productId: "mock-test-evaluation", locationId: "langford", quantity: 1, lessonDurationMinutes: 90 as const }];
+    const client = getCartPricingSummary(buildCartItems(items.map(item => ({ ...item, customization: { lessonDurationMinutes: item.lessonDurationMinutes } }))));
+    const server = calculateCheckoutTotals(items);
+    expect(client.subtotal).toBe(99);
+    expect(server.subtotal).toBe(99);
+    expect(server.estimatedTaxes).toBe(4.95);
+    expect(server.total).toBe(103.95);
+    expect(calculateCheckoutTotals([{ ...items[0], lessonDurationMinutes: 60 }]).subtotal).toBe(120);
+  });
+});

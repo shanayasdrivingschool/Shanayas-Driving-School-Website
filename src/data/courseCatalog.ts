@@ -165,7 +165,7 @@ const courseCatalogSeed: CourseCatalogItem[] = [
     tone: "bg-white text-black border border-gray-200",
     image: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1200&q=80",
     quizTags: ["mock-test", "road-test", "feedback", "test-prep"],
-    pricing: { sixtyMinuteClasses: 1, sixtyMinutePrice: 120, ninetyMinutePrice: 150 },
+    pricing: { sixtyMinuteClasses: 1, sixtyMinutePrice: 120, ninetyMinutePrice: 99 },
   },
   {
     id: "confidence-booster-course",
