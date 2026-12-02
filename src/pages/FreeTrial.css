@@ -110,21 +110,7 @@
 .trial-fields input[aria-invalid="true"],.trial-fields select[aria-invalid="true"] {border-color:#b91c1c}
 .trial-fields input[aria-invalid="true"]:focus-visible,.trial-fields select[aria-invalid="true"]:focus-visible {outline-color:#b91c1c}
 
-/* Booking starts in the hero, with one short step visible at a time. */
-.trial-opening {position:relative;isolation:isolate;background:#0f172a;color:white;padding-bottom:72px}
-.trial-opening-photo,.trial-opening-shade {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.trial-opening-photo {object-fit:cover;object-position:center}
-.trial-opening-shade {background:rgba(10,30,53,.82)}
-.trial-opening-shell {max-width:1248px;margin:auto;padding:0 24px}
-.trial-opening-grid {display:grid;grid-template-columns:1fr 1.12fr;grid-template-areas:"intro booking" "reviews booking";gap:24px 48px;padding-top:64px;align-items:start}
-.trial-opening-copy {grid-area:intro;padding-top:8px}
-.trial-opening-eyebrow {font-size:14px;font-weight:700;margin-bottom:12px}
-.trial-opening-copy h1 {font-size:clamp(32px,3.5vw,48px);font-weight:900;line-height:1.08;text-wrap:balance}
-.trial-opening-copy h1 span {color:var(--trial-yellow)}
-.trial-opening-copy > p:not(:first-child) {font-size:16px;line-height:1.6;margin-top:20px;max-width:480px;color:#f1f5f9}
-.trial-opening-copy > a {display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:8px}
-.trial-opening-wave {position:absolute;bottom:-1px;left:0;width:100%;height:56px;pointer-events:none}
-.trial-opening .trial-booking {grid-area:booking;color:var(--trial-ink);width:100%;margin:0;padding:24px;scroll-margin-top:144px}
+/* One short booking step remains visible at a time. */
 .trial-compact-booking .trial-progress {display:flex;gap:8px;justify-content:space-between;margin-bottom:16px}
 .trial-progress button {display:flex;align-items:center;gap:6px;min-height:32px;color:var(--trial-muted);font-size:12px;font-weight:700;text-align:left}
 .trial-progress button span {display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:#f1f5f9;border:1px solid var(--trial-line)}
@@ -164,17 +150,6 @@
 .trial-review-bottom button {display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff60;border-radius:50%}
 .trial-review-bottom button:hover {background:#ffffff20}
 .trial-opening-reviews a:focus-visible,.trial-opening-reviews button:focus-visible,.trial-opening-copy a:focus-visible {outline:3px solid var(--trial-yellow);outline-offset:3px}
-@media(max-width:899px) {
-  .trial-opening-shell {padding:0 16px;max-width:640px}
-  .trial-opening-grid {grid-template-columns:1fr;grid-template-areas:"intro" "booking" "reviews";gap:20px;padding-top:36px}
-  .trial-opening-copy {padding:0}
-  .trial-opening-eyebrow {margin-bottom:8px;font-size:12px}
-  .trial-opening-copy h1 {font-size:28px;line-height:1.1;text-wrap:initial}
-  .trial-opening-copy > p:not(:first-child) {font-size:13px;line-height:1.5;margin-top:12px;max-width:none}
-  .trial-opening-copy > a {margin-top:0;font-size:12px;min-height:32px}
-  .trial-opening .trial-booking {padding:20px;scroll-margin-top:112px}
-  .trial-review-quote {min-height:0}
-}
 @media(max-width:639px) {
   .trial-compact-booking .trial-pair {grid-template-columns:minmax(0,1fr)}
   .trial-compact-booking .trial-form-heading h2 {font-size:23px}
@@ -189,17 +164,19 @@
 .trial-notes summary {display:list-item;cursor:pointer;min-height:44px;padding:12px 0;font-size:13px;font-weight:700;color:var(--trial-blue)}
 .trial-notes summary:focus-visible {outline:2px solid var(--trial-blue);outline-offset:2px}
 .trial-notes[open] label {margin-top:4px}
+
+.trial-booking-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.trial-booking-layout .trial-booking {padding:24px;scroll-margin-top:144px}
+.trial-review-section {padding:40px 0;background:#0f263f;color:white}
+.trial-review-section .trial-opening-reviews {border:0;padding:0;scroll-margin-top:144px}
+.trial-hero-content button:focus-visible {outline:3px solid var(--trial-yellow);outline-offset:4px}
+.trial-callback-dialog {max-height:calc(100dvh - 32px);overflow-y:auto;width:calc(100% - 32px);max-width:480px;border-radius:16px;padding:24px}
+.trial-callback-dialog .trial-pair {grid-template-columns:1fr}
 @media(max-width:899px) {
-  .trial-opening-copy > a {display:none}
-  .trial-opening-grid {gap:16px}
-  .trial-opening-copy h1 {font-size:26px}
+  .trial-booking-layout {grid-template-columns:1fr;gap:24px}
+  .trial-booking-layout .trial-booking {padding:20px;scroll-margin-top:112px}
+  .trial-review-quote {min-height:0}
 }
-.trial-review-shortcut {display:none}
-.trial-opening-reviews {scroll-margin-top:144px}
-@media(max-width:899px) {
-  .trial-opening-eyebrow {display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .trial-review-shortcut {display:inline-flex;align-items:center;gap:6px;font-size:11px;text-decoration:underline;text-underline-offset:3px}
-  .trial-review-shortcut > span {display:flex;gap:1px;color:var(--trial-yellow)}
-  .trial-review-shortcut:focus-visible {outline:2px solid var(--trial-yellow);outline-offset:4px}
-  .trial-opening-reviews {scroll-margin-top:112px}
+@media(max-width:639px) {
+  .free-trial-page .trial-hero-content {padding-top:32px}
 }

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import FreeTrial from "./FreeTrial";
 import { trialTimeOptions } from "@/data/freeTrialPage";
@@ -92,5 +92,35 @@ describe("free trial request", () => {
     fireEvent.click(screen.getByRole("button",{name:"Previous review"}));
     expect(screen.getByRole("link",{name:"Read Carls Jr’s full Google review"})).toBeInTheDocument();
     expect(screen.getByLabelText("Full name")).toHaveValue("Test Learner");
+  });
+});
+
+
+describe("free trial hero callback", () => {
+  it("opens a short callback form, validates inline, preserves details on close and sends a callback lead", async () => {
+    start();
+    fireEvent.click(screen.getByRole("button", { name: "Request a Callback" }));
+    let dialog = within(screen.getByRole("dialog"));
+    expect(dialog.queryByLabelText("Preferred pickup address")).not.toBeInTheDocument();
+    fireEvent.submit(dialog.getByRole("form"));
+    expect(dialog.getAllByRole("alert")).toHaveLength(3);
+    expect(mocks.submit).not.toHaveBeenCalled();
+    for (const [label, value] of [["Full name", "Test Callback"], ["Phone number", "2505550123"], ["Email address", "callback@example.com"]]) {
+      fireEvent.change(dialog.getByLabelText(label), { target: { value } });
+    }
+    fireEvent.click(dialog.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Request a Callback" }));
+    dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByLabelText("Full name")).toHaveValue("Test Callback");
+    mocks.submit.mockRejectedValueOnce(new Error("offline"));
+    fireEvent.submit(dialog.getByRole("form"));
+    await waitFor(() => expect(dialog.getByRole("alert")).toHaveTextContent("couldn’t be sent"));
+    const id = mocks.submit.mock.calls[0][0].leadId;
+    expect(mocks.conversion).not.toHaveBeenCalled();
+    fireEvent.submit(dialog.getByRole("form"));
+    await waitFor(() => expect(dialog.getByRole("status")).toHaveTextContent("No lesson time has been reserved"));
+    expect(mocks.submit).toHaveBeenLastCalledWith(expect.objectContaining({ fullName: "Test Callback", intent: "lesson_plan_request", sourcePage: "/free-trial/", goal: "Free trial callback", marketingConsent: false, leadId: id }));
+    expect(mocks.submit.mock.calls[1][0]).not.toHaveProperty("pickupAddress");
+    expect(mocks.conversion).toHaveBeenCalledTimes(1);
   });
 });
