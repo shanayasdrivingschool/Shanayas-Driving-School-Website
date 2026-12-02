@@ -1,0 +1,1 @@
+import{r as s,b0 as o,b2 as u}from"./index-BT1CLa8t.js";var c=u[" useId ".trim().toString()]||(()=>{}),n=0;function i(t){const[r,a]=s.useState(c());return o(()=>{a(e=>e??String(n++))},[t]),t||(r?`radix-${r}`:"")}export{i as u};
