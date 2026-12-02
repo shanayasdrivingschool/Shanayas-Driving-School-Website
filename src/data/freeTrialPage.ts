@@ -21,6 +21,41 @@ export const freeTrialPage = {
         "stars": 5,
         "publishedAtDate": "2026-08-06T16:02:47.220Z",
         "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tSUlJWTktNRUp0ZDA1U1NXVXRWRFp6VjFabU1VRRAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOkRRRVNKMEJtd05SSWUtVDZzV1ZmMUE%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Aulakh",
+        "quote": "I had an excellent trial lesson with Shanaya's driving School. My instructor, Azhar, was very knowledgeable and professional. …",
+        "stars": 5,
+        "publishedAtDate": "2026-07-30T06:55:42.951Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT205TmRURklhMjVCUVY5eE9VbFlTSFV0T0VOWmRYYxAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOm9NdTFIa25BQV9xOUlYSHUtOENZdXc%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Harriet",
+        "quote": "Azi was very professional, knowledgeable, and made me feel comfortable throughout my trial class / driving assessment. He took the time to identify the areas I need to improve and put together a clear plan to help me sharpen my driving skills.",
+        "stars": 5,
+        "publishedAtDate": "2026-08-04T05:13:30.442Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xWek1XRlhWRVF3YkdSMU1UQnFWRWRrWTFjM1FuYxAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOlVzMWFXVEQwbGR1MTBqVEdkY1c3Qnc%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Mya Chumber",
+        "quote": "Great first impression with trial\nLesson and very kind and thoughtful!",
+        "stars": 5,
+        "publishedAtDate": "2026-08-14T22:52:02.187Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tzdGVqWnpZV2RmTUVkSGJGOU5VREk1VkRGUWJsRRAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOkstejZzYWdfMEdHbF9NUDI5VDFQblE%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Alfred Taban",
+        "quote": "I had a great driving experience today. The instructor was really helpful in all ways. Besides, he is knowledgeable, and skilful. I enjoyed my first lesson today.",
+        "stars": 5,
+        "publishedAtDate": "2026-08-04T20:14:51.161Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2t0U2VUZFhRVk5sZDBzMmEyVkVhbWxZZW1wMk5XYxAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOktSeTdXQVNld0s2a2VEamlYemp2NWc%7C%7C?hl=en-US"
+    },
+    {
+        "name": "Amita",
+        "quote": "I had my driving lesson today, and Azy was my instructor. He taught very well and explained everything clearly and in great detail, which made the lesson easy to understand. …",
+        "stars": 5,
+        "publishedAtDate": "2026-08-08T04:34:33.397Z",
+        "reviewUrl": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25aQ1REbHNXVk5xYTA5dmVFMUlNemhGYTNkM2RXYxAB!2m1!1s0x0:0xf890ce589bc36216!3m1!1s2@1:CAIQACodChtycF9oOnZCTDlsWVNqa09veE1IMzhFa3d3dWc%7C%7C?hl=en-US"
     }
 ],
   path: "/free-trial/",
