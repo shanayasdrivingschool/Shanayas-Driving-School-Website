@@ -1,3 +1,5 @@
+import EraCourseContent, { EraCourseActions } from "@/components/EraCourseContent";
+import { eraCourseContent } from "@/data/eraCourseContent";
 import { useMemo, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -193,20 +195,25 @@ const CourseProductPage = () => {
     `Finish the course with a clearer next-step plan for practice, test preparation, or further skill-building.`,
   ];
 
+  const isEraCourse = course.id === "seniors-driving-course";
+
   return (
     <ProductDetailTemplate
       eyebrow="Course detail"
-      title={course.title}
-      description={course.description}
-      backgroundImage={course.image}
+      title={isEraCourse ? eraCourseContent.title : course.title}
+      description={isEraCourse ? eraCourseContent.summary : course.description}
+      backgroundImage={isEraCourse ? eraCourseContent.heroImage : course.image}
+      overviewTitle={isEraCourse ? "Your ERA preparation plan" : undefined}
+      heroActions={isEraCourse ? <EraCourseActions /> : undefined}
+      beforeRelatedContent={isEraCourse ? <EraCourseContent /> : undefined}
       heroImagePosition="center 38%"
       sectionLabel="Course"
       detailLabel={course.detail}
-      levelLabel={course.level}
+      levelLabel={isEraCourse ? "ERA preparation" : course.level}
       formatLabel={course.deliveryFormat}
       highlights={course.highlights}
       outlineSections={outlineSections}
-      outcomes={outcomes}
+      outcomes={isEraCourse ? ["Understand the main ERA stages and practise the areas you need to refresh.", "Discuss your progress after each drive, with a written report available when needed.", "Plan a full mock ERA with your instructor before the official assessment."] : outcomes}
       stats={[
         { label: "Course level", value: course.level },
         { label: canAddLessons ? "Package includes" : "Lesson duration", value: lessonDurationLabel },
@@ -373,7 +380,7 @@ const CourseProductPage = () => {
       }
       itemsSectionEyebrow="Pair"
       itemsSectionTitle="Courses that pair well with this one"
-      itemsSectionDescription="Use the same detail-page pattern to move between related course pages and build a cleaner lesson sequence."
+      itemsSectionDescription={isEraCourse ? "Explore related lessons with your instructor if your preparation plan would benefit from extra practice." : "Use the same detail-page pattern to move between related course pages and build a cleaner lesson sequence."}
       items={relatedCourses.map((item) => ({
         id: item.id,
         title: item.title,

@@ -55,6 +55,9 @@ type ProductDetailTemplateProps = {
   items: ProductDetailLinkCard[];
   browseSectionTitle: string;
   browseItems: ProductDetailLinkCard[];
+  beforeRelatedContent?: ReactNode;
+  heroActions?: ReactNode;
+  overviewTitle?: string;
   purchaseConfigurator?: ReactNode;
   primaryCta: ProductDetailCta;
   secondaryCta: ProductDetailCta;
@@ -86,6 +89,9 @@ const ProductDetailTemplate = ({
   items,
   browseSectionTitle,
   browseItems,
+  beforeRelatedContent,
+  heroActions,
+  overviewTitle,
   purchaseConfigurator,
   primaryCta,
   secondaryCta,
@@ -108,6 +114,7 @@ const ProductDetailTemplate = ({
   return (
   <main className="bg-white text-[#202121]">
     <PageNameSection
+      actions={heroActions}
       eyebrow={eyebrow}
       title={<span className="text-white">{title}</span>}
       description={description}
@@ -123,12 +130,12 @@ const ProductDetailTemplate = ({
           <p className="responsive-section-label text-center font-black text-gray-300/80 sm:text-left">
             {sectionLabel}
           </p>
-          <h1
+          <h2
             className="responsive-section-title mt-2 text-center font-black text-[#1d52a1] sm:text-left"
             style={{ textWrap: "balance" }}
           >
-            {title}
-          </h1>
+            {overviewTitle ?? title}
+          </h2>
           <p className="responsive-copy mt-5 max-w-3xl text-slate-600">{description}</p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -420,6 +427,8 @@ const ProductDetailTemplate = ({
         </aside>
       </div>
     </section>
+
+    {beforeRelatedContent}
 
     <section className="bg-[#F2F2F2] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

@@ -136,6 +136,7 @@ Base lesson rates defined in code:
 - Advanced Driving Course: $667.50 standard/regional, $817.50 island
 - Winter Driving Course: $133.50 standard/regional, $163.50 island
 - Enhanced Road Assessment: $133.50 standard/regional, $163.50 island
+- ERA preparation service update (owner document December 8, 2026): one-to-one preparation in Langford/Westshore; free pickup/drop-off in Victoria, Langford and Sooke; full mock ERA in the preparation plan; end-of-lesson discussion and written report when needed. Trial requests are 30–60 minutes, confirmed before booking. No new price or fixed lesson count supplied; confirm plan allocation and mock timing. School preparation is independent of the official ICBC/RoadSafetyBC assessment. Source: `docs/ERA-Page-Improvement-Week1 (1).md`; implementation/evidence: `docs/ERA-PAGE-IMPLEMENTATION-20261208.md`.
 
 ### Checkout financing — owner confirmation December 1, 2026
 

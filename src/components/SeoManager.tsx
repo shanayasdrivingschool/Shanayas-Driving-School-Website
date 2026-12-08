@@ -1,3 +1,4 @@
+import { eraCourseContent } from "@/data/eraCourseContent";
 import { roadTestAssessment } from "@/data/roadTestAssessment";
 import { freeTrialPage } from "@/data/freeTrialPage";
 import { branchByPath, buildBranchGraph } from "@/data/branchLocations";
@@ -106,9 +107,8 @@ const courseRouteSeo: Record<string, Pick<SeoDetails, "title" | "description">> 
       "Rebuild driving confidence and refresh core skills with refresher driving lessons in Victoria. Get back on the road safely. Book today.",
   },
   "seniors-driving-course": {
-    title: "Enhanced Senior Driver Road Assessment Victoria & Langford",
-    description:
-      "Refresh safe driving habits, road rules, awareness, and reaction skills with senior driving lessons in Victoria, BC. Book an assessment today.",
+    title: eraCourseContent.seoTitle,
+    description: eraCourseContent.description,
   },
   "winter-driving-course": {
     title: "Winter Driving Course in Victoria & Langford",
@@ -526,6 +526,8 @@ const getSeoForPath = (rawPathname: string, blogPosts: BlogPostData[]): SeoDetai
       return {
         title: routeSeo?.title ?? withBrand(`${course.title} in Victoria, BC`),
         description: routeSeo?.description ?? course.description,
+        faqs: course.id === "seniors-driving-course" ? eraCourseContent.faqs : undefined,
+        image: course.id === "seniors-driving-course" ? eraCourseContent.heroImage : undefined,
         path,
         robots:
           course.id === "road-test-prep-course" || course.id === "lesson-road-test-prep-course"

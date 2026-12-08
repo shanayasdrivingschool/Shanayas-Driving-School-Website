@@ -71,6 +71,9 @@ export const loadSiteContent = async () => {
       server.ssrLoadModule("/src/data/knowledgeTestPractice.ts"),
     ]);
 
+    const { eraCourseContent } = await server.ssrLoadModule("/src/data/eraCourseContent.ts");
+    const { default: EraCourseContent } = await server.ssrLoadModule("/src/components/EraCourseContent.tsx");
+    const eraHtml = renderToStaticMarkup(createElement(EraCourseContent));
     const { roadTestAssessment } = await server.ssrLoadModule("/src/data/roadTestAssessment.ts");
     const { freeTrialPage } = await server.ssrLoadModule("/src/data/freeTrialPage.ts");
     const branchData = await server.ssrLoadModule("/src/data/branchLocations.ts");
@@ -108,6 +111,8 @@ export const loadSiteContent = async () => {
       /* Named content authors, plus the schema builders src/ uses for them, so
          the crawler HTML emits the same Person graph React does rather than a
          second hand-written copy. */
+      eraCourseContent,
+      eraHtml,
       branchData,
       freeTrialPage,
       roadTestAssessment,
