@@ -7,6 +7,8 @@ import { getPolicyIcon } from "@/data/policyIcons";
 // Lead with the policies people actually look for; anything unlisted falls to the end.
 const policyOrder = [
   "student-service-and-road-test-policy",
+  "99-road-test-car-rental",
+  "49-99-road-test-readiness-assessment",
   "student-safety-policy",
   "health-and-illness-policy",
   "cancellation-and-rescheduling",

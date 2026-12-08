@@ -1,5 +1,7 @@
 import { studentSafetyPolicy } from './studentSafetyPolicy';
 import { healthIllnessPolicy } from './healthIllnessPolicy';
+import { roadTestAssessmentPromotionPolicy } from './roadTestAssessmentPromotionPolicy';
+import { roadTestRentalPromotionPolicy } from './roadTestRentalPromotionPolicy';
 
 export type PolicyInstallmentPlan = {
   duration: string;
@@ -26,7 +28,7 @@ export type SitePolicy = {
   id: string;
   label: string;
   href: string;
-  effectiveDate: string;
+  effectiveDate?: string;
   status?: 'proposed';
   cardDescription: string;
   intro: string;
@@ -46,6 +48,8 @@ const installmentPlans: PolicyInstallmentPlan[] = [
 ];
 
 const allSitePolicies: SitePolicy[] = [
+  roadTestRentalPromotionPolicy,
+  roadTestAssessmentPromotionPolicy,
   studentSafetyPolicy,
   healthIllnessPolicy,
   {

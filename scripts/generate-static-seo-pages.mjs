@@ -1390,7 +1390,7 @@ const buildPolicyBody = (policy) => {
     `<h1>${escapeHtml(policy.label)}</h1>`,
     para(policy.cardDescription),
     para(policy.status === "proposed" ? "Proposed policy" : "Published policy"),
-    para(`Effective: ${policy.effectiveDate}`),
+    policy.effectiveDate ? para(`Effective: ${policy.effectiveDate}`) : null,
     para(policy.intro),
     list(policy.highlights ?? []),
   ];

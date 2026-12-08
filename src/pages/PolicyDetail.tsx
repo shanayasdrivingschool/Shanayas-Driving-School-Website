@@ -68,7 +68,9 @@ const PolicyDetail = () => {
           <Icon className="h-4 w-4" aria-hidden="true" />
           <p className="text-xs font-bold uppercase tracking-[0.2em]">{statusLabel}</p>
         </div>
-        <p className="mt-3 text-sm text-slate-500">Effective: {normalizedPolicy.effectiveDate}</p>
+        {normalizedPolicy.effectiveDate ? (
+          <p className="mt-3 text-sm text-slate-500">Effective: {normalizedPolicy.effectiveDate}</p>
+        ) : null}
         <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-slate-600">{normalizedPolicy.intro}</p>
 
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
