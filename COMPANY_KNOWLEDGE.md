@@ -249,3 +249,7 @@ Use this short summary if another AI needs a clean company introduction:
 - An unsuccessful test means the student fails an ICBC road test. The next included block follows that result within the existing 10 + 5 + 3 + 2 lesson schedule.
 - The separate $250 CAD + GST test-day package includes one hour of preparation plus the school car. Optional additional lessons remain separately priced.
 - Source: explicit owner reply in the landing-page improvement task on November 23, 2026. No blanket test-centre or vehicle availability was confirmed; coordinate those with the team. Programme-specific written cancellation/refund and any lesson-completion conditions are not defined by this clarification.
+
+## 14. Organisation partnerships — owner request December 9, 2026
+
+The school welcomes enquiries from local businesses and institutions through `/partnerships/`. The page invites discussion of employee/student lessons, client/member introductions and local collaboration. These are possible arrangements, not announced discounts, commissions, fixed packages or signed partners. No named partner endorsements were provided. Confirm scope, responsibilities and pricing individually. Third-party-funded enrolments remain subject to the Promotions & Discounts Policy. Enquiries use the existing contact lead queue, source `/partnerships`, request type `partnership_enquiry`, with organisation, contact and interest details. See `docs/PARTNERSHIPS-PAGE-20261209.md` for publication and verification.

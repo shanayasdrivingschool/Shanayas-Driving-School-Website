@@ -393,7 +393,7 @@ const AdminLeads = () => {
 
                     <dl className="mt-3 grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1 text-xs">
                       <dt className="font-bold text-slate-500">Type</dt>
-                      <dd className="text-slate-700">{leadTypeLabels[effectiveLeadType]}</dd>
+                      <dd className="text-slate-700">{lead.sourcePage === "/partnerships" ? "Partnership enquiry" : leadTypeLabels[effectiveLeadType]}</dd>
                       <dt className="font-bold text-slate-500">Source</dt>
                       <dd className="break-all text-slate-700">{getLeadSource(lead)}<span className="block text-xs text-slate-500">{lead.sourcePage}</span></dd>
                       <dt className="font-bold text-slate-500">Submitted</dt>
@@ -475,7 +475,7 @@ const AdminLeads = () => {
                             <dl className="mt-2 space-y-0.5 text-xs text-slate-500 lg:hidden">
                               <div className="md:hidden">
                                 <dt className="sr-only">Type</dt>
-                                <dd>{leadTypeLabels[effectiveLeadType]}</dd>
+                                <dd>{lead.sourcePage === "/partnerships" ? "Partnership enquiry" : leadTypeLabels[effectiveLeadType]}</dd>
                               </div>
                               <div>
                                 <dt className="sr-only">Source</dt>
@@ -488,7 +488,7 @@ const AdminLeads = () => {
                             </dl>
                           </div>
                         </TableCell>
-                        <TableCell className="hidden md:table-cell">{leadTypeLabels[effectiveLeadType]}</TableCell>
+                        <TableCell className="hidden md:table-cell">{lead.sourcePage === "/partnerships" ? "Partnership enquiry" : leadTypeLabels[effectiveLeadType]}</TableCell>
                         <TableCell className="hidden lg:table-cell">{getLeadSource(lead)}<span className="block text-xs text-slate-500">{lead.sourcePage}</span></TableCell>
                         <TableCell>
                           <div className="space-y-2">

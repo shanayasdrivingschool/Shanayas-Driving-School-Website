@@ -673,3 +673,45 @@ export const fetchEmployeeApplications = async (): Promise<EmployeeApplicationRe
     };
   });
 };
+
+export type PartnershipLeadInput = {
+  organisation: string;
+  organisationType: string;
+  interest: string;
+  fullName: string;
+  email: string;
+  phone?: string;
+  message?: string;
+  consentTimestamp: string;
+  leadId: string;
+  captchaProvider?: CaptchaProvider;
+  captchaToken?: string;
+  captchaAction?: string;
+};
+
+/** Organisation enquiries use the existing contact pipeline and admin queue. */
+export const submitPartnershipLead = async (input: PartnershipLeadInput) => {
+  await insertLead({
+    lead_type: "contact",
+    full_name: input.fullName.trim(),
+    email: input.email.trim(),
+    phone: input.phone?.trim() || undefined,
+    source_page: "/partnerships",
+    payload: {
+      request_type: "partnership_enquiry",
+      organisation: input.organisation.trim(),
+      organisation_type: input.organisationType,
+      partnership_interest: input.interest,
+      message: input.message?.trim() || "",
+      note: `Partnership enquiry: ${input.organisation.trim()} (${input.organisationType}). Interest: ${input.interest}.${input.message?.trim() ? ` ${input.message.trim()}` : ""}`,
+      contact_consent: true,
+      consent_timestamp: input.consentTimestamp,
+      marketing_consent: false,
+      client_lead_id: input.leadId,
+      attribution: { landing_page_id: "partnerships" },
+    },
+    captcha_provider: input.captchaProvider,
+    captcha_token: input.captchaToken,
+    captcha_action: input.captchaAction,
+  });
+};

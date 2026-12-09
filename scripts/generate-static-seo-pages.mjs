@@ -1943,6 +1943,8 @@ const renderPageHtml = (template, page, content) => {
     html = replaceFallback(html, page, () => `<article><h1>${escapeHtml(trial.heading)}</h1><p>${escapeHtml(trial.intro)}</p><p>${escapeHtml(trial.duration)}</p><p id="trial-form">Request your free trial with your name, phone, email, pickup address and preferred date and time. The team will contact you to confirm availability; a request does not reserve an appointment.</p><a href="#trial-form">Request my free trial</a><h2>Selected five-star Google reviews</h2><p>Selected customer excerpts. Individual experiences; results vary.</p>${trial.reviews.map(review => `<blockquote>${escapeHtml(review.quote)}</blockquote><p>${escapeHtml(review.name)} - 5 out of 5 stars. <a href="${escapeHtml(review.reviewUrl)}">Read the full Google review</a></p>`).join("")}<h2>${escapeHtml(trial.overviewTitle)}</h2>${trial.overview.map(text => `<p>${escapeHtml(text)}</p>`).join("")}<h2>What to expect from your free lesson</h2>${trial.expectations.map(item => `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p>`).join("")}<h2>A first step that fits where you are</h2>${trial.audience.map(item => `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p>`).join("")}<h2>Before you send your request</h2><ul>${trial.preparation.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul><h2>How your free trial works</h2>${trial.steps.map(step => `<h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.text)}</p>`).join("")}<h2>Free trial questions</h2>${trial.faqs.map(faq => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join("")}<p>Call <a href="tel:+12505423673">250-542-3673</a> to arrange your trial.</p></article>`);
   } else if (landing) {
     html = replaceFallback(html, page, () => buildLandingBody(landing));
+  } else if (page.path === content.partnershipsPage.path) {
+    html = replaceFallback(html, page, () => content.partnershipsHtml);
   } else if (page.path === content.eraCourseContent.path) {
     html = replaceFallback(html, page, () => `<h1>${escapeHtml(content.eraCourseContent.title)}</h1>${para(content.eraCourseContent.summary)}${content.eraHtml}`);
   } else if (product) {
@@ -2080,6 +2082,8 @@ for (const paid of content.paidLandingPages.values()) {
    src/data/siteFaqs.ts, so the crawler HTML and FAQPage schema physically cannot
    drift from what React renders at /faq. Schema wants plain text, so the inline
    [label](href) citations are stripped for that copy only. */
+pages.push({ path: content.partnershipsPage.path, title: content.partnershipsPage.title, description: content.partnershipsPage.description, image: `${siteOrigin}${content.partnershipsPage.image}`, faqs: content.partnershipsPage.faqs });
+
 const eraPage = pages.find(page => page.path === content.eraCourseContent.path);
 Object.assign(eraPage, { title: content.eraCourseContent.seoTitle, description: content.eraCourseContent.description, image: `${siteOrigin}${content.eraCourseContent.heroImage}`, faqs: content.eraCourseContent.faqs });
 

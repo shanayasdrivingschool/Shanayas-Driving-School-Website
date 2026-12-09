@@ -191,6 +191,9 @@ const SiteFooter = () => (
               <Link to="/blog">Blog</Link>
             </li>
             <li>
+              <Link to="/partnerships">Partnerships</Link>
+            </li>
+            <li>
               <Link to="/careers">Careers</Link>
             </li>
             <li>

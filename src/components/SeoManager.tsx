@@ -1,3 +1,4 @@
+import { partnershipsPage } from "@/data/partnershipsPage";
 import { eraCourseContent } from "@/data/eraCourseContent";
 import { roadTestAssessment } from "@/data/roadTestAssessment";
 import { freeTrialPage } from "@/data/freeTrialPage";
@@ -171,6 +172,7 @@ type JsonLdObject = Record<string, unknown>;
 
 const staticRouteSeo: Record<string, Omit<SeoDetails, "path">> = {
   "/lp/road-test-assessment": { title: roadTestAssessment.title, description: roadTestAssessment.description, image: roadTestAssessment.image, faqs: [...roadTestAssessment.faqs], robots: "noindex, follow" },
+  "/partnerships": { title: partnershipsPage.title, description: partnershipsPage.description, image: partnershipsPage.image, faqs: partnershipsPage.faqs },
   "/free-trial": { title: freeTrialPage.title, description: freeTrialPage.description, image: freeTrialPage.image, faqs: [...freeTrialPage.faqs] },
   "/": {
     title: DEFAULT_TITLE,

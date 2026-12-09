@@ -45,6 +45,7 @@ const navItems: NavItem[] = [
       { label: "Driver's Licence Guide", href: "/blog/newcomers-guide-bc", activePrefixes: ["/blog/newcomers-guide-bc"] },
       { label: "Knowledge Test Guide", href: "/knowledge-test-guide", activePrefixes: ["/knowledge-test-guide"] },
       { label: "Blog", href: "/blog", activePrefixes: ["/blog"] },
+      { label: "Partnerships", href: "/partnerships", activePrefixes: ["/partnerships"] },
     ],
   },
   {
