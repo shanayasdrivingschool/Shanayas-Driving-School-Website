@@ -146,16 +146,23 @@ export default function HomeOffers() {
               </div>
               {/* Generated promotional scenes, not actual students or testimonials. */}
               <div className="offer-photo" aria-hidden="true">
-                <img
-                  src={`/offers/${offer.image}-cutout-480.webp`}
-                  srcSet={`/offers/${offer.image}-cutout-480.webp 480w, /offers/${offer.image}-cutout-800.webp 800w`}
-                  sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
-                  alt=""
-                  width={offer.imageWidth}
-                  height={offer.imageHeight}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`/offers/${offer.image}-optimized-480.avif 480w, /offers/${offer.image}-optimized-800.avif 800w`}
+                    sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
+                  />
+                  <img
+                    src={`/offers/${offer.image}-optimized-480.webp`}
+                    srcSet={`/offers/${offer.image}-optimized-480.webp 480w, /offers/${offer.image}-optimized-800.webp 800w`}
+                    sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
+                    alt=""
+                    width={offer.imageWidth}
+                    height={offer.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </Link>
           ))}
