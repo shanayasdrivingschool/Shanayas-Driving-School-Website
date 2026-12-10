@@ -8,7 +8,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import PageTransition from "./components/PageTransition";
 import GlobalSectionReveal from "./components/GlobalSectionReveal";
-import MarketingScripts from "./components/MarketingScripts";
+import MarketingScripts, { MarketingPageReady } from "./components/MarketingScripts";
 import SeoManager from "./components/SeoManager";
 import { CartProvider } from "./components/cart/CartProvider";
 import { AffiliateAuthProvider } from "./components/affiliate/AffiliateAuthProvider";
@@ -218,6 +218,7 @@ const App = () => (
                 <Route path="/server-error" element={<ServerError />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              <MarketingPageReady />
             </Suspense>
             </ErrorBoundary>
           </div>

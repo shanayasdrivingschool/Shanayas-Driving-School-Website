@@ -1,8 +1,8 @@
 /**
  * GTM dataLayer events.
  *
- * The container (GTM-WBHTLPVS) is loaded unconditionally from index.html, so
- * window.dataLayer already exists by the time React runs. It is still created
+ * Public pages initialise dataLayer in index.html before React runs. Vendor
+ * loading is deferred; queued events keep their order until GTM processes them. It is still created
  * defensively here: GTM's own snippet does the same, and a push that silently
  * no-ops would lose conversions rather than throw.
  */

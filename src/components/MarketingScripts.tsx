@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { deferMarketingScript, markMarketingPageReady } from "@/lib/marketingTiming";
 import { captureLeadAttribution } from "@/lib/leadAttribution";
 
 type GtagCommand = (...args: unknown[]) => void;
@@ -44,10 +45,10 @@ const installGoogleAnalytics = () => {
   window.gtag("js", new Date());
   window.gtag("config", gaMeasurementId);
 
-  appendScript(
+  deferMarketingScript(() => appendScript(
     "google-analytics-gtag",
     `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`,
-  );
+  ));
 };
 
 const installMetaPixel = () => {
@@ -73,7 +74,7 @@ const installMetaPixel = () => {
   window.fbq("init", metaPixelId);
   window.fbq("track", "PageView");
 
-  appendScript("meta-pixel", "https://connect.facebook.net/en_US/fbevents.js");
+  deferMarketingScript(() => appendScript("meta-pixel", "https://connect.facebook.net/en_US/fbevents.js"));
 };
 
 const MarketingScripts = () => {
@@ -90,6 +91,13 @@ const MarketingScripts = () => {
     if (!isPrivateWorkspace) captureLeadAttribution();
   }, [isPrivateWorkspace, location.pathname, location.search]);
 
+  return null;
+};
+
+// Inside the route Suspense boundary: a lazy page must commit before this runs.
+export const MarketingPageReady = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { markMarketingPageReady(); }, [pathname]);
   return null;
 };
 
