@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useToast } from "@/components/ui/use-toast";
 import type { CourseCatalogItem } from "@/data/courseCatalog";
 import { officeLocation } from "@/data/serviceLocations";
+import { COURSE_IMAGE_SIZES, getResponsiveImage } from "@/data/responsiveImages";
 import { usePublicCourses } from "@/hooks/usePublicCourses";
 import { getCartItemKey } from "@/lib/cart";
 
@@ -66,7 +67,8 @@ const courseFaqs = [
   },
 ];
 
-const CourseCard = ({ course }: { course: CourseCatalogItem }) => {
+const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority: boolean }) => {
+  const image = getResponsiveImage(course.image);
   const { addCourse, items, removeItem, updateQuantity } = useCart();
   const { toast } = useToast();
   const isBlue = course.tone.includes("202121");
@@ -101,9 +103,13 @@ const CourseCard = ({ course }: { course: CourseCatalogItem }) => {
         <img
           src={course.image}
           alt={course.title}
-          loading="lazy"
+          srcSet={image?.srcSet}
+          width={image?.width}
+          height={image?.height}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={COURSE_IMAGE_SIZES}
           className="h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>
@@ -196,12 +202,12 @@ const CourseCard = ({ course }: { course: CourseCatalogItem }) => {
   );
 };
 
-const CourseGrid = ({ courses }: { courses: CourseCatalogItem[] }) => {
+const CourseGrid = ({ courses, priorityCount }: { courses: CourseCatalogItem[]; priorityCount: number }) => {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-      {courses.map((course) => (
+      {courses.map((course, index) => (
         <div key={course.id} className="min-w-0 h-full">
-          <CourseCard course={course} />
+          <CourseCard course={course} priority={index < priorityCount} />
         </div>
       ))}
     </div>
@@ -253,7 +259,7 @@ const Courses = () => {
         </p>
 
         <div className="mt-12">
-          <CourseGrid courses={visibleCourses} />
+          <CourseGrid courses={visibleCourses} priorityCount={previewColumnCount} />
         </div>
 
         {shouldShowCourseToggle ? (

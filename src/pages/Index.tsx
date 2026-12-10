@@ -1,3 +1,4 @@
+import { HERO_MASCOT_SRC, HERO_MASCOT_SIZES, heroMascot } from "@/data/responsiveImages";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
@@ -374,8 +375,11 @@ const Index = () => {
                 </Link>
               </div>
               <img
-                src="/logos/hero-main.webp"
+                src={HERO_MASCOT_SRC} srcSet={heroMascot.srcSet} sizes={HERO_MASCOT_SIZES}
                 alt="Driving school mascot"
+                  width={795}
+                  height={1200}
+                  fetchPriority="high"
                 decoding="async"
                 className="mx-auto mt-6 block h-[clamp(250px,62vw,360px)] w-full max-w-[min(100%,360px)] object-contain lg:hidden"
               />
@@ -384,8 +388,11 @@ const Index = () => {
             <div className="relative hidden lg:flex lg:justify-start">
               <div className="w-full max-w-[620px] lg:-ml-8">
                 <img
-                  src="/logos/hero-main.webp"
+                  src={HERO_MASCOT_SRC} srcSet={heroMascot.srcSet} sizes={HERO_MASCOT_SIZES}
                   alt="Driving school mascot"
+                  width={795}
+                  height={1200}
+                  fetchPriority="high"
                   decoding="async"
                   className="h-[clamp(360px,36vw,460px)] w-full object-contain"
                 />

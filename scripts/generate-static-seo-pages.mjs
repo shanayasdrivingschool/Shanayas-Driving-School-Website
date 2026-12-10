@@ -1964,6 +1964,7 @@ const renderPageHtml = (template, page, content) => {
   // The hero poster is the LCP element on the homepage only. Strip its preload
   // from every other route so those pages don't fetch an image they never use.
   if (page.path !== "/") {
+    html = html.replace(/\s*<link\b[^>]*data-home-image[^>]*>/g, "");
     html = html.replace(
       /\s*<link rel="preload" as="image" href="\/Misc\/hero-video-poster\.webp"[^>]*>/i,
       "",

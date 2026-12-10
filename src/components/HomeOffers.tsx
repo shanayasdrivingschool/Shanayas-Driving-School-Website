@@ -1,3 +1,4 @@
+import { HERO_MASCOT_SRC, HERO_MASCOT_SIZES, heroMascot } from "@/data/responsiveImages";
 import { useId } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -52,7 +53,7 @@ export default function HomeOffers() {
             </div>
             <div className="offer-ruley-stage" aria-hidden="true">
               <span className="offer-ruley-platform" />
-              <img className="offer-ruley" src="/logos/hero-main.webp" alt="" width={795} height={1200} loading="lazy" decoding="async" />
+              <img className="offer-ruley" src={HERO_MASCOT_SRC} srcSet={heroMascot.srcSet} sizes={HERO_MASCOT_SIZES} alt="" width={795} height={1200} loading="lazy" decoding="async" />
               <span className="offer-spark offer-spark-one" />
               <span className="offer-spark offer-spark-two" />
             </div>
