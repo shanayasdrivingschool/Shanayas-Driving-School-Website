@@ -20,3 +20,17 @@ Compared WebP quality 72/78 and AVIF quality 55/65 at actual card display sizes.
 Ordering preserved: yes, existing offer data order. Tie-breaking unchanged: not applicable. Floating point/RNG: not applicable to UI behaviour; codec pixel differences are expected. Golden output: existing card text, links, dimensions, borders, backgrounds, range indicator and overflow state captured per viewport/DPR for exact comparison after implementation. Rollback: revert the isolated encoding commit; original assets remain available.
 
 Encoding verification: golden text/geometry/style hashes match exactly at all five viewport/DPR combinations. Original image SHA-256 checks remain unchanged. New 480px AVIF set is 134,132 bytes; 800px AVIF set 312,938 bytes (51.0% / 52.4% reductions). WebP fallbacks total 203,796 / 469,528 bytes. Desktop screenshot and trial/mock-test comparison images visually inspected. Controlled median transfer+decode fell from 1,494 ms to 805 ms; sample p95/p99 807 ms. Decoder footprint is unchanged in this first step. Encoder settings: AVIF quality 65, 4:4:4, speed 8; WebP quality 78, method 4, exact transparency. No content/interaction changes.
+
+## Change 2: responsive image widths
+
+Added 320px and 640px candidates alongside 480px/800px, using the same selected encoders. Desktop now selects 320px at DPR 1 and 640px at DPR 2; the tested phones/tablet retain 800px for density. Intrinsic aspect ratio, CSS cropping, card ordering, links, lazy loading and dimensions are unchanged. Tie-breaking/floating-point/RNG are not applicable; browser format/density selection is intentional. Three golden output files pass `shasum -a 256 -c golden_checksums.txt` with identical text, links, geometry, styles and overflow. Pixel-identical lossy images are not claimed. Rollback this responsive-size commit independently of the encoding commit.
+
+| Six images | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| Desktop, DPR 1 | 273,604 B | 73,937 B | 73.0% |
+| Desktop, DPR 2 | 657,464 B | 213,129 B | 67.6% |
+| Phone, DPR 2/3; tablet, DPR 2 | 657,464 B | 312,938 B | 52.4% |
+
+Final controlled DPR-2 desktop median transfer+decode: 599 ms; sample p95/p99 603 ms. Decoded RGBA footprint falls 36%, from 11,520,000 to 7,372,800 bytes. These results cover six-image transfer/decoding under the stated controlled network, not whole-page speed. All six images were explicitly loaded for comparison. Only the browser-selected format/size is requested in normal use.
+
+Final desktop screenshot inspected. WebP fallback decoding and focus navigation passed at 390 and 1440px. ESLint and whitespace checks passed. Asset settings, hashes and measurements: `docs/assets/offer-image-optimization-20261211.json`. Implementation ready locally; publication pending.

@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-11",
+  "method": "Deterministic format conversion and resizing from the existing transparent PNG originals. No image generation or content edits.",
+  "avif": {
+    "quality": 65,
+    "subsampling": "4:4:4",
+    "speed": 8
+  },
+  "webp": {
+    "quality": 78,
+    "method": 4,
+    "exact": true
+  },
+  "sourceProvenance": [
+    "docs/assets/offer-natural-prompts-20261211.json",
+    "docs/assets/offer-extra-prompts-20261211.json"
+  ],
+  "results": [
+    {
+      "viewport": "1440 @ 1x",
+      "beforeBytes": 273604,
+      "afterBytes": 73937,
+      "reductionPercent": 73.0
+    },
+    {
+      "viewport": "1440 @ 2x",
+      "beforeBytes": 657464,
+      "afterBytes": 213129,
+      "reductionPercent": 67.6
+    },
+    {
+      "viewport": "390 @ 2x",
+      "beforeBytes": 657464,
+      "afterBytes": 312938,
+      "reductionPercent": 52.4
+    },
+    {
+      "viewport": "390 @ 3x",
+      "beforeBytes": 657464,
+      "afterBytes": 312938,
+      "reductionPercent": 52.4
+    },
+    {
+      "viewport": "768 @ 2x",
+      "beforeBytes": 657464,
+      "afterBytes": 312938,
+      "reductionPercent": 52.4
+    }
+  ],
+  "benchmark": {
+    "conditions": "Local server; 4 Mbps download, 150 ms latency, cache disabled; six high-density desktop offer assets fetched/decode in parallel; 3 warmups + 10 recorded runs",
+    "p50": 599.0999999977648,
+    "p95": 603.1000000014901,
+    "p99": 603.1000000014901
+  },
+  "assets": [
+    {
+      "file": "public/offers/trial-natural-optimized-480.webp",
+      "bytes": 38466,
+      "width": 480,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "7b1ac67076faf7231a3b72d361dd7aeb42ac1708b4ee2e7afc800b43481758c9"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-480.avif",
+      "bytes": 28074,
+      "width": 480,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "393710094f7ba9133869032c10bb1757c1251ce2d012ee1cf049bfd9b4dc402c"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-800.webp",
+      "bytes": 90310,
+      "width": 800,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "ccd0ed0d2ba70898ee817d3bb851b4bc5fefd301aff36a3a3887c8e4af684b81"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-800.avif",
+      "bytes": 65621,
+      "width": 800,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "9461d50789af274cdd324827cf14c2cb798f28147155fd547d59dabad1bb6087"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-480.webp",
+      "bytes": 37496,
+      "width": 480,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "b0c0dbac809b51c9ab3f93fb4e70591acb27d588a02d9219b42ce10c5dc88997"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-480.avif",
+      "bytes": 20375,
+      "width": 480,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "93f77832f5dc189435caac08032fc09eebf3865525b87184120da7eb07021a8c"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-800.webp",
+      "bytes": 83342,
+      "width": 800,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "0dba08262b85a7d0055395b283d4e3ddad156c17308260bda9025b4985787585"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-800.avif",
+      "bytes": 47837,
+      "width": 800,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "12c2f52ebbec543572d032ce5f337586c4dcbc0bcdab2707cb764bbfced87ed0"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-480.webp",
+      "bytes": 29602,
+      "width": 480,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "2078cef6ed37fba8b84d2ba697315b009ac49c7e12fd6ad286b3a61888009ba6"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-480.avif",
+      "bytes": 20893,
+      "width": 480,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "aaa08b24ff65c573a3c7e1cad29f4c1b7d396a0965dd3402966981b9ad53ccfb"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-800.webp",
+      "bytes": 64020,
+      "width": 800,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "8cccda6f797575e7b5731e1bcd85e85c82ecc6f8b00b9110da13a3ed72da18eb"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-800.avif",
+      "bytes": 46241,
+      "width": 800,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "40232c911d7923b07b7098d836abff80ce7e45320991073a42d02da80a186ab4"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-480.webp",
+      "bytes": 29652,
+      "width": 480,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "f4bff31bbf8e0cb19551baa241cd6205fc70f334af9f1fb4a2b79277b31a4042"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-480.avif",
+      "bytes": 17798,
+      "width": 480,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "1990bad879abc9275931209a3e376556621122f4e416862f55e7d9abde88359e"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-800.webp",
+      "bytes": 65804,
+      "width": 800,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "17ed53a5f02c4356e03decd2a6d1f4c9849583ed79f6d96c8a9672fa388e6261"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-800.avif",
+      "bytes": 39922,
+      "width": 800,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "7f52bc08adbb843f63f41e5d3e67cb7ce5f31d4a3fd020e28d9e7c14afa1f4c2"
+    },
+    {
+      "file": "public/offers/instalments-optimized-480.webp",
+      "bytes": 38818,
+      "width": 480,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "02e6f2e157577f8facf6f6d4e3a4a00e9bc55d5d181d9e31055ea1ad54498d6b"
+    },
+    {
+      "file": "public/offers/instalments-optimized-480.avif",
+      "bytes": 24285,
+      "width": 480,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "c77ba3ee1029f5574d144d4fae31a6a05e00641263a4ac8f17c76f7444f6af82"
+    },
+    {
+      "file": "public/offers/instalments-optimized-800.webp",
+      "bytes": 95586,
+      "width": 800,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "f952015ef78d4cab48b4ceded8b0e63537a055f6b7b963b29df34c154f61b8a7"
+    },
+    {
+      "file": "public/offers/instalments-optimized-800.avif",
+      "bytes": 61905,
+      "width": 800,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "4ec5d3703bba2f8b71a4cfe1556fdf4d4012be55f635a88e43887013917d70f5"
+    },
+    {
+      "file": "public/offers/heroes-optimized-480.webp",
+      "bytes": 29762,
+      "width": 480,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "2d5bade052690ac226f0601d039b9627136a4bd0b355dfcdddd7f2efc9484df3"
+    },
+    {
+      "file": "public/offers/heroes-optimized-480.avif",
+      "bytes": 22707,
+      "width": 480,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "9e7b51e086a4f70b7fb700bfab4701a2fb1561a6df5d80bd06fa381a7a964dfb"
+    },
+    {
+      "file": "public/offers/heroes-optimized-800.webp",
+      "bytes": 70466,
+      "width": 800,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "046e004fc463f8760681b9eed18d7aeec11fa92fbff8b0d484d4538ed2d5d6aa"
+    },
+    {
+      "file": "public/offers/heroes-optimized-800.avif",
+      "bytes": 51412,
+      "width": 800,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "b4c0ea8175c410a8398ac01e82cb232aefb51067f4a7a93d93edd4da40e1446d"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-320.webp",
+      "bytes": 20520,
+      "width": 320,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "f773fe7cbac0b5ec3aa934e2801ebb955bff3cfccac20f5dc7666571618367c4"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-320.avif",
+      "bytes": 15761,
+      "width": 320,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "fb6078cff548f2ec7975217dcf18348beca2f8a0b69d2d067aec62be79a7c4e7"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-640.webp",
+      "bytes": 61360,
+      "width": 640,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "83de3a96751880c3b34d9cfe3e71e2f1e652b87652ef65a95858ff8997a620db"
+    },
+    {
+      "file": "public/offers/trial-natural-optimized-640.avif",
+      "bytes": 44718,
+      "width": 640,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "15e14442929bbcc1e1ab7a9880c8550e50fd17955371d56854e190fa3b992c3d"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-320.webp",
+      "bytes": 21394,
+      "width": 320,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "7e1654d2430d2d6c4d4e5c31f1e42886db7b848c358df9ece33efa7c0883f4cb"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-320.avif",
+      "bytes": 11157,
+      "width": 320,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "5076a44fe73f4174fb30eea98c0513a5fa14b557e90f68318160d77f82dddff7"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-640.webp",
+      "bytes": 56802,
+      "width": 640,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "e9c1987252e1eb25585614c827f3ac06e9b445d53f7a3598a719f76cdb7cf482"
+    },
+    {
+      "file": "public/offers/mock-test-natural-optimized-640.avif",
+      "bytes": 31990,
+      "width": 640,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "42891ea83c9523d95e5ca62279572893d8ce605038409c506cd7f8beae492b58"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-320.webp",
+      "bytes": 15694,
+      "width": 320,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "2b321a3d19f0d5e10ae5f64f2c2cd0d2484c66761932fbb2475abb385dcef90f"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-320.avif",
+      "bytes": 11919,
+      "width": 320,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "45a0ea18c7b491ff858fbbf5ff0a8e607003cf105a88e614c1d21af98f2003db"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-640.webp",
+      "bytes": 44100,
+      "width": 640,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "edf8f8d60054d2358a72e76d9e9183022e55558b6d32752880818f9ff6ebc558"
+    },
+    {
+      "file": "public/offers/assessment-natural-optimized-640.avif",
+      "bytes": 32755,
+      "width": 640,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "020cc02cdf23894736565660791364d3b56fc9ddd35975cb0bc62d6019532e5b"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-320.webp",
+      "bytes": 16914,
+      "width": 320,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "fd5bd85d8d15c53fb4884316eeed6c07137fa93103d18e1319276b9a1c0151aa"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-320.avif",
+      "bytes": 9720,
+      "width": 320,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "e7fca49509413b930377d8cb831f73fced944035f373e99f8074ce8248be910e"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-640.webp",
+      "bytes": 44446,
+      "width": 640,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "a08c6f70b049fadd7ffa02bf0f9ffeb92393849efa33410f17e17e2e57729c2f"
+    },
+    {
+      "file": "public/offers/rental-natural-optimized-640.avif",
+      "bytes": 27476,
+      "width": 640,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "9cdc009c9fe556fc5dc24a8b40644b2276a1763c38e06628c8d5b727d13452ec"
+    },
+    {
+      "file": "public/offers/instalments-optimized-320.webp",
+      "bytes": 19126,
+      "width": 320,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "583f7c501c92342c586622a2af1fa34f7afcdd25e5cf29c0d8b80f65f7f19b87"
+    },
+    {
+      "file": "public/offers/instalments-optimized-320.avif",
+      "bytes": 12906,
+      "width": 320,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "bc45b8e76afa2166d4912ece3135005692a5b23859d7278283696912a0fb83f8"
+    },
+    {
+      "file": "public/offers/instalments-optimized-640.webp",
+      "bytes": 62032,
+      "width": 640,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "2fc1880342f8bdf750533019ec61a658c8371a199f37624cb473cad1c701369f"
+    },
+    {
+      "file": "public/offers/instalments-optimized-640.avif",
+      "bytes": 41076,
+      "width": 640,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "d5fe8503b6eaab10b6e406403af9ebd6b8e2d2ca1b3455b89cfbf527425dd55d"
+    },
+    {
+      "file": "public/offers/heroes-optimized-320.webp",
+      "bytes": 16522,
+      "width": 320,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "79355a1982b01b34e098e3ee70c98abfe8b351a95ee55a61690b27e83a79970f"
+    },
+    {
+      "file": "public/offers/heroes-optimized-320.avif",
+      "bytes": 12474,
+      "width": 320,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "38296dc01050729c413cbcd09b4419ded10985ad90599f271cd9fee94219c6d6"
+    },
+    {
+      "file": "public/offers/heroes-optimized-640.webp",
+      "bytes": 45970,
+      "width": 640,
+      "format": "WEBP",
+      "alphaIdentical": true,
+      "sha256": "5345ba730341b043559842ed7ca2b80b27d090b9b8be052e608bcfd530b6cb6a"
+    },
+    {
+      "file": "public/offers/heroes-optimized-640.avif",
+      "bytes": 35114,
+      "width": 640,
+      "format": "AVIF",
+      "alphaIdentical": false,
+      "sha256": "ea6cd53b216754868ea8c7402fb4e068ef61918314862897d90c9713b5b72350"
+    }
+  ]
+}

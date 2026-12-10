@@ -149,12 +149,12 @@ export default function HomeOffers() {
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`/offers/${offer.image}-optimized-480.avif 480w, /offers/${offer.image}-optimized-800.avif 800w`}
+                    srcSet={`/offers/${offer.image}-optimized-320.avif 320w, /offers/${offer.image}-optimized-480.avif 480w, /offers/${offer.image}-optimized-640.avif 640w, /offers/${offer.image}-optimized-800.avif 800w`}
                     sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
                   />
                   <img
                     src={`/offers/${offer.image}-optimized-480.webp`}
-                    srcSet={`/offers/${offer.image}-optimized-480.webp 480w, /offers/${offer.image}-optimized-800.webp 800w`}
+                    srcSet={`/offers/${offer.image}-optimized-320.webp 320w, /offers/${offer.image}-optimized-480.webp 480w, /offers/${offer.image}-optimized-640.webp 640w, /offers/${offer.image}-optimized-800.webp 800w`}
                     sizes="(min-width: 1100px) 300px, (min-width: 640px) 50vw, 100vw"
                     alt=""
                     width={offer.imageWidth}
