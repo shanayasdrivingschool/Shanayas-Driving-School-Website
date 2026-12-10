@@ -295,14 +295,8 @@
         "width": 400,
         "height": 604,
         "bytes": 63070
-      },
-      {
-        "src": "/responsive/hero-main-640-8b27642d70.webp",
-        "width": 640,
-        "height": 966,
-        "bytes": 121074
       }
     ],
-    "srcSet": "/responsive/hero-main-240-b5013afff1.webp 240w, /responsive/hero-main-400-6ab9e58b73.webp 400w, /responsive/hero-main-640-8b27642d70.webp 640w, /logos/hero-main.webp 795w"
+    "srcSet": "/responsive/hero-main-240-b5013afff1.webp 240w, /responsive/hero-main-400-6ab9e58b73.webp 400w, /logos/hero-main.webp 795w"
   }
 }

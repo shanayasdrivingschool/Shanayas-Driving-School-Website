@@ -11,7 +11,9 @@ for source in sources:
   if size>=width:continue
   resized=image.resize((size,round(height*size/width)),Image.Resampling.LANCZOS)
   buffer=io.BytesIO();resized.save(buffer,format='WEBP',quality=90,method=6)
-  data=buffer.getvalue();sha=hashlib.sha256(data).hexdigest()[:10]
+  data=buffer.getvalue()
+  if len(data)>=source.stat().st_size:continue
+  sha=hashlib.sha256(data).hexdigest()[:10]
   stem=re.sub('[^a-z0-9]+','-',source.stem.lower()).strip('-');name=f'{stem}-{size}-{sha}.webp';(out/name).write_bytes(data)
   variants.append({'src':'/responsive/'+name,'width':size,'height':resized.height,'bytes':len(data)})
  original='/'+quote(source.relative_to(public).as_posix(),safe='/')
