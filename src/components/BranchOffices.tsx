@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { branchLocations, BRAND_NAME, BRANCH_EMAIL, BRANCH_HOURS, BRANCH_PHONE, BRANCH_TEL } from "@/data/branchLocations";
+import { branchLocations, BRAND_NAME, BRANCH_EMAIL, BRANCH_HOURS, BRANCH_PHONE, BRANCH_TEL } from "virtual:site-summaries";
 
 export default function BranchOffices() {
   return (

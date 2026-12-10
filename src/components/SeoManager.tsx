@@ -1,42 +1,22 @@
-import { partnershipsPage } from "@/data/partnershipsPage";
-import { eraCourseContent } from "@/data/eraCourseContent";
-import { roadTestAssessment } from "@/data/roadTestAssessment";
-import { freeTrialPage } from "@/data/freeTrialPage";
-import { branchByPath, buildBranchGraph } from "@/data/branchLocations";
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import type { BlogPostData } from "@/data/blogPosts";
 import { resolveAuthor, type Author } from "@/data/authors";
-import {
-  buildAuthorReference,
-  buildProfilePageJsonLd,
-} from "@/lib/authorSchema";
-import {
-  KNOWLEDGE_TEST_GUIDE_AUTHOR_ID,
-  KNOWLEDGE_TEST_GUIDE_MODIFIED_ISO,
-  KNOWLEDGE_TEST_GUIDE_PUBLISHED_ISO,
-  KNOWLEDGE_TEST_GUIDE_REVIEWED_ISO,
-  KNOWLEDGE_TEST_GUIDE_REVIEWER_ID,
-  knowledgeTestGuideFaqs,
-} from "@/data/knowledgeTestGuide";
+import { buildAuthorReference, buildProfilePageJsonLd } from "@/lib/authorSchema";
+import { branchByPath, buildBranchGraph } from "@/lib/branchSeoSummary";
 import { courseCatalog } from "@/data/courseCatalog";
 import { optionalExtras } from "@/data/optionalExtras";
 import { packageCatalog } from "@/data/packageCatalog";
-import { sitePolicies } from "@/data/policies";
-import { applyPaidLandingVariant, getPaidLandingVariant } from "@/data/paidLandingVariants";
-import { paidLandingPagesByPath } from "@/data/paidLandingPages";
-import {
-  seoLandingPagesByPath,
-  type SeoLandingPageFaq,
-  type SeoLandingPagePricingOffer,
-} from "@/data/seoLandingPages";
-import { faqPageSeo, siteFaqs } from "@/data/siteFaqs";
-import {
-  KNOWLEDGE_TEST_PRACTICE_DESCRIPTION,
-  KNOWLEDGE_TEST_PRACTICE_TITLE,
-  knowledgeTestPracticeFaqs,
-} from "@/data/knowledgeTestPractice";
+import type { SeoLandingPageFaq, SeoLandingPagePricingOffer } from "@/data/seoLandingPages";
 import { faqAnswerToPlainText } from "@/lib/faqAnswer";
+import {
+  partnershipsPage, eraCourseContent, roadTestAssessment, freeTrialPage,
+  KNOWLEDGE_TEST_GUIDE_AUTHOR_ID, KNOWLEDGE_TEST_GUIDE_MODIFIED_ISO,
+  KNOWLEDGE_TEST_GUIDE_PUBLISHED_ISO, KNOWLEDGE_TEST_GUIDE_REVIEWER_ID,
+  knowledgeTestGuideFaqs, sitePolicies, paidLandingPagesByPath, paidLandingSeoVariants,
+  seoLandingPagesByPath, faqPageSeo, siteFaqs,
+  KNOWLEDGE_TEST_PRACTICE_DESCRIPTION, KNOWLEDGE_TEST_PRACTICE_TITLE, knowledgeTestPracticeFaqs,
+} from "virtual:site-summaries";
 
 const SITE_ORIGIN = "https://www.shanayasdrivingschool.com";
 const SITE_NAME = "Shanaya's Driving School";
@@ -688,10 +668,10 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
     const baseSeo = getSeoForPath(location.pathname, blogPosts);
     const base = paidLandingPagesByPath[location.pathname.replace(/\/$/, "")];
     if (!base) return baseSeo;
-    const variant = getPaidLandingVariant(base.id, location.search);
-    if (!variant) return baseSeo;
-    const config = applyPaidLandingVariant(base, variant);
-    return { ...baseSeo, title: config.seo.title, description: config.seo.description, faqs: config.faqs };
+    const variantId = new URLSearchParams(location.search).get("variant");
+    const variants = paidLandingSeoVariants[base.id];
+    if (!variantId || !variants || !Object.prototype.hasOwnProperty.call(variants, variantId)) return baseSeo;
+    return { ...baseSeo, ...variants[variantId] };
   }, [blogPosts, location.pathname, location.search]);
 
   useEffect(() => {

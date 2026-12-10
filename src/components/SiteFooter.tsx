@@ -3,7 +3,7 @@ import BranchOffices from "@/components/BranchOffices";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import BrandWaveDivider from "@/components/BrandWaveDivider";
-import { policyLinks } from "@/data/policies";
+import { policyLinks } from "virtual:site-summaries";
 import { REFERRAL_TERMS_PATH } from "@/data/referralTerms";
 
 const WhatsAppIcon = ({ size = 14 }: { size?: number }) => (
