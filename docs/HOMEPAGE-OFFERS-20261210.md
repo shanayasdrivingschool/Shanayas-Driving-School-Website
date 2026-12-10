@@ -1,5 +1,15 @@
 # Homepage offers bento — December 10, 2026
 
+## Live release — December 11, 2026
+
+Published the latest six-offer carousel, three-part heading, natural imagery, red/blue borders and Book now actions, along with the larger hero buttons, clarified assessment pages and previously committed performance improvements. Source `0e827814`, build commit `8a9f8b72`, deployment `fbdacf8e`. The isolated release excluded unrelated pending blog, password-form and health-policy changes.
+
+Release validation: all **150 tests in 22 files passed**, production build succeeded and **104 routes / 30 blog posts** were generated. Production carousel checks passed at 320, 390, 768 and 1440px, including exact visible-card counts, navigation, focus reveal and overflow. Mirrored 476 files with only stale hashed-bundle removals; no content pages or images removed. All **23 checked live files** match the build byte for byte, including homepage, both assessment pages, free trial, rental policy, payment options, sitemap, main/homepage JS/CSS and all 12 offer images. Evidence: `tmp/offers-release-20261211/`.
+
+Live browser checks also passed at 390 and 1440px: one/four visible cards, previous/next controls, keyboard navigation, focus reveal, exact updated headings, no runtime errors and no horizontal overflow. No production forms or payments were submitted. Desktop live screenshot visually inspected.
+
+Publication: **live confirmed**, December 11, 2026, at https://www.shanayasdrivingschool.com/#offers . This supersedes the local-only status of the revisions below. Heroes still links to Contact until the owner supplies its detailed offer page; no discount amount is invented. Deployment verification does not imply instructor/legal review or search indexing.
+
 ## Three-part promo heading — December 11, 2026
 
 Updated the owner-specified label to **Promo Offers** and heading to **Don't miss them**, followed by: “Explore driving lesson offers, road-test preparation and flexible payment options. Find the right fit for your next step.” Uses the existing Why Us section's centred label/title/description styling. Description summarises the existing cards and payment-options destination; introduces no new price, eligibility or service promise. Checked exact headings, description presence and no page overflow at 320 and 1440px; ESLint and whitespace checks passed. Limited edit ready; implemented locally, not deployed. Screenshots: `tmp/offers-carousel-20261211/heading-{320,1440}.png`.
