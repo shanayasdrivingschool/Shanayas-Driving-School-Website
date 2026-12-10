@@ -1,5 +1,9 @@
 # $99 road-test assessment landing page — December 2, 2026
 
+## Owner clarification — December 11, 2026
+
+Retain this offer as **$99 Road-Test Assessment**: readiness check, identification of driving issues and advice on improvements. The separate **$49.99 Mock Test** provides a readiness check only. Updated homepage copy, this page's intro/outcomes/metadata and an explicit comparison FAQ. The confirmed 90-minute appointment, CAD + GST price, school dual-control car, report and discussion remain. Implementation is local, not deployed. Focused checks and evidence are recorded in `docs/HOMEPAGE-OFFERS-20261210.md`, “Distinguishing the two assessment offers — December 11, 2026”. No new instructor or legal review is claimed.
+
 ## Brief
 - Reader: Victoria and Langford drivers considering an assessment before a road test, including those returning after an unsuccessful attempt.
 - Central question / outcome: what is the $99 offer and how can I enquire? One primary callback action, enquiry saved in existing Admin leads with dedicated offer/source attribution.

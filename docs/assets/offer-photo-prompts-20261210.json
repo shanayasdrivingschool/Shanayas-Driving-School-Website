@@ -1,0 +1,88 @@
+{
+  "createdOn": "2026-12-10",
+  "method": "Built-in image_gen",
+  "purpose": "Illustrative promotional scenes, not actual customers, testimonials, school vehicles or instructors.",
+  "assets": [
+    {
+      "name": "trial",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial lifestyle photograph for the image area of a driving-school offer card. Generate a single landscape 4:3 photograph, no collage, no text, no typography, no badges, no logos, no watermarks. Photorealistic people, believable anatomy and hands, natural skin texture, clean commercial photography, crisp but not overprocessed, bright warm daylight and optimistic mood. Fictional illustrative people, not an actual school customer or testimonial. Keep the main subject within the centre 70 percent so the image can crop gracefully for a vertical card. Canadian driving context with a left-hand-drive car when a car is shown. Scene: three young adult friends, diverse appearances, joyfully jumping together on a spacious pedestrian plaza near a coastal Canadian neighbourhood. Full bodies and all shoes visible, varied natural jumping poses, joyful spontaneous smiles, casual contemporary clothes in warm yellow, white and denim. A clean blue sky and softly out-of-focus greenery and simple buildings behind them. No cars or street traffic near the jumping people. Eye-level editorial photograph with room around the figures. Do not imply passing a driving exam; simply a happy energetic group.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-0ae36187-e68e-4ef3-8c55-84f8fc522ca6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "workspaceOriginal": "tmp/offers-vertical-20261210/originals/trial.png",
+      "websiteFiles": [
+        {
+          "path": "public/offers/trial-480.jpg",
+          "width": 480,
+          "height": 360,
+          "bytes": 70281
+        },
+        {
+          "path": "public/offers/trial-800.jpg",
+          "width": 800,
+          "height": 600,
+          "bytes": 159309
+        }
+      ]
+    },
+    {
+      "name": "mock-test",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial lifestyle photograph for the image area of a driving-school offer card. Generate a single landscape 4:3 photograph, no collage, no text, no typography, no badges, no logos, no watermarks. Photorealistic people, believable anatomy and hands, natural skin texture, clean commercial photography, crisp but not overprocessed, bright warm daylight and optimistic mood. Fictional illustrative people, not an actual school customer or testimonial. Keep the main subject within the centre 70 percent so the image can crop gracefully for a vertical card. Canadian driving context with a left-hand-drive car when a car is shown. Scene: a smiling young adult woman sitting in the driver seat of a stationary modern compact car, seen from just outside the open driver-side window. Comfortable natural expression, eyes toward the camera, one hand resting naturally on the steering wheel. A visible properly worn seatbelt across her chest. Parked car in a calm leafy neighbourhood, no moving traffic. Frame her face, shoulders, steering wheel and enough car exterior to immediately communicate driving. Realistic left-hand-drive interior, sunlight on her face, casual light blue shirt.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-a8d89b3f-a7a7-4e14-af14-e64fba4e5598.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "workspaceOriginal": "tmp/offers-vertical-20261210/originals/mock-test.png",
+      "websiteFiles": [
+        {
+          "path": "public/offers/mock-test-480.jpg",
+          "width": 480,
+          "height": 360,
+          "bytes": 64729
+        },
+        {
+          "path": "public/offers/mock-test-800.jpg",
+          "width": 800,
+          "height": 600,
+          "bytes": 145109
+        }
+      ]
+    },
+    {
+      "name": "assessment",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial lifestyle photograph for the image area of a driving-school offer card. Generate a single landscape 4:3 photograph, no collage, no text, no typography, no badges, no logos, no watermarks. Photorealistic people, believable anatomy and hands, natural skin texture, clean commercial photography, crisp but not overprocessed, bright warm daylight and optimistic mood. Fictional illustrative people, not an actual school customer or testimonial. Keep the main subject within the centre 70 percent so the image can crop gracefully for a vertical card. Canadian driving context with a left-hand-drive car when a car is shown. Scene: friendly adult driving instructor and adult learner standing beside a parked modern compact car in a quiet parking area, looking together at a blank clipboard held by the instructor and discussing feedback. Natural candid smiles, realistic hands and simple casual clothing: instructor navy overshirt, learner warm neutral sweater. Medium shot shows two people from waist upward with car door and window visible. Out-of-focus greenery, bright warm afternoon. No readable writing, no school branding, no official examiner uniform, no test-pass certificate.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-8801aecf-5722-4567-9412-258ac71cf47d.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "workspaceOriginal": "tmp/offers-vertical-20261210/originals/assessment.png",
+      "websiteFiles": [
+        {
+          "path": "public/offers/assessment-480.jpg",
+          "width": 480,
+          "height": 360,
+          "bytes": 66939
+        },
+        {
+          "path": "public/offers/assessment-800.jpg",
+          "width": 800,
+          "height": 600,
+          "bytes": 155281
+        }
+      ]
+    },
+    {
+      "name": "rental",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial lifestyle photograph for the image area of a driving-school offer card. Generate a single landscape 4:3 photograph, no collage, no text, no typography, no badges, no logos, no watermarks. Photorealistic people, believable anatomy and hands, natural skin texture, clean commercial photography, crisp but not overprocessed, bright warm daylight and optimistic mood. Fictional illustrative people, not an actual school customer or testimonial. Keep the main subject within the centre 70 percent so the image can crop gracefully for a vertical card. Canadian driving context with a left-hand-drive car when a car is shown. Scene: a friendly adult woman beside a clean white compact sedan parked in a sunny quiet parking area, holding a small ordinary car key fob toward the camera with a natural hand. Her face and the vehicle are both clearly visible; medium-wide crop from waist up, the hand in modest foreground without extreme distortion. Realistic black key fob, happy relaxed expression, vivid blue casual jacket, warm afternoon sun. Clearly a practical real car, no racing, no logos, no readable licence plate or writing.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-33d32c3e-0c1d-44ae-9a8d-578a275a1142.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "workspaceOriginal": "tmp/offers-vertical-20261210/originals/rental.png",
+      "websiteFiles": [
+        {
+          "path": "public/offers/rental-480.jpg",
+          "width": 480,
+          "height": 360,
+          "bytes": 76692
+        },
+        {
+          "path": "public/offers/rental-800.jpg",
+          "width": 800,
+          "height": 600,
+          "bytes": 171599
+        }
+      ]
+    }
+  ],
+  "preparation": "Copied generated PNG originals into the workspace; used macOS sips to resize without cropping and encode JPEG at quality 80. The website selects 480px or 800px with srcSet; images are lazy-loaded with explicit dimensions."
+}

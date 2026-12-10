@@ -1,0 +1,26 @@
+{
+  "createdOn": "2026-12-11",
+  "method": "Built-in image_gen, transparent_background=true",
+  "purpose": "Fictional promotional models; no actual students, official affiliation or endorsement implied.",
+  "preparation": "sips resize and browser WebP conversion preserving alpha.",
+  "assets": [
+    {
+      "name": "instalments",
+      "prompt": "Use case: ads-marketing. Photorealistic natural lifestyle cutout for a driving-school website offer card. Landscape 4:3, genuine transparent alpha background, no solid backdrop, no text, no logos, no watermark. Soft natural daylight, realistic skin and hands, everyday clothing colours, warm relaxed smiles, no excessive saturation, no plastic skin. Large subjects in a waist-up composition, clean isolated silhouettes suitable for a closer 6:5 card crop. Fictional promotional models, no endorsement or customer testimonial implied. Two young adults casually reviewing payment options together on a smartphone, a woman in a muted sage cardigan holding the phone and a man in a light oatmeal overshirt looking at it with her. Friendly reassuring expressions, comfortable everyday style, realistic cotton and knitted textures. Phone display angled away with no readable text or numbers. Both faces close and prominent, shoulders slightly angled toward each other. No cash, coins, credit-card logos, documents, furniture or background.",
+      "generatedPath": "/Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-f81d4906-048d-4c7d-8095-e0f9292e35b0.png",
+      "websiteFiles": [
+        "public/offers/instalments-cutout-480.webp",
+        "public/offers/instalments-cutout-800.webp"
+      ]
+    },
+    {
+      "name": "heroes",
+      "prompt": "Use case: ads-marketing. Photorealistic natural lifestyle cutout for a driving-school website offer card. Landscape 4:3, genuine transparent alpha background, no solid backdrop, no text, no logos, no watermark. Soft natural daylight, realistic skin and hands, everyday clothing colours, warm relaxed smiles, no excessive saturation, no plastic skin. Large subjects in a waist-up composition, clean isolated silhouettes suitable for a closer 6:5 card crop. Fictional promotional models, no endorsement or customer testimonial implied. A friendly adult woman firefighter and adult man police officer standing side by side, smiling naturally toward the viewer. Firefighter wears realistic tan turnout jacket with understated reflective yellow-silver bands, holding her dark helmet at waist level. Police officer wears a plain navy duty uniform shirt, no weapon, no readable department names, no official insignia or recognizable agency badge. Relaxed approachable posture, ordinary real people, no superhero costume, no salute, no dramatic emergency scene. Waist-up portrait; faces large and fully visible, natural soft lighting, no background.",
+      "generatedPath": "/Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-a173bc44-adb1-445a-a449-65f4a75284d7.png",
+      "websiteFiles": [
+        "public/offers/heroes-cutout-480.webp",
+        "public/offers/heroes-cutout-800.webp"
+      ]
+    }
+  ]
+}

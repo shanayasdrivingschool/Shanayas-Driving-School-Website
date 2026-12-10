@@ -1,0 +1,35 @@
+{
+  "createdOn": "2026-12-11",
+  "method": "Built-in image_gen with transparent_background=true",
+  "purpose": "Fictional promotional models, not actual students, instructors, school vehicles or testimonials.",
+  "preparation": "sips resize and browser WebP format conversion preserve generated alpha. Free-trial image retained unchanged.",
+  "assets": [
+    {
+      "name": "mock-test",
+      "prompt": "Use case: ads-marketing. Create one photorealistic promotional cutout for a driving-school offer card, landscape 4:3 composition. Genuine transparent alpha background, isolated subjects, no environment, no solid background, no text, no badges, no logos, no watermark. Joyful authentic expressions, bright saturated clothing, sunny high-key commercial photography, natural skin texture, anatomically correct hands. Clean full silhouettes with a small transparent margin; large faces readable at 300px display. Fictional models, not a testimonial. A happy young adult South Asian woman in a vibrant red casual top sitting in the driver seat of a stationary bright cobalt-blue compact car, wearing a correctly fastened seatbelt. View through the open driver-side window, cheerful broad smile toward camera, hands naturally on steering wheel. Show her head and upper body prominently with the car's curved window frame and upper door as a compact isolated vehicle detail. Camera slightly front-side at eye level. No scenery through windows. Lively, welcoming and confident mood, not a test-pass celebration.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-e09e1580-0b93-4e14-ac2e-55f93fbcc081.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "websiteFiles": [
+        "public/offers/mock-test-happy-cutout-480.webp",
+        "public/offers/mock-test-happy-cutout-800.webp"
+      ]
+    },
+    {
+      "name": "assessment",
+      "prompt": "Use case: ads-marketing. Create one photorealistic promotional cutout for a driving-school offer card, landscape 4:3 composition. Genuine transparent alpha background, isolated subjects, no environment, no solid background, no text, no badges, no logos, no watermark. Joyful authentic expressions, bright saturated clothing, sunny high-key commercial photography, natural skin texture, anatomically correct hands. Clean full silhouettes with a small transparent margin; large faces readable at 300px display. Fictional models, not a testimonial. Two happy adults in a friendly driving-assessment feedback discussion: a woman learner in a vivid red casual jacket and a male instructor in a bright cobalt-blue polo. Both broadly smiling with relaxed positive expressions, looking together at a clipboard held between them, one natural pointing gesture to the clipboard. Waist-up composition, close enough that faces are prominent, both full heads and arms in frame. Warm, energetic and encouraging interaction. Clipboard has no readable text. No car, no furniture, no setting, no success certificate or pass claim.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-f4618677-3c34-433d-9a56-064ec6053efc.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "websiteFiles": [
+        "public/offers/assessment-happy-cutout-480.webp",
+        "public/offers/assessment-happy-cutout-800.webp"
+      ]
+    },
+    {
+      "name": "rental",
+      "prompt": "Use case: ads-marketing. Create one photorealistic promotional cutout for a driving-school offer card, landscape 4:3 composition. Genuine transparent alpha background, isolated subjects, no environment, no solid background, no text, no badges, no logos, no watermark. Joyful authentic expressions, bright saturated clothing, sunny high-key commercial photography, natural skin texture, anatomically correct hands. Clean full silhouettes with a small transparent margin; large faces readable at 300px display. Fictional models, not a testimonial. A cheerful young adult man in a vivid cobalt-blue casual jacket and white shirt proudly holds a car key fob toward the camera with a broad natural smile, standing next to a glossy bright red compact sedan. His head, upper torso and key are large and prominent; car in a three-quarter front view sits behind him to one side, a balanced compact cutout showing car wheels and body without cropping. Clean lively studio product-and-person photography, energetic friendly mood. No licence plates with text, no brand logos, no scenery, no pass certificate.",
+      "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-d0175a91-6b17-4a94-9501-9d2294f84d9f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "websiteFiles": [
+        "public/offers/rental-happy-cutout-480.webp",
+        "public/offers/rental-happy-cutout-800.webp"
+      ]
+    }
+  ]
+}

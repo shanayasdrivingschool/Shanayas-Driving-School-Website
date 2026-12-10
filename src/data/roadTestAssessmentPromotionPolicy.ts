@@ -1,15 +1,16 @@
 import type { SitePolicy } from "./policies";
 
-// Owner-supplied terms received December 8, 2026. No start or expiry date supplied.
+// Owner-supplied terms December 8, 2026; service scope/name clarified December 11, 2026.
+// No start or expiry date supplied. Booking/refund terms and confirmed reservations are unchanged.
 export const roadTestAssessmentPromotionPolicy: SitePolicy = {
   "id": "49-99-road-test-readiness-assessment",
-  "label": "$49.99 Road Test Readiness Assessment — Terms & Conditions",
+  "label": "$49.99 Mock Test — Terms & Conditions",
   "href": "/policies/49-99-road-test-readiness-assessment",
-  "cardDescription": "$49.99 CAD plus applicable taxes for 30 minutes, including verbal feedback. No additional lesson purchase required. Booking, eligibility and refund terms.",
-  "intro": "The following terms and conditions apply to the limited-time Road Test Readiness Assessment promotional offer provided by Shanaya’s Driving School.",
+  "cardDescription": "$49.99 CAD plus applicable taxes for a 30-minute mock test focused on road-test readiness. No additional lesson purchase required. Booking, eligibility and refund terms.",
+  "intro": "The $49.99 Mock Test is a focused check of your road-test readiness with Shanaya’s Driving School. Your instructor gives you a verbal readiness result. For a readiness check plus a breakdown of driving issues and advice on how to improve, choose the separate $99 CAD plus GST Road-Test Assessment.",
   "highlights": [
     "$49.99 CAD plus applicable taxes",
-    "30 minutes including verbal feedback",
+    "30-minute readiness check with a verbal result",
     "No additional lesson purchase required"
   ],
   "sections": [
@@ -18,7 +19,7 @@ export const roadTestAssessmentPromotionPolicy: SitePolicy = {
       "paragraphs": [],
       "bullets": [
         "The promotional price is $49.99 CAD plus applicable taxes per assessment.",
-        "Each assessment is 30 minutes in duration, including verbal feedback.",
+        "Each mock test is 30 minutes in duration, including your verbal readiness result.",
         "This offer is available to both new and existing students.",
         "This is a limited-time offer, subject to instructor and vehicle availability.",
         "No additional driving lesson or package purchase is required."
@@ -28,13 +29,16 @@ export const roadTestAssessmentPromotionPolicy: SitePolicy = {
       "title": "2. What's Included",
       "paragraphs": [],
       "bullets": [
-        "A 30-minute practical driving assessment in an automatic transmission driving school vehicle.",
-        "Evaluation of the student's current driving abilities.",
-        "Observation of driving habits, techniques and road safety awareness.",
-        "Identification of driving errors and areas requiring improvement.",
-        "Evaluation of the student's readiness for an ICBC Class 5 or Class 7 road test.",
-        "Verbal feedback from the driving instructor.",
-        "Recommendations for additional training, if required."
+        "A 30-minute practical driving check in an automatic transmission driving school vehicle.",
+        "Observation of the student's current driving abilities and road safety awareness.",
+        "The instructor's opinion on the student's readiness for an ICBC Class 5 or Class 7 road test.",
+        "A verbal readiness result at the end of the session."
+      ],
+      "links": [
+        {
+          "label": "Road-Test Assessment: readiness, driving issues and improvement advice — $99 CAD + GST",
+          "href": "/lp/road-test-assessment/"
+        }
       ]
     },
     {
@@ -42,9 +46,10 @@ export const roadTestAssessmentPromotionPolicy: SitePolicy = {
       "paragraphs": [],
       "bullets": [
         "Additional driving lessons or training beyond the scheduled assessment.",
+        "Detailed feedback on driving issues, improvement advice or coaching.",
         "Written assessment reports or certificates.",
         "Detailed ICBC-style scoring reports.",
-        "Full mock road tests.",
+        "A full-length simulation of the official road test.",
         "Road test vehicle rental.",
         "Pickup and drop-off services.",
         "ICBC road test or licensing fees."
@@ -98,8 +103,8 @@ export const roadTestAssessmentPromotionPolicy: SitePolicy = {
       "paragraphs": [],
       "bullets": [
         "The total duration of the assessment is 30 minutes.",
-        "The 30-minute duration includes practical driving, observation, verbal feedback and training recommendations.",
-        "Verbal feedback is included within the scheduled assessment time and will not be provided as an additional session.",
+        "The 30-minute duration includes practical driving, observation and your verbal readiness result.",
+        "Your readiness result is provided within the scheduled assessment time, not in an additional session.",
         "The assessment will focus on evaluating the student's existing driving abilities rather than providing comprehensive driving instruction.",
         "Not all driving skills or road test manoeuvres may be covered within the 30-minute duration."
       ]
@@ -144,11 +149,11 @@ export const roadTestAssessmentPromotionPolicy: SitePolicy = {
       ]
     },
     {
-      "title": "12. Assessment Feedback and Recommendations",
+      "title": "12. Your Readiness Result",
       "paragraphs": [],
       "bullets": [
-        "Students will receive verbal feedback regarding their driving performance.",
-        "The instructor may recommend additional driving lessons based on the student's observed performance.",
+        "The instructor will tell you whether, in their opinion, your observed driving shows readiness for a road test or a need for more practice.",
+        "This offer is a readiness check only. Detailed analysis of driving issues and advice on how to improve are part of the separate $99 CAD plus GST Road-Test Assessment.",
         "Students are under no obligation to purchase additional driving lessons or packages.",
         "Written reports, certificates and detailed scoring sheets are not included in this promotional offer."
       ]
@@ -166,7 +171,7 @@ export const roadTestAssessmentPromotionPolicy: SitePolicy = {
       "title": "14. Road Test Readiness and Results",
       "paragraphs": [],
       "bullets": [
-        "The Road Test Readiness Assessment is an independent evaluation conducted by Shanaya’s Driving School.",
+        "The Mock Test is an independent readiness check conducted by Shanaya’s Driving School.",
         "It is not an official ICBC road test, assessment or certification.",
         "The assessment reflects the student's driving performance observed during the scheduled 30-minute session.",
         "A positive assessment does not guarantee that the student will pass their ICBC road test.",

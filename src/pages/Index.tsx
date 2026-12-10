@@ -363,13 +363,13 @@ const Index = () => {
               <div className="mt-6 responsive-cta-row justify-start md:gap-4">
                 <Link
                   to="/apply"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-[#E6242A] px-6 py-2 text-center text-[clamp(0.85rem,1.2vw,1.1rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#C41E23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-8 md:py-2.5"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-[#E6242A] px-8 py-3 text-center text-[clamp(1rem,1.35vw,1.2rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#C41E23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-10 md:py-3.5"
                 >
                   Book now
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-transparent px-6 py-2 text-center text-[clamp(0.85rem,1.2vw,1.1rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#E6242A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-8 md:py-2.5"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-transparent px-8 py-3 text-center text-[clamp(1rem,1.35vw,1.2rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#E6242A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-10 md:py-3.5"
                 >
                   Talk to sales
                 </Link>

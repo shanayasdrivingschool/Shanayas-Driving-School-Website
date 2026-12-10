@@ -1,0 +1,12 @@
+{
+  "createdOn": "2026-12-11",
+  "method": "Built-in image_gen edit with transparent_background=true",
+  "prompt": "Use case: precise-object-edit. Edit this transparent promotional cutout of three happy jumping adults. Change ONLY the yellow outerwear colours: left woman's knitted sweater to vivid true red, middle man's yellow-and-black checked overshirt to cobalt-blue-and-dark-navy checks, right woman's yellow jacket to vivid true red. Preserve the same three identities, faces, hair, expressions, jumping poses, hand anatomy, white shirts, blue jeans, shoes, fabric textures, lighting and full silhouettes. Keep a genuine transparent alpha background and all transparent gaps between bodies. No background or text. Do not crop or zoom; preserve current full-body framing and canvas proportions. Rich clean saturated red and blue clothes with realistic fabric shading, no yellow left in outerwear.",
+  "input": "tmp/offers-cutouts-20261210/originals/trial.png",
+  "generated": "Generated images are saved to /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf as /Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-fe9e6f75-29d8-4101-bacf-8ed827642c8a.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "files": [
+    "public/offers/trial-red-blue-cutout-480.webp",
+    "public/offers/trial-red-blue-cutout-800.webp"
+  ],
+  "preparation": "sips resizing and browser WebP conversion preserve generated alpha. CSS displays all four card images in a closer 6:5 frame."
+}

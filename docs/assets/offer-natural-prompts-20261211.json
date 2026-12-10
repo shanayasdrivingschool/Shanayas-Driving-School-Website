@@ -1,0 +1,49 @@
+{
+  "createdOn": "2026-12-11",
+  "method": "Built-in image_gen edits, transparent_background=true",
+  "purpose": "Fictional promotional models and cars; not actual student testimonials or school vehicle photos.",
+  "trialBackgroundRefinement": "Use case: background-extraction. Remove ALL background from this image, including the white/grey surface, shadows behind people, halo patches, floor and all background between arms and legs. Deliver ONLY the three people as a clean photorealistic cutout with genuine transparent alpha everywhere else. Preserve their exact faces, poses, clothing colours (oatmeal, muted denim-blue checks, sage), skin tones, jeans and shoes. Preserve fine hair edges. NO white backdrop, NO grey backdrop, NO drop shadows, NO glow. Keep entire bodies and current framing. This must be a real transparent PNG, not people against white.",
+  "preparation": "sips resize and browser WebP conversion only; alpha preserved.",
+  "assets": [
+    {
+      "name": "trial",
+      "input": "/Users/muhammadabubakar/Driving-School-Website/tmp/offers-closeup-20261211/trial-red-blue.png",
+      "prompt": "Use case: precise-object-edit. Edit the supplied driving-school promotional cutout to look like natural candid photography rather than an oversaturated advertisement. Keep genuine transparent alpha background, existing people and their facial identities. Preserve natural skin texture and realistic hands, use soft daylight and realistic fabric texture with subtle everyday colours. No text, logos, watermarks or graphic decorations, no environment or white rectangle. Avoid vivid brand-matched red and electric blue, plastic skin, exaggerated saturation and artificial gloss. Landscape 4:3 composition. Keep all three jumping people, their full-body poses and smiles, blue jeans and white shoes. Left woman's sweater is warm oatmeal beige, middle man's checked overshirt is muted denim-blue and charcoal, right woman's jacket is soft sage green. Retain clothing construction and natural folds. Preserve the joyful energy with restrained authentic colour grading. Do not crop hands or feet.",
+      "generatedPath": "/Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-437fe5ba-b430-4ae2-aecd-5d691262de0e.png",
+      "websiteFiles": [
+        "public/offers/trial-natural-cutout-480.webp",
+        "public/offers/trial-natural-cutout-800.webp"
+      ]
+    },
+    {
+      "name": "mock-test",
+      "input": "/Users/muhammadabubakar/Driving-School-Website/tmp/offers-happy-20261211/originals/mock-test.png",
+      "prompt": "Use case: precise-object-edit. Edit the supplied driving-school promotional cutout to look like natural candid photography rather than an oversaturated advertisement. Keep genuine transparent alpha background, existing people and their facial identities. Preserve natural skin texture and realistic hands, use soft daylight and realistic fabric texture with subtle everyday colours. No text, logos, watermarks or graphic decorations, no environment or white rectangle. Avoid vivid brand-matched red and electric blue, plastic skin, exaggerated saturation and artificial gloss. Landscape 4:3 composition. Keep the same smiling woman seated in the parked car with correctly worn seatbelt and hands on the wheel. Change her bright red top to a natural muted terracotta knit and the electric blue car to a realistic metallic silver-grey car. Retain the close driver-window view and proportions, realistic gentle reflections, no high-gloss showroom finish. Transparent outside the car and through empty window spaces.",
+      "generatedPath": "/Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-18d99405-f214-4253-b356-e5cb912d1358.png",
+      "websiteFiles": [
+        "public/offers/mock-test-natural-cutout-480.webp",
+        "public/offers/mock-test-natural-cutout-800.webp"
+      ]
+    },
+    {
+      "name": "assessment",
+      "input": "/Users/muhammadabubakar/Driving-School-Website/tmp/offers-happy-20261211/originals/assessment.png",
+      "prompt": "Use case: precise-object-edit. Edit the supplied driving-school promotional cutout to look like natural candid photography rather than an oversaturated advertisement. Keep genuine transparent alpha background, existing people and their facial identities. Preserve natural skin texture and realistic hands, use soft daylight and realistic fabric texture with subtle everyday colours. No text, logos, watermarks or graphic decorations, no environment or white rectangle. Avoid vivid brand-matched red and electric blue, plastic skin, exaggerated saturation and artificial gloss. Landscape 4:3 composition. Keep the same two adults discussing their clipboard and their encouraging happy expressions. Change the woman's bright red jacket to a muted olive casual overshirt and the man's electric blue polo to a dark navy cotton polo. Retain white inner shirt, existing gestures and waist-up framing, naturally creased fabrics and believable soft daylight. Reduce excessive teeth brightness, use natural relaxed smiles.",
+      "generatedPath": "/Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-014234d3-033a-4470-a131-9c2c2c450059.png",
+      "websiteFiles": [
+        "public/offers/assessment-natural-cutout-480.webp",
+        "public/offers/assessment-natural-cutout-800.webp"
+      ]
+    },
+    {
+      "name": "rental",
+      "input": "/Users/muhammadabubakar/Driving-School-Website/tmp/offers-happy-20261211/originals/rental.png",
+      "prompt": "Use case: precise-object-edit. Edit the supplied driving-school promotional cutout to look like natural candid photography rather than an oversaturated advertisement. Keep genuine transparent alpha background, existing people and their facial identities. Preserve natural skin texture and realistic hands, use soft daylight and realistic fabric texture with subtle everyday colours. No text, logos, watermarks or graphic decorations, no environment or white rectangle. Avoid vivid brand-matched red and electric blue, plastic skin, exaggerated saturation and artificial gloss. Landscape 4:3 composition. Keep the same happy young man holding a key fob, but use a natural relaxed smile and change his electric blue jacket to a muted slate-blue casual jacket. Recompose the car to be a physically believable full-size metallic silver compact sedan beside and behind him on the same implied ground plane, not a miniature floating car near his shoulder. Camera waist-up on man next to driver's door; show partial car roof, side windows and door extending toward right edge behind him. His key hand should be naturally proportioned, less exaggerated wide-angle perspective. Transparent background around the combined person-and-car silhouette; no visible pavement or scenery.",
+      "generatedPath": "/Users/muhammadabubakar/.codex/generated_images/01a26100-c82b-7c41-8013-03aef27678cf/exec-c5c27102-7660-4cd4-aa1f-8ad42a46bbe3.png",
+      "websiteFiles": [
+        "public/offers/rental-natural-cutout-480.webp",
+        "public/offers/rental-natural-cutout-800.webp"
+      ]
+    }
+  ]
+}

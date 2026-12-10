@@ -1,5 +1,9 @@
 # $49.99 readiness assessment policy — December 8, 2026
 
+## Owner clarification — December 11, 2026
+
+The owner renamed this offer **$49.99 Mock Test** and clarified that it checks readiness only. Detailed driving issues and improvement advice belong to the separate **$99 Road-Test Assessment**. This later instruction supersedes the broader feedback/training-recommendation inclusions in the December 8 supplied record for the current service description. Preserved that raw record unchanged; updated the application policy's name/metadata and affected service sections, with a link to the $99 offer. Existing price, tax, duration, meeting point, booking/refund conditions and previously confirmed reservations remain unchanged. Current implementation is local, not deployed. The focused evidence and verification record is in `docs/HOMEPAGE-OFFERS-20261210.md`, “Distinguishing the two assessment offers — December 11, 2026”. Historical checks below apply to the December 8 version.
+
 ## Brief and scope
 
 - Reader: prospective or returning Victoria students considering this specific 30-minute offer. Question: what does $49.99 buy, and what conditions apply? Outcome: understand price, included feedback, location, eligibility, exclusions and cancellation terms before contacting the school.

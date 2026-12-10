@@ -1,19 +1,20 @@
 // $99 offer requested by the owner on December 2, 2026.
 // Owner confirmed: 90 minutes, excluding GST, school dual-control car, one report, feedback and discussion.
+// December 11 clarification: readiness check plus identified issues and improvement advice; distinct from the $49.99 Mock Test.
 export const roadTestAssessment = {
   path: "/lp/road-test-assessment/",
   title: "$99 Road Test Assessment | Victoria & Langford",
-  description: "Request a $99 CAD + GST, 90-minute road-test assessment with Shanaya’s Driving School in Victoria and Langford. Discuss your preparation and next steps with an instructor.",
+  description: "Check your road-test readiness, understand driving issues and get improvement advice in a $99 CAD + GST, 90-minute assessment with Shanaya’s Driving School.",
   heading: "Road Test Assessment",
   price: 99,
   priceLabel: "$99 CAD + GST",
   duration: "90 minutes",
   inclusions: ["School dual-control car for your assessment", "One report on how your session went", "Instructor feedback and discussion"],
   image: "/vehicles/school-car-parked-960-16053d4845.webp",
-  intro: "A 90-minute assessment in our dual-control car, with a session report, instructor feedback and discussion. Know what to work on before test day.",
+  intro: "Check your road-test readiness, understand the issues in your driving and discuss how to improve. Your 90-minute assessment includes our dual-control car, a session report and instructor feedback.",
   outcomes: [
-    { title: "See where you stand", text: "Complete your assessment in the school’s dual-control car, with 90 minutes for the session, feedback and discussion." },
-    { title: "Understand what needs work", text: "Receive one report on how your session went, with instructor feedback to help identify areas to work on." },
+    { title: "See where you stand", text: "Get your instructor’s view on your road-test readiness during a 90-minute private assessment in the school’s dual-control car." },
+    { title: "Understand what needs work", text: "Identify driving issues through instructor feedback and one report on how your session went." },
     { title: "Plan your next step", text: "Discuss the feedback with your instructor and identify what to focus on in your next practice sessions." },
   ],
   steps: [
@@ -22,7 +23,8 @@ export const roadTestAssessment = {
     { title: "Attend your assessment", text: "Meet your instructor and discuss your driving preparation and next steps." },
   ],
   faqs: [
-    { question: "What does the $99 assessment include?", answer: "The promotional price is $99 CAD plus GST for a 90-minute mock road-test assessment. It includes use of the school’s dual-control car during the session, one report on how the session went, instructor feedback and discussion. All of this takes place within the 90-minute appointment." },
+    { question: "How is this different from the $49.99 Mock Test?", answer: "The $49.99 CAD plus applicable taxes Mock Test is a focused readiness check with a verbal result. The $99 CAD plus GST Road-Test Assessment also identifies driving issues and gives you feedback on how to improve. It includes a session report and instructor discussion." },
+    { question: "What does the $99 assessment include?", answer: "The promotional price is $99 CAD plus GST for a 90-minute road-test assessment. It includes a readiness check, identification of driving issues and advice on how to improve, plus use of the school’s dual-control car, one session report and instructor discussion. All of this takes place within the 90-minute appointment." },
     { question: "Is GST included in the price?", answer: "No. The $99 CAD assessment price is before GST. GST is added at checkout." },
     { question: "Is this the official ICBC road test?", answer: "No. This is a private assessment with Shanaya’s Driving School. It does not replace the official ICBC road test, issue a licence or guarantee a pass." },
     { question: "Who is this assessment for?", answer: "Drivers preparing for a road test who want to discuss their current driving and what to work on next. Tell the team your licence stage and experience so they can confirm the session is suitable." },
