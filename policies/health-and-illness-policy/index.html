@@ -4,22 +4,71 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Preconnect + non-blocking font load (replaces the slow CSS @import chain) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    />
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
     <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){if(/^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname))return;w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WBHTLPVS');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
     <title>Health, Illness Prevention &amp; Fitness-to-Drive Policy</title>
     <meta name="description" content="When illness or impairment affects a lesson, how to reschedule, and how the school handles safety, accommodation and health privacy." />
     <meta name="author" content="Shanaya's Driving School" />
@@ -57,8 +106,8 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-yrsbNCRm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DQoeelkm.css">
+    <script type="module" crossorigin src="/assets/index-Ccih-Lzs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Y36-vOt8.css">
       <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Campus (Westshore)","description":"Learn with Shanaya's Langford Campus at Unit 124, 2770 Leigh Rd. Class 7 and Class 5 test prep, dual-control cars and Westshore pickup. Call today.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Campus (James Bay)","description":"Visit Shanaya's Victoria Campus at 503 Niagara St, James Bay. Downtown confidence, parking and road-test prep with local pickup. Call to book.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
       <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.shanayasdrivingschool.com/"},{"@type":"ListItem","position":2,"name":"Policies","item":"https://www.shanayasdrivingschool.com/policies/"},{"@type":"ListItem","position":3,"name":"Health, Illness Prevention & Fitness-to-Drive Policy","item":"https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/"}]}</script>
   </head>
@@ -279,7 +328,7 @@ Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada<br>
           <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
           <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
           <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
-          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Road Test Readiness Assessment — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/privacy-policy/">Privacy Policy</a>

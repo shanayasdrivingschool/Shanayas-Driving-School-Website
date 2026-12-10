@@ -4,24 +4,73 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Preconnect + non-blocking font load (replaces the slow CSS @import chain) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    />
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
     <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){if(/^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname))return;w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WBHTLPVS');</script>
-    <!-- End Google Tag Manager -->
-    <title>$49.99 Road Test Readiness Assessment — Terms &amp; Conditions</title>
-    <meta name="description" content="$49.99 CAD plus applicable taxes for 30 minutes, including verbal feedback. No additional lesson purchase required. Booking, eligibility and refund terms." />
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
+    <title>$49.99 Mock Test — Terms &amp; Conditions</title>
+    <meta name="description" content="$49.99 CAD plus applicable taxes for a 30-minute mock test focused on road-test readiness. No additional lesson purchase required. Booking, eligibility and refund terms." />
     <meta name="author" content="Shanaya's Driving School" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#1d52a1" />
@@ -36,14 +85,14 @@
     <meta property="og:locale" content="en_CA" />
     <meta property="og:site_name" content="Shanaya's Driving School" />
     <meta property="og:url" content="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/" />
-    <meta property="og:title" content="$49.99 Road Test Readiness Assessment — Terms &amp; Conditions" />
-    <meta property="og:description" content="$49.99 CAD plus applicable taxes for 30 minutes, including verbal feedback. No additional lesson purchase required. Booking, eligibility and refund terms." />
+    <meta property="og:title" content="$49.99 Mock Test — Terms &amp; Conditions" />
+    <meta property="og:description" content="$49.99 CAD plus applicable taxes for a 30-minute mock test focused on road-test readiness. No additional lesson purchase required. Booking, eligibility and refund terms." />
     <meta property="og:image" content="https://www.shanayasdrivingschool.com/logos/For%20Social%20Media.jpg" />
     <meta property="og:image:alt" content="Shanaya's Driving School branded social preview" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="$49.99 Road Test Readiness Assessment — Terms &amp; Conditions" />
-    <meta name="twitter:description" content="$49.99 CAD plus applicable taxes for 30 minutes, including verbal feedback. No additional lesson purchase required. Booking, eligibility and refund terms." />
+    <meta name="twitter:title" content="$49.99 Mock Test — Terms &amp; Conditions" />
+    <meta name="twitter:description" content="$49.99 CAD plus applicable taxes for a 30-minute mock test focused on road-test readiness. No additional lesson purchase required. Booking, eligibility and refund terms." />
     <meta name="twitter:image" content="https://www.shanayasdrivingschool.com/logos/For%20Social%20Media.jpg" />
     <meta name="twitter:image:alt" content="Shanaya's Driving School branded social preview" />
 
@@ -57,10 +106,10 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-yrsbNCRm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DQoeelkm.css">
+    <script type="module" crossorigin src="/assets/index-Ccih-Lzs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Y36-vOt8.css">
       <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Campus (Westshore)","description":"Learn with Shanaya's Langford Campus at Unit 124, 2770 Leigh Rd. Class 7 and Class 5 test prep, dual-control cars and Westshore pickup. Call today.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Campus (James Bay)","description":"Visit Shanaya's Victoria Campus at 503 Niagara St, James Bay. Downtown confidence, parking and road-test prep with local pickup. Call to book.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
-      <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.shanayasdrivingschool.com/"},{"@type":"ListItem","position":2,"name":"Policies","item":"https://www.shanayasdrivingschool.com/policies/"},{"@type":"ListItem","position":3,"name":"$49.99 Road Test Readiness Assessment — Terms & Conditions","item":"https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/"}]}</script>
+      <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.shanayasdrivingschool.com/"},{"@type":"ListItem","position":2,"name":"Policies","item":"https://www.shanayasdrivingschool.com/policies/"},{"@type":"ListItem","position":3,"name":"$49.99 Mock Test — Terms & Conditions","item":"https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/"}]}</script>
   </head>
 
   <body>
@@ -70,19 +119,20 @@
     <!-- End Google Tag Manager (noscript) -->
     <div id="root">
       <main id="seo-fallback">
-        <h1>$49.99 Road Test Readiness Assessment — Terms &amp; Conditions</h1>
-        <p>$49.99 CAD plus applicable taxes for 30 minutes, including verbal feedback. No additional lesson purchase required. Booking, eligibility and refund terms.</p>
+        <h1>$49.99 Mock Test — Terms &amp; Conditions</h1>
+        <p>$49.99 CAD plus applicable taxes for a 30-minute mock test focused on road-test readiness. No additional lesson purchase required. Booking, eligibility and refund terms.</p>
         <p>Published policy</p>
-        <p>The following terms and conditions apply to the limited-time Road Test Readiness Assessment promotional offer provided by Shanaya’s Driving School.</p>
-        <ul><li>$49.99 CAD plus applicable taxes</li><li>30 minutes including verbal feedback</li><li>No additional lesson purchase required</li></ul>
+        <p>The $49.99 Mock Test is a focused check of your road-test readiness with Shanaya’s Driving School. Your instructor gives you a verbal readiness result. For a readiness check plus a breakdown of driving issues and advice on how to improve, choose the separate $99 CAD plus GST Road-Test Assessment.</p>
+        <ul><li>$49.99 CAD plus applicable taxes</li><li>30-minute readiness check with a verbal result</li><li>No additional lesson purchase required</li></ul>
         <section><h2>1. Promotional Offer</h2>
-        <ul><li>The promotional price is $49.99 CAD plus applicable taxes per assessment.</li><li>Each assessment is 30 minutes in duration, including verbal feedback.</li><li>This offer is available to both new and existing students.</li><li>This is a limited-time offer, subject to instructor and vehicle availability.</li><li>No additional driving lesson or package purchase is required.</li></ul>
+        <ul><li>The promotional price is $49.99 CAD plus applicable taxes per assessment.</li><li>Each mock test is 30 minutes in duration, including your verbal readiness result.</li><li>This offer is available to both new and existing students.</li><li>This is a limited-time offer, subject to instructor and vehicle availability.</li><li>No additional driving lesson or package purchase is required.</li></ul>
         </section>
         <section><h2>2. What's Included</h2>
-        <ul><li>A 30-minute practical driving assessment in an automatic transmission driving school vehicle.</li><li>Evaluation of the student's current driving abilities.</li><li>Observation of driving habits, techniques and road safety awareness.</li><li>Identification of driving errors and areas requiring improvement.</li><li>Evaluation of the student's readiness for an ICBC Class 5 or Class 7 road test.</li><li>Verbal feedback from the driving instructor.</li><li>Recommendations for additional training, if required.</li></ul>
+        <ul><li>A 30-minute practical driving check in an automatic transmission driving school vehicle.</li><li>Observation of the student's current driving abilities and road safety awareness.</li><li>The instructor's opinion on the student's readiness for an ICBC Class 5 or Class 7 road test.</li><li>A verbal readiness result at the end of the session.</li></ul>
+        <ul><li><a href="/lp/road-test-assessment/">Road-Test Assessment: readiness, driving issues and improvement advice — $99 CAD + GST</a></li></ul>
         </section>
         <section><h2>3. What's Not Included</h2>
-        <ul><li>Additional driving lessons or training beyond the scheduled assessment.</li><li>Written assessment reports or certificates.</li><li>Detailed ICBC-style scoring reports.</li><li>Full mock road tests.</li><li>Road test vehicle rental.</li><li>Pickup and drop-off services.</li><li>ICBC road test or licensing fees.</li></ul>
+        <ul><li>Additional driving lessons or training beyond the scheduled assessment.</li><li>Detailed feedback on driving issues, improvement advice or coaching.</li><li>Written assessment reports or certificates.</li><li>Detailed ICBC-style scoring reports.</li><li>A full-length simulation of the official road test.</li><li>Road test vehicle rental.</li><li>Pickup and drop-off services.</li><li>ICBC road test or licensing fees.</li></ul>
         </section>
         <section><h2>4. Assessment Location</h2>
         <p>This promotional offer is available for everyone. However, all assessments under this offer will begin and end at the following location:</p>
@@ -99,7 +149,7 @@
         <ul><li><a href="https://www.icbc.com/driver-licensing/new-drivers/Get-your-L">ICBC learner licensing information</a></li></ul>
         </section>
         <section><h2>7. Assessment Duration</h2>
-        <ul><li>The total duration of the assessment is 30 minutes.</li><li>The 30-minute duration includes practical driving, observation, verbal feedback and training recommendations.</li><li>Verbal feedback is included within the scheduled assessment time and will not be provided as an additional session.</li><li>The assessment will focus on evaluating the student's existing driving abilities rather than providing comprehensive driving instruction.</li><li>Not all driving skills or road test manoeuvres may be covered within the 30-minute duration.</li></ul>
+        <ul><li>The total duration of the assessment is 30 minutes.</li><li>The 30-minute duration includes practical driving, observation and your verbal readiness result.</li><li>Your readiness result is provided within the scheduled assessment time, not in an additional session.</li><li>The assessment will focus on evaluating the student's existing driving abilities rather than providing comprehensive driving instruction.</li><li>Not all driving skills or road test manoeuvres may be covered within the 30-minute duration.</li></ul>
         </section>
         <section><h2>8. Arrival and Attendance</h2>
         <ul><li>Students must arrive at the designated location on time.</li><li>Late arrivals may result in a shortened assessment.</li><li>Time lost due to the student's late arrival will not be compensated or added to the scheduled assessment.</li><li>Students who fail to attend their confirmed assessment will not be eligible for a refund or rescheduling, subject to applicable law.</li></ul>
@@ -114,14 +164,14 @@
         <section><h2>11. Driving Safety</h2>
         <ul><li>The instructor reserves the right to intervene, restrict or discontinue the assessment if the student's driving or conduct presents a safety concern.</li><li>Students must comply with all instructions provided by the driving instructor.</li><li>The safety of the student, instructor, vehicle and other road users will take priority throughout the assessment.</li></ul>
         </section>
-        <section><h2>12. Assessment Feedback and Recommendations</h2>
-        <ul><li>Students will receive verbal feedback regarding their driving performance.</li><li>The instructor may recommend additional driving lessons based on the student's observed performance.</li><li>Students are under no obligation to purchase additional driving lessons or packages.</li><li>Written reports, certificates and detailed scoring sheets are not included in this promotional offer.</li></ul>
+        <section><h2>12. Your Readiness Result</h2>
+        <ul><li>The instructor will tell you whether, in their opinion, your observed driving shows readiness for a road test or a need for more practice.</li><li>This offer is a readiness check only. Detailed analysis of driving issues and advice on how to improve are part of the separate $99 CAD plus GST Road-Test Assessment.</li><li>Students are under no obligation to purchase additional driving lessons or packages.</li><li>Written reports, certificates and detailed scoring sheets are not included in this promotional offer.</li></ul>
         </section>
         <section><h2>13. Repeat Bookings</h2>
         <ul><li>Students may book the promotional assessment multiple times without any restriction on the number of bookings, provided the promotion remains active.</li><li>Each assessment requires a separate payment of $49.99 plus applicable taxes.</li><li>All subsequent bookings remain subject to the same terms and conditions.</li></ul>
         </section>
         <section><h2>14. Road Test Readiness and Results</h2>
-        <ul><li>The Road Test Readiness Assessment is an independent evaluation conducted by Shanaya’s Driving School.</li><li>It is not an official ICBC road test, assessment or certification.</li><li>The assessment reflects the student's driving performance observed during the scheduled 30-minute session.</li><li>A positive assessment does not guarantee that the student will pass their ICBC road test.</li><li>All official road test evaluations, results and licensing decisions are made independently by ICBC.</li></ul>
+        <ul><li>The Mock Test is an independent readiness check conducted by Shanaya’s Driving School.</li><li>It is not an official ICBC road test, assessment or certification.</li><li>The assessment reflects the student's driving performance observed during the scheduled 30-minute session.</li><li>A positive assessment does not guarantee that the student will pass their ICBC road test.</li><li>All official road test evaluations, results and licensing decisions are made independently by ICBC.</li></ul>
         </section>
         <section><h2>15. Promotional Restrictions</h2>
         <ul><li>This offer is available for a limited period only.</li><li>This offer cannot be combined with other discounts, vouchers or promotional offers unless expressly authorized by Shanaya’s Driving School.</li><li>The promotional offer has no cash redemption value beyond applicable refund entitlements.</li><li>Shanaya’s Driving School reserves the right to modify, extend or discontinue the promotion for future bookings.</li><li>Changes to the promotion will not affect previously confirmed reservations.</li></ul>

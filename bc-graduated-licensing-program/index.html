@@ -4,22 +4,71 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Preconnect + non-blocking font load (replaces the slow CSS @import chain) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    />
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
     <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){if(/^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname))return;w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WBHTLPVS');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
     <title>B.C. GLP Rules Before &amp; After Oct 19, 2026</title>
     <meta name="description" content="Compare B.C. GLP stages, restrictions and minimum timelines before and from October 19, 2026, including the DRA and restricted Class 5 year." />
     <meta name="author" content="Shanaya's Driving School" />
@@ -57,8 +106,8 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-yrsbNCRm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DQoeelkm.css">
+    <script type="module" crossorigin src="/assets/index-Ccih-Lzs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Y36-vOt8.css">
       <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Campus (Westshore)","description":"Learn with Shanaya's Langford Campus at Unit 124, 2770 Leigh Rd. Class 7 and Class 5 test prep, dual-control cars and Westshore pickup. Call today.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Campus (James Bay)","description":"Visit Shanaya's Victoria Campus at 503 Niagara St, James Bay. Downtown confidence, parking and road-test prep with local pickup. Call to book.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
       <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the minimum GLP time from October 19, 2026?","acceptedAnswer":{"@type":"Answer","text":"Assuming immediate transitions, no reset and every condition is met: 48 months for a driver under 25, 42 months for an under-25 driver who qualifies for the approved-course reduction, or 33 months under the new age-25-or-older path. Each total includes the final 12 months with Class 5 restriction 55 and excludes appointment, processing and pre-L time."}},{"@type":"Question","name":"What is the difference between an L and an N in B.C.?","acceptedAnswer":{"@type":"Answer","text":"A Class 7L driver must drive with a qualified supervisor seated beside them and follow the L passenger, sign, midnight-to-5 a.m., zero-alcohol-and-drug and electronic-device rules. A Class 7N driver may drive alone but follows the applicable N sign, passenger, zero-alcohol-and-drug and electronic-device rules."}},{"@type":"Question","name":"How many road tests are in the B.C. GLP?","acceptedAnswer":{"@type":"Answer","text":"Through October 18, 2026, there are two: a Class 7 road test for the N and a Class 5 road test to exit GLP. From October 19, the Class 7 road test remains, but the second road test is replaced by a DRA criteria check followed by 12 months with Class 5 restriction 55."}},{"@type":"Question","name":"Is the Driving Record Assessment another test?","acceptedAnswer":{"@type":"Answer","text":"No. It is ICBC's review of whether the driver has the required uninterrupted non-Learner experience and no specified prohibitions, suspensions, excessive-speed conviction, electronic-device conviction or relevant Criminal Code driving sanction during that period."}},{"@type":"Question","name":"Do N drivers age 25 or older need an N sign after October 19?","acceptedAnswer":{"@type":"Answer","text":"Under the rules effective October 19, the N-sign and one-passenger restrictions apply only to Class 7 drivers under 25. A Class 7 driver age 25 or older still follows the zero-alcohol-and-drug and new-driver electronic-device prohibitions."}},{"@type":"Question","name":"What is restriction 55 on the new Class 5 licence?","acceptedAnswer":{"@type":"Answer","text":"It requires zero blood alcohol and zero blood drug content while driving for 12 compliant months. It expires automatically, but a specified prohibition or suspension restarts the 12-month period from the date the driver may lawfully drive again."}},{"@type":"Question","name":"Do regular lessons qualify for the six-month GLP reduction?","acceptedAnswer":{"@type":"Answer","text":"No. The reduction requires a specific ICBC-approved 32-hour Class 7 GLP course and the other eligibility conditions. Shanaya's was listed in ICBC's general driver-training directory, but its name, phone and Leigh Road address were not found in ICBC's separate approved-GLP-course list when checked July 21, 2026."}},{"@type":"Question","name":"What happens to a Class 5 road test scheduled for October 19 or later?","acceptedAnswer":{"@type":"Answer","text":"ICBC says second-road-test appointments scheduled to occur on or after October 19, 2026 will be cancelled and affected drivers will receive an email with next steps. A one-time automatic upgrade is only for drivers ICBC confirms are eligible; follow your ICBC notice."}},{"@type":"Question","name":"What are the current Class 7 and Class 5 road-test fees?","acceptedAnswer":{"@type":"Answer","text":"ICBC's fee page listed $35 for a Class 7 road test and $50 for a Class 5 road test when checked July 21, 2026, with licence fees separate. This guide does not state a future DRA fee; check ICBC before your appointment."}}]}</script>
   </head>
@@ -231,7 +280,7 @@ Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada<br>
           <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
           <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
           <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
-          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Road Test Readiness Assessment — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/">Health, Illness Prevention &amp; Fitness-to-Drive Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>

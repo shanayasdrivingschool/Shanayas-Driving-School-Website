@@ -4,24 +4,73 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Preconnect + non-blocking font load (replaces the slow CSS @import chain) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    />
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
     <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){if(/^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname))return;w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WBHTLPVS');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
     <title>$99 Road Test Assessment | Victoria &amp; Langford</title>
-    <meta name="description" content="Request a $99 CAD + GST, 90-minute road-test assessment with Shanaya’s Driving School in Victoria and Langford. Discuss your preparation and next steps with an instructor." />
+    <meta name="description" content="Check your road-test readiness, understand driving issues and get improvement advice in a $99 CAD + GST, 90-minute assessment with Shanaya’s Driving School." />
     <meta name="author" content="Shanaya's Driving School" />
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#1d52a1" />
@@ -37,13 +86,13 @@
     <meta property="og:site_name" content="Shanaya's Driving School" />
     <meta property="og:url" content="https://www.shanayasdrivingschool.com/lp/road-test-assessment/" />
     <meta property="og:title" content="$99 Road Test Assessment | Victoria &amp; Langford" />
-    <meta property="og:description" content="Request a $99 CAD + GST, 90-minute road-test assessment with Shanaya’s Driving School in Victoria and Langford. Discuss your preparation and next steps with an instructor." />
+    <meta property="og:description" content="Check your road-test readiness, understand driving issues and get improvement advice in a $99 CAD + GST, 90-minute assessment with Shanaya’s Driving School." />
     <meta property="og:image" content="/vehicles/school-car-parked-960-16053d4845.webp" />
     <meta property="og:image:alt" content="Shanaya's Driving School branded social preview" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="$99 Road Test Assessment | Victoria &amp; Langford" />
-    <meta name="twitter:description" content="Request a $99 CAD + GST, 90-minute road-test assessment with Shanaya’s Driving School in Victoria and Langford. Discuss your preparation and next steps with an instructor." />
+    <meta name="twitter:description" content="Check your road-test readiness, understand driving issues and get improvement advice in a $99 CAD + GST, 90-minute assessment with Shanaya’s Driving School." />
     <meta name="twitter:image" content="/vehicles/school-car-parked-960-16053d4845.webp" />
     <meta name="twitter:image:alt" content="Shanaya's Driving School branded social preview" />
 
@@ -57,10 +106,10 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-yrsbNCRm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DQoeelkm.css">
+    <script type="module" crossorigin src="/assets/index-Ccih-Lzs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Y36-vOt8.css">
       <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Campus (Westshore)","description":"Learn with Shanaya's Langford Campus at Unit 124, 2770 Leigh Rd. Class 7 and Class 5 test prep, dual-control cars and Westshore pickup. Call today.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Campus (James Bay)","description":"Visit Shanaya's Victoria Campus at 503 Niagara St, James Bay. Downtown confidence, parking and road-test prep with local pickup. Call to book.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
-      <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the $99 assessment include?","acceptedAnswer":{"@type":"Answer","text":"The promotional price is $99 CAD plus GST for a 90-minute mock road-test assessment. It includes use of the school’s dual-control car during the session, one report on how the session went, instructor feedback and discussion. All of this takes place within the 90-minute appointment."}},{"@type":"Question","name":"Is GST included in the price?","acceptedAnswer":{"@type":"Answer","text":"No. The $99 CAD assessment price is before GST. GST is added at checkout."}},{"@type":"Question","name":"Is this the official ICBC road test?","acceptedAnswer":{"@type":"Answer","text":"No. This is a private assessment with Shanaya’s Driving School. It does not replace the official ICBC road test, issue a licence or guarantee a pass."}},{"@type":"Question","name":"Who is this assessment for?","acceptedAnswer":{"@type":"Answer","text":"Drivers preparing for a road test who want to discuss their current driving and what to work on next. Tell the team your licence stage and experience so they can confirm the session is suitable."}},{"@type":"Question","name":"Can I request an assessment after an unsuccessful test?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell the team about your previous attempt and bring your feedback to discuss what you want to work on."}},{"@type":"Question","name":"Does requesting a callback book my appointment?","acceptedAnswer":{"@type":"Answer","text":"No. Your request is an enquiry. The team will contact you to confirm availability and the arrangements before an assessment is booked."}},{"@type":"Question","name":"Where can I arrange my assessment?","acceptedAnswer":{"@type":"Answer","text":"Contact our team in Victoria or Langford. Share your preferred location so we can confirm the meeting point and availability."}}]}</script>
+      <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from the $49.99 Mock Test?","acceptedAnswer":{"@type":"Answer","text":"The $49.99 CAD plus applicable taxes Mock Test is a focused readiness check with a verbal result. The $99 CAD plus GST Road-Test Assessment also identifies driving issues and gives you feedback on how to improve. It includes a session report and instructor discussion."}},{"@type":"Question","name":"What does the $99 assessment include?","acceptedAnswer":{"@type":"Answer","text":"The promotional price is $99 CAD plus GST for a 90-minute road-test assessment. It includes a readiness check, identification of driving issues and advice on how to improve, plus use of the school’s dual-control car, one session report and instructor discussion. All of this takes place within the 90-minute appointment."}},{"@type":"Question","name":"Is GST included in the price?","acceptedAnswer":{"@type":"Answer","text":"No. The $99 CAD assessment price is before GST. GST is added at checkout."}},{"@type":"Question","name":"Is this the official ICBC road test?","acceptedAnswer":{"@type":"Answer","text":"No. This is a private assessment with Shanaya’s Driving School. It does not replace the official ICBC road test, issue a licence or guarantee a pass."}},{"@type":"Question","name":"Who is this assessment for?","acceptedAnswer":{"@type":"Answer","text":"Drivers preparing for a road test who want to discuss their current driving and what to work on next. Tell the team your licence stage and experience so they can confirm the session is suitable."}},{"@type":"Question","name":"Can I request an assessment after an unsuccessful test?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell the team about your previous attempt and bring your feedback to discuss what you want to work on."}},{"@type":"Question","name":"Does requesting a callback book my appointment?","acceptedAnswer":{"@type":"Answer","text":"No. Your request is an enquiry. The team will contact you to confirm availability and the arrangements before an assessment is booked."}},{"@type":"Question","name":"Where can I arrange my assessment?","acceptedAnswer":{"@type":"Answer","text":"Contact our team in Victoria or Langford. Share your preferred location so we can confirm the meeting point and availability."}}]}</script>
   </head>
 
   <body>
@@ -70,7 +119,7 @@
     <!-- End Google Tag Manager (noscript) -->
     <div id="root">
       <main id="seo-fallback">
-        <article><h1>Road Test Assessment — $99 CAD + GST</h1><p>A 90-minute assessment in our dual-control car, with a session report, instructor feedback and discussion. Know what to work on before test day.</p><p>90 minutes: $99 CAD + GST.</p><ul><li>School dual-control car for your assessment</li><li>One report on how your session went</li><li>Instructor feedback and discussion</li></ul><p>Request a callback about the $99 CAD + GST road-test assessment. <a href="tel:+12505423673">Call 250-542-3673</a>.</p><h2>A clearer picture of your driving</h2><h3>See where you stand</h3><p>Complete your assessment in the school’s dual-control car, with 90 minutes for the session, feedback and discussion.</p><h3>Understand what needs work</h3><p>Receive one report on how your session went, with instructor feedback to help identify areas to work on.</p><h3>Plan your next step</h3><p>Discuss the feedback with your instructor and identify what to focus on in your next practice sessions.</p><h2>Arrange your assessment</h2><h3>Request a callback</h3><p>Leave your name, phone number and email. Tell the team you’re interested in the $99 road-test assessment.</p><h3>Confirm the arrangements</h3><p>Discuss your licence stage, test plans, location and a suitable appointment time with the team.</p><h3>Attend your assessment</h3><p>Meet your instructor and discuss your driving preparation and next steps.</p><h2>Questions before you book</h2><h3>What does the $99 assessment include?</h3><p>The promotional price is $99 CAD plus GST for a 90-minute mock road-test assessment. It includes use of the school’s dual-control car during the session, one report on how the session went, instructor feedback and discussion. All of this takes place within the 90-minute appointment.</p><h3>Is GST included in the price?</h3><p>No. The $99 CAD assessment price is before GST. GST is added at checkout.</p><h3>Is this the official ICBC road test?</h3><p>No. This is a private assessment with Shanaya’s Driving School. It does not replace the official ICBC road test, issue a licence or guarantee a pass.</p><h3>Who is this assessment for?</h3><p>Drivers preparing for a road test who want to discuss their current driving and what to work on next. Tell the team your licence stage and experience so they can confirm the session is suitable.</p><h3>Can I request an assessment after an unsuccessful test?</h3><p>Yes. Tell the team about your previous attempt and bring your feedback to discuss what you want to work on.</p><h3>Does requesting a callback book my appointment?</h3><p>No. Your request is an enquiry. The team will contact you to confirm availability and the arrangements before an assessment is booked.</p><h3>Where can I arrange my assessment?</h3><p>Contact our team in Victoria or Langford. Share your preferred location so we can confirm the meeting point and availability.</p><p>This private service does not replace an official ICBC road test. <a href="https://www.icbc.com/driver-licensing/visit-dl-office/Prepare-road-test-appointment">ICBC road-test appointment guidance</a>.</p></article>
+        <article><h1>Road Test Assessment — $99 CAD + GST</h1><p>Check your road-test readiness, understand the issues in your driving and discuss how to improve. Your 90-minute assessment includes our dual-control car, a session report and instructor feedback.</p><p>90 minutes: $99 CAD + GST.</p><ul><li>School dual-control car for your assessment</li><li>One report on how your session went</li><li>Instructor feedback and discussion</li></ul><p>Request a callback about the $99 CAD + GST road-test assessment. <a href="tel:+12505423673">Call 250-542-3673</a>.</p><h2>A clearer picture of your driving</h2><h3>See where you stand</h3><p>Get your instructor’s view on your road-test readiness during a 90-minute private assessment in the school’s dual-control car.</p><h3>Understand what needs work</h3><p>Identify driving issues through instructor feedback and one report on how your session went.</p><h3>Plan your next step</h3><p>Discuss the feedback with your instructor and identify what to focus on in your next practice sessions.</p><h2>Arrange your assessment</h2><h3>Request a callback</h3><p>Leave your name, phone number and email. Tell the team you’re interested in the $99 road-test assessment.</p><h3>Confirm the arrangements</h3><p>Discuss your licence stage, test plans, location and a suitable appointment time with the team.</p><h3>Attend your assessment</h3><p>Meet your instructor and discuss your driving preparation and next steps.</p><h2>Questions before you book</h2><h3>How is this different from the $49.99 Mock Test?</h3><p>The $49.99 CAD plus applicable taxes Mock Test is a focused readiness check with a verbal result. The $99 CAD plus GST Road-Test Assessment also identifies driving issues and gives you feedback on how to improve. It includes a session report and instructor discussion.</p><h3>What does the $99 assessment include?</h3><p>The promotional price is $99 CAD plus GST for a 90-minute road-test assessment. It includes a readiness check, identification of driving issues and advice on how to improve, plus use of the school’s dual-control car, one session report and instructor discussion. All of this takes place within the 90-minute appointment.</p><h3>Is GST included in the price?</h3><p>No. The $99 CAD assessment price is before GST. GST is added at checkout.</p><h3>Is this the official ICBC road test?</h3><p>No. This is a private assessment with Shanaya’s Driving School. It does not replace the official ICBC road test, issue a licence or guarantee a pass.</p><h3>Who is this assessment for?</h3><p>Drivers preparing for a road test who want to discuss their current driving and what to work on next. Tell the team your licence stage and experience so they can confirm the session is suitable.</p><h3>Can I request an assessment after an unsuccessful test?</h3><p>Yes. Tell the team about your previous attempt and bring your feedback to discuss what you want to work on.</p><h3>Does requesting a callback book my appointment?</h3><p>No. Your request is an enquiry. The team will contact you to confirm availability and the arrangements before an assessment is booked.</p><h3>Where can I arrange my assessment?</h3><p>Contact our team in Victoria or Langford. Share your preferred location so we can confirm the meeting point and availability.</p><p>This private service does not replace an official ICBC road test. <a href="https://www.icbc.com/driver-licensing/visit-dl-office/Prepare-road-test-appointment">ICBC road-test appointment guidance</a>.</p></article>
         <footer class="branch-footer"><nav aria-label="Our Greater Victoria offices" class="branch-offices">
 <section aria-labelledby="footer-langford">
 <h2 id="footer-langford"><a href="/locations/langford/">Langford Office</a></h2>
@@ -152,7 +201,7 @@ Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada<br>
           <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
           <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
           <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
-          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Road Test Readiness Assessment — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/">Health, Illness Prevention &amp; Fitness-to-Drive Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>
