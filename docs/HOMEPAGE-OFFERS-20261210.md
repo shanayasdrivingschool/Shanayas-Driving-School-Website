@@ -2,7 +2,7 @@
 
 ## Description wording follow-up — December 11, 2026
 
-Owner requested “and more” after payment options and “Find the right fit for you.” Final description: “Explore driving lesson offers, road-test preparation, flexible payment options and more. Find the right fit for you.” This is a focused wording edit covering the existing offers, including the Heroes card; no new service or price claim. Implemented locally pending publication verification.
+Owner requested “and more” after payment options and “Find the right fit for you.” Final description: “Explore driving lesson offers, road-test preparation, flexible payment options and more. Find the right fit for you.” This is a focused wording edit covering the existing offers, including the Heroes card; no new service or price claim. Targeted ESLint, whitespace checks, production build and 104-route static generation passed. After hosting propagation, all 23 checked live files match the build, and the exact sentence was verified on the live site at 390 and 1440px without overflow. Limited edit ready; **live confirmed**, December 11, 2026. Source `3798b040`, build `54d1e3ef`, deployment `e089f29c`. Evidence: `tmp/offers-copy-release-20261211/`.
 
 ## Live release — December 11, 2026
 
