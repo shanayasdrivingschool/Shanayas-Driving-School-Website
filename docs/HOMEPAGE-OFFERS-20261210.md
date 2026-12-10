@@ -1,5 +1,17 @@
 # Homepage offers bento — December 10, 2026
 
+## Compact visual revision — December 10, 2026
+
+Owner requested substantially less text, smaller cards, Ruley and dimensional graphics. Replaced the original long summaries with a compact grid: a Ruley free-trial card, two short assessment cards and a wide rental card. Removed the standalone availability/ICBC disclaimer as explicitly requested. Full-card links still lead to the existing detail pages. Reused the existing Ruley WebP and added a small vector car key and CSS clipboard; no animation library or 3D runtime added.
+
+Focused claim check: reinspected the owner-supplied assessment/rental records and the December 2 assessment/free-trial notes listed below. Price, currency, tax treatment and durations retained; rental still displays the required $133.50 90-minute lesson per rental and $232.50 minimum plus taxes. No new availability, endorsement, expiry or outcome claims. The free-trial card states that duration is confirmed with the learner. Detailed inclusions and exclusions remain at the linked destinations.
+
+Verification: targeted ESLint, whitespace check and isolated Vite build passed (existing large-bundle warning remains). Browser checks passed at 320, 375, 768, 844 landscape and 1440 pixels: four correct offer links, loaded Ruley asset, no horizontal overflow, visible keyboard focus and retained minimum rental total. All four local destinations rendered headings; no runtime errors observed. Reduced-motion mode and enlarged text at 375px checked. Desktop, tablet and mobile screenshots inspected. Evidence: `tmp/offers-compact-20261210/`. No live form or payment submitted.
+
+Limited-revision quality: **Ready** — compact readable cards, retained material price conditions and accessible links. Intent satisfaction: **Ready** — four offers can be scanned and opened for details. This is a limited component check, not a full homepage factual review.
+
+Current revision publication: **implemented locally**, inspected December 10, 2026; not deployed. The deployment record below describes the earlier version.
+
 ## Brief before drafting
 
 - Reader: prospective and returning Greater Victoria learners comparing school offers.

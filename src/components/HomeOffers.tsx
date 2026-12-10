@@ -1,65 +1,94 @@
-import { ArrowUpRight } from "lucide-react";
+import { useId } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
+import "./HomeOffers.css";
 
-const cardClass = "group flex min-w-0 flex-col overflow-hidden rounded-3xl p-6 transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#1d52a1] sm:p-8";
-const actionClass = "mt-auto flex items-center justify-between gap-4 pt-6 text-sm font-bold";
-const Arrow = () => <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none" />;
+const OfferArrow = () => <span className="offer-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>;
+
+// Small vector objects add depth without a 3D runtime or additional image downloads.
+function CarKey() {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg className="offer-key" viewBox="0 0 180 160" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${id}-metal`} x1="60" y1="5" x2="108" y2="79" gradientUnits="userSpaceOnUse"><stop stopColor="#fff" /><stop offset=".45" stopColor="#a9bdce" /><stop offset=".7" stopColor="#f4f8fc" /><stop offset="1" stopColor="#728ba4" /></linearGradient>
+        <linearGradient id={`${id}-case`} x1="53" y1="52" x2="118" y2="140" gradientUnits="userSpaceOnUse"><stop stopColor="#526d89" /><stop offset=".5" stopColor="#223d59" /><stop offset="1" stopColor="#102237" /></linearGradient>
+        <linearGradient id={`${id}-tag`} x1="115" y1="67" x2="159" y2="129" gradientUnits="userSpaceOnUse"><stop stopColor="#ffe49b" /><stop offset="1" stopColor="#efa921" /></linearGradient>
+      </defs>
+      <ellipse cx="96" cy="145" rx="55" ry="10" fill="#071727" opacity=".18" />
+      <g transform="rotate(18 90 75)">
+        <rect x="119" y="69" width="37" height="62" rx="10" fill="#b67a15" />
+        <rect x="116" y="65" width="37" height="62" rx="10" fill={`url(#${id}-tag)`} />
+        <circle cx="134" cy="76" r="4" fill="#9b6517" />
+        <path d="M94 47C106 43 129 46 134 72" stroke={`url(#${id}-metal)`} strokeWidth="5" />
+        <circle cx="82" cy="38" r="24" stroke="#7a8c9c" strokeWidth="9" />
+        <circle cx="80" cy="35" r="24" stroke={`url(#${id}-metal)`} strokeWidth="8" />
+        <rect x="51" y="60" width="61" height="78" rx="22" fill="#0b1a2b" />
+        <rect x="47" y="55" width="61" height="78" rx="22" fill={`url(#${id}-case)`} stroke="#647c95" strokeWidth="1.5" />
+        <path d="M59 68C65 61 85 60 95 67" stroke="#8ca2b9" strokeWidth="2" strokeLinecap="round" />
+        <rect x="63" y="75" width="30" height="21" rx="7" fill="#182d44" stroke="#71869b" />
+        <path d="M73 84v-3a5 5 0 0 1 10 0v3m-11 0h12v7H72z" stroke="#e5edf4" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M69 109h18" stroke="#94a9bd" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
 
 export default function HomeOffers() {
   return (
-    <section id="offers" aria-labelledby="offers-heading" className="bg-white py-12 sm:py-16">
+    <section id="offers" aria-labelledby="offers-heading" className="home-offers">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 max-w-2xl">
-          <p className="text-sm font-bold uppercase tracking-wider text-[#1d52a1]">Offers</p>
-          <h2 id="offers-heading" className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Choose your next step.</h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">Explore what’s included, check the terms and find the right starting point for you.</p>
+        <div className="offers-heading">
+          <p>Offers</p>
+          <h2 id="offers-heading">Your next move.</h2>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-12 lg:gap-5">
-          <Link to="/policies/49-99-road-test-readiness-assessment/" aria-labelledby="offer-readiness-title" className={`${cardClass} bg-[#1d52a1] text-white md:col-span-7`}>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-sm font-semibold text-blue-100">A focused check before test day</span>
-              <span className="rounded-full border border-white/30 px-3 py-1 text-sm font-medium">30 minutes</span>
+        <div className="offers-grid">
+          <Link to="/free-trial/" aria-labelledby="offer-trial-title" className="offer-card offer-trial">
+            <div className="offer-trial-copy">
+              <span className="offer-eyebrow">30–60 minutes</span>
+              <h3 id="offer-trial-title">Free trial<br />lesson</h3>
+              <p className="offer-detail">Meet your instructor.<br />Duration confirmed with you.</p>
             </div>
-            <h3 id="offer-readiness-title" className="mt-5 text-2xl font-bold sm:text-3xl">Road-test readiness assessment</h3>
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="text-5xl font-black tracking-tight sm:text-6xl">$49.99</span><span className="text-sm text-blue-100">CAD + applicable taxes</span></p>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-blue-50">An automatic school car and verbal feedback, all within your 30-minute session. No additional purchase required.</p>
-            <p className="mt-3 text-sm leading-relaxed text-blue-100">Starts and ends at McKenzie ICBC. No pickup, written report, full mock test or test-car rental.</p>
-            <span className={actionClass}>View assessment details <Arrow /></span>
+            <div className="offer-ruley-stage" aria-hidden="true">
+              <span className="offer-ruley-platform" />
+              <img className="offer-ruley" src="/logos/hero-main.webp" alt="" width={795} height={1200} loading="lazy" decoding="async" />
+              <span className="offer-spark offer-spark-one" />
+              <span className="offer-spark offer-spark-two" />
+            </div>
+            <span className="offer-action">Request trial <OfferArrow /></span>
           </Link>
 
-          <Link to="/free-trial/" aria-labelledby="offer-trial-title" className="group flex min-w-0 flex-col overflow-hidden rounded-3xl bg-[#fff4d6] text-slate-900 transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#1d52a1] md:col-span-5">
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <p className="text-sm font-semibold text-[#775019]">Meet your instructor</p>
-              <h3 id="offer-trial-title" className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Free trial lesson</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">30–60 minutes, depending on the instructor, circumstances and availability. We confirm the duration and arrangements with you.</p>
-              <span className={actionClass}>Request your free trial <Arrow /></span>
-            </div>
-            <img src="/vehicles/school-car-street-960-b8406f077b.webp" alt="Shanaya’s Driving School car" width={960} height={540} loading="lazy" decoding="async" className="h-36 w-full object-cover object-[center_60%] sm:h-40" />
+          <Link to="/policies/49-99-road-test-readiness-assessment/" aria-labelledby="offer-readiness-title" className="offer-card offer-readiness">
+            <span className="offer-eyebrow">30 minutes</span>
+            <h3 id="offer-readiness-title">Road-test readiness</h3>
+            <p className="offer-price">$49.99</p>
+            <p className="offer-tax">CAD + applicable taxes</p>
+            <p className="offer-detail">Verbal feedback · McKenzie ICBC</p>
+            <span className="offer-action">View offer <OfferArrow /></span>
           </Link>
 
-          <Link to="/lp/road-test-assessment/" aria-labelledby="offer-mock-title" className={`${cardClass} border border-slate-200 bg-slate-50 text-slate-900 md:col-span-5`}>
-            <p className="text-sm font-semibold text-[#1d52a1]">A mock assessment with a session report</p>
-            <h3 id="offer-mock-title" className="mt-3 text-2xl font-bold sm:text-3xl">90-minute road-test assessment</h3>
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="text-5xl font-black tracking-tight text-[#1d52a1]">$99</span><span className="text-sm text-slate-600">CAD + GST</span></p>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">Includes the school’s dual-control car during your session, one session report, instructor feedback and discussion.</p>
-            <span className={`${actionClass} text-[#1d52a1]`}>Explore the 90-minute assessment <Arrow /></span>
+          <Link to="/lp/road-test-assessment/" aria-labelledby="offer-mock-title" className="offer-card offer-assessment">
+            <div className="offer-clipboard" aria-hidden="true"><span /><Check size={23} strokeWidth={3} /><i /><i /></div>
+            <span className="offer-eyebrow">90 minutes</span>
+            <h3 id="offer-mock-title">Mock assessment</h3>
+            <p className="offer-price">$99</p>
+            <p className="offer-tax">CAD + GST</p>
+            <p className="offer-detail">School car + session report</p>
+            <span className="offer-action">View offer <OfferArrow /></span>
           </Link>
 
-          <Link to="/policies/99-road-test-car-rental/" aria-labelledby="offer-rental-title" className={`${cardClass} bg-[#142b43] text-white md:col-span-7`}>
-            <p className="text-sm font-semibold text-slate-300">A car for your test day</p>
-            <h3 id="offer-rental-title" className="mt-3 text-2xl font-bold sm:text-3xl">Road-test car rental</h3>
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="text-5xl font-black tracking-tight">$99</span><span className="text-sm text-slate-300">CAD + applicable taxes / attempt</span></p>
-            <div className="mt-5 border-l-2 border-[#F5B13A] pl-4">
-              <p className="text-sm leading-relaxed text-slate-200">Each rental requires a separately purchased 90-minute lesson at $133.50.</p>
-              <p className="mt-2 text-base font-bold text-[#ffd078]">Minimum total: $232.50 CAD + applicable taxes.</p>
+          <Link to="/policies/99-road-test-car-rental/" aria-labelledby="offer-rental-title" className="offer-card offer-rental">
+            <div className="offer-rental-copy">
+              <h3 id="offer-rental-title">Road-test car rental</h3>
+              <p className="offer-rental-price"><span className="offer-price">$99</span><span className="offer-tax">CAD + taxes / attempt</span></p>
+              <p className="offer-detail">90-minute lesson required: $133.50 per rental.</p>
+              <p className="offer-minimum">Minimum $232.50 CAD + taxes.</p>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">Automatic car at McKenzie ICBC. No pickup or warm-up. Other locations require confirmation and may cost extra.</p>
-            <span className={actionClass}>See rental terms <Arrow /></span>
+            <CarKey />
+            <span className="offer-action">See rental terms <OfferArrow /></span>
           </Link>
         </div>
-
-        <p className="mt-5 max-w-4xl text-sm leading-relaxed text-slate-500">Offers are subject to availability and school confirmation. Assessments are independent school services, not official ICBC tests, and do not guarantee a pass. Open each offer for full details.</p>
       </div>
     </section>
   );
