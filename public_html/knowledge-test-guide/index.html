@@ -4,22 +4,71 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Preconnect + non-blocking font load (replaces the slow CSS @import chain) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-    />
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
     <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){if(/^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname))return;w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WBHTLPVS');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
     <title>B.C. Class 7 Knowledge Test Guide</title>
     <meta name="description" content="Current Class 7 guide to ICBC's online and in-person B.C. knowledge test: eligibility, 50 questions, fees, study sources, ID and licence steps." />
     <meta name="author" content="Shanaya's Driving School" />
@@ -57,8 +106,8 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-yrsbNCRm.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DQoeelkm.css">
+    <script type="module" crossorigin src="/assets/index-Ccih-Lzs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Y36-vOt8.css">
       <meta property="article:published_time" content="2026-06-12" />
       <meta property="article:modified_time" content="2026-09-07" />
       <meta property="article:section" content="Learner Licensing" />
@@ -196,7 +245,7 @@ Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada<br>
           <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
           <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
           <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
-          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Road Test Readiness Assessment — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/">Health, Illness Prevention &amp; Fitness-to-Drive Policy</a>
           <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>
