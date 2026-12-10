@@ -1,5 +1,9 @@
 # Homepage offers bento — December 10, 2026
 
+## Image optimization published — December 11, 2026
+
+Delivered AVIF with compressed WebP fallbacks and 320/480/640/800px responsive candidates for all six offer images. Measured image downloads are 52–73% smaller across tested devices; existing transparency, subjects, card layout, wording and interactions retained. Full evidence and exact visual/codec limits: `docs/OFFER-IMAGE-OPTIMIZATION-20261211.md`. Publication **live confirmed**, deployment `7eb549eb`; all 59 checked files match the build and five live viewport/DPR profiles match the measured local output.
+
 ## Description wording follow-up — December 11, 2026
 
 Owner requested “and more” after payment options and “Find the right fit for you.” Final description: “Explore driving lesson offers, road-test preparation, flexible payment options and more. Find the right fit for you.” This is a focused wording edit covering the existing offers, including the Heroes card; no new service or price claim. Targeted ESLint, whitespace checks, production build and 104-route static generation passed. After hosting propagation, all 23 checked live files match the build, and the exact sentence was verified on the live site at 390 and 1440px without overflow. Limited edit ready; **live confirmed**, December 11, 2026. Source `3798b040`, build `54d1e3ef`, deployment `e089f29c`. Evidence: `tmp/offers-copy-release-20261211/`.

@@ -33,4 +33,10 @@ Added 320px and 640px candidates alongside 480px/800px, using the same selected 
 
 Final controlled DPR-2 desktop median transfer+decode: 599 ms; sample p95/p99 603 ms. Decoded RGBA footprint falls 36%, from 11,520,000 to 7,372,800 bytes. These results cover six-image transfer/decoding under the stated controlled network, not whole-page speed. All six images were explicitly loaded for comparison. Only the browser-selected format/size is requested in normal use.
 
-Final desktop screenshot inspected. WebP fallback decoding and focus navigation passed at 390 and 1440px. ESLint and whitespace checks passed. Asset settings, hashes and measurements: `docs/assets/offer-image-optimization-20261211.json`. Implementation ready locally; publication pending.
+Final desktop screenshot inspected. WebP fallback decoding and focus navigation passed at 390 and 1440px. ESLint and whitespace checks passed. Asset settings, hashes and measurements: `docs/assets/offer-image-optimization-20261211.json`.
+
+## Publication verification
+
+**Live confirmed**, December 11, 2026, at https://www.shanayasdrivingschool.com/#offers . Encoding commit `11bdebb2`, responsive sizing commit `0a56df93`, build `5befd149`, deployment `7eb549eb`. Isolated production build and 104-route static generation passed; unrelated pending source edits were excluded. Mirrored 524 files with only stale hashed bundles removed. All 59 checked live files match the build, including every optimized AVIF/WebP asset.
+
+Live browser profiling verified all five viewport/DPR combinations select the expected image formats and widths, with exactly six image requests and the same byte totals as the local measurements. Text, links, card geometry, styling and overflow states match the local golden outputs. No production forms or payments were submitted. Evidence: `tmp/offers-image-release-20261211/live.json`, `live-files.json`, screenshots and build log. Optimization is complete for these six images; no overall page-speed score or pixel-lossless encoding claim is made.
