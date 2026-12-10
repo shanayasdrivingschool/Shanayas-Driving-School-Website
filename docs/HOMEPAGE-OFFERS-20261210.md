@@ -35,3 +35,14 @@ No offer start/end date invented. Cards link to existing detailed pages, which r
 Limited-section quality: **Ready** — supported commercial summaries, readable responsive cards and confirmed local links. Intent satisfaction: **Ready** — visitors can compare the four existing offers and open their full details. This is not a full homepage factual or instructor review.
 
 Publication state: **implemented locally**, inspected December 10, 2026. Not deployed; no new live verification claimed.
+
+
+## Deployment — December 10, 2026
+
+Publication state: **live confirmed** at https://www.shanayasdrivingschool.com/ . Release source `361f9101`, deployment `ddf2f5a7`. The isolated release includes the homepage offers, compact lead intake, hero buttons and location navigation. Pre-existing blog, login/password and health-policy edits were excluded and remain in the working tree.
+
+All 136 tests in 21 files passed in the isolated release. Production build generated 104 routes with 30 blog posts. All 417 built files were mirrored and checked; only old fingerprinted bundles were retired. No content pages or images were removed. Desktop/mobile checks on the exact release passed before publishing.
+
+Live homepage, Contact, Blog, offer-policy HTML, sitemap, entry JavaScript/CSS and homepage bundle match the verified release byte for byte. Evidence: `tmp/site-refresh-20261210/live-files.json`. No live lead, email, payment or booking was submitted. Rendering verification does not establish live lead-delivery success or indexing/rankings.
+
+Live browser verification also passed at 375px and 1440px across the homepage, Blog, a blog post, Courses, Colwood, Free Trial and the Victoria advertising page: one compact form per page, no old mascot CTA or horizontal overflow, correct hero styles/destinations, all five location menu links, four offer links and no JavaScript page errors. External third-party requests were blocked. Evidence: `tmp/site-refresh-20261210/live-browser-results.json`.
