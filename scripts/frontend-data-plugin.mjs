@@ -19,6 +19,7 @@ export function frontendDataPlugin() {
       if (!modules.some(name => id === internalPrefix + name)) return;
       const server = await createServer({
         configFile: false, root, appType: 'custom', logLevel: 'error',
+        optimizeDeps: { noDiscovery: true, include: [] },
         server: { middlewareMode: true, hmr: { server: createHttpServer() }, watch: null },
         resolve: { alias: { '@': path.join(root, 'src') } },
         esbuild: { jsx: 'automatic' },

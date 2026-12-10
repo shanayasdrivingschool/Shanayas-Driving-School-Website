@@ -27,6 +27,8 @@ export const loadSiteContent = async () => {
   const server = await createServer({
     configFile: false,
     root: projectRoot,
+    // This SSR-only server reads data modules; do not scan browser entry points.
+    optimizeDeps: { noDiscovery: true, include: [] },
     server: { middlewareMode: true, hmr: false },
     appType: "custom",
     logLevel: "error",
