@@ -1,4 +1,5 @@
 @import "./paid-landing-font.css";
+@import "./site-fonts.css";
 
 /* Google Fonts are now loaded via <link> in index.html (preconnect + non-blocking),
    which avoids the render-blocking CSS @import chain. */

@@ -1956,6 +1956,7 @@ const renderPageHtml = (template, page, content) => {
   // Campaign pages use a self-hosted variable Inter font. Start its Latin
   // subset immediately and avoid the blocking Google Fonts stylesheet chain.
   if (paidLanding) {
+    html = html.replace(/\s*<link\b[^>]*data-site-font[^>]*>/g, "");
     html = html.replace(/\s*<link\b[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>/g, "");
     html = html.replace("</head>", '<link rel="preload" href="/fonts/inter-latin-3100e775e8.woff2" as="font" type="font/woff2" crossorigin />\n  </head>');
   }
