@@ -17,3 +17,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+// Generated from the same article source during Vite builds and development.
+declare module "virtual:home-blog-summaries" {
+  export const homeBlogSummaries: Pick<import("./data/blogPosts").BlogPostData,
+    "slug" | "title" | "description" | "heroImage" | "heroImageAlt" | "heroImageSrcSet">[];
+}

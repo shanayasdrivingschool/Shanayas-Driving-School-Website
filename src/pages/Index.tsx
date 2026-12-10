@@ -13,7 +13,7 @@ import SiteHeader from "@/components/SiteHeader";
 import WhyChooseCarousel from "@/components/WhyChooseCarousel";
 import AnimatedSection from "@/components/AnimatedSection";
 import { TypingWords } from "@/components/ui/typing-words";
-import { blogPosts } from "@/data/blogPosts";
+import { homeBlogSummaries } from "virtual:home-blog-summaries";
 
 type Program = {
   title: string;
@@ -673,7 +673,7 @@ const Index = () => {
             </h2>
 
             <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {blogPosts.slice(0, 3).map((post) => (
+              {homeBlogSummaries.map((post) => (
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}
