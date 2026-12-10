@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, CarFront, CheckCircle2, ChevronLeft, GraduationCa
 import { Link } from "react-router-dom";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+
 import { Checkbox } from "@/components/ui/checkbox";
 import { usePublicCourses } from "@/hooks/usePublicCourses";
 import {
@@ -700,26 +700,6 @@ const CourseQuiz = () => {
           </div>
         </section>
       ) : null}
-
-      <SiteCtaSection
-        eyebrow="Still unsure?"
-        title={
-          <>
-            Talk to us about the <span className="text-[#F5B13A]">right lesson plan</span>
-          </>
-        }
-        description="If your needs are more specific than the quiz, our team can help combine the right courses and schedule into one practical plan."
-        actions={
-          <>
-            <Link to="/contact" className={siteCtaPrimaryClassName}>
-              Contact Us
-            </Link>
-            <Link to="/course-quiz" className={siteCtaSecondaryClassName}>
-              Take Course Quiz
-            </Link>
-          </>
-        }
-      />
 
       <SiteFooter />
     </main>

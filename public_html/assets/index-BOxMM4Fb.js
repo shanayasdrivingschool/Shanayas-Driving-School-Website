@@ -1,0 +1,1 @@
+import{r as s,a$ as o,b1 as u}from"./index-DX33Lv06.js";var c=u[" useId ".trim().toString()]||(()=>{}),n=0;function i(t){const[a,r]=s.useState(c());return o(()=>{r(e=>e??String(n++))},[t]),t||(a?`radix-${a}`:"")}export{i as u};

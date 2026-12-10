@@ -21,7 +21,7 @@ const fillForm = () => {
   fireEvent.focus(screen.getByLabelText(/Full name/));
   fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: "Test Learner" } });
   fireEvent.change(screen.getByLabelText(/Phone number/), { target: { value: "2505550123" } });
-  fireEvent.change(screen.getByLabelText(/Email address/), { target: { value: "learner@example.com" } });
+  fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Email address/), { target: { value: "learner@example.com" } });
   fireEvent.change(screen.getByLabelText(/Notes/), { target: { value: "My test is next month." } });
 };
 const conversions = () => window.dataLayer.filter((event: { event?: string }) => event.event === "lead_submit");
@@ -54,8 +54,9 @@ describe("paid landing callbacks", () => {
     expect(sections[2]).toHaveAttribute("aria-labelledby", "reviews-heading");
     if (!config.supportProgramme) expect(within(sections[0] as HTMLElement).getByLabelText("Standard lesson rates")).toHaveTextContent("$89 CAD");
     expect(screen.getByRole("button", { name: "Next reviews" })).toBeInTheDocument();
-    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Request a callback" })).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Contact our team" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: config.pricingHeading })).toBeInTheDocument();
     expect(view.container.querySelectorAll("#pricing-heading")).toHaveLength(1);
     openForm();
@@ -133,13 +134,13 @@ describe("paid landing callbacks", () => {
     expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("You’ll receive a call shortly");
     expect(conversions()).toHaveLength(1);
     expect(window.dataLayer.filter((event: { event?: string }) => event.event === "form_start")).toHaveLength(1);
-    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Request a callback" })).not.toBeInTheDocument();
     expect(within(within(screen.getByRole("dialog")).getByRole("status")).getByRole("link", { name: /Call/ })).toHaveAttribute("href", "tel:+12505423673");
     expect(conversions()[0]).toMatchObject({ lead_email_provided: true });
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     openForm();
     expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("You’ll receive a call shortly");
-    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Request a callback" })).not.toBeInTheDocument();
   });
 
   it("retains form progress on CTA clicks and failed requests, and reuses the lead ID on retry", async () => {
@@ -152,13 +153,13 @@ describe("paid landing callbacks", () => {
     openForm();
     expect(screen.getByLabelText(/Full name/)).toHaveValue("Test Learner");
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("We could not send your request");
     expect(conversions()).toHaveLength(0);
     expect(screen.getByLabelText(/Notes/)).toHaveValue("My test is next month.");
-    expect(screen.getByLabelText(/Email address/)).toHaveValue("learner@example.com");
+    expect(within(screen.getByRole("dialog")).getByLabelText(/Email address/)).toHaveValue("learner@example.com");
     const firstId = vi.mocked(submitFreeTrialLead).mock.calls[0][0].leadId;
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     await within(screen.getByRole("dialog")).findByRole("status");
     expect(vi.mocked(submitFreeTrialLead).mock.calls[1][0].leadId).toBe(firstId);
     expect(conversions()).toHaveLength(1);
@@ -169,17 +170,17 @@ describe("paid landing callbacks", () => {
     renderPage();
     openForm();
     fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: "   " } });
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Please enter your full name");
     expect(submitFreeTrialLead).not.toHaveBeenCalled();
     fillForm();
-    fireEvent.change(screen.getByLabelText(/Email address/), { target: { value: "invalid" } });
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Email address/), { target: { value: "invalid" } });
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     expect(screen.getByRole("alert")).toHaveTextContent("valid email address");
     expect(submitFreeTrialLead).not.toHaveBeenCalled();
-    fireEvent.change(screen.getByLabelText(/Email address/), { target: { value: "learner@example.com" } });
+    fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Email address/), { target: { value: "learner@example.com" } });
     vi.mocked(getCaptchaVerification).mockRejectedValueOnce(new Error("captcha unavailable"));
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("We could not send"));
     expect(submitFreeTrialLead).not.toHaveBeenCalled();
     expect(conversions()).toHaveLength(0);
@@ -190,7 +191,7 @@ describe("paid landing callbacks", () => {
     openForm();
     fillForm();
     fireEvent.change(screen.getByLabelText(/Notes/), { target: { value: "" } });
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     await within(screen.getByRole("dialog")).findByRole("status");
     expect(submitFreeTrialLead).toHaveBeenCalledWith(expect.objectContaining({
       email: "learner@example.com", note: "Free callback requested.",
@@ -216,12 +217,13 @@ describe("paid landing callbacks", () => {
 
 
 describe("playbook variant enquiries", () => {
-  it.each(paidLandingVariants)("renders the $id audience without an inline form", (variant) => {
+  it.each(paidLandingVariants)("renders the $id audience with the compact lead form", (variant) => {
     const view = render(<MemoryRouter initialEntries={[getPaidLandingVariantUrl(variant)]}><PaidLandingPage pageId={variant.pageId} /></MemoryRouter>);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(variant.heading);
     expect(screen.getByRole("heading", { name: variant.choicesHeading })).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Contact our team" })).toBeInTheDocument();
     expect(view.container.querySelectorAll("main > section")).toHaveLength(8);
-    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Request a callback" })).not.toBeInTheDocument();
     expect(view.container.querySelectorAll("main > section")[1]).toHaveAttribute("aria-labelledby", "pricing-heading");
     expect(screen.getByRole("button", { name: "Next reviews" })).toBeInTheDocument();
     expect(window.dataLayer.find((event: { event?: string }) => event.event === "landing_view")).toMatchObject({ landing_variant: variant.id });
@@ -233,7 +235,7 @@ describe("playbook variant enquiries", () => {
     fireEvent.click(screen.getByRole("button", { name: "Request a callback about Lane changes and merging" }));
     expect(screen.getByText("Lesson interest: Lane changes and merging")).toBeInTheDocument();
     fillForm();
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     await waitFor(() => expect(submitFreeTrialLead).toHaveBeenCalledTimes(1));
     expect(submitFreeTrialLead).toHaveBeenCalledWith(expect.objectContaining({
       note: "Free callback requested. Landing variant: specific-skills (Specific Driving Training). Lesson interest: Lane changes and merging. Notes: My test is next month.",

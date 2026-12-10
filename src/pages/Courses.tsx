@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useCart } from "@/components/cart/CartProvider";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/components/ui/use-toast";
@@ -332,22 +331,6 @@ const Courses = () => {
           </div>
         </div>
       </section>
-
-      <SiteCtaSection
-        eyebrow="Ready To Start?"
-        title="Drive with confidence."
-        description="Learn on real roads with patient instructors and get test-ready with structured lessons."
-        actions={
-          <>
-            <Link to="/contact" className={siteCtaPrimaryClassName}>
-              Book a Lesson
-            </Link>
-            <Link to="/courses" className={siteCtaSecondaryClassName}>
-              View Courses
-            </Link>
-          </>
-        }
-      />
 
       <SiteFooter />
     </main>

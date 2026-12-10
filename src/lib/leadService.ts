@@ -32,10 +32,14 @@ type LeadInsert = {
 };
 
 type ContactLeadInput = {
-  firstName: string;
-  lastName: string;
+  fullName?: string;
+  firstName?: string;
+  lastName?: string;
   email: string;
   message: string;
+  phone?: string;
+  sourcePage?: string;
+  leadId?: string;
   captchaProvider?: CaptchaProvider;
   captchaToken?: string;
   captchaAction?: string;
@@ -320,16 +324,18 @@ const studentCheckboxOptions = {
 } as const;
 
 export const submitContactLead = async (input: ContactLeadInput) => {
-  const fullName = `${input.firstName} ${input.lastName}`.trim();
+  const fullName = input.fullName?.trim() || `${input.firstName ?? ""} ${input.lastName ?? ""}`.trim();
   await insertLead({
     lead_type: "contact",
     full_name: fullName,
     email: input.email,
-    source_page: "/contact",
+    phone: input.phone?.trim() || undefined,
+    source_page: input.sourcePage ?? "/contact",
     payload: {
       first_name: input.firstName,
       last_name: input.lastName,
       message: input.message,
+      ...(input.leadId ? { client_lead_id: input.leadId } : {}),
     },
     captcha_provider: input.captchaProvider,
     captcha_token: input.captchaToken,

@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+
 import { submitEmployeeLead } from "@/lib/leadService";
 import { getCaptchaVerification } from "@/lib/captcha";
 
@@ -861,26 +861,6 @@ const EmployeeApply = () => {
           Step {currentStep + 1} of {steps.length}
         </p>
       </section>
-
-      {/* ── CTA ── */}
-      <SiteCtaSection
-        title={
-          <>
-            Have questions about <span className="text-[#F5B13A]">working with us</span>?
-          </>
-        }
-        description="If you'd like to learn more before applying, feel free to reach out. We're happy to chat."
-        actions={
-          <>
-            <Link to="/contact" className={siteCtaPrimaryClassName}>
-              Contact Us
-            </Link>
-            <Link to="/careers" className={siteCtaSecondaryClassName}>
-              View Careers
-            </Link>
-          </>
-        }
-      />
 
       <SiteFooter />
     </main>

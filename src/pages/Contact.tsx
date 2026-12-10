@@ -1,10 +1,8 @@
-﻿import { useState } from "react";
+﻿import ContactForm from "@/components/ContactForm";
 import { Mail, MapPin, Phone, Headphones, Newspaper, Briefcase } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { officeLocation, publicServiceLocations } from "@/data/serviceLocations";
-import { submitContactLead } from "@/lib/leadService";
-import { getCaptchaVerification } from "@/lib/captcha";
 
 /* â”€â”€ "Reach Us Out Directly" cards â”€â”€ */
 const reachCards = [
@@ -33,13 +31,6 @@ const reachCards = [
 
 /* â”€â”€ FAQs â”€â”€ */
 const Contact = () => {
-  const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
   return (
     <main className="bg-white text-[#202121]">
       {/* â”€â”€â”€ 1. Hero / Page Header â”€â”€â”€ */}
@@ -162,83 +153,7 @@ const Contact = () => {
               </p>
 
               <div className="mt-5">
-                {submitted ? (
-                  <div className="rounded-2xl border border-[#1d52a1]/30 bg-[#F2F2F2] p-6 text-center">
-                    <p className="text-2xl font-black text-slate-900">Thanks, we got your message!</p>
-                    <p className="mt-2 text-slate-600">Our team will contact you within 24 hours.</p>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={async (event) => {
-                      event.preventDefault();
-                      if (isSubmitting) return;
-                      setSubmitError("");
-                      setIsSubmitting(true);
-                      try {
-                        const captcha = await getCaptchaVerification("contact_form_submit");
-                        await submitContactLead({
-                          firstName,
-                          lastName,
-                          email,
-                          message,
-                          captchaProvider: captcha.provider ?? undefined,
-                          captchaToken: captcha.token ?? undefined,
-                          captchaAction: captcha.action ?? undefined,
-                        });
-                        setSubmitted(true);
-                      } catch (error) {
-                        console.error("Contact submit failed:", error);
-                        setSubmitError("Submission failed. Please retry after verification or call +1 (250) 542-3673.");
-                      } finally {
-                        setIsSubmitting(false);
-                      }
-                    }}
-                    className="space-y-4"
-                  >
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <input
-                        type="text"
-                        placeholder="First name"
-                        required
-                        value={firstName}
-                        onChange={(event) => setFirstName(event.target.value)}
-                        className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-slate-800 outline-none transition-colors focus:border-[#1d52a1]"
-                      />
-                      <input
-                        type="text"
-                        placeholder="Last name"
-                        required
-                        value={lastName}
-                        onChange={(event) => setLastName(event.target.value)}
-                        className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-slate-800 outline-none transition-colors focus:border-[#1d52a1]"
-                      />
-                    </div>
-                    <input
-                      type="email"
-                      placeholder="Email address"
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-slate-800 outline-none transition-colors focus:border-[#1d52a1]"
-                    />
-                    <textarea
-                      placeholder="Your message"
-                      rows={5}
-                      required
-                      value={message}
-                      onChange={(event) => setMessage(event.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-800 outline-none transition-colors focus:border-[#1d52a1]"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="rounded-full bg-[#E6242A] px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C41E23]"
-                    >
-                    {isSubmitting ? "Sending..." : "Connect With Our Team"}
-                    </button>
-                    {submitError ? <p className="text-sm text-red-500">{submitError}</p> : null}
-                  </form>
-                )}
+                <ContactForm stacked />
               </div>
             </div>
           </div>
@@ -335,7 +250,7 @@ const Contact = () => {
       </section>
 
       {/* â”€â”€â”€ 8. FAQs â”€â”€â”€ */}
-      <SiteFooter />
+      <SiteFooter showLeadForm={false} />
     </main>
   );
 };

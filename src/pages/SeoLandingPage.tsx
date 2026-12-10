@@ -1,7 +1,7 @@
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageNameSection from "@/components/PageNameSection";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+import { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
 import SiteFooter from "@/components/SiteFooter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { seoLandingPagesById, type SeoLandingPageId } from "@/data/seoLandingPages";
@@ -377,26 +377,6 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
           </div>
         </section>
       ) : null}
-
-      <SiteCtaSection
-        eyebrow="Ready to start?"
-        title={
-          <>
-            Choose the right <span className="text-[#F5B13A]">driving plan</span>
-          </>
-        }
-        description="Get calm, structured instruction built around your licence stage, road test timeline, and local driving goals."
-        actions={
-          <>
-            <Link to={primaryHref} className={siteCtaPrimaryClassName}>
-              {primaryLabel}
-            </Link>
-            <Link to="/contact" className={siteCtaSecondaryClassName}>
-              Contact us
-            </Link>
-          </>
-        }
-      />
 
       <SiteFooter />
     </main>

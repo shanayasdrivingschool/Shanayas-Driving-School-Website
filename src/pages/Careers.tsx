@@ -3,7 +3,7 @@ import { CheckCircle2, Users, CalendarClock, Heart, TrendingUp, Car, Mail, Phone
 import { Link } from "react-router-dom";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+
 
 /* ── Why Work With Us ── */
 const benefits = [
@@ -543,30 +543,6 @@ const Careers = () => {
         </div>
       </div>
     </section>
-
-    {/* ─── 9. Final CTA ─── */}
-    <SiteCtaSection
-      eyebrow="Not sure yet?"
-      title={
-        <>
-          Have questions before you <span className="text-[#F5B13A]">apply</span>?
-        </>
-      }
-      description="If you are interested but not quite ready to apply, feel free to reach out. We are happy to answer questions about the role, our training process, or what a typical day looks like. No pressure at all."
-      actions={
-        <>
-          <Link to="/contact" className={siteCtaPrimaryClassName}>
-            Contact Us
-          </Link>
-          <a
-            href="mailto:book@drivingschoolbc.ca?subject=Question%20About%20Careers"
-            className={siteCtaSecondaryClassName}
-          >
-            Ask a Question
-          </a>
-        </>
-      }
-    />
 
     <SiteFooter />
   </main>

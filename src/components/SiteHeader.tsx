@@ -37,6 +37,9 @@ const navItems: NavItem[] = [
     children: [
       { label: "Langford Campus (Westshore)", href: "/locations/langford/", activePrefixes: ["/locations/langford"] },
       { label: "Victoria Campus (James Bay)", href: "/locations/victoria-james-bay/", activePrefixes: ["/locations/victoria-james-bay"] },
+      { label: "Driving Lessons Colwood", href: "/driving-lessons-colwood", activePrefixes: ["/driving-lessons-colwood"] },
+      { label: "Driving Lessons Saanich", href: "/driving-lessons-saanich", activePrefixes: ["/driving-lessons-saanich"] },
+      { label: "Driving Lessons View Royal", href: "/driving-lessons-view-royal", activePrefixes: ["/driving-lessons-view-royal"] },
     ],
   },
   {
@@ -591,7 +594,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         aria-label="Close mobile menu overlay"
       />
       <aside
-        className={`absolute right-0 top-0 h-full w-[86%] max-w-[320px] bg-[#0f172a] px-6 pb-8 pt-6 shadow-2xl transition-transform duration-300 ${
+        className={`absolute right-0 top-0 h-full w-[86%] max-w-[320px] overflow-y-auto overscroll-contain bg-[#0f172a] px-6 pb-8 pt-6 shadow-2xl transition-transform duration-300 ${
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

@@ -1,3 +1,4 @@
+import ContactSection from "@/components/ContactSection";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, MapPin, MessageCircle, Phone, Star } from "lucide-react";
@@ -374,14 +375,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
         {config.supportProgramme ? <RoadTestConfidenceStages /> : <HowItWorks config={config} variant={variant} />}
         <FAQAndAreas config={config} />
         <LandingMediaGallery />
-        <section aria-labelledby="final-heading" className="bg-[#0B1A33] px-4 py-12 text-center text-white sm:px-6 sm:py-16">
-          <div className="mx-auto max-w-3xl">
-            <MessageCircle className="mx-auto h-7 w-7 text-blue-200" aria-hidden="true" />
-            <h2 id="final-heading" className="mt-4 text-2xl font-black tracking-tight sm:text-4xl">{config.finalHeading}</h2>
-            <p className="mt-4 leading-relaxed text-white/80">{variant?.finalCopy ?? `Speak with our team about your ${config.id === "road-test" ? "preparation" : "lesson"} options, availability and next steps.`}</p>
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row"><button type="button" onClick={(event) => onPrimaryCta("final", event.currentTarget)} className={primaryButton}>Request a Callback</button><CallLink tracking={tracking} location="final" className="border border-white/40 hover:bg-white/10" /></div>
-          </div>
-        </section>
+        <ContactSection />
       </main>
       <footer className="border-t border-white/15 bg-[#0B1A33] py-8 text-white">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 sm:px-6 lg:flex-row">

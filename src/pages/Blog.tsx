@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AnimatedSection from "@/components/AnimatedSection";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+
 import type { BlogPostData } from "@/data/blogPosts";
 import { resolveAuthor } from "@/data/authors";
 import { seoLandingPages } from "@/data/seoLandingPages";
@@ -430,29 +430,6 @@ const Blog = () => {
             </div>
           </div>
         </section>
-      </AnimatedSection>
-
-      {/* CTA */}
-      <AnimatedSection>
-        <SiteCtaSection
-          eyebrow="Ready to begin?"
-          title={
-            <>
-              Start your first <span className="text-[#F5B13A]">driving lesson</span>
-            </>
-          }
-          description="Book a package that fits your stage and get clear, calm instruction designed to build confidence on the road."
-          actions={
-            <>
-              <Link to="/packages" className={siteCtaPrimaryClassName}>
-                Book a Lesson
-              </Link>
-              <a href="tel:+12505423673" className={siteCtaSecondaryClassName}>
-                Call Now
-              </a>
-            </>
-          }
-        />
       </AnimatedSection>
 
       <SiteFooter />

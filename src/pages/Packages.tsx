@@ -21,7 +21,6 @@ import { useCart } from "@/components/cart/CartProvider";
 import CustomPackagePromoCard from "@/components/CustomPackagePromoCard";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -1501,27 +1500,6 @@ const Packages = () => {
           </div>
         </div>
       </section>
-
-      <SiteCtaSection
-        eyebrow="Start with confidence"
-        title={
-          <>
-            Choose your <span className="text-[#F5B13A]">package</span>
-          </>
-        }
-        description="Choose from a variety of packages designed to fit your driving needs. Contact us for more details."
-        blobClassName="bg-[#e4e8eb]/45 sm:left-24 lg:left-32"
-        actions={
-          <>
-            <Link to="/contact" className={siteCtaPrimaryClassName}>
-              Ask about our packages
-            </Link>
-            <a href="tel:+12505423673" className={siteCtaSecondaryClassName}>
-              Call Now
-            </a>
-          </>
-        }
-      />
 
       <SiteFooter />
     </main>

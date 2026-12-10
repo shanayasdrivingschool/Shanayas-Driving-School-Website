@@ -1,9 +1,10 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import BrandWaveDivider from "@/components/BrandWaveDivider";
+import HomeOffers from "@/components/HomeOffers";
 import CustomPackagePromoCard from "@/components/CustomPackagePromoCard";
 import InstallmentCtaSection from "@/components/InstallmentCtaSection";
 import SafetyStandardsSection from "@/components/SafetyStandardsSection";
@@ -11,7 +12,6 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WhyChooseCarousel from "@/components/WhyChooseCarousel";
 import AnimatedSection from "@/components/AnimatedSection";
-import SiteCtaSection, { siteCtaPrimaryClassName } from "@/components/SiteCtaSection";
 import { TypingWords } from "@/components/ui/typing-words";
 import { blogPosts } from "@/data/blogPosts";
 
@@ -361,16 +361,16 @@ const Index = () => {
               </p>
               <div className="mt-6 responsive-cta-row justify-start md:gap-4">
                 <Link
-                  to="/courses"
-                  className="w-full rounded-full bg-[#1d52a1] px-6 py-2 text-center text-[clamp(0.85rem,1.2vw,1.1rem)] font-medium text-white transition-colors hover:bg-[#17488d] sm:w-auto md:px-8 md:py-2.5"
-                >
-                  Courses
-                </Link>
-                <Link
                   to="/apply"
-                  className="w-full rounded-full bg-[#E6242A] px-6 py-2 text-center text-[clamp(0.85rem,1.2vw,1.1rem)] font-medium text-white transition-colors hover:bg-[#C41E23] sm:w-auto md:px-8 md:py-2.5"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-[#E6242A] px-6 py-2 text-center text-[clamp(0.85rem,1.2vw,1.1rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#C41E23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-8 md:py-2.5"
                 >
                   Book now
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-transparent px-6 py-2 text-center text-[clamp(0.85rem,1.2vw,1.1rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#E6242A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-8 md:py-2.5"
+                >
+                  Talk to sales
                 </Link>
               </div>
               <img
@@ -399,6 +399,8 @@ const Index = () => {
           showBottomLine
         />
       </section>
+
+      <HomeOffers />
 
       <AnimatedSection>
         <section className="bg-white py-16 sm:py-20">
@@ -742,23 +744,6 @@ const Index = () => {
               />
           </div>
         </section>
-      </AnimatedSection>
-
-      <AnimatedSection>
-        <SiteCtaSection
-          eyebrow="Ready to begin?"
-          title={
-            <>
-              Start your first <span className="text-[#F5B13A]">driving lesson</span>
-            </>
-          }
-          description="Book a package that fits your stage and get clear, calm instruction designed to build confidence on the road."
-          actions={
-            <Link to="/contact" className={siteCtaPrimaryClassName}>
-              Contact us
-            </Link>
-          }
-        />
       </AnimatedSection>
 
       <SiteFooter />

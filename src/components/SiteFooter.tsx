@@ -1,3 +1,4 @@
+import ContactSection from "@/components/ContactSection";
 import BranchOffices from "@/components/BranchOffices";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -35,7 +36,9 @@ const optionalSocialLinks = [
   },
 ].filter((link): link is OptionalSocialLink => Boolean(link.href));
 
-const SiteFooter = () => (
+const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
+  <>
+  {showLeadForm && <ContactSection />}
   <footer id="contact" className="relative overflow-hidden bg-[#1d52a1] pb-10 pt-[132px] sm:pt-[168px] lg:pt-[208px]">
     <BrandWaveDivider className="absolute inset-x-0 top-0 z-[8] h-[132px] sm:h-[168px] lg:h-[208px]" flipY />
     <div
@@ -232,6 +235,7 @@ const SiteFooter = () => (
       Copyright (c) 2026 Shanaya's Driving School. All rights reserved.
     </p>
   </footer>
+  </>
 );
 
 export default SiteFooter;

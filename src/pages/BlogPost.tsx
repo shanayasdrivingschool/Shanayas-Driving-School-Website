@@ -5,7 +5,7 @@ import { Facebook, Linkedin, Twitter } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AnimatedSection from "@/components/AnimatedSection";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+
 import { authorProfilePath, resolveAuthor } from "@/data/authors";
 import { usePublicBlogPosts } from "@/lib/publicBlog";
 
@@ -383,29 +383,6 @@ const BlogPost = () => {
           </section>
         </AnimatedSection>
       )}
-
-      {/* CTA */}
-      <AnimatedSection>
-        <SiteCtaSection
-          eyebrow="Ready to begin?"
-          title={
-            <>
-              Start your first <span className="text-[#F5B13A]">driving lesson</span>
-            </>
-          }
-          description="Book a package that fits your stage and get clear, calm instruction designed to build confidence on the road."
-          actions={
-            <>
-              <Link to="/packages" className={siteCtaPrimaryClassName}>
-                Book a Lesson
-              </Link>
-              <a href="tel:+12505423673" className={siteCtaSecondaryClassName}>
-                Call Now
-              </a>
-            </>
-          }
-        />
-      </AnimatedSection>
 
       <SiteFooter />
     </main>

@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Car, Layers, PhoneCall } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import SiteCtaSection, { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
+
 
 const popularDestinations = [
   {
@@ -135,27 +135,6 @@ const NotFound = () => {
           })}
         </div>
       </section>
-
-      <SiteCtaSection
-        eyebrow="Need a hand?"
-        title={
-          <>
-            Not sure <span className="text-[#F5B13A]">where to start?</span>
-          </>
-        }
-        description="Tell us your goal — first licence, road test prep, or confidence behind the wheel — and we'll point you to the right lesson or package."
-        actions={
-          <>
-            <Link to="/apply" className={siteCtaPrimaryClassName}>
-              Book your driving lesson
-            </Link>
-            <Link to="/contact" className={siteCtaSecondaryClassName}>
-              Contact us
-            </Link>
-          </>
-        }
-        sectionClassName="bg-white"
-      />
 
       <SiteFooter />
     </main>

@@ -2,10 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import AuthorBioCard from "@/components/AuthorBioCard";
-import SiteCtaSection, {
-  siteCtaPrimaryClassName,
-  siteCtaSecondaryClassName,
-} from "@/components/SiteCtaSection";
+
 import { resolveAuthor } from "@/data/authors";
 import { articlesReviewedBy, articlesWrittenBy } from "@/lib/authorCredits";
 
@@ -119,25 +116,6 @@ const AuthorProfile = () => {
         </div>
       </div>
 
-      <SiteCtaSection
-        eyebrow="Ready to begin?"
-        title={
-          <>
-            Book a lesson with <span className="text-[#F5B13A]">our team</span>
-          </>
-        }
-        description="Choose a package that fits your stage and get clear, calm instruction from a licensed driving school in Langford."
-        actions={
-          <>
-            <Link to="/packages" className={siteCtaPrimaryClassName}>
-              Book a Lesson
-            </Link>
-            <a href="tel:+12505423673" className={siteCtaSecondaryClassName}>
-              Call Now
-            </a>
-          </>
-        }
-      />
       <SiteFooter />
     </div>
   );
