@@ -10,7 +10,9 @@ Verification: targeted ESLint, whitespace check and isolated Vite build passed (
 
 Limited-revision quality: **Ready** — compact readable cards, retained material price conditions and accessible links. Intent satisfaction: **Ready** — four offers can be scanned and opened for details. This is a limited component check, not a full homepage factual review.
 
-Current revision publication: **implemented locally**, inspected December 10, 2026; not deployed. The deployment record below describes the earlier version.
+Current revision publication: **live confirmed**, December 10, 2026, at https://www.shanayasdrivingschool.com/. Source release `8730ed97`; deployment `3a80444d`. Isolated release passed all 136 tests in 21 files, production build and 104-route static generation. Mirrored 418 files with no content-page removals. Unrelated pending blog, authentication and health-policy edits were excluded.
+
+Hostinger reported the release completed after propagation. Live homepage, two offer-policy pages, free-trial HTML, sitemap, entry assets and homepage JS/CSS matched the verified build byte-for-byte. Live browser checks passed at 320, 375, 768, 844 landscape and 1440 pixels, including all four offer destinations, loaded Ruley, removed disclaimer, visible minimum rental total, keyboard focus and no horizontal overflow. No live lead or payment was submitted. Evidence: `tmp/offers-compact-20261210/live.json` and `live-files.json`. The deployment record below describes the earlier version.
 
 ## Brief before drafting
 
