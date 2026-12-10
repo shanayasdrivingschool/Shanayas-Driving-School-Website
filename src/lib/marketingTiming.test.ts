@@ -62,6 +62,23 @@ describe("marketing loading timing", () => {
     start(); vi.advanceTimersByTime(2999); expect(scripts()).toHaveLength(0);
     vi.advanceTimersByTime(1); expect(scripts()).toHaveLength(1);
   });
+  it("waits for actual content paint when an entrance animation delays visibility", () => {
+    let notifyPaint: (list: { getEntries: () => { name: string }[] }) => void;
+    const disconnect = vi.fn();
+    vi.stubGlobal("performance", { now: () => 0, getEntriesByName: () => [] });
+    vi.stubGlobal("PerformanceObserver", class {
+      static supportedEntryTypes = ["paint"];
+      constructor(callback: typeof notifyPaint) { notifyPaint = callback; }
+      observe() { /* paint has not occurred yet */ }
+      disconnect = disconnect;
+    });
+    start(); markMarketingPageReady(); frames.shift()!(0); frames.shift()!(16);
+    expect(idle).toBeUndefined(); expect(scripts()).toHaveLength(0);
+    notifyPaint!({ getEntries: () => [{ name: "first-paint" }] });
+    expect(idle).toBeUndefined();
+    notifyPaint!({ getEntries: () => [{ name: "first-contentful-paint" }] });
+    idle!(); expect(scripts()).toHaveLength(1); expect(disconnect).toHaveBeenCalled();
+  });
   it("supports browsers without requestIdleCallback", () => {
     vi.stubGlobal("requestIdleCallback", undefined); start(); markMarketingPageReady();
     frames.shift()!(0); frames.shift()!(16); vi.advanceTimersByTime(0);

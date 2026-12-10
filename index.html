@@ -16,16 +16,37 @@
         if (isPrivate()) return;
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        var pending = [], started = false, idle, frame, timer;
+        var pending = [], started = false, idle, frame, timer, paintObserver;
         var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
         function flush() {
           if (started || isPrivate()) return;
           started = true;
           w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
           if (frame) w.cancelAnimationFrame(frame);
           if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
           events.forEach(function (event) { w.removeEventListener(event, flush, true); });
           pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
         }
         w.sdsMarketing = {
           schedule: function (load) { if (started) load(); else pending.push(load); },
@@ -33,10 +54,7 @@
             if (started || isPrivate()) return;
             if (frame) w.cancelAnimationFrame(frame);
             frame = w.requestAnimationFrame(function () {
-              frame = w.requestAnimationFrame(function () {
-                if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
-                else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
-              });
+              frame = w.requestAnimationFrame(afterContentPaint);
             });
           }
         };
