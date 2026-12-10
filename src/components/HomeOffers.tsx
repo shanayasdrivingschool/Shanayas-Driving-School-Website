@@ -101,7 +101,7 @@ export default function HomeOffers() {
           <p className="responsive-section-label text-center font-black text-gray-300/80">Promo Offers</p>
           <h2 id="offers-heading" className="responsive-section-title text-center font-black text-[#1d52a1]">Don't miss them</h2>
           <p className="mx-auto mt-3 max-w-3xl text-center text-base text-slate-600 sm:text-lg">
-            Explore driving lesson offers, road-test preparation and flexible payment options. Find the right fit for your next step.
+            Explore driving lesson offers, road-test preparation, flexible payment options and more. Find the right fit for you.
           </p>
         </div>
 

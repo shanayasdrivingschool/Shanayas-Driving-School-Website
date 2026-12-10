@@ -1,5 +1,9 @@
 # Homepage offers bento — December 10, 2026
 
+## Description wording follow-up — December 11, 2026
+
+Owner requested “and more” after payment options and “Find the right fit for you.” Final description: “Explore driving lesson offers, road-test preparation, flexible payment options and more. Find the right fit for you.” This is a focused wording edit covering the existing offers, including the Heroes card; no new service or price claim. Implemented locally pending publication verification.
+
 ## Live release — December 11, 2026
 
 Published the latest six-offer carousel, three-part heading, natural imagery, red/blue borders and Book now actions, along with the larger hero buttons, clarified assessment pages and previously committed performance improvements. Source `0e827814`, build commit `8a9f8b72`, deployment `fbdacf8e`. The isolated release excluded unrelated pending blog, password-form and health-policy changes.
