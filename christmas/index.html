@@ -98,7 +98,9 @@
     @media(max-width:760px){.hero-grid{padding-top:80px}.santa-flight{--santa-width:190px;top:7px}.offer-sparkles{left:205px;top:13px}.offer-sparkles i{font-size:19px}.santa-trail{gap:11px}}
     @media(max-width:350px){.offer-sparkles{left:190px}}
     @media(prefers-reduced-motion:reduce){.santa-flight,.offer-sparkles{display:none!important}}
-  </style>
+
+    .vehicle-gallery{min-width:0;color:var(--pine-deep)}.vehicle-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.vehicle-gallery-head h3{font-family:Manrope,sans-serif;font-size:20px;letter-spacing:0}.vehicle-controls:not([hidden]){display:flex;gap:8px}.vehicle-controls button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--cream);color:var(--pine);font-size:22px;cursor:pointer}.vehicle-controls button:disabled{opacity:.35;cursor:default}.vehicle-gallery button:focus-visible,.vehicle-track:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.vehicle-gallery>p{font-size:13px;margin:5px 0 12px}.vehicle-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#e9e5dc;overscroll-behavior-x:contain}.vehicle-track::-webkit-scrollbar{display:none}.vehicle-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}.vehicle-slide img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;display:block}.vehicle-gallery .vehicle-status{margin-top:12px;font-variant-numeric:tabular-nums}
+</style>
 <script data-marketing-loader>
       (function (w, d) {
         var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
@@ -224,7 +226,7 @@
   <p class="pricing-note">Shown at standard-area rates for Victoria, Langford, Colwood and Sidney. GST is additional. Salt Spring Island pricing differs and its custom lessons do not qualify. <a href="#offer-terms">Read the full offer details</a>.</p>
 </section>
 <section class="school" aria-labelledby="school-title"><div class="wrap school-grid">
-  <picture class="school-picture"><source type="image/avif" srcset="/christmas/school-car-v2-480.avif 480w, /christmas/school-car-v2-640.avif 640w, /christmas/school-car-v2-960.avif 960w" sizes="(max-width:760px) calc(100vw - 40px), 550px"><img class="school-photo" src="/vehicles/school-car-parked-960-16053d4845.webp" srcset="/vehicles/school-car-parked-480-4b901a5c95.webp 480w, /vehicles/school-car-parked-960-16053d4845.webp 960w" sizes="(max-width:760px) calc(100vw - 40px), 550px" width="960" height="540" loading="lazy" decoding="async" fetchpriority="low" alt="Shanaya’s Driving School’s branded car parked outside"></picture>
+  <div class="vehicle-gallery" data-vehicle-gallery role="region" aria-roledescription="carousel" aria-label="Our training car"><div class="vehicle-gallery-head"><h3>Our training car</h3><div class="vehicle-controls" hidden><button type="button" data-car-prev aria-label="Previous car photo" aria-controls="christmas-car-photos" disabled>←</button><button type="button" data-car-next aria-label="Next car photo" aria-controls="christmas-car-photos">→</button></div></div><p id="christmas-car-hint">Swipe or use the arrows</p><div id="christmas-car-photos" class="vehicle-track" tabindex="0" aria-describedby="christmas-car-hint"><div class="vehicle-slide" role="group" aria-roledescription="slide" aria-label="Car photo 1 of 3"><img src="/vehicles/school-car-side-960-ee435c8aac.webp" srcset="/vehicles/school-car-side-480-5c0139526f.webp 480w, /vehicles/school-car-side-960-ee435c8aac.webp 960w, /vehicles/school-car-side-1280-951694dedb.webp 1280w" sizes="(max-width:760px) calc(100vw - 40px), 550px" width="960" height="720" loading="lazy" decoding="async" alt="Side view of Shanaya’s branded white driving-school car on a street." draggable="false"></div><div class="vehicle-slide" role="group" aria-roledescription="slide" aria-label="Car photo 2 of 3"><img src="/vehicles/school-car-front-960-b1665a91cf.webp" srcset="/vehicles/school-car-front-480-70109d86c3.webp 480w, /vehicles/school-car-front-960-b1665a91cf.webp 960w, /vehicles/school-car-front-1280-c97ef7d39c.webp 1280w" sizes="(max-width:760px) calc(100vw - 40px), 550px" width="960" height="540" loading="lazy" decoding="async" alt="Front view of Shanaya’s branded white driving-school car in a parking lot." draggable="false"></div><div class="vehicle-slide" role="group" aria-roledescription="slide" aria-label="Car photo 3 of 3"><img src="/vehicles/school-car-licensing-960-e96f2973be.webp" srcset="/vehicles/school-car-licensing-480-64fd1b4b6f.webp 480w, /vehicles/school-car-licensing-960-e96f2973be.webp 960w, /vehicles/school-car-licensing-1280-09c1592a94.webp 1280w" sizes="(max-width:760px) calc(100vw - 40px), 550px" width="960" height="720" loading="lazy" decoding="async" alt="Side view of Shanaya’s branded white driving-school car parked outside a driver licensing building." draggable="false"></div></div><p class="vehicle-status" role="status" aria-live="polite" aria-atomic="true">Photo 1 of 3</p></div>
   <div class="school-copy"><p class="eyebrow">LOCAL LESSONS. YOUR NEXT STEP.</p><h2 id="school-title">Less wishing.<br>More time behind the wheel.</h2><p>Learning for the first time, returning after a break or working on a particular skill? Tell us what you’d like to practise and we’ll help you choose your next step.</p>
     <ul class="school-points"><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Branches in Langford and Victoria’s James Bay</li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Automatic vehicles with dual controls</li><li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Pickup arrangements confirmed when booking</li></ul>
     <a class="text-link" href="tel:+12505423673" data-cta="school-call">Talk to us about your lessons <span aria-hidden="true">↗</span></a>
@@ -271,4 +273,34 @@
 </script>
 <script>window.sdsMarketing?.afterPaint();</script>
 <!-- christmas-lead-form --><script type="module" src="/christmas/form-assets/lead-form-DTb4jx3p.js"></script><!-- /christmas-lead-form -->
+<script>
+(() => {
+  const gallery = document.querySelector('[data-vehicle-gallery]');
+  if (!gallery) return;
+  const track = gallery.querySelector('.vehicle-track');
+  const prev = gallery.querySelector('[data-car-prev]');
+  const next = gallery.querySelector('[data-car-next]');
+  const status = gallery.querySelector('.vehicle-status');
+  const count = track.children.length;
+  let selected = 0, frame = 0;
+  const sync = () => {
+    frame = 0;
+    selected = Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    prev.disabled = selected === 0;
+    next.disabled = selected === count - 1;
+    const text = `Photo ${selected + 1} of ${count}`;
+    if (status.textContent !== text) status.textContent = text;
+  };
+  const go = index => track.scrollTo({ left: Math.max(0, Math.min(count - 1, index)) * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  prev.addEventListener('click', () => go(selected - 1));
+  next.addEventListener('click', () => go(selected + 1));
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); go(selected + (event.key === 'ArrowLeft' ? -1 : 1)); }
+  });
+  track.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(sync); }, { passive: true });
+  new ResizeObserver(() => { track.scrollTo({left:selected * track.clientWidth,behavior:'instant'});sync(); }).observe(track);
+  gallery.querySelector('.vehicle-controls').hidden = false;
+  sync();
+})();
+</script>
 </body></html>
