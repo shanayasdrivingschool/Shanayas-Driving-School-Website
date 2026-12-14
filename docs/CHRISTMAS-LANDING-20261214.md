@@ -51,3 +51,27 @@ Final image prompt:
 - Page quality: **Ready**: evidence, final layout and public destination checks passed.
 - Intent satisfaction: **Ready**, clear eligible offers and route to booking, no undisclosed lesson minimum or invented deadline.
 - Publication: **live confirmed**, December 14, 2026, at https://www.shanayasdrivingschool.com/christmas/. HTML and both responsive images return HTTP 200 and match the local files byte for byte. Source commit `58a6812e`; deployment commit `19762bf3`. Evidence: `tmp/christmas-20261214/live-verification.json`. This does not establish indexing, ad approval or a completed production purchase.
+
+
+## Performance and motion follow-up — December 14, 2026
+
+Owner requested faster loading, snowfall and a little animation. Offer copy, prices, checkout and public metadata are unchanged.
+
+### Findings and fixes
+
+- The live cold-cache baseline requested about 778 KB on a 390px / DPR 3 phone profile and 876 KB at 1440px. Roughly 570 KB was GTM, Google tag scripts and Clarity; starting them after first paint competed with image loading. Defer the existing loader until eager assets complete and the next idle frame, with first-interaction/pagehide triggers retained and a bounded 5-second fallback. No tracking destination or lead/purchase event semantics changed.
+- Hero AVIF variants: 13,914 / 28,538 / 63,108 bytes at 480 / 768 / 1280px, versus the original 128,612-byte image selected by both baseline device profiles. WebP fallbacks are retained. Corrected `sizes` so the desktop browser selects 768px for the 735px rendered hero rather than overshooting it. Matching AVIF preload prevents double downloads.
+- Responsive school-car AVIFs with lazy loading, low fetch priority and asynchronous decoding. Compact lossless 400px WebP logo. Added page-scoped AVIF MIME type and long-lived immutable caching, using new versioned filenames. Existing social images stay available.
+- Snow is seasonal decorative motion: CSS transform/opacity only, 20 small flakes on desktop and 12 on phones, no animation library, canvas, per-frame JS, or broad `will-change`. 11–17 second linear cycles. A persistent-in-tab toggle can stop it; hidden tabs and offscreen hero pause it. Reduced-motion disables decorative motion; save-data defaults snow off.
+- Subtle 500–650ms eyebrow/discount entrance and 120–200ms button/card feedback. Strong ease-out `cubic-bezier(0.23,1,0.32,1)`; hover motion only on fine pointers. Headline, offer information and CTAs do not wait for an entrance animation to become readable.
+
+### Checks actually performed
+
+- Four-width browser checks (1440, 768, 390, 320): no overflow, script errors or broken loaded images; FAQs and offer anchors work.
+- Motion check at 4× CPU slowdown: snow visibly moves; toggle pauses it, preference survives reload, offscreen pause/resume works, reduced-motion changes stop all active animation; no-JS content remains available.
+- During a 2.1-second steady-snow window: zero layouts on both profiles; approximately 4.3ms phone-profile / 9.5ms desktop-profile main-thread task time. This is desktop Chromium CPU throttling, not a recording from physical phone hardware; no universal FPS claim.
+- Tracking timing test held back the hero response: content stayed visible; GTM did not start until the asset completed; exactly one instance then loaded; campaign attribution and landing/CTA events were preserved.
+- Local preview under 150ms network latency, 200KB/s download and 4× CPU slowdown: LCP 1.05s mobile / 0.72s desktop. Do not compare these directly to live baseline timings: local TTFB and third-party conditions differ. Live after measurements are recorded below when deployment is verified.
+- Screenshots inspected on desktop and phone; all public offer and policy text retained. Original page-quality/intent statuses apply; this follow-up is a technical/visual change, not a new subject-matter review.
+
+Evidence: `tmp/christmas-speed-20261214/before.json`, `preview.json`, `motion-results.json`, `tracking-check.mjs` and screenshots. Live follow-up publication verification pending.
