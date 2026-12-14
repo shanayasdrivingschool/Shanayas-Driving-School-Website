@@ -24,3 +24,10 @@ Focused owner-requested edit: describe Langford (Westshore) and Victoria (James 
 - Publication: **live confirmed**, December 14, 2026, at https://www.shanayasdrivingschool.com/locations/langford/ and https://www.shanayasdrivingschool.com/locations/victoria-james-bay/. Source `ef57bd4cb`; deployment `95123dcf7`. All 258 updated HTML/assets returned HTTP 200 and matched the tested release byte for byte, including correct JavaScript content types. Evidence: `tmp/location-copy-20261214/` build/test logs, content comparison, preview checks and screenshots.
 
 Final live browser checks passed on all eight inspected routes at 390px and 1440px, including both location pages, contact, Colwood, View Royal and admin/affiliate/SEO login forms. No JavaScript errors or horizontal overflow; location copy, canonical URLs, metadata/schema descriptions, call links and visible form fields verified. No login or enquiry submission performed. Evidence: `tmp/location-copy-20261214/live-checks.json` and `live-assets.json`.
+
+
+## Navigation labels — December 14, 2026
+
+Owner requested place names only in the Locations menu. Shortened the five labels to Langford, Victoria, Colwood, Saanich and View Royal. Corrected the supplied spelling “Sanich” to Saanich. Existing destinations and active-page handling are unchanged. This is a focused navigation edit, with no additional place claims or new pages.
+
+Isolated production build passed; all 1,400 fresh-build module/preload references resolve. All 105 generated HTML documents are byte-identical to the previous release after accounting for changed JavaScript asset references. Browser checks at 390px and 1440px confirm all five labels/destinations, successful View Royal navigation and the rendered admin login form, without JavaScript errors or overflow. Evidence: `tmp/nav-locations-20261214/`. Scoped page quality and intent satisfaction: **Ready**. Publication: implemented locally pending live confirmation.

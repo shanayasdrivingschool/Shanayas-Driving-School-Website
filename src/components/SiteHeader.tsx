@@ -35,11 +35,11 @@ const navItems: NavItem[] = [
   {
     label: "Locations",
     children: [
-      { label: "Langford Location (Westshore)", href: "/locations/langford/", activePrefixes: ["/locations/langford"] },
-      { label: "Victoria Location (James Bay)", href: "/locations/victoria-james-bay/", activePrefixes: ["/locations/victoria-james-bay"] },
-      { label: "Driving Lessons Colwood", href: "/driving-lessons-colwood", activePrefixes: ["/driving-lessons-colwood"] },
-      { label: "Driving Lessons Saanich", href: "/driving-lessons-saanich", activePrefixes: ["/driving-lessons-saanich"] },
-      { label: "Driving Lessons View Royal", href: "/driving-lessons-view-royal", activePrefixes: ["/driving-lessons-view-royal"] },
+      { label: "Langford", href: "/locations/langford/", activePrefixes: ["/locations/langford"] },
+      { label: "Victoria", href: "/locations/victoria-james-bay/", activePrefixes: ["/locations/victoria-james-bay"] },
+      { label: "Colwood", href: "/driving-lessons-colwood", activePrefixes: ["/driving-lessons-colwood"] },
+      { label: "Saanich", href: "/driving-lessons-saanich", activePrefixes: ["/driving-lessons-saanich"] },
+      { label: "View Royal", href: "/driving-lessons-view-royal", activePrefixes: ["/driving-lessons-view-royal"] },
     ],
   },
   {
