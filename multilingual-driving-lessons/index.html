@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
+    <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
+
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
+    <title>Multilingual Driving Lessons | Victoria &amp; Langford</title>
+    <meta name="description" content="Driving lessons in English, Hindi, Urdu and Punjabi in Victoria and Langford. Request another language and confirm availability before booking." />
+    <meta name="author" content="Shanaya's Driving School" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1d52a1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="canonical" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/" />
+    <link rel="alternate" hreflang="en-ca" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="Shanaya's Driving School" />
+    <meta property="og:url" content="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/" />
+    <meta property="og:title" content="Multilingual Driving Lessons | Victoria &amp; Langford" />
+    <meta property="og:description" content="Driving lessons in English, Hindi, Urdu and Punjabi in Victoria and Langford. Request another language and confirm availability before booking." />
+    <meta property="og:image" content="https://www.shanayasdrivingschool.com/why-choose/multi-language-v2.webp" />
+    <meta property="og:image:alt" content="Shanaya's Driving School branded social preview" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multilingual Driving Lessons | Victoria &amp; Langford" />
+    <meta name="twitter:description" content="Driving lessons in English, Hindi, Urdu and Punjabi in Victoria and Langford. Request another language and confirm availability before booking." />
+    <meta name="twitter:image" content="https://www.shanayasdrivingschool.com/why-choose/multi-language-v2.webp" />
+    <meta name="twitter:image:alt" content="Shanaya's Driving School branded social preview" />
+
+    <!-- Hide the SEO / no-JS fallback (#seo-fallback) so it doesn't flash unstyled before React mounts.
+         React replaces #root on load; no-JS users still get the fallback via the noscript override. -->
+    <style>
+      #seo-fallback { display: none; }
+    </style>
+    <noscript>
+      <style>
+        #seo-fallback { display: block; }
+      </style>
+    </noscript>
+    <script type="module" crossorigin src="/assets/index-BTsWLvh1.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CubhXoyq.css">
+      <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Location (Westshore)","description":"Driving lessons in Langford and Westshore, BC. Find our Leigh Road location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Location (James Bay)","description":"Driving lessons in James Bay, Victoria, BC. Find our Niagara Street location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
+      <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I request any language?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can request any language using the form or by contacting us. We’ll check what language support is available for your lessons and confirm the arrangements before booking. A request is not a guarantee that every language is available."}},{"@type":"Question","name":"Which languages are available for my lessons?","acceptedAnswer":{"@type":"Answer","text":"Lessons are available in English, Hindi, Urdu and Punjabi, subject to instructor availability. You can also request another language. Tell us your preferred language, location and times so we can confirm the arrangements before booking."}},{"@type":"Question","name":"Can I ask for help understanding English driving terms?","acceptedAnswer":{"@type":"Answer","text":"Yes. Include that preference in your enquiry, along with any terms or explanations you would like help with. We’ll discuss how your lessons can support your learning goals."}},{"@type":"Question","name":"Does sending a request reserve a lesson?","acceptedAnswer":{"@type":"Answer","text":"No. The form starts a conversation about your language preference and lessons. We’ll contact you to confirm available support, scheduling, lesson details and price before a booking is made."}}]}</script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBHTLPVS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root">
+      <main id="seo-fallback">
+        <div class="bg-[#153454] text-white"></div><section class="overflow-hidden bg-[#f8f4ec] pb-12 pt-12 sm:pb-16 sm:pt-16 lg:py-20" aria-labelledby="language-title"><div class="mx-auto max-w-6xl px-5 sm:px-8 grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-14"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#6c5146]">Multilingual driving lessons · Victoria &amp; Langford</p><h1 id="language-title" class="mt-5 max-w-2xl font-heading text-[clamp(2.6rem,4.7vw,4.2rem)] font-bold leading-[1.06] tracking-[-.045em] text-[#17354a]">Driving lessons in your preferred language.</h1><p class="mt-6 max-w-xl text-lg leading-8 text-[#495d65]">Learn in English, Hindi, Urdu or Punjabi. Prefer another language? Tell us, and we’ll confirm available support for your lessons in Victoria or Langford before you book.</p><div class="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center"><a href="#language-enquiry" data-language-cta="hero-request" class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#c3232b] px-7 py-3.5 font-bold text-white transition-colors hover:bg-[#a51b23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d52a1]">Request language support <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="tel:+12505423673" data-language-cta="hero-call" class="inline-flex min-h-12 items-center justify-center gap-2 font-bold text-[#17354a] underline decoration-[#b4b9b8] underline-offset-4">Call 250-542-3673</a></div><p class="mt-5 text-sm leading-6 text-[#586b72]">Tell us what helps you learn. We’ll talk through the options.</p></div><div class="relative pb-7 pl-4 sm:pl-7"><div aria-hidden="true" class="absolute bottom-0 left-0 right-7 top-7 rounded-[2rem] bg-[#dfb8a4]"></div><figure class="relative overflow-hidden rounded-[2rem] bg-white"><img src="/why-choose/multi-language-v2.webp" width="900" height="600" loading="eager" decoding="async" alt="A small group sharing a relaxed conversation." class="aspect-[5/4] w-full object-cover"/><figcaption class="flex items-start gap-4 bg-white px-6 py-6 sm:px-8"><span class="text-[#1d52a1]"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5h20v14H12l-7 5V5Z"></path><path d="M14 23h7l6 4V12M10 10h10m-10 4h7"></path></svg></span><div><p class="font-heading text-xl font-bold text-[#17354a]">Start with a conversation.</p><p class="mt-1 text-sm leading-6 text-slate-600">Your language. Your questions. Your next step.</p></div></figcaption></figure></div></div></section><section class="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20" aria-labelledby="language-options"><div class="grid gap-6 lg:grid-cols-[.85fr_1.15fr] lg:gap-16"><div><h2 id="language-options" class="font-heading text-3xl font-bold leading-tight tracking-tight text-[#17354a] sm:text-4xl">Languages we teach in.</h2><ul class="mt-6 flex flex-wrap gap-2" aria-label="Lesson languages"><li class="rounded-full border border-[#c9d6d9] bg-[#edf2f3] px-4 py-2 text-sm font-semibold text-[#17354a]">English</li><li class="rounded-full border border-[#c9d6d9] bg-[#edf2f3] px-4 py-2 text-sm font-semibold text-[#17354a]">Hindi</li><li class="rounded-full border border-[#c9d6d9] bg-[#edf2f3] px-4 py-2 text-sm font-semibold text-[#17354a]">Urdu</li><li class="rounded-full border border-[#c9d6d9] bg-[#edf2f3] px-4 py-2 text-sm font-semibold text-[#17354a]">Punjabi</li></ul></div><div><p class="text-lg leading-8 text-slate-600">We teach in English, Hindi, Urdu and Punjabi, subject to instructor availability. Prefer another language? Tell us what you need. We welcome requests for any language and will confirm the support we can offer before you book.</p><a href="#language-enquiry" data-language-cta="language-options" class="mt-5 inline-flex min-h-11 items-center gap-3 font-bold text-[#1d52a1] underline underline-offset-4">Tell us your preferred language <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></div><div class="mt-12 grid gap-8 md:grid-cols-3"><article class="border-t border-[#d7dcd9] pt-6"><span class="font-heading text-sm font-bold text-[#836454]">01</span><h3 class="mt-4 font-heading text-xl font-bold text-[#17354a]">Ask in your own words</h3><p class="mt-3 leading-7 text-slate-600">Let us know when you would like a driving term clarified or an explanation repeated. Your questions are a useful starting point for planning your lessons.</p></article><article class="border-t border-[#d7dcd9] pt-6"><span class="font-heading text-sm font-bold text-[#836454]">02</span><h3 class="mt-4 font-heading text-xl font-bold text-[#17354a]">Share what helps you learn</h3><p class="mt-3 leading-7 text-slate-600">Tell us your language preference and whether you would like more time for questions, help with English driving terms or a clear explanation of the lesson plan.</p></article><article class="border-t border-[#d7dcd9] pt-6"><span class="font-heading text-sm font-bold text-[#836454]">03</span><h3 class="mt-4 font-heading text-xl font-bold text-[#17354a]">Know the arrangements first</h3><p class="mt-3 leading-7 text-slate-600">We’ll discuss available support, scheduling and lesson details with you. Sending a language request does not book a lesson or require payment.</p></article></div></section><section id="language-enquiry" class="scroll-mt-24 bg-[#edf2f3] py-14 sm:py-20" aria-labelledby="language-enquiry-title"><div class="mx-auto max-w-6xl px-5 sm:px-8 grid items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-14"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#1d52a1]">A comfortable place to start</p><h2 id="language-enquiry-title" class="font-heading text-3xl font-bold leading-tight tracking-tight text-[#17354a] sm:text-4xl mt-4">Let’s make your first conversation an easy one.</h2><ol class="mt-9 space-y-7"><li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#b6c7cc] font-bold text-[#1d52a1]" aria-hidden="true">1</span><div><h3 class="font-bold text-[#17354a]">Tell us your language</h3><p class="mt-2 text-sm leading-6 text-slate-600">Use the form or call. You can write your language preference in your own language.</p></div></li><li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#b6c7cc] font-bold text-[#1d52a1]" aria-hidden="true">2</span><div><h3 class="font-bold text-[#17354a]">Discuss your learning goals</h3><p class="mt-2 text-sm leading-6 text-slate-600">Share your experience, location and what would help you feel comfortable during lessons.</p></div></li><li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#b6c7cc] font-bold text-[#1d52a1]" aria-hidden="true">3</span><div><h3 class="font-bold text-[#17354a]">Confirm before booking</h3><p class="mt-2 text-sm leading-6 text-slate-600">We’ll confirm the support available, instructor availability and lesson arrangements with you.</p></div></li></ol><div class="mt-10 border-t border-[#c8d4d7] pt-7"><p class="font-bold text-[#17354a]">Prefer to call or email?</p><a href="tel:+12505423673" data-language-cta="enquiry-call" class="mt-2 inline-flex min-h-11 items-center text-xl font-bold text-[#1d52a1]">250-542-3673</a><a href="mailto:book@drivingschoolbc.ca" class="block break-words py-2 text-[#1d52a1] underline underline-offset-4">book@drivingschoolbc.ca</a></div></div><div class="rounded-3xl bg-white p-8"><h3 class="text-2xl font-bold">Request language support</h3><p class="mt-4 leading-7">Share your preferred language, name and phone number with us. Your city, email and learning preferences are helpful too. We’ll confirm available support before booking.</p><p class="mt-4"><a href="tel:+12505423673">Call 250-542-3673</a> or <a href="mailto:book@drivingschoolbc.ca">email book@drivingschoolbc.ca</a> to make your request.</p></div></div></section><section class="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-20" aria-labelledby="language-local"><div class="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-[#153454] text-white md:grid-cols-2 md:gap-0"><img src="/vehicles/school-car-street-480-3af06f4eb4.webp" width="480" height="360" loading="lazy" decoding="async" alt="Shanaya’s branded driving-school car on a local street." class="h-full max-h-80 w-full object-cover"/><div class="px-7 pb-9 md:py-9 lg:px-10"><p class="text-xs font-bold uppercase tracking-widest text-[#e9c5af]">Your local driving school</p><h2 id="language-local" class="mt-4 font-heading text-3xl font-bold leading-tight">Lessons in Victoria and Langford.</h2><p class="mt-4 leading-7 text-blue-50">Tell us your neighbourhood and preferred times so we can discuss a suitable lesson and meeting point.</p><div class="mt-5 flex flex-wrap gap-x-6 gap-y-2"><a href="/locations/langford/" class="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Langford location</a><a href="/locations/victoria-james-bay/" class="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Victoria location</a></div></div></div></section><section class="mx-auto max-w-6xl px-5 sm:px-8 pb-16 sm:pb-24" aria-labelledby="language-questions"><div class="grid gap-8 lg:grid-cols-[.65fr_1.35fr] lg:gap-16"><div><h2 id="language-questions" class="font-heading text-3xl font-bold leading-tight tracking-tight text-[#17354a] sm:text-4xl">A few things you may be wondering.</h2><p class="mt-5 leading-7 text-slate-600">New to driving in Canada? You can also explore our <a href="/courses/new-to-canada/" class="font-semibold text-[#1d52a1] underline">New to Canada course</a>.</p></div><div class="divide-y divide-[#d7dcd9] border-y border-[#d7dcd9]"><details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-1 font-bold text-[#17354a] [&amp;::-webkit-details-marker]:hidden">Can I request any language?<span class="text-xl font-normal transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span></summary><p class="mt-4 max-w-2xl pr-7 leading-7 text-slate-600">Yes. You can request any language using the form or by contacting us. We’ll check what language support is available for your lessons and confirm the arrangements before booking. A request is not a guarantee that every language is available.</p></details><details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-1 font-bold text-[#17354a] [&amp;::-webkit-details-marker]:hidden">Which languages are available for my lessons?<span class="text-xl font-normal transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span></summary><p class="mt-4 max-w-2xl pr-7 leading-7 text-slate-600">Lessons are available in English, Hindi, Urdu and Punjabi, subject to instructor availability. You can also request another language. Tell us your preferred language, location and times so we can confirm the arrangements before booking.</p></details><details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-1 font-bold text-[#17354a] [&amp;::-webkit-details-marker]:hidden">Can I ask for help understanding English driving terms?<span class="text-xl font-normal transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span></summary><p class="mt-4 max-w-2xl pr-7 leading-7 text-slate-600">Yes. Include that preference in your enquiry, along with any terms or explanations you would like help with. We’ll discuss how your lessons can support your learning goals.</p></details><details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-1 font-bold text-[#17354a] [&amp;::-webkit-details-marker]:hidden">Does sending a request reserve a lesson?<span class="text-xl font-normal transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span></summary><p class="mt-4 max-w-2xl pr-7 leading-7 text-slate-600">No. The form starts a conversation about your language preference and lessons. We’ll contact you to confirm available support, scheduling, lesson details and price before a booking is made.</p></details></div></div></section>
+        <footer class="branch-footer"><nav aria-label="Our Greater Victoria locations" class="branch-offices">
+<section aria-labelledby="footer-langford">
+<h2 id="footer-langford"><a href="/locations/langford/">Langford Location</a></h2>
+<address><strong>Shanaya's Driving School</strong><br>Langford Location (Westshore)<br>
+Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada<br>
+<a href="tel:+12505423673">250-542-3673</a><br><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a></address>
+<p>9:00 AM–9:00 PM, Monday to Sunday</p><p><a href="https://maps.app.goo.gl/dAwuQFZEFyyi8jt17">Directions to Langford</a></p>
+</section>
+<section aria-labelledby="footer-victoria-james-bay">
+<h2 id="footer-victoria-james-bay"><a href="/locations/victoria-james-bay/">Victoria Location</a></h2>
+<address><strong>Shanaya's Driving School</strong><br>Victoria Location (James Bay)<br>
+503 Niagara St<br>Victoria, BC V8V 2G4<br>Canada<br>
+<a href="tel:+12505423673">250-542-3673</a><br><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a></address>
+<p>9:00 AM–9:00 PM, Monday to Sunday</p><p><a href="https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6">Directions to James Bay</a></p>
+</section>
+</nav><p><a href="/multilingual-driving-lessons/">Language support</a></p></footer>
+        <nav aria-label="Important pages">
+          <a href="https://www.shanayasdrivingschool.com/">Driving Lessons in Victoria &amp; Langford, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons/">ICBC driving lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-prep/">ICBC road test preparation in BC</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/">Driving Courses in Victoria &amp; Langford, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/">Driving Lesson Packages in Greater Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/pricing/">Driving lesson pricing and packages</a>
+          <a href="https://www.shanayasdrivingschool.com/apply/">Book Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/about/">About Shanaya's Driving School, Victoria BC</a>
+          <a href="https://www.shanayasdrivingschool.com/contact/">Contact Shanaya's Driving School</a>
+          <a href="https://www.shanayasdrivingschool.com/faq/">BC Knowledge Test, Road Test &amp; Lesson FAQ</a>
+        </nav>
+        <nav aria-label="Driving courses">
+          <a href="https://www.shanayasdrivingschool.com/courses/beginner-driving-course/">Beginner's Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/knowledge-test-prep-course/">Knowledge Test Prep Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/parking-course/">Parking Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/make-your-own-class/">Make Your Own Class</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/lesson-road-test-prep-course/">Road Test Package</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/road-test-prep-course/">Road Test Prep Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/defensive-driving-course/">Defensive Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/new-to-canada/">New to Canada</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/refresher-driving-course/">Refresher Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/mock-test-evaluation/">Mock Test Evaluation</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/confidence-booster-course/">Confidence Booster Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/advanced-driving-course/">Advanced Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/winter-driving-course/">Winter Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/seniors-driving-course/">Enhanced Road Assessment</a>
+        </nav>
+        <nav aria-label="Lesson packages, extras and payment plans">
+          <a href="https://www.shanayasdrivingschool.com/payment-plan-options/">Driving Lesson Payment Plans in B.C.</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/fresh-start/">Fresh Start</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/skill-builder/">Skill Builder</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/final-lap/">Final Lap</a>
+          <a href="https://www.shanayasdrivingschool.com/extras/car-rental/">Car Rental</a>
+        </nav>
+        <nav aria-label="Content authors">
+          <a href="https://www.shanayasdrivingschool.com/authors/joyce/">Joyce, Chief Executive Officer</a>
+          <a href="https://www.shanayasdrivingschool.com/authors/azy/">Azy, Driving instructor</a>
+          <a href="https://www.shanayasdrivingschool.com/authors/alden/">Alden, Administration officer</a>
+        </nav>
+        <nav aria-label="Guides and resources">
+          <a href="https://www.shanayasdrivingschool.com/knowledge-test-practice/">ICBC Knowledge Test Practice Victoria &amp; Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/knowledge-test-guide/">B.C. Class 7 Knowledge Test Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/bc-graduated-licensing-program/">Which B.C. GLP rules apply before and after October 19, 2026?</a>
+          <a href="https://www.shanayasdrivingschool.com/icbc-approved-driving-school/">Licensed driving school in Langford, BC</a>
+        </nav>
+        <nav aria-label="Service areas and specialist lessons">
+          <a href="https://www.shanayasdrivingschool.com/beginner-driving-lessons-victoria/">Beginner Driving Lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-langford/">Langford Location</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-colwood/">Driving lessons in Colwood, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-saanich/">Driving lessons in Saanich, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-view-royal/">Driving lessons in View Royal, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/">Nervous driver lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-prep-victoria/">Road test prep in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/mock-road-test-victoria/">Mock road test in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-vehicle/">ICBC road test car rental in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/intensive-driving-course/">Intensive driving course in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-instructor-victoria/">Find a driving instructor in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driver-education-training/">Four driver-education options in B.C.</a>
+          <a href="https://www.shanayasdrivingschool.com/free-trial/">Free Trial Driving Lesson in Victoria &amp; Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/locations/langford/">Langford Driving School, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/locations/victoria-james-bay/">James Bay Driving School, Victoria BC</a>
+          <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/">Health, Illness Prevention &amp; Fitness-to-Drive Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/privacy-policy/">Privacy Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/installment-policy/">Installment Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/in-vehicle-passenger-policy/">In-Vehicle Passenger Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/promotions-and-discounts/">Promotions &amp; Discounts Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/cancellation-and-rescheduling/">Cancellation &amp; Rescheduling Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/terms-and-conditions/">Terms &amp; Conditions</a>
+        </nav>
+        <nav aria-label="Driving tips and guides">
+          <a href="https://www.shanayasdrivingschool.com/blog/">Driving tips and road test resources</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/free-icbc-reflectors-victoria-schools/">Free ICBC Reflectors: How Victoria Schools Can Request Them</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/helping-parent-era-preparation-victoria/">Helping a Parent Arrange ERA Preparation in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/returning-to-driving-victoria-refresher-lessons/">Returning to Driving in Victoria: Refresher Lessons for Everyday Trips</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lessons-james-bay-getting-started/">Driving Lessons in James Bay: Getting Started at Shanaya's</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/era-assessments-packages-victoria-langford/">ERA Assessments and Preparation Packages at Shanaya's Driving School</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/enhanced-road-assessment-victoria-preparation/">Enhanced Road Assessment in Victoria: What to Expect and How to Prepare</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/victoria-transit-strike-november-27-2026/">Victoria Transit Strike Planned for November 27: What Is Confirmed</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/greater-victoria-roadwork-route-alerts-november-2026/">Greater Victoria Roadwork and Route Alerts for Nov. 2–6, 2026</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/fog-malahat-island-highway-driving-checklist/">Fog on the Malahat and Island Highway: A Low-Visibility Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/lets-get-visible-greater-victoria-driver-pedestrian-checklist/">Let’s Get Visible Day in Greater Victoria: A Driver and Pedestrian Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/project-red-ribbon-sober-driving-pledge-victoria/">Project Red Ribbon and December's Impaired-Driving Campaign: A Victoria Travel Plan</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-confidence/">Knowledge Test Practice Langford: How to Build Confidence Before Your ICBC Knowledge Test</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-road-signs/">Knowledge Test Practice Langford: Road Signs and Rules You Need to Know</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-step-by-step/">Knowledge Test Practice Langford: A Step-by-Step Guide for New Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-common-questions/">Knowledge Test Practice Victoria: How to Prepare for Common ICBC Test Questions</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-what-to-study/">Knowledge Test Practice Victoria: What to Study Before Your ICBC Test</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/parents-teen-drivers-victoria-bc-guide/">For Parents of Teen Drivers in Victoria: A Practical Guide to Safer Practice</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-as-an-adult-victoria/">Learning to Drive as an Adult in Victoria: A Practical Starting Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/how-many-driving-lessons-before-victoria-driving-test/">How Many Driving Lessons Do You Need Before a Victoria Driving Test?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/six-mile-exit-pileup-lessons-student-drivers/">What a Four-Vehicle Collision Near Six Mile Exit Can Teach Student Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/choosing-driving-school-first-time-victoria-langford/">Choosing a Driving School for the First Time? Here's What Actually Matters</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/late-night-crash-langford-night-driving-safety/">A Late-Night Crash Near Langford Is a Reminder Every Driver Needs</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/mckenzie-avenue-highway-collisions-safety-lessons/">Two McKenzie Avenue Highway Collisions: Essential Safety Lessons for New Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lessons-cost-victoria-bc-2026/">How Much Do Driving Lessons Cost in Victoria, BC in 2026?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/icbc-road-test-victoria-mckenzie-office/">ICBC's Victoria Road Test Office on McKenzie Avenue: What the Area Asks of You</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/bc-glp-changes-2026/">B.C. GLP Changes on October 19, 2026: Second Road Test, DRA and New Timelines</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/icbc-road-test-tips-victoria/">Class 7 Road Test Tips for Victoria Driving Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/pass-road-test/">B.C. Class 7 Road Test: Readiness and Test-Day Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/defensive-driving/">Defensive Driving in B.C.: A Practical Risk-Management Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/newcomers-guide-bc/">Moving to B.C.: Licence Deadlines and Five Road Rules to Check</a>
+        </nav>
+        <nav aria-label="Helpful ICBC resources">
+          <a href="https://www.icbc.com/driver-licensing/visit-dl-office/Book-a-road-test">Book an ICBC road test</a>
+          <a href="https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test">ICBC practice knowledge test</a>
+          <a href="https://www.icbc.com/driver-licensing">ICBC driver licensing</a>
+        </nav>
+      </main>
+    </div>
+  </body>
+</html>
