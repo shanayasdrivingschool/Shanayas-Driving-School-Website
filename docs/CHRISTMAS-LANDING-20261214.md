@@ -108,3 +108,22 @@ Verification:
 Evidence: `tmp/christmas-form-20261214/results.json`, screenshots and the intercepted-request browser test. The maintained implementation is the HTML/source module; no separate Markdown copy of the public page is maintained.
 
 Final live performance spot check with the form (same 150ms latency / 200KB/s / 4× CPU profile): LCP 1.052s mobile, 1.380s desktop; CLS 0.006 / 0.012. One run per profile, not field data. No CRM submission chunks requested on the initial page view. Evidence: `tmp/christmas-speed-20261214/with-lead-form.json`.
+
+
+## Santa animation follow-up — December 14, 2026
+
+Owner requested more Christmas animation, including Santa flying through. Focused visual/technical change; public offer terms and form handling remain unchanged.
+
+- Santa and two reindeer cross a dedicated lane above the heading/form. A 24-second CSS cycle includes a roughly 10-second crossing and a rest between passes; a subtle 3-second vertical float and small trailing stars add motion. Gold stars twinkle beside the discount, and the form's gift icon gives a brief 9-second-cycle greeting.
+- Transform/opacity animations only; no animation library or per-frame JavaScript. The existing switch now reads “Animations on/off” and controls snow plus the new effects. They pause offscreen, in hidden tabs and while a form field is focused. Reduced-motion disables them; save-data defaults them off. Decorative layers ignore pointer input and are hidden from assistive technology.
+- New transparent illustration made with built-in imagegen; original generated PNG: `/Users/muhammadabubakar/.codex/generated_images/01a273ef-d7b3-7192-a551-8098fd24b434/exec-040b41c2-582e-4afc-8a31-4ed7832f1de1.png`. Resized/compressed final assets: `public/christmas/santa-sleigh-v1-320.webp` (16,416 bytes) and `public/christmas/santa-sleigh-v1-640.webp` (49,682 bytes). Phones use the smaller image with low fetch priority.
+
+Final image prompt:
+> Use case: illustration-story. Asset: small animated decorative sprite for an elegant Christmas driving-school landing page. Create a single isolated side-profile illustration of Santa Claus flying in a rich red sleigh pulled by TWO reindeer, all travelling toward the RIGHT. Santa and sleigh at left, two reindeer flying at right, clear slim reins connect them. Friendly classic Santa with red velvet hat, white beard, one raised waving mitten, small sack and two wrapped gifts in sleigh. The reindeer have elegant clearly readable antlers, natural brown fur, legs in a mid-flight pose. Premium hand-painted storybook illustration, warm cream, cranberry red and antique gold details, subtle dimensional shading, crisp clean silhouette readable at a small size. Panoramic 3:1 composition, the complete group must fit entirely within the frame, generous transparent space around antlers, feet and sleigh runners. True transparent background. No ground, sky, clouds, shadow on ground, snow, lettering, logo, border or watermark. Output one continuous sprite, not separate panels.
+
+Verification actually performed:
+- Chromium at 1440, 768, 390 and 320px with 4× CPU slowdown: moving sprite stays above headline/form; no horizontal overflow, broken loaded images or page errors. Pause on form focus, resume, toggle persistence, offscreen pause and reduced-motion checks passed. Desktop/mobile screenshots inspected.
+- Steady effects over 2.1 seconds: zero layout events in all four profiles; 2.8–7.3ms main-thread task time. Desktop emulation only, not real-phone GPU/FPS evidence.
+- Full existing form regression scenarios repeated at all four widths: validation, course preselection, deferred CRM, duplicate prevention, failed-response input retention, retry confirmation, attribution and single conversion all passed. All submissions intercepted; zero production leads sent.
+- Evidence: `tmp/christmas-santa-20261214/results.json`, screenshots, and `tmp/christmas-form-20261214/results.json`.
+- Page quality and intent satisfaction for this focused change: **Ready**. Publication state: **implemented locally** pending deployment verification. This is not a new factual or subject-matter review.
