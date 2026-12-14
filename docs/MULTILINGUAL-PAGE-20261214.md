@@ -26,14 +26,15 @@ Existing photo `/why-choose/multi-language-v2.webp` depicts a group conversation
 
 Checked December 14, 2026. Page quality: **Ready**. Intent satisfaction: **Ready**. The page answers language availability early, uses the four owner-confirmed languages, expressly qualifies other requests, and offers a free-text enquiry and direct call. No practical driving instruction or new licensing claims require subject review. No reviewer is claimed.
 
-Publication state: **implemented locally** at `src/pages/MultilingualDrivingLessons.tsx`; deployment and live verification pending.
+Publication state: **live confirmed** on December 14, 2026 at https://www.shanayasdrivingschool.com/multilingual-driving-lessons/. Implemented in `src/pages/MultilingualDrivingLessons.tsx`. Source release `3a62b983`; deployment `ed4a8b7c`. All 259 new or changed published files returned HTTP 200 and matched the tested build byte for byte; JavaScript MIME types were correct. Mobile (390 px) and desktop (1440 px) live page checks passed without overflow, broken loaded images or page errors. Live form rendering, language copy, canonical, description and FAQ schema were verified without submitting leads.
 
 Validation completed:
 - Isolated production build succeeded, with 105 generated route records and 1,414 module/preload references verified. Existing generated pages differ only in rebuilt asset references and the new navigation links.
 - 21 tests passed across the language form, attribution and Meta tracking suites. New source and form test lint passed. Whole-project TypeScript still reports eight existing errors in unrelated partnership tests, string `replaceAll` library settings and the homepage timer type; no errors name the new files.
 - Browser checks at 320, 390, 768 and 1440 px passed: no overflow, broken loaded images or render errors; one H1; canonical, description and FAQ schema consistent with visible copy. Mobile hero and desktop full-page screenshots inspected.
 - Intercepted form requests verified Unicode/Arabic input, required fields, pending-submit locking, retained data and stable lead ID after a failed request, successful retry, attribution and conversion only after storage succeeds. Zero production test leads submitted. Production notification delivery is not claimed to have been tested.
+- The no-JavaScript page shows the main answer and call/email fallback. Local location and newcomer course destinations exist.
 - CRM and CAPTCHA code are deferred until valid submission; the route chunk is 17,486 bytes uncompressed and the existing hero image is 46,482 bytes.
-- Admin, affiliate and SEO login forms and the beginner course rendered without page errors or overflow at 390 and 1440 px in the isolated build.
+- Admin, affiliate and SEO login forms and the beginner course rendered without page errors or overflow at 390 and 1440 px in both the isolated build and the live release.
 
 The form routes language requests through the existing assessment-lead service with intent `lesson_plan_request`, the language in `goal` and `note`, the page source and marketing consent false. It does not reserve a lesson. Page content is shared between client rendering and the static fallback; no separate maintained Markdown copy exists.
