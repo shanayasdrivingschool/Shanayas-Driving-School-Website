@@ -1,0 +1,1 @@
+const a=["klarna","afterpay_clearpay"],e="Explore pay-over-time options with Klarna and Afterpay when available for your purchase at checkout.",t="Subject to eligibility and provider approval. Repayment schedules, interest and any fees depend on the plan shown before you accept.";export{t as F,e as a,a as b};
