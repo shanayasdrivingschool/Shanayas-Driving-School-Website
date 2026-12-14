@@ -3,7 +3,7 @@ const e = escapeBranchHtml;
 const link = (url, label) => `<a href="${e(url)}">${e(label)}</a>`;
 const actions = data => `<p class="actions">${link(data.BRANCH_TEL, `Call ${data.BRANCH_PHONE} to Book`)} ${link(`mailto:${data.BRANCH_EMAIL}`, "Email Us")}</p>`;
 
-export const renderBranchFooter = data => `<footer class="branch-footer"><nav aria-label="Our Greater Victoria offices" class="branch-offices">
+export const renderBranchFooter = data => `<footer class="branch-footer"><nav aria-label="Our Greater Victoria locations" class="branch-offices">
 ${data.branchLocations.map(branch => `<section aria-labelledby="footer-${branch.id}">
 <h2 id="footer-${branch.id}">${link(branch.path, branch.footerLabel)}</h2>
 <address><strong>${e(data.BRAND_NAME)}</strong><br>${e(branch.label)}<br>

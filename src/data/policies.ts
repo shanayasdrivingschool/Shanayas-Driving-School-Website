@@ -65,7 +65,7 @@ const allSitePolicies: SitePolicy[] = [
       {
         title: '1. School identity and contact information',
         paragraphs: [
-          'Shanaya\'s Driving School provides Class 5 and Class 7 driver training. The school\'s public office and contact information is listed below.',
+          'Shanaya\'s Driving School provides Class 5 and Class 7 driver training. The school\'s location and contact information is listed below.',
         ],
         bullets: [
           '124-2770 Leigh Rd, Langford, BC V9B 4G1',

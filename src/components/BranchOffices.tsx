@@ -3,7 +3,7 @@ import { branchLocations, BRAND_NAME, BRANCH_EMAIL, BRANCH_HOURS, BRANCH_PHONE, 
 
 export default function BranchOffices() {
   return (
-    <nav aria-label="Our Greater Victoria offices" className="branch-offices grid gap-8 sm:grid-cols-2 xl:col-span-2">
+    <nav aria-label="Our Greater Victoria locations" className="branch-offices grid gap-8 sm:grid-cols-2 xl:col-span-2">
       {branchLocations.map(branch => (
         <section key={branch.id} aria-labelledby={`footer-${branch.id}`}>
           <h2 id={`footer-${branch.id}`} className="mb-4 text-xl font-bold text-white">

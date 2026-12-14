@@ -136,11 +136,11 @@ const Contact = () => {
                   <MapPin size={18} />
                 </span>
                 <span>
-                  <span className="block text-xl font-black text-slate-900">Our Office</span>
+                  <span className="block text-xl font-black text-slate-900">Langford Location</span>
                   <span className="mt-1 block text-sm font-semibold text-slate-700">
                     124-2770 Leigh Rd, Langford, BC V9B 4G1
                   </span>
-                  <span className="mt-2 block text-sm text-slate-500">By appointment - Free parking available</span>
+                  <span className="mt-2 block text-sm text-slate-500">Confirm your meeting point before travelling</span>
                 </span>
               </a>
             </div>
@@ -199,13 +199,13 @@ const Contact = () => {
           <p className="text-center text-6xl font-black text-gray-300/80 sm:text-7xl lg:text-8xl">Local</p>
           <h2 className="text-center text-3xl font-black text-[#1d52a1] sm:text-4xl md:text-5xl">Our Locations</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-base text-slate-600 sm:text-lg">
-            We proudly serve communities across Vancouver & Surrounding Gulf Islands.
+            Find our Langford and Victoria locations and explore the communities we serve.
           </p>
 
           <article className="mt-10 rounded-3xl bg-[#E6242A] p-6 text-white shadow-[0_18px_40px_rgba(230,36,42,0.25)] sm:p-8">
             <div className="flex justify-end">
               <span className="inline-flex items-center rounded-full border border-white/40 bg-white/20 px-4 py-1 text-xs font-black uppercase tracking-[0.14em]">
-                Our office location
+                Our Langford location
               </span>
             </div>
             <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
@@ -239,7 +239,7 @@ const Contact = () => {
 
           <div className="mt-10 w-full">
             <iframe
-              title="Our office location"
+              title="Our Langford location"
               src="https://www.google.com/maps?q=124-2770%20Leigh%20Rd%2C%20Langford%2C%20BC%20V9B%204G1&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

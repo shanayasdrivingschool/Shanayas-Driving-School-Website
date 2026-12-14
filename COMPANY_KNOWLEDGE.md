@@ -15,16 +15,16 @@ This document summarizes company data currently published or embedded in the web
 
 ## 2. Public Contact Information
 
-### Current physical branches — owner confirmation November 23, 2026
+### Current locations — business details confirmed November 23, 2026; wording updated December 14, 2026
 
 Both branches operate under Shanaya's Driving School, share **250-542-3673** and **book@drivingschoolbc.ca**, and operate **9:00 AM–9:00 PM Monday to Sunday**. This dated instruction supersedes the older single-office summary and the note that hours were not known.
 
 | Branch | Exact address | Branch page | Maps |
 | --- | --- | --- | --- |
-| Langford Campus (Westshore) | Unit 124, 2770 Leigh Rd, Langford, BC V9B 4G1, Canada | /locations/langford/ | https://maps.app.goo.gl/dAwuQFZEFyyi8jt17 |
-| Victoria Campus (James Bay) | 503 Niagara St, Victoria, BC V8V 2G4, Canada | /locations/victoria-james-bay/ | https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6 |
+| Langford Location (Westshore) | Unit 124, 2770 Leigh Rd, Langford, BC V9B 4G1, Canada | /locations/langford/ | https://maps.app.goo.gl/dAwuQFZEFyyi8jt17 |
+| Victoria Location (James Bay) | 503 Niagara St, Victoria, BC V8V 2G4, Canada | /locations/victoria-james-bay/ | https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6 |
 
-Owner-confirmed shared services: Class 7 learner/novice preparation, Class 5 road-test preparation where required, automatic dual-control vehicles, highway/downtown confidence lessons and door-to-door student pickup. Confirm individual scheduling and any travel charges when booking. Branch-specific service areas and Maps place-pin coordinates are recorded in `src/data/branchLocations.ts` and `SEO Blogs Data/BRANCH_LOCATION_PAGES_NOTES.md`. The two offices are physical branches, not two names for one address. Shared contact details do not merge their identity.
+Owner-confirmed shared services: Class 7 learner/novice preparation, Class 5 road-test preparation where required, automatic dual-control vehicles, highway/downtown confidence lessons and door-to-door student pickup. Confirm individual scheduling and any travel charges when booking. Branch-specific service areas and Maps place-pin coordinates are recorded in `src/data/branchLocations.ts` and `SEO Blogs Data/BRANCH_LOCATION_PAGES_NOTES.md`. Owner clarification December 14, 2026: describe these as the Langford and Victoria locations, not offices, campuses or a training hub. Retain the supplied location addresses and shared contact information. Do not add walk-in reception, staffed-office or classroom claims. This wording instruction does not change service availability or the existing cancellation-policy definition of administrative hours.
 
 The new branch URLs are implemented locally; this record does not establish deployment. The original Langford shorthand address below remains equivalent to its exact branch address; it does not describe James Bay.
 
@@ -34,8 +34,8 @@ The new branch URLs are implemented locally; this record does not establish depl
 - WhatsApp: https://wa.me/12505423673
 - Facebook: https://www.facebook.com/drivingschoolvictoria
 - Instagram: https://www.instagram.com/drivingschoolvictoria
-- Main office address: 124-2770 Leigh Rd, Langford, BC V9B 4G1
-- Office note on contact page: By appointment - Free parking available
+- Langford location address: 124-2770 Leigh Rd, Langford, BC V9B 4G1
+- Contact-page location note: confirm your meeting point before travelling (wording updated December 14, 2026).
 - Primary domain: https://www.shanayasdrivingschool.com (canonical host; .htaccess 301s every other host to it)
 - Secondary/parked domain: drivingschoolbc.ca — redirects to the primary, must not be published as a site address or used in schema, canonicals or sitemaps
 - Domain change (owner direction, 2026-07-30): the primary domain moved to shanayasdrivingschool.com and the published contact mailbox moved to info@shanayasdrivingschool.com, replacing book@drivingschoolbc.ca

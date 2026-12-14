@@ -34,7 +34,7 @@ export const serviceLocations: ServiceLocation[] = [
     id: "langford",
     name: "Langford",
     address: "124-2770 Leigh Rd, Langford, BC V9B 4G1",
-    description: "Our main office and primary training hub, centrally located in the Westshore area.",
+    description: "Our Langford location on Leigh Road serves learners across the Westshore. Contact us to arrange your lessons and confirm a meeting point.",
     pricingTier: "standard",
   },
   {
