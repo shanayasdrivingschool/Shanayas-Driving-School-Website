@@ -194,6 +194,7 @@ try {
 /* ------------------------------------------------------- verify build output */
 
 heading("Verify build output");
+run("node", ["scripts/verify-built-assets.mjs"]);
 
 const buildDir = join(repoRoot, "public_html");
 if (!existsSync(buildDir)) die(`Build output missing: ${buildDir}`);
