@@ -74,4 +74,13 @@ Owner requested faster loading, snowfall and a little animation. Offer copy, pri
 - Local preview under 150ms network latency, 200KB/s download and 4× CPU slowdown: LCP 1.05s mobile / 0.72s desktop. Do not compare these directly to live baseline timings: local TTFB and third-party conditions differ. Live after measurements are recorded below when deployment is verified.
 - Screenshots inspected on desktop and phone; all public offer and policy text retained. Original page-quality/intent statuses apply; this follow-up is a technical/visual change, not a new subject-matter review.
 
-Evidence: `tmp/christmas-speed-20261214/before.json`, `preview.json`, `motion-results.json`, `tracking-check.mjs` and screenshots. Live follow-up publication verification pending.
+Evidence: `tmp/christmas-speed-20261214/before.json`, `preview.json`, `motion-results.json`, `tracking-check.mjs` and screenshots. Live follow-up publication **confirmed December 14, 2026**. All 14 public files return HTTP 200 and match local bytes; AVIF responses have correct MIME type and immutable cache headers. Source `67e209df`, deployment `b2184f79`. Evidence: `tmp/christmas-speed-20261214/live-verification.json`.
+
+Live cold-cache before/after, same 150ms latency / 200KB/s download / 4× CPU settings:
+
+| Profile | LCP before → after | Measured transfer before → after | CLS before / after |
+| --- | --- | --- | --- |
+| 390px, DPR 3 | 2.152s → 1.496s (30.5% lower) | 777,745 → 701,730 bytes | 0.0031 / 0.0031 |
+| 1440px, DPR 1 | 2.204s → 1.540s (30.1% lower) | 876,183 → 688,795 bytes | 0.0014 / 0.0014 |
+
+One live run per profile per version, not field data or a guaranteed loading time. Server timing and third-party requests vary. Tracking still contributes long tasks after the visible content loads; its configuration is preserved. No claim of eliminated analytics overhead or real-device GPU verification. The static snow cost is measured separately above. Visible page and metadata text were compared before/after using a standard-library HTML parser and are unchanged except for the snow toggle.
