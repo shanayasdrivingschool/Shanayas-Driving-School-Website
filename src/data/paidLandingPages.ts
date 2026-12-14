@@ -453,7 +453,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       h1: "Road-Test Training With Continued Support",
       subhead: "Start with 15 hours of private driving lessons. If you fail an ICBC Class 5 or Class 7 road test, your package includes extra coaching to prepare for another attempt.",
       proofPoints: ["Private 90-minute lessons", "Defined support for up to 4 attempts", "Choose training or training + test-day car"],
-      imageAsset: "/vehicles/school-car-parked-1280-89d295d67d.webp",
+      imageAsset: "/vehicles/school-car-side-960-ee435c8aac.webp",
     },
     conversion: {
       primaryCta: "Request a Callback",

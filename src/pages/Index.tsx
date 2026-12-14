@@ -1,3 +1,4 @@
+import { VehicleGallerySection } from "@/components/VehicleGallery";
 import { HERO_MASCOT_SRC, HERO_MASCOT_SIZES, heroMascot } from "@/data/responsiveImages";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -753,6 +754,7 @@ const Index = () => {
         </section>
       </AnimatedSection>
 
+      <VehicleGallerySection />
       <SiteFooter />
     </main>
   );

@@ -1,0 +1,89 @@
+[
+  {
+    "source": "docs/PHOTO-2026-07-14-21-34-35 2.jpg",
+    "sha256": "2bfde361806ce8d44207145c792f73fc1d0524c798a7fdf613d651719f67a2d0",
+    "originalBytes": 335601,
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 360,
+        "url": "/vehicles/school-car-side-480-5c0139526f.webp",
+        "bytes": 41690
+      },
+      {
+        "width": 960,
+        "height": 720,
+        "url": "/vehicles/school-car-side-960-ee435c8aac.webp",
+        "bytes": 137430
+      },
+      {
+        "width": 1280,
+        "height": 960,
+        "url": "/vehicles/school-car-side-1280-951694dedb.webp",
+        "bytes": 215498
+      }
+    ]
+  },
+  {
+    "source": "docs/PHOTO-2026-07-14-21-34-35 3.jpg",
+    "sha256": "06ad3d68dd549c45af50f854d660803e1caff1eccf86ffe2f815472ce93add86",
+    "originalBytes": 273114,
+    "dimensions": [
+      1600,
+      900
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 270,
+        "url": "/vehicles/school-car-front-480-70109d86c3.webp",
+        "bytes": 28408
+      },
+      {
+        "width": 960,
+        "height": 540,
+        "url": "/vehicles/school-car-front-960-b1665a91cf.webp",
+        "bytes": 112894
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "url": "/vehicles/school-car-front-1280-c97ef7d39c.webp",
+        "bytes": 187708
+      }
+    ]
+  },
+  {
+    "source": "docs/PHOTO-2026-07-14-21-34-35.jpg",
+    "sha256": "8c4a25f381e04263a9cd629d674c4379dae24b729326acb41c76c3135da2ca56",
+    "originalBytes": 306998,
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "variants": [
+      {
+        "width": 480,
+        "height": 360,
+        "url": "/vehicles/school-car-licensing-480-64fd1b4b6f.webp",
+        "bytes": 30454
+      },
+      {
+        "width": 960,
+        "height": 720,
+        "url": "/vehicles/school-car-licensing-960-e96f2973be.webp",
+        "bytes": 112180
+      },
+      {
+        "width": 1280,
+        "height": 960,
+        "url": "/vehicles/school-car-licensing-1280-09c1592a94.webp",
+        "bytes": 186842
+      }
+    ]
+  }
+]

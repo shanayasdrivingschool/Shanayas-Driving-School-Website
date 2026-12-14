@@ -1,3 +1,4 @@
+import { VehicleGallerySection } from "@/components/VehicleGallery";
 import LocationContact from "@/components/LocationContact";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -33,6 +34,7 @@ export default function RoadTestAssessment() {
     <section className="assessment-section assessment-reviews" aria-labelledby="assessment-reviews"><div className="assessment-container"><p className="assessment-kicker">Student experiences</p><h2 id="assessment-reviews">Feedback on our instruction</h2><p className="assessment-small">Selected five-star Google reviews about instruction. These reviews do not describe the new $99 offer. Individual experiences; results vary.</p><div className="assessment-review-grid">{reviews.map(review => <figure key={review.name}><div className="assessment-stars" role="img" aria-label="5 out of 5 stars">{Array.from({length:5},(_,i)=><Star key={i} size={18} fill="currentColor" aria-hidden="true" />)}</div><blockquote>“{review.quote}”</blockquote><figcaption><a href={review.reviewUrl} target="_blank" rel="noreferrer">{review.name} · Read Google review</a></figcaption></figure>)}</div></div></section>
     <section className="assessment-section" aria-labelledby="assessment-faq"><div className="assessment-container assessment-faq"><p className="assessment-kicker">Questions before you book</p><h2 id="assessment-faq">Road-test assessment questions</h2><Accordion type="single" collapsible>{offer.faqs.map((faq,i)=><AccordionItem key={faq.question} value={`assessment-${i}`}><AccordionTrigger className="text-left font-bold">{faq.question}</AccordionTrigger><AccordionContent>{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
     <section className="assessment-section assessment-final"><div className="assessment-container"><p className="assessment-kicker">Victoria & Langford</p><h2>Make your next practice session count</h2><p>Ask about the 90-minute, $99 + GST road-test assessment. We’ll help you arrange the next step.</p><button type="button" className={buttonClass} onClick={e => request(e.currentTarget)}>Request a Callback <ArrowRight size={18} aria-hidden="true" /></button><div className="assessment-branches">{branchLocations.map(branch=><LocationContact key={branch.id} branch={branch} />)}</div></div></section>
-    <SiteFooter />
+    <VehicleGallerySection />
+      <SiteFooter />
   </main>;
 }

@@ -1,3 +1,4 @@
+import VehicleGallery from "@/components/VehicleGallery";
 import type { ReactNode } from "react";
 import { multilingualPage as page } from "@/data/multilingualPage";
 
@@ -59,7 +60,7 @@ export default function MultilingualContent({ header, form }: { header?: ReactNo
 
     <section className={`${wrap} py-14 sm:py-20`} aria-labelledby="language-local">
       <div className="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-[#153454] text-white md:grid-cols-2 md:gap-0">
-        <img src="/vehicles/school-car-street-480-3af06f4eb4.webp" width="480" height="360" loading="lazy" decoding="async" alt="Shanaya’s branded driving-school car on a local street." className="h-full max-h-80 w-full object-cover" />
+        <div className="m-4 min-w-0 rounded-2xl bg-white p-4 sm:m-6"><VehicleGallery /></div>
         <div className="px-7 pb-9 md:py-9 lg:px-10"><p className="text-xs font-bold uppercase tracking-widest text-[#e9c5af]">Your local driving school</p><h2 id="language-local" className="mt-4 font-heading text-3xl font-bold leading-tight">Lessons in Victoria and Langford.</h2><p className="mt-4 leading-7 text-blue-50">Tell us your neighbourhood and preferred times so we can discuss a suitable lesson and meeting point.</p><div className="mt-5 flex flex-wrap gap-x-6 gap-y-2"><a href="/locations/langford/" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Langford location</a><a href="/locations/victoria-james-bay/" className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Victoria location</a></div></div>
       </div>
     </section>

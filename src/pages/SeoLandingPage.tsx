@@ -1,3 +1,4 @@
+import { VehicleGallerySection } from "@/components/VehicleGallery";
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageNameSection from "@/components/PageNameSection";
@@ -378,6 +379,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
         </section>
       ) : null}
 
+      <VehicleGallerySection />
       <SiteFooter />
     </main>
   );

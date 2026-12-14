@@ -1,3 +1,4 @@
+import VehicleGallery from "@/components/VehicleGallery";
 import LocationContact from "@/components/LocationContact";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -39,7 +40,7 @@ export default function FreeTrial() {
       <section className="trial-section trial-overview">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14">
           <div><p className="trial-kicker">Start with Shanaya’s</p><h2 className="mt-3 text-3xl font-bold leading-tight text-[#1d52a1] sm:text-4xl">{offer.overviewTitle}</h2><div className="mt-6 space-y-4 leading-relaxed text-slate-600">{offer.overview.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div><a href="#trial-form" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#C91F24] px-7 py-3 font-bold text-white hover:bg-[#ac191f]">Book your free trial <ArrowRight strokeWidth={1.5} size={18} aria-hidden="true" /></a></div>
-          <figure className="overflow-hidden rounded-2xl bg-[#F2F2F2] shadow-sm"><img src="/vehicles/school-car-street-960-b8406f077b.webp" width="960" height="720" loading="lazy" decoding="async" alt="Shanaya’s branded training car on a local street" className="aspect-[4/3] w-full object-cover" /><figcaption className="p-6"><p className="font-black text-[#1d52a1]">Get to know the school before your next step</p><p className="mt-2 text-sm leading-relaxed text-slate-600">{offer.duration}</p></figcaption></figure>
+          <figure className="rounded-2xl bg-[#F2F2F2] p-4 shadow-sm sm:p-6"><VehicleGallery /><figcaption className="p-6"><p className="font-black text-[#1d52a1]">Get to know the school before your next step</p><p className="mt-2 text-sm leading-relaxed text-slate-600">{offer.duration}</p></figcaption></figure>
         </div>
       </section>
       <section className="trial-section trial-expectations bg-[#F2F2F2]">

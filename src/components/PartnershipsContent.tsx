@@ -1,3 +1,4 @@
+import VehicleGallery from "@/components/VehicleGallery";
 import type { ReactNode } from "react";
 import { ArrowRight, Building2, GraduationCap, HeartHandshake, MapPin, Phone } from "lucide-react";
 import { partnershipsPage as page } from "@/data/partnershipsPage";
@@ -20,7 +21,7 @@ export default function PartnershipsContent({ header, form }: { header?: ReactNo
           <p className="mt-4 text-sm leading-6 text-blue-100">An introductory conversation. No proposal needed to get started.</p>
         </div>
         <figure className="overflow-hidden rounded-2xl border border-white/15 bg-white/5">
-          <img src="/vehicles/school-car-street-960-b8406f077b.webp" srcSet="/vehicles/school-car-street-480-3af06f4eb4.webp 480w, /vehicles/school-car-street-960-b8406f077b.webp 960w, /vehicles/school-car-street-1280-bfc3abb514.webp 1280w" sizes="(min-width: 1024px) 480px, (min-width: 640px) 80vw, 100vw" width="960" height="720" loading="eager" alt="Shanaya’s branded driving-school car on a local street." className="aspect-[4/3] w-full object-cover" />
+          <div className="bg-white p-4 sm:p-6"><VehicleGallery priority /></div>
           <figcaption className="px-6 py-5"><span className="flex items-center gap-2 font-semibold"><MapPin size={18} className="text-[#ffcf72]" aria-hidden="true" />A local school. A direct conversation.</span><p className="mt-2 text-sm leading-6 text-blue-100">With campuses in Langford and Victoria’s James Bay.</p></figcaption>
         </figure>
       </div>

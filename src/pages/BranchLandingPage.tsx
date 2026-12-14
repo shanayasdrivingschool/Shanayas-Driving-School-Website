@@ -1,3 +1,4 @@
+import { VehicleGallerySection } from "@/components/VehicleGallery";
 import LocationContact from "@/components/LocationContact";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
@@ -86,6 +87,7 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
         <div><h2 className="text-3xl font-black text-[#1d52a1]">Request a lesson at {branch.label}</h2><p className="mt-5 leading-relaxed text-slate-600">Tell us your licence stage, lesson goals, pickup neighbourhood and preferred times. We will contact you to discuss availability and confirm the lesson details and full price before booking.</p><p className="mt-5 text-sm text-slate-600">Location address: {branchAddress(branch)}</p><BranchContactActions /><p className="mt-8 leading-relaxed">Looking for our other location? <Link to={other.path} className="font-bold text-[#1d52a1] underline">Visit {other.label}</Link>.</p></div>
         <BranchBookingForm key={branch.id} branch={branch} />
       </section>
+      <VehicleGallerySection />
       <SiteFooter />
     </main>
   );

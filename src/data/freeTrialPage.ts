@@ -64,7 +64,7 @@ export const freeTrialPage = {
   heading: "Your free trial lesson is waiting for you",
   intro: "Meet your instructor, get a feel for learning with us, and talk about the driving skills you want to build. A friendly first step in Victoria and the Westshore.",
   duration: "Your free trial lasts 30–60 minutes, depending on the instructor, circumstances and availability. We’ll confirm the duration and meeting arrangements with you before the lesson.",
-  image: "/vehicles/school-car-parked-960-16053d4845.webp",
+  image: "/vehicles/school-car-side-960-ee435c8aac.webp",
   overviewTitle: "Meet your instructor. Find your starting point",
   overview: [
     "Choosing driving lessons is easier when you know what learning with the school feels like. A free trial gives you a chance to meet an instructor, discuss your experience and ask questions about your next step.",

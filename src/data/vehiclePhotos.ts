@@ -1,19 +1,27 @@
-// Owner-selected school-car photos, approved in the conversation on 2026-11-23.
-// Originals remain in the project root. Responsive WebP copies omit EXIF metadata.
+// Owner-selected photos confirmed December 14, 2026. Originals are preserved in docs/.
+// Responsive WebP copies preserve the full frame and omit EXIF metadata.
 export const vehiclePhotos = [
   {
-    "id": "school-car-parked",
-    "alt": "Side view of Shanaya’s Driving School’s branded white training car in a parking lot.",
-    "src": "/vehicles/school-car-parked-960-16053d4845.webp",
-    "srcSet": "/vehicles/school-car-parked-480-4b901a5c95.webp 480w, /vehicles/school-car-parked-960-16053d4845.webp 960w, /vehicles/school-car-parked-1280-89d295d67d.webp 1280w",
+    "id": "school-car-side",
+    "alt": "Side view of Shanaya’s branded white driving-school car on a street.",
+    "src": "/vehicles/school-car-side-960-ee435c8aac.webp",
+    "srcSet": "/vehicles/school-car-side-480-5c0139526f.webp 480w, /vehicles/school-car-side-960-ee435c8aac.webp 960w, /vehicles/school-car-side-1280-951694dedb.webp 1280w",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "id": "school-car-front",
+    "alt": "Front view of Shanaya’s branded white driving-school car in a parking lot.",
+    "src": "/vehicles/school-car-front-960-b1665a91cf.webp",
+    "srcSet": "/vehicles/school-car-front-480-70109d86c3.webp 480w, /vehicles/school-car-front-960-b1665a91cf.webp 960w, /vehicles/school-car-front-1280-c97ef7d39c.webp 1280w",
     "width": 960,
     "height": 540
   },
   {
-    "id": "school-car-street",
-    "alt": "Shanaya’s Driving School’s branded white training car on a street.",
-    "src": "/vehicles/school-car-street-960-b8406f077b.webp",
-    "srcSet": "/vehicles/school-car-street-480-3af06f4eb4.webp 480w, /vehicles/school-car-street-960-b8406f077b.webp 960w, /vehicles/school-car-street-1280-bfc3abb514.webp 1280w",
+    "id": "school-car-licensing",
+    "alt": "Side view of Shanaya’s branded white driving-school car parked outside a driver licensing building.",
+    "src": "/vehicles/school-car-licensing-960-e96f2973be.webp",
+    "srcSet": "/vehicles/school-car-licensing-480-64fd1b4b6f.webp 480w, /vehicles/school-car-licensing-960-e96f2973be.webp 960w, /vehicles/school-car-licensing-1280-09c1592a94.webp 1280w",
     "width": 960,
     "height": 720
   }

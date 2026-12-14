@@ -10,7 +10,7 @@ export const roadTestAssessment = {
   priceLabel: "$99 CAD + GST",
   duration: "90 minutes",
   inclusions: ["School dual-control car for your assessment", "One report on how your session went", "Instructor feedback and discussion"],
-  image: "/vehicles/school-car-parked-960-16053d4845.webp",
+  image: "/vehicles/school-car-side-960-ee435c8aac.webp",
   intro: "Check your road-test readiness, understand the issues in your driving and discuss how to improve. Your 90-minute assessment includes our dual-control car, a session report and instructor feedback.",
   outcomes: [
     { title: "See where you stand", text: "Get your instructor’s view on your road-test readiness during a 90-minute private assessment in the school’s dual-control car." },

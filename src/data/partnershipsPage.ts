@@ -6,7 +6,7 @@ export const partnershipsPage = {
   description: "Explore driving-school partnerships for your employees, students or community in Victoria and the Westshore. Tell Shanaya’s about your organisation and goals.",
   heading: "Connect your people with driving lessons.",
   intro: "We’re welcoming local businesses, institutions and community organisations to explore partnerships with Shanaya’s Driving School. Let’s discuss what would help your employees, students or clients take their next step.",
-  image: "/vehicles/school-car-street-1280-bfc3abb514.webp",
+  image: "/vehicles/school-car-side-960-ee435c8aac.webp",
   audiences: [
     { title: "Businesses & employers", text: "Explore lesson arrangements for employees who want to build driving skills or prepare for their next step." },
     { title: "Schools & institutions", text: "Give students and families a clear point of contact for driving lessons and preparation options." },

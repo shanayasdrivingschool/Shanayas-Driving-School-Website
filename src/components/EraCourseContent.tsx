@@ -1,3 +1,4 @@
+import VehicleGallery from "@/components/VehicleGallery";
 import LocationContact from "@/components/LocationContact";
 import { branchContactLocations as branchLocations } from "@/data/branchContactInfo";
 import { ArrowRight, Check, Phone } from "lucide-react";
@@ -29,7 +30,7 @@ const EraCourseContent = () => (
           <div className="mt-7"><EraCourseActions /></div>
         </div>
         <figure>
-          <img src="/vehicles/school-car-parked-960-16053d4845.webp" srcSet="/vehicles/school-car-parked-480-4b901a5c95.webp 480w, /vehicles/school-car-parked-960-16053d4845.webp 960w, /vehicles/school-car-parked-1280-89d295d67d.webp 1280w" sizes="(min-width: 1024px) 520px, 100vw" width="960" height="540" loading="lazy" decoding="async" alt="Shanaya’s branded driving-school car parked outdoors." className="aspect-video w-full rounded-2xl object-cover" />
+          <VehicleGallery />
           <figcaption className="mt-3 text-sm leading-6 text-slate-600">One-to-one preparation with Shanaya’s Driving School.</figcaption>
         </figure>
       </div>

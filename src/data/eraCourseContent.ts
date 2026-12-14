@@ -6,7 +6,7 @@ export const eraCourseContent = {
   summary: "One-to-one ERA preparation, a full mock assessment and a plan built around your driving. Free pickup and drop-off in Victoria, Langford and Sooke.",
   officialUrl: "https://www.icbc.com/driver-licensing/re-exam/Enhanced-Road-Assessments",
   policyUrl: "https://www2.gov.bc.ca/assets/gov/driving-and-transportation/driving/roadsafetybc/publications/enhanced_road_assessment_policy378kb.pdf#page=7",
-  heroImage: "/vehicles/school-car-parked-1280-89d295d67d.webp",
+  heroImage: "/vehicles/school-car-side-960-ee435c8aac.webp",
   intro: [
     "If you have received a letter asking you to complete an Enhanced Road Assessment (ERA), you do not have to prepare alone. Shanaya’s Driving School provides one-to-one preparation in Langford and across the Westshore, focused on the driving skills and assessment tasks you want to practise.",
     "We are based in Langford. With free pickup and drop-off in Victoria, Langford and Sooke, your practice can start and end at an agreed location close to home. We confirm pickup arrangements when booking.",
