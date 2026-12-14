@@ -74,7 +74,7 @@ Owner requested faster loading, snowfall and a little animation. Offer copy, pri
 - Local preview under 150ms network latency, 200KB/s download and 4× CPU slowdown: LCP 1.05s mobile / 0.72s desktop. Do not compare these directly to live baseline timings: local TTFB and third-party conditions differ. Live after measurements are recorded below when deployment is verified.
 - Screenshots inspected on desktop and phone; all public offer and policy text retained. Original page-quality/intent statuses apply; this follow-up is a technical/visual change, not a new subject-matter review.
 
-Evidence: `tmp/christmas-speed-20261214/before.json`, `preview.json`, `motion-results.json`, `tracking-check.mjs` and screenshots. Live follow-up publication **confirmed December 14, 2026**. All 14 public files return HTTP 200 and match local bytes; AVIF responses have correct MIME type and immutable cache headers. Source `67e209df`, deployment `b2184f79`. Evidence: `tmp/christmas-speed-20261214/live-verification.json`.
+Evidence: `tmp/christmas-speed-20261214/before.json`, `preview.json`, `motion-results.json`, `tracking-check.mjs` and screenshots. Live follow-up publication **confirmed December 14, 2026**. All 13 public files return HTTP 200 and match local bytes; AVIF responses have correct MIME type and immutable cache headers. Source `67e209df`, deployment `b2184f79`. Evidence: `tmp/christmas-speed-20261214/live-verification.json`.
 
 Live cold-cache before/after, same 150ms latency / 200KB/s download / 4× CPU settings:
 
@@ -103,6 +103,8 @@ Verification:
 - Read-only OPTIONS check of the configured live `submit-lead` endpoint returned HTTP 200 and allowed `https://www.shanayasdrivingschool.com`, POST and OPTIONS.
 - Existing attribution/Meta tests: 16 passed. ESLint passed for the new form module. Standalone production build passed.
 - Whole-project TypeScript check reports eight errors in unrelated existing partnership tests, blog HTML, Index, policy/referral and SEO blog files; no errors were reported for this new module. No full-app typecheck pass is claimed.
-- Page quality and intent satisfaction for this focused edit: **Ready**; the requested enquiry/call actions work in the inspected rendered version. Publication: **implemented locally**, awaiting live verification below.
+- Page quality and intent satisfaction for this focused edit: **Ready**; the requested enquiry/call actions work in the inspected rendered version. Publication: **live confirmed**, December 14, 2026, https://www.shanayasdrivingschool.com/christmas/. Source `00e058d1`, deployment `ae24f422`. All 16 public page/assets match local bytes and return HTTP 200. Live browser checks at 1440 and 390px confirm enabled form, course preselection, call link, no horizontal overflow/broken images/errors, and no CRM bundle on initial load. No production form was submitted. Evidence: `tmp/christmas-form-20261214/live-verification.json` and `live-browser.json`.
 
 Evidence: `tmp/christmas-form-20261214/results.json`, screenshots and the intercepted-request browser test. The maintained implementation is the HTML/source module; no separate Markdown copy of the public page is maintained.
+
+Final live performance spot check with the form (same 150ms latency / 200KB/s / 4× CPU profile): LCP 1.052s mobile, 1.380s desktop; CLS 0.006 / 0.012. One run per profile, not field data. No CRM submission chunks requested on the initial page view. Evidence: `tmp/christmas-speed-20261214/with-lead-form.json`.
