@@ -50,4 +50,4 @@ Final image prompt:
 - No full application rebuild is required for this static page addition. Existing unrelated working changes are preserved.
 - Page quality: **Ready**: evidence, final layout and public destination checks passed.
 - Intent satisfaction: **Ready**, clear eligible offers and route to booking, no undisclosed lesson minimum or invented deadline.
-- Publication: **implemented locally** as of December 14, 2026; live verification pending.
+- Publication: **live confirmed**, December 14, 2026, at https://www.shanayasdrivingschool.com/christmas/. HTML and both responsive images return HTTP 200 and match the local files byte for byte. Source commit `58a6812e`; deployment commit `19762bf3`. Evidence: `tmp/christmas-20261214/live-verification.json`. This does not establish indexing, ad approval or a completed production purchase.
