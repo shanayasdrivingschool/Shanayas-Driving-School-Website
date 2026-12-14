@@ -18,3 +18,11 @@ Implement one shared three-photo carousel for React landing templates and an equ
 - Compared generated HTML: only expected image references, the three server-rendered content galleries, standalone Christmas and asset hashes changed. All unrelated source edits excluded using an isolated HEAD build. Image origins and transformation details are recorded in the adjacent JSON file; originals were not edited.
 
 Focused-edit page quality: **Ready** (supplied imagery, full framing, accessible controls and responsive checks). Intent satisfaction: **Ready** (three vehicle photos browsable across the landing templates). This is not a full editorial review of existing page copy or a new credential verification. Publication: **implemented locally**, inspected December 14, 2026; live status will be recorded after deployment.
+
+## Publication — December 14, 2026
+
+Source release `6e10541d`; deployment release `d3a29d55`. Publication state: **live confirmed**. All 275 published files, including the nine new WebP variants, returned HTTP 200 and matched the tested build byte-for-byte; JavaScript MIME checks passed. Retained older chunks and validated 11,217 merged module/preload references. The prior unrelated dirty files remain untouched by the release.
+
+Examples: https://www.shanayasdrivingschool.com/lp/driving-lessons-victoria/ and https://www.shanayasdrivingschool.com/christmas/. Asset checks are recorded in `tmp/vehicle-carousel-20261214/live-assets.json`.
+
+Live browser checks passed all 28 page/viewport cases across the 14 routes at 390 and 1440 pixels, including the real ad variant. All three photos, next/previous boundaries, keyboard arrows, full-frame sizing, image loading and overflow checks passed. Touch swiping passed for the shared carousel and Christmas. Admin login rendered on both widths. Inspected the live Christmas mobile gallery. No production forms or purchases were submitted. Focused-edit quality and intent remain Ready; this does not represent a whole-site editorial review or a real-device performance score.
