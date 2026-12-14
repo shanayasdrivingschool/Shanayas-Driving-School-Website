@@ -73,6 +73,9 @@ export const loadSiteContent = async () => {
       server.ssrLoadModule("/src/data/knowledgeTestPractice.ts"),
     ]);
 
+    const { multilingualPage } = await server.ssrLoadModule("/src/data/multilingualPage.ts");
+    const { default: MultilingualContent } = await server.ssrLoadModule("/src/components/MultilingualContent.tsx");
+    const multilingualHtml = renderToStaticMarkup(createElement(MultilingualContent));
     const { partnershipsPage } = await server.ssrLoadModule("/src/data/partnershipsPage.ts");
     const { default: PartnershipsContent } = await server.ssrLoadModule("/src/components/PartnershipsContent.tsx");
     const partnershipsHtml = renderToStaticMarkup(createElement(PartnershipsContent));
@@ -116,6 +119,8 @@ export const loadSiteContent = async () => {
       /* Named content authors, plus the schema builders src/ uses for them, so
          the crawler HTML emits the same Person graph React does rather than a
          second hand-written copy. */
+      multilingualPage,
+      multilingualHtml,
       partnershipsPage,
       partnershipsHtml,
       eraCourseContent,

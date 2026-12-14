@@ -257,3 +257,8 @@ Use this short summary if another AI needs a clean company introduction:
 ## 14. Organisation partnerships — owner request December 9, 2026
 
 The school welcomes enquiries from local businesses and institutions through `/partnerships/`. The page invites discussion of employee/student lessons, client/member introductions and local collaboration. These are possible arrangements, not announced discounts, commissions, fixed packages or signed partners. No named partner endorsements were provided. Confirm scope, responsibilities and pricing individually. Third-party-funded enrolments remain subject to the Promotions & Discounts Policy. Enquiries use the existing contact lead queue, source `/partnerships`, request type `partnership_enquiry`, with organisation, contact and interest details. See `docs/PARTNERSHIPS-PAGE-20261209.md` for publication and verification.
+
+
+## Language support — owner confirmation December 14, 2026
+
+The owner confirmed instruction in English, Hindi, Urdu and Punjabi and requested that the site invite requests for other languages, with availability confirmed before booking. Do not promise that every requested language is guaranteed or invent an interpreter/translation arrangement. The multilingual service page and form are recorded in `docs/MULTILINGUAL-PAGE-20261214.md`.

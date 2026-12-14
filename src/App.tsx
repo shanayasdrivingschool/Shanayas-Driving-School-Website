@@ -46,6 +46,7 @@ const PolicyDetail = lazy(() => import("./pages/PolicyDetail"));
 const Careers = lazy(() => import("./pages/Careers"));
 const RoadTestAssessment = lazy(() => import("./pages/RoadTestAssessment"));
 const Partnerships = lazy(() => import("./pages/Partnerships"));
+const MultilingualDrivingLessons = lazy(() => import("./pages/MultilingualDrivingLessons"));
 const FreeTrial = lazy(() => import("./pages/FreeTrial"));
 const Apply = lazy(() => import("./pages/Apply"));
 const EmployeeApply = lazy(() => import("./pages/EmployeeApply"));
@@ -166,6 +167,7 @@ const App = () => (
                 <Route path="/careers" element={<Careers />} />
                 <Route path="/lp/road-test-assessment" element={<RoadTestAssessment />} />
                 <Route path="/partnerships" element={<Partnerships />} />
+                <Route path="/multilingual-driving-lessons" element={<MultilingualDrivingLessons />} />
                 <Route path="/free-trial" element={<FreeTrial />} />
                 <Route path="/apply" element={<Apply />} />
                 <Route path="/thank-you" element={<Apply />} />

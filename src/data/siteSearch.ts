@@ -1,3 +1,4 @@
+import { multilingualPage } from "@/data/multilingualPage";
 import { branchLocations } from "@/data/branchLocations";
 import { blogPosts } from "@/data/blogPosts";
 import { courseCatalog } from "@/data/courseCatalog";
@@ -114,6 +115,7 @@ const blogSearchItems: SiteSearchItem[] = blogPosts.map((post) => ({
 
 export const siteSearchIndex: SiteSearchItem[] = [
   ...staticSearchItems,
+  { title: "Multilingual driving lessons", description: multilingualPage.description, href: multilingualPage.path, type: "Page", keywords: ["language", "multilingual", "preferred language", "language support"] },
   ...seoLandingSearchItems,
   ...branchLocations.map(branch => ({ title: branch.label, description: branch.description, href: branch.path, type: "Page" as const, keywords: [branch.city, branch.street, ...branch.areas] })),
   ...packageSearchItems,

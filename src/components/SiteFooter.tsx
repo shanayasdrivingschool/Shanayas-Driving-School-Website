@@ -197,6 +197,9 @@ const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
               <Link to="/partnerships">Partnerships</Link>
             </li>
             <li>
+              <Link to="/multilingual-driving-lessons/">Language support</Link>
+            </li>
+            <li>
               <Link to="/careers">Careers</Link>
             </li>
             <li>

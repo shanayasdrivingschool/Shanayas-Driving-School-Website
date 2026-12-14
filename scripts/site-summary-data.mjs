@@ -3,8 +3,8 @@ const pick = (object, keys) => Object.fromEntries(keys.filter(key => object[key]
 /** Project the real content into the fields used by global navigation and SEO. */
 export async function loadSiteSummaries(server) {
   const load = name => server.ssrLoadModule(`/src/data/${name}.ts`);
-  const [policies, landing, paid, variants, branches, guide, practice, faq, trial, assessment, era, partnerships] = await Promise.all(
-    ['policies','seoLandingPages','paidLandingPages','paidLandingVariants','branchLocations','knowledgeTestGuide','knowledgeTestPractice','siteFaqs','freeTrialPage','roadTestAssessment','eraCourseContent','partnershipsPage'].map(load));
+  const [policies, landing, paid, variants, branches, guide, practice, faq, trial, assessment, era, partnerships, multilingual] = await Promise.all(
+    ['policies','seoLandingPages','paidLandingPages','paidLandingVariants','branchLocations','knowledgeTestGuide','knowledgeTestPractice','siteFaqs','freeTrialPage','roadTestAssessment','eraCourseContent','partnershipsPage','multilingualPage'].map(load));
   const variantsByPage = {};
   for (const variant of variants.paidLandingVariants) {
     const base = paid.paidLandingPagesById[variant.pageId];
@@ -28,6 +28,7 @@ export async function loadSiteSummaries(server) {
     freeTrialPage: simplePage(trial.freeTrialPage),
     roadTestAssessment: simplePage(assessment.roadTestAssessment),
     partnershipsPage: simplePage(partnerships.partnershipsPage),
+    multilingualPage: simplePage(multilingual.multilingualPage),
     eraCourseContent: pick(era.eraCourseContent,['seoTitle','description','faqs','heroImage']),
   };
 }

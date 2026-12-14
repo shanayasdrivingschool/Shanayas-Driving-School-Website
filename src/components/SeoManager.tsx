@@ -10,7 +10,7 @@ import { packageCatalog } from "@/data/packageCatalog";
 import type { SeoLandingPageFaq, SeoLandingPagePricingOffer } from "@/data/seoLandingPages";
 import { faqAnswerToPlainText } from "@/lib/faqAnswer";
 import {
-  partnershipsPage, eraCourseContent, roadTestAssessment, freeTrialPage,
+  multilingualPage, partnershipsPage, eraCourseContent, roadTestAssessment, freeTrialPage,
   KNOWLEDGE_TEST_GUIDE_AUTHOR_ID, KNOWLEDGE_TEST_GUIDE_MODIFIED_ISO,
   KNOWLEDGE_TEST_GUIDE_PUBLISHED_ISO, KNOWLEDGE_TEST_GUIDE_REVIEWER_ID,
   knowledgeTestGuideFaqs, sitePolicies, paidLandingPagesByPath, paidLandingSeoVariants,
@@ -152,6 +152,7 @@ type JsonLdObject = Record<string, unknown>;
 
 const staticRouteSeo: Record<string, Omit<SeoDetails, "path">> = {
   "/lp/road-test-assessment": { title: roadTestAssessment.title, description: roadTestAssessment.description, image: roadTestAssessment.image, faqs: [...roadTestAssessment.faqs], robots: "noindex, follow" },
+  "/multilingual-driving-lessons": { title: multilingualPage.title, description: multilingualPage.description, image: multilingualPage.image, faqs: multilingualPage.faqs },
   "/partnerships": { title: partnershipsPage.title, description: partnershipsPage.description, image: partnershipsPage.image, faqs: partnershipsPage.faqs },
   "/free-trial": { title: freeTrialPage.title, description: freeTrialPage.description, image: freeTrialPage.image, faqs: [...freeTrialPage.faqs] },
   "/": {

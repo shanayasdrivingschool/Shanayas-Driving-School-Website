@@ -11,7 +11,7 @@ ${e(branch.street)}<br>${e(branch.city)}, BC ${e(branch.postalCode)}<br>Canada<b
 ${link(data.BRANCH_TEL, data.BRANCH_PHONE)}<br>${link(`mailto:${data.BRANCH_EMAIL}`, data.BRANCH_EMAIL)}</address>
 <p>${e(data.BRANCH_HOURS)}</p><p>${link(branch.mapUrl, `Directions to ${branch.city === "Langford" ? "Langford" : "James Bay"}`)}</p>
 </section>`).join("\n")}
-</nav></footer>`;
+</nav><p>${link("/multilingual-driving-lessons/", "Language support")}</p></footer>`;
 
 export const renderBranchBody = (branch, data) => `<article>
 <header><p>${e(branch.label)} · British Columbia, Canada</p><h1>${e(branch.h1)}</h1><p>${e(branch.subheadline)}</p>${actions(data)}<p><a href="#booking-request">Request a lesson on this page</a></p>
