@@ -84,3 +84,25 @@ Live cold-cache before/after, same 150ms latency / 200KB/s download / 4× CPU se
 | 1440px, DPR 1 | 2.204s → 1.540s (30.1% lower) | 876,183 → 688,795 bytes | 0.0014 / 0.0014 |
 
 One live run per profile per version, not field data or a guaranteed loading time. Server timing and third-party requests vary. Tracking still contributes long tasks after the visible content loads; its configuration is preserved. No claim of eliminated analytics overhead or real-device GPU verification. The static snow cost is measured separately above. Visible page and metadata text were compared before/after using a standard-library HTML parser and are unchanged except for the snow toggle.
+
+
+## Lead-capture landing page correction — December 14, 2026
+
+Owner clarified that the landing page should present a Christmas-themed lead form and a call button, replacing the “Find my Christmas offer” shopping flow. Focused change: the reader's next step is now an enquiry or phone call. Offer scope, pricing, eligibility, expiry treatment and policy links remain unchanged. The booking FAQ now explains the enquiry step and clearly states it is not a confirmed booking.
+
+- Desktop hero: cream/gold enquiry card with a red Christmas ribbon and gift icon; name, phone, email and lesson-interest fields; red request button and prominent phone button. Festive imagery and snowfall retained.
+- Mobile: form before the artwork, persistent enquiry/call actions, and action bar hidden while editing so it does not cover input fields. Offer-card and closing CTAs return to the same form and preselect course interest.
+- `src/standalone/christmasLeadForm.ts` reuses the existing CAPTCHA, `submitFreeTrialLead`, Meta attribution and stored-lead conversion helpers. Existing CRM type `student_assessment`, request type `lesson_plan_request`, source `/christmas`, goal and note identifying the Christmas offer/selected interest. `marketing_consent: false`; timestamp records the callback consent expressed by submitting. No new database schema, endpoint or backend deployment.
+- Initial module is 4,928 bytes uncompressed. CRM/CAPTCHA code is dynamically loaded only on a valid submission, never while the visitor initially views the page. Mobile illustration preload is deferred. Generated versioned chunks live in `public/christmas/form-assets/`.
+- `scripts/build-christmas-form.mjs` and the `prebuild` npm hook rebuild this standalone module from the same public Vite configuration as the application. It refuses to build without public Supabase configuration; private environment variables are not embedded.
+- Custom validation with visible labels, field errors, focus management, disabled sending state, duplicate-submit prevention, stable client lead ID through retry, retained inputs on errors, and success/lead conversion only after the existing submission helper resolves. No-JavaScript/module-failure path leaves the form disabled and the phone link available; the form uses POST so contact details cannot enter a query string.
+
+Verification:
+- Final browser scenarios at 1440, 768, 390 and 320px: no overflow or JavaScript errors, correct call link and course preselection, invalid form blocked, CRM code absent before submit, one pending request under repeated submit, failed response retains inputs and emits no conversion, retry succeeds and emits one conversion, no additional request after success. UTM/fbclid/source/interest/client ID checked in intercepted payloads. Mobile editing hides the sticky bar. No-JS call fallback checked. Screenshots inspected.
+- All submission responses intercepted locally; **zero test leads or notification emails sent to production**. This validates frontend integration and response handling, not production notification delivery.
+- Read-only OPTIONS check of the configured live `submit-lead` endpoint returned HTTP 200 and allowed `https://www.shanayasdrivingschool.com`, POST and OPTIONS.
+- Existing attribution/Meta tests: 16 passed. ESLint passed for the new form module. Standalone production build passed.
+- Whole-project TypeScript check reports eight errors in unrelated existing partnership tests, blog HTML, Index, policy/referral and SEO blog files; no errors were reported for this new module. No full-app typecheck pass is claimed.
+- Page quality and intent satisfaction for this focused edit: **Ready**; the requested enquiry/call actions work in the inspected rendered version. Publication: **implemented locally**, awaiting live verification below.
+
+Evidence: `tmp/christmas-form-20261214/results.json`, screenshots and the intercepted-request browser test. The maintained implementation is the HTML/source module; no separate Markdown copy of the public page is maintained.
