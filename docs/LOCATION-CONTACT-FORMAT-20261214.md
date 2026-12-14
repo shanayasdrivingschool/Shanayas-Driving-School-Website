@@ -12,4 +12,9 @@ Verification: production build passed with 105 generated route records / 30 blog
 
 Browser checks cover 11 routes at 320, 390 and 1440 pixels: the two locations, homepage, contact, free trial, assessment and paid landing pages, ERA course and three policy contact sections. Each block is checked for exact heading, five-row order and correct map/tel/mail links, without submitting a form. Admin login is checked at each viewport. Initial 33 page checks passed with no horizontal overflow or render errors. Mobile footer and desktop footer screenshots were inspected; a stretched desktop nav was corrected with self-start alignment, and all 33 final checks passed against that build. The final desktop footer screenshot was inspected.
 
-Limited-edit readiness: **Ready** for verified business-contact presentation, with exact-build checks passed; live publication remains separately unverified. This does not imply a full review of surrounding pages. Publication: **implemented locally**, not yet live confirmed. No indexing or ranking claim.
+Limited-edit readiness: **Ready** for verified business-contact presentation, with exact-build and live checks passed. This does not imply a full review of surrounding pages. Publication: **live confirmed** on December 14, 2026, at https://www.shanayasdrivingschool.com/ and the 11 checked routes. No indexing or ranking claim.
+
+
+## Live release
+
+Source release `1a613a60`, deployment `a5f08d09`, December 14, 2026. The initial file check overlapped hosting propagation; a subsequent complete check verified all 259 published files byte-for-byte with HTTP 200 and correct JavaScript content types. All 8,387 retained/current module references passed in both release worktrees. Live mobile footer screenshot inspected and matches the requested format. All 22 live page/viewport checks passed (11 routes at 390 and 1440 pixels), with correct block order, working link destinations, no horizontal overflow and no render errors. Admin login rendered at both widths. Zero production form submissions. Evidence: `tmp/location-format-20261214/live-checks.json` and `live-assets.json`.
