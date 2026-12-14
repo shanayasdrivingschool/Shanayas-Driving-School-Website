@@ -101,8 +101,8 @@ export const eraPreparationPost: BlogPostData = {
       <h2>Arrange ERA preparation in Victoria or Langford</h2>
       <p>
         <Link to="/contact">Contact Shanaya&apos;s Driving School</Link> with your preferred area,
-        availability and preparation goal. We have a <Link to="/locations/langford">Langford campus</Link>{" "}
-        and a <Link to="/locations/victoria-james-bay">Victoria James Bay campus</Link>; confirm
+        availability and preparation goal. We have a <Link to="/locations/langford">Langford location</Link>{" "}
+        and a <Link to="/locations/victoria-james-bay">Victoria James Bay location</Link>; confirm
         the actual meeting location for your session when booking.
       </p>
       <h2>ERA preparation through our James Bay branch</h2>

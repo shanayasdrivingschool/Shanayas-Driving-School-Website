@@ -631,7 +631,7 @@ const getSeoForPath = (rawPathname: string, blogPosts: BlogPostData[]): SeoDetai
   const branch = branchByPath(path);
   if (branch) return { title: branch.title, description: branch.description, path: branch.path, faqs: branch.faqs,
     breadcrumbs: [{ name: "Home", path: "/" }, { name: branch.label, path: branch.path }] };
-  if (path === "/driving-lessons-langford") return { title: "Langford Campus | Shanaya's Driving School", description: "Visit our Langford Campus in British Columbia, Canada.", path, canonicalPath: "/locations/langford/", robots: "noindex, follow" };
+  if (path === "/driving-lessons-langford") return { title: "Langford Location | Shanaya's Driving School", description: "Visit our Langford Location in British Columbia, Canada.", path, canonicalPath: "/locations/langford/", robots: "noindex, follow" };
   const landingPage = seoLandingPagesByPath[path];
   if (landingPage) {
       return {

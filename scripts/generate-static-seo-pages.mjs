@@ -2002,7 +2002,7 @@ for (const branch of content.branchData.branchLocations) {
     breadcrumbs: [{ name: "Home", path: "/" }, { name: branch.label, path: branch.path }] });
 }
 const legacyLangford = pages.find(page => page.path === "/driving-lessons-langford/");
-Object.assign(legacyLangford, { title: "Langford Campus | Shanaya's Driving School", description: "Visit our Langford Campus in British Columbia, Canada.", canonicalPath: "/locations/langford/", robots: "noindex, follow", faqs: [] });
+Object.assign(legacyLangford, { title: "Langford Location | Shanaya's Driving School", description: "Visit our Langford Location in British Columbia, Canada.", canonicalPath: "/locations/langford/", robots: "noindex, follow", faqs: [] });
 
 for (const page of pages) {
   const landing = landingContent.get(page.path);

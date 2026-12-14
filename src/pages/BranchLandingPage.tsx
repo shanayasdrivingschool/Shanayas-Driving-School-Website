@@ -31,7 +31,7 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
               <p><a href={BRANCH_TEL} className="font-semibold text-[#1d52a1] underline">{BRANCH_PHONE}</a><br /><a href={`mailto:${BRANCH_EMAIL}`} className="break-words text-[#1d52a1] underline">{BRANCH_EMAIL}</a></p>
             </address>
             <p className="mt-4 leading-relaxed"><strong>Hours:</strong><br />{BRANCH_HOURS}</p>
-            <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block font-bold text-[#1d52a1] underline underline-offset-4">Get directions to this campus</a>
+            <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block font-bold text-[#1d52a1] underline underline-offset-4">Get directions to this location</a>
           </div>
         </section>
       </div>
@@ -89,7 +89,7 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
         </div>
       </section>
       <section id="booking-request" className="mx-auto grid max-w-6xl scroll-mt-28 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
-        <div><h2 className="text-3xl font-black text-[#1d52a1]">Request a lesson at {branch.label}</h2><p className="mt-5 leading-relaxed text-slate-600">Tell us your licence stage, lesson goals, pickup neighbourhood and preferred times. We will contact you to discuss availability and confirm the lesson details and full price before booking.</p><p className="mt-5 text-sm text-slate-600">Campus address: {branchAddress(branch)}</p><BranchContactActions /><p className="mt-8 leading-relaxed">Looking for our other branch? <Link to={other.path} className="font-bold text-[#1d52a1] underline">Visit {other.label}</Link>.</p></div>
+        <div><h2 className="text-3xl font-black text-[#1d52a1]">Request a lesson at {branch.label}</h2><p className="mt-5 leading-relaxed text-slate-600">Tell us your licence stage, lesson goals, pickup neighbourhood and preferred times. We will contact you to discuss availability and confirm the lesson details and full price before booking.</p><p className="mt-5 text-sm text-slate-600">Location address: {branchAddress(branch)}</p><BranchContactActions /><p className="mt-8 leading-relaxed">Looking for our other branch? <Link to={other.path} className="font-bold text-[#1d52a1] underline">Visit {other.label}</Link>.</p></div>
         <BranchBookingForm key={branch.id} branch={branch} />
       </section>
       <SiteFooter />

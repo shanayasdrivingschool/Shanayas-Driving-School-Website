@@ -28,7 +28,7 @@ const cost: PaidLandingFaq = { question: "What does a lesson cost?", answer: "St
 const licence: PaidLandingFaq = { question: "Can I start if I have never driven?", answer: "Yes. Tell us you are starting from the beginning so we can discuss a suitable first lesson. You must have a valid licence that permits the training; we check it before your first in-car lesson.", link: policyLink };
 const pickup: PaidLandingFaq = { question: "Can my lesson start near home?", answer: "Tell us your neighbourhood and preferred timing. Pickup and drop-off arrangements depend on your address and the instructor’s schedule; the team confirms them before booking." };
 const booking: PaidLandingFaq = { question: "Does requesting a callback book a lesson?", answer: "No. It is a free enquiry. We call to discuss your goals, available times and prices, and you decide whether to book. No payment is taken in the callback form." };
-const local: PaidLandingFaq = { question: "Where is the school based?", answer: "Our Langford Campus is at Unit 124, 2770 Leigh Road. Our Victoria James Bay Branch is at 503 Niagara Street. Confirm the meeting or pickup arrangement for your lesson before travelling." };
+const local: PaidLandingFaq = { question: "Where is the school based?", answer: "Our Langford Location is at Unit 124, 2770 Leigh Road. Our Victoria James Bay Branch is at 503 Niagara Street. Confirm the meeting or pickup arrangement for your lesson before travelling." };
 const reviews = ["Amy Christy", "SHUBAM SHARMA", "Grace Wahl"];
 const steps = [
   { title: "Tell us your starting point", body: "Request a callback and share your experience, lesson area and what you want to work on." },

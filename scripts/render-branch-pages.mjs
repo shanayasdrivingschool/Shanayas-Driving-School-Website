@@ -15,7 +15,7 @@ ${link(data.BRANCH_TEL, data.BRANCH_PHONE)}<br>${link(`mailto:${data.BRANCH_EMAI
 
 export const renderBranchBody = (branch, data) => `<article>
 <header><p>${e(branch.label)} · British Columbia, Canada</p><h1>${e(branch.h1)}</h1><p>${e(branch.subheadline)}</p>${actions(data)}<p><a href="#booking-request">Request a lesson on this page</a></p>
-<address><strong>${e(data.BRAND_NAME)}</strong><br>${e(branch.label)}<br>${e(data.branchAddress(branch))}<br>${link(data.BRANCH_TEL, data.BRANCH_PHONE)}<br>${link(`mailto:${data.BRANCH_EMAIL}`, data.BRANCH_EMAIL)}</address><p>Hours: ${e(data.BRANCH_HOURS)}</p><p>${link(branch.mapUrl, "Get directions to this campus")}</p></header>
+<address><strong>${e(data.BRAND_NAME)}</strong><br>${e(branch.label)}<br>${e(data.branchAddress(branch))}<br>${link(data.BRANCH_TEL, data.BRANCH_PHONE)}<br>${link(`mailto:${data.BRANCH_EMAIL}`, data.BRANCH_EMAIL)}</address><p>Hours: ${e(data.BRANCH_HOURS)}</p><p>${link(branch.mapUrl, "Get directions to this location")}</p></header>
 ${branch.lessonGuide ? `<section><h2>${e(branch.lessonGuide.introTitle)}</h2>${branch.lessonGuide.intro.map(paragraph => `<p>${e(paragraph)}</p>`).join("")}
 ${branch.lessonGuide.sections.map(section => `<h3>${e(section.title)}</h3><p>${e(section.body)}</p>${section.bullets ? `<ul>${section.bullets.map(bullet => `<li>${e(bullet)}</li>`).join("")}</ul>` : ""}${section.source ? `<p>${link(section.source.href, section.source.label)}</p>` : ""}`).join("")}
 <h2>${e(branch.lessonGuide.lessonStepsTitle)}</h2><ol>${branch.lessonGuide.lessonSteps.map(step => `<li><h3>${e(step.title)}</h3><p>${e(step.body)}</p></li>`).join("")}</ol>

@@ -21,7 +21,7 @@ describe("branch booking request", () => {
     fill();
     fireEvent.submit(screen.getByRole("form"));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("not booked until confirmed"));
-    expect(submit).toHaveBeenCalledWith(expect.objectContaining({ intent: "lesson_booking", sourcePage: "/locations/victoria-james-bay/", serviceArea: "Victoria", marketingConsent: false, note: expect.stringContaining("Victoria Campus (James Bay)") }));
+    expect(submit).toHaveBeenCalledWith(expect.objectContaining({ intent: "lesson_booking", sourcePage: "/locations/victoria-james-bay/", serviceArea: "Victoria", marketingConsent: false, note: expect.stringContaining("Victoria Location (James Bay)") }));
   });
   it("keeps entered details available after a failed submission", async () => {
     submit.mockRejectedValue(new Error("Unavailable"));

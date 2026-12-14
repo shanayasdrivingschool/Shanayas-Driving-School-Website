@@ -1,0 +1,1 @@
+import{u as o}from"./useQuery-278cca3d.js";import{d as s}from"./index-b027072d.js";import{g as r}from"./seoApi-ce77a376.js";const i=()=>{const{user:e}=s();return o({queryKey:["seo-session",e==null?void 0:e.id],queryFn:r,enabled:!!e,staleTime:5*6e4,refetchInterval:5*6e4,refetchOnWindowFocus:!0})};export{i as u};

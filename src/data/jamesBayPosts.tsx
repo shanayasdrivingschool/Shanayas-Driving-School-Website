@@ -37,7 +37,7 @@ export const jamesBayGettingStartedPost: BlogPostData = {
         Victoria, BC V8V 2G4.</strong> To arrange lessons, tell us your licence stage, previous
         driving experience and what you want to work towards. We offer beginner support,
         refresher and confidence lessons, and road-test preparation through our{" "}
-        <Link to={branch}>Victoria Campus in James Bay</Link>.
+        <Link to={branch}>Victoria Location in James Bay</Link>.
       </p>
       <p>
         The most useful first decision is the purpose of your booking. Someone starting from
