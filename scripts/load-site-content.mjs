@@ -202,6 +202,7 @@ export const loadSiteContent = async () => {
             booking: page.booking,
             bookingSource: page.bookingSource,
             heroDescription: page.heroDescription,
+            heroImage: page.heroImage,
             intro: page.intro ?? [],
             sections: page.sections ?? [],
             serviceAreaTitle: page.serviceAreaTitle,

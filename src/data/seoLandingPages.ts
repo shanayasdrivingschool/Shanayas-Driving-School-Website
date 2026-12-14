@@ -1,7 +1,15 @@
 import { localLessonPages } from "./localLessonPages";
+import { serviceAreaPages } from "./serviceAreaPages";
 
 export type SeoLandingPageId =
   | "driving-lessons"
+  | "driving-lessons-sidney"
+  | "driving-lessons-metchosin"
+  | "driving-lessons-sooke"
+  | "driving-lessons-duncan"
+  | "driving-lessons-salt-spring"
+  | "driving-lessons-esquimalt"
+  | "driving-lessons-oak-bay"
   | "driving-lessons-langford"
   | "driving-lessons-colwood"
   | "driving-lessons-saanich"
@@ -94,6 +102,7 @@ export type SeoLandingPage = {
 };
 
 export const seoLandingPages: SeoLandingPage[] = [
+  ...serviceAreaPages,
   ...localLessonPages.filter(page => page.id !== "driving-lessons-langford"),
   {
     id: "driving-lessons",
@@ -105,7 +114,7 @@ export const seoLandingPages: SeoLandingPage[] = [
     h1: "ICBC driving lessons in Victoria, BC",
     heroDescription:
       "Learn safe vehicle control, road awareness, and everyday driving habits with structured lessons across Victoria and Langford.",
-    heroImage: "/landing/driving-lessons.webp",
+    heroImage: "/landing/driving-instructor-victoria.webp",
     targetKeyword: "driving lessons Victoria BC",
     intro: [
       "Shanaya's Driving School helps new drivers build confidence from the first lesson. Our driving lessons are designed for students who want a clear plan, patient coaching, and practical experience on real roads in Victoria, Langford, and nearby communities.",

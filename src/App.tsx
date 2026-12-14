@@ -122,6 +122,13 @@ const App = () => (
                 <Route path="/driving-lessons-langford" element={<Navigate to="/locations/langford/" replace />} />
                 <Route path="/locations/langford" element={<BranchLandingPage branchId="langford" />} />
                 <Route path="/locations/victoria-james-bay" element={<BranchLandingPage branchId="victoria-james-bay" />} />
+                <Route path="/driving-lessons-sidney" element={<SeoLandingPage pageId="driving-lessons-sidney" />} />
+                <Route path="/driving-lessons-metchosin" element={<SeoLandingPage pageId="driving-lessons-metchosin" />} />
+                <Route path="/driving-lessons-sooke" element={<SeoLandingPage pageId="driving-lessons-sooke" />} />
+                <Route path="/driving-lessons-duncan" element={<SeoLandingPage pageId="driving-lessons-duncan" />} />
+                <Route path="/driving-lessons-salt-spring" element={<SeoLandingPage pageId="driving-lessons-salt-spring" />} />
+                <Route path="/driving-lessons-esquimalt" element={<SeoLandingPage pageId="driving-lessons-esquimalt" />} />
+                <Route path="/driving-lessons-oak-bay" element={<SeoLandingPage pageId="driving-lessons-oak-bay" />} />
                 <Route path="/driving-lessons-colwood" element={<SeoLandingPage pageId="driving-lessons-colwood" />} />
                 <Route path="/driving-lessons-saanich" element={<SeoLandingPage pageId="driving-lessons-saanich" />} />
                 <Route path="/driving-lessons-view-royal" element={<SeoLandingPage pageId="driving-lessons-view-royal" />} />

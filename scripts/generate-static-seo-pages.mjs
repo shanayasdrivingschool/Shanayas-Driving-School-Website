@@ -48,7 +48,7 @@ const landingPages = [
     title: "ICBC Driving Lessons Victoria BC",
     description:
       "Learn safe, practical driving with professional driving lessons in Victoria, BC. Get personalized instruction for beginners and experienced drivers.",
-    image: "https://www.shanayasdrivingschool.com/landing/driving-lessons.webp",
+    image: "https://www.shanayasdrivingschool.com/landing/driving-instructor-victoria.webp",
     faqs: [
       {
         question: "Do I need any driving experience before booking?",
@@ -1998,6 +1998,13 @@ if (!/<p>\s*Shanaya's Driving School provides/i.test(template)) {
 
 const content = await loadSiteContent();
 const { blogPosts: blogContent, landingPages: landingContent } = content;
+// New data-driven service pages join the crawler route registry automatically.
+for (const [path, landing] of landingContent) {
+  if (!pages.some(page => page.path === path)) {
+    pages.push({ path, title: landing.title, description: landing.description,
+      image: absoluteUrl(landing.heroImage), faqs: landing.faqs });
+  }
+}
 pages.push({ ...content.roadTestAssessment, robots: "noindex, follow", faqs: [...content.roadTestAssessment.faqs] });
 pages.push({ ...content.freeTrialPage, faqs: [...content.freeTrialPage.faqs] });
 for (const branch of content.branchData.branchLocations) {

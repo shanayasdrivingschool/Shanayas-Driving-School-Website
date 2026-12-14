@@ -36,10 +36,18 @@ const navItems: NavItem[] = [
     label: "Locations",
     children: [
       { label: "Langford", href: "/locations/langford/", activePrefixes: ["/locations/langford"] },
-      { label: "Victoria", href: "/locations/victoria-james-bay/", activePrefixes: ["/locations/victoria-james-bay"] },
+      { label: "Victoria", href: "/driving-lessons", activePrefixes: ["/driving-lessons"] },
+      { label: "James Bay", href: "/locations/victoria-james-bay/", activePrefixes: ["/locations/victoria-james-bay"] },
       { label: "Colwood", href: "/driving-lessons-colwood", activePrefixes: ["/driving-lessons-colwood"] },
       { label: "Saanich", href: "/driving-lessons-saanich", activePrefixes: ["/driving-lessons-saanich"] },
       { label: "View Royal", href: "/driving-lessons-view-royal", activePrefixes: ["/driving-lessons-view-royal"] },
+      { label: "Sidney", href: "/driving-lessons-sidney", activePrefixes: ["/driving-lessons-sidney"] },
+      { label: "Metchosin", href: "/driving-lessons-metchosin", activePrefixes: ["/driving-lessons-metchosin"] },
+      { label: "Sooke", href: "/driving-lessons-sooke", activePrefixes: ["/driving-lessons-sooke"] },
+      { label: "Duncan", href: "/driving-lessons-duncan", activePrefixes: ["/driving-lessons-duncan"] },
+      { label: "Salt Spring", href: "/driving-lessons-salt-spring", activePrefixes: ["/driving-lessons-salt-spring"] },
+      { label: "Esquimalt", href: "/driving-lessons-esquimalt", activePrefixes: ["/driving-lessons-esquimalt"] },
+      { label: "Oak Bay", href: "/driving-lessons-oak-bay", activePrefixes: ["/driving-lessons-oak-bay"] },
     ],
   },
   {
@@ -803,7 +811,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
                           : "pointer-events-none -translate-y-1 scale-95 opacity-0"
                       }`}
                     >
-                      <div className="rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
+                      <div className={`rounded-xl border border-slate-200 bg-white py-2 shadow-xl ${item.label === "Locations" ? "max-h-[calc(100dvh-160px)] overflow-y-auto overscroll-contain" : ""}`}>
                         {renderDesktopDropdownItems(item.children, item.label)}
                       </div>
                     </div>
