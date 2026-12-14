@@ -48,3 +48,21 @@ Initial status: Draft awaiting evidence/review (rendering and link checks pendin
 - Compared every existing generated HTML page after normalising new asset names, seven added navigation links and the intended Victoria image fix: no unexpected content changes. Unrelated working-tree edits were excluded using an isolated HEAD build and clean staged versions of the two already-modified generator files.
 
 For each of Sidney, Metchosin, Sooke, Duncan, Salt Spring Island, Esquimalt and Oak Bay: **page quality: Ready** (bounded sourced local descriptions, explicit appointment conditions, responsive checks passed); **intent satisfaction: Ready** (answers how to request lessons locally and what to confirm). No practical driving instruction, licensing interpretation, unsupported price or mandatory subject-review claim was introduced. The final checklist was applied to these new pages, not to all historical content linked from them. Publication state: **implemented locally**, `src/data/serviceAreaPages.ts`, inspected December 14, 2026. Live confirmation follows publication separately.
+
+## Publication confirmation — December 14, 2026
+
+Source release `6f0847a1`; deployment release `c09d7844`. All 266 published files returned HTTP 200 and matched the tested build byte-for-byte; JavaScript files had JavaScript MIME types. The merged deployment retained previous chunks and passed 9,789 module/preload reference checks. The repository's existing CRLF line endings were preserved and validated with `core.whitespace=cr-at-eol`.
+
+Publication state: **live confirmed** for the seven new pages:
+
+- https://www.shanayasdrivingschool.com/driving-lessons-sidney/
+- https://www.shanayasdrivingschool.com/driving-lessons-metchosin/
+- https://www.shanayasdrivingschool.com/driving-lessons-sooke/
+- https://www.shanayasdrivingschool.com/driving-lessons-duncan/
+- https://www.shanayasdrivingschool.com/driving-lessons-salt-spring/
+- https://www.shanayasdrivingschool.com/driving-lessons-esquimalt/
+- https://www.shanayasdrivingschool.com/driving-lessons-oak-bay/
+
+Live availability does not establish indexing or ranking. Evidence: `tmp/location-menu-20261214/live-assets.json`, build log, comparison output and browser-check records. New public copy remains maintained in `src/data/serviceAreaPages.ts`.
+
+Live browser verification passed at 390 and 1440 pixels: 14 new-page/viewport checks, all 13 menu labels and links, 17 unique destination pages, and admin login. No runtime errors, horizontal overflow, broken loaded images or failed FAQ interactions. Visually inspected the live mobile menu. No enquiries or payments were submitted. The Ready judgments above remain unchanged after live checks.
