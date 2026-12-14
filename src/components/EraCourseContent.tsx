@@ -1,3 +1,5 @@
+import LocationContact from "@/components/LocationContact";
+import { branchContactLocations as branchLocations } from "@/data/branchContactInfo";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { eraCourseContent as content } from "@/data/eraCourseContent";
 
@@ -101,7 +103,7 @@ const EraCourseContent = () => (
         <h2 id="era-contact" className={heading}>Prepare close to home, at your own pace</h2>
         <p className={`${copy} mb-7 mt-5 max-w-3xl`}>Request a free trial lesson, or call to arrange a private driving assessment. A local Langford instructor can help you plan your preparation for the Enhanced Road Assessment.</p>
         <EraCourseActions />
-        <p className="mt-8 text-base leading-7 text-slate-600"><a href="/locations/langford/" className="font-semibold text-[#1d52a1] underline underline-offset-4">Shanaya’s Driving School — Langford Location (Westshore)</a><br />Unit 124, 2770 Leigh Rd, Langford, BC V9B 4G1<br />Open 9:00 AM–9:00 PM daily.</p>
+        <div className="mt-8 grid gap-8 text-sm text-slate-600 sm:grid-cols-2">{branchLocations.map(branch => <LocationContact key={branch.id} branch={branch} />)}</div>
       </div>
     </section>
   </div>

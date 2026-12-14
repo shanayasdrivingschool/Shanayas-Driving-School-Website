@@ -262,3 +262,8 @@ The school welcomes enquiries from local businesses and institutions through `/p
 ## Language support — owner confirmation December 14, 2026
 
 The owner confirmed instruction in English, Hindi, Urdu and Punjabi and requested that the site invite requests for other languages, with availability confirmed before booking. Do not promise that every requested language is guaranteed or invent an interpreter/translation arrangement. The multilingual service page and form are recorded in `docs/MULTILINGUAL-PAGE-20261214.md`.
+
+
+## Location contact format — owner instruction December 14, 2026
+
+Wherever location contact details are displayed, use **Langford Location:** and **Victoria Location:** followed by **address, timings, phone number, email**, in that order. Do not repeat the business name or add “Office”, “Campus”, Westshore or James Bay subtitles inside these contact blocks. Keep both confirmed addresses and the shared hours/contact details. Navbar entries remain place names only; this format applies to location contact details, not every prose mention of a place. Implementation and verification: `docs/LOCATION-CONTACT-FORMAT-20261214.md`.

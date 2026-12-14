@@ -6,10 +6,19 @@
 
 - Name: Shanaya's Driving School
 - Website: https://www.shanayasdrivingschool.com/
-- Email: book@drivingschoolbc.ca
-- Phone: +1 250-542-3673
-- Address: 124-2770 Leigh Rd, Langford, BC V9B 4G1, Canada
 - Current catalogue locations (confirm scheduling availability): Victoria, Langford, Colwood, Sidney, Metchosin, Sooke, Duncan, Salt Spring Island
+
+### Langford Location:
+Unit 124, 2770 Leigh Rd, Langford, BC V9B 4G1, Canada
+9:00 AM–9:00 PM, Monday to Sunday
+250-542-3673
+book@drivingschoolbc.ca
+
+### Victoria Location:
+503 Niagara St, Victoria, BC V8V 2G4, Canada
+9:00 AM–9:00 PM, Monday to Sunday
+250-542-3673
+book@drivingschoolbc.ca
 
 ## Key Pages
 

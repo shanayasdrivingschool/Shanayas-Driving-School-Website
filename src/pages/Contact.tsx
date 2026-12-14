@@ -1,8 +1,10 @@
-﻿import ContactForm from "@/components/ContactForm";
-import { Mail, MapPin, Phone, Headphones, Newspaper, Briefcase } from "lucide-react";
+import LocationContact from "@/components/LocationContact";
+import { branchLocations } from "virtual:site-summaries";
+import ContactForm from "@/components/ContactForm";
+import { MapPin, Headphones, Newspaper, Briefcase } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { officeLocation, publicServiceLocations } from "@/data/serviceLocations";
+import { publicServiceLocations } from "@/data/serviceLocations";
 
 /* â”€â”€ "Reach Us Out Directly" cards â”€â”€ */
 const reachCards = [
@@ -99,50 +101,8 @@ const Contact = () => {
           <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             {/* Left column â€“ contact info cards */}
             <div className="space-y-4">
-              <a
-                href="mailto:book@drivingschoolbc.ca"
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1d52a1]/15 text-[#202121]">
-                  <Mail size={18} />
-                </span>
-                <span>
-                  <span className="block text-xl font-black text-slate-900">Email</span>
-                  <span className="mt-1 block text-sm font-semibold text-slate-700">book@drivingschoolbc.ca</span>
-                  <span className="mt-2 block text-sm text-slate-500"></span>
-                </span>
-              </a>
-
-              <a
-                href="tel:+12505423673"
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1d52a1]/15 text-[#202121]">
-                  <Phone size={18} />
-                </span>
-                <span>
-                  <span className="block text-xl font-black text-slate-900">Phone</span>
-                  <span className="mt-1 block text-sm font-semibold text-slate-700">+1 (250) 542-3673</span>
-                </span>
-              </a>
-
-              <a
-                href="https://maps.google.com/?q=124-2770+Leigh+Rd,+Langford,+BC+V9B+4G1"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1d52a1]/15 text-[#202121]">
-                  <MapPin size={18} />
-                </span>
-                <span>
-                  <span className="block text-xl font-black text-slate-900">Langford Location</span>
-                  <span className="mt-1 block text-sm font-semibold text-slate-700">
-                    124-2770 Leigh Rd, Langford, BC V9B 4G1
-                  </span>
-                  <span className="mt-2 block text-sm text-slate-500">Confirm your meeting point before travelling</span>
-                </span>
-              </a>
+              {branchLocations.map(branch => <LocationContact key={branch.id} branch={branch} className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-sm" />)}
+              <p className="text-sm text-slate-600">Confirm your meeting point before travelling.</p>
             </div>
 
             {/* Right column â€“ form */}
@@ -202,23 +162,9 @@ const Contact = () => {
             Find our Langford and Victoria locations and explore the communities we serve.
           </p>
 
-          <article className="mt-10 rounded-3xl bg-[#E6242A] p-6 text-white shadow-[0_18px_40px_rgba(230,36,42,0.25)] sm:p-8">
-            <div className="flex justify-end">
-              <span className="inline-flex items-center rounded-full border border-white/40 bg-white/20 px-4 py-1 text-xs font-black uppercase tracking-[0.14em]">
-                Our Langford location
-              </span>
-            </div>
-            <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-              <div className="max-w-3xl">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white">
-                  <MapPin size={18} />
-                </span>
-                <h3 className="mt-4 text-3xl font-black">{officeLocation.name}</h3>
-                <p className="mt-2 text-base font-semibold text-white/95">{officeLocation.address}</p>
-                <p className="mt-3 text-base leading-relaxed text-white/90">{officeLocation.description}</p>
-              </div>
-            </div>
-          </article>
+          <div className="mt-10 grid gap-6 rounded-3xl bg-[#E6242A] p-6 text-white sm:grid-cols-2 sm:p-8">
+            {branchLocations.map(branch => <LocationContact key={branch.id} branch={branch} className="text-sm" />)}
+          </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {publicServiceLocations.map((loc) => (

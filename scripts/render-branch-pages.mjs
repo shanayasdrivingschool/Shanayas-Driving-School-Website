@@ -3,19 +3,19 @@ const e = escapeBranchHtml;
 const link = (url, label) => `<a href="${e(url)}">${e(label)}</a>`;
 const actions = data => `<p class="actions">${link(data.BRANCH_TEL, `Call ${data.BRANCH_PHONE} to Book`)} ${link(`mailto:${data.BRANCH_EMAIL}`, "Email Us")}</p>`;
 
+export const renderLocationContact = (branch, data, heading = "h3") => `<section data-location-contact="${e(branch.id)}">
+<${heading}>${link(branch.path, `${branch.footerLabel}:`)}</${heading}>
+<address><a href="${e(branch.mapUrl)}">${e(branch.street)}<br>${e(branch.city)}, BC ${e(branch.postalCode)}<br>Canada</a></address>
+<p>${e(data.BRANCH_HOURS)}</p><p>${link(data.BRANCH_TEL, data.BRANCH_PHONE)}</p><p>${link(`mailto:${data.BRANCH_EMAIL}`, data.BRANCH_EMAIL)}</p>
+</section>`;
+
 export const renderBranchFooter = data => `<footer class="branch-footer"><nav aria-label="Our Greater Victoria locations" class="branch-offices">
-${data.branchLocations.map(branch => `<section aria-labelledby="footer-${branch.id}">
-<h2 id="footer-${branch.id}">${link(branch.path, branch.footerLabel)}</h2>
-<address><strong>${e(data.BRAND_NAME)}</strong><br>${e(branch.label)}<br>
-${e(branch.street)}<br>${e(branch.city)}, BC ${e(branch.postalCode)}<br>Canada<br>
-${link(data.BRANCH_TEL, data.BRANCH_PHONE)}<br>${link(`mailto:${data.BRANCH_EMAIL}`, data.BRANCH_EMAIL)}</address>
-<p>${e(data.BRANCH_HOURS)}</p><p>${link(branch.mapUrl, `Directions to ${branch.city === "Langford" ? "Langford" : "James Bay"}`)}</p>
-</section>`).join("\n")}
+${data.branchLocations.map(branch => renderLocationContact(branch, data, "h2")).join("\n")}
 </nav><p>${link("/multilingual-driving-lessons/", "Language support")}</p></footer>`;
 
 export const renderBranchBody = (branch, data) => `<article>
 <header><p>${e(branch.label)} · British Columbia, Canada</p><h1>${e(branch.h1)}</h1><p>${e(branch.subheadline)}</p>${actions(data)}<p><a href="#booking-request">Request a lesson on this page</a></p>
-<address><strong>${e(data.BRAND_NAME)}</strong><br>${e(branch.label)}<br>${e(data.branchAddress(branch))}<br>${link(data.BRANCH_TEL, data.BRANCH_PHONE)}<br>${link(`mailto:${data.BRANCH_EMAIL}`, data.BRANCH_EMAIL)}</address><p>Hours: ${e(data.BRANCH_HOURS)}</p><p>${link(branch.mapUrl, "Get directions to this location")}</p></header>
+${renderLocationContact(branch, data, "h2") }</header>
 ${branch.lessonGuide ? `<section><h2>${e(branch.lessonGuide.introTitle)}</h2>${branch.lessonGuide.intro.map(paragraph => `<p>${e(paragraph)}</p>`).join("")}
 ${branch.lessonGuide.sections.map(section => `<h3>${e(section.title)}</h3><p>${e(section.body)}</p>${section.bullets ? `<ul>${section.bullets.map(bullet => `<li>${e(bullet)}</li>`).join("")}</ul>` : ""}${section.source ? `<p>${link(section.source.href, section.source.label)}</p>` : ""}`).join("")}
 <h2>${e(branch.lessonGuide.lessonStepsTitle)}</h2><ol>${branch.lessonGuide.lessonSteps.map(step => `<li><h3>${e(step.title)}</h3><p>${e(step.body)}</p></li>`).join("")}</ol>

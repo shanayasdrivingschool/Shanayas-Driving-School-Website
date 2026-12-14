@@ -1,8 +1,9 @@
+import LocationContact from "@/components/LocationContact";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import BranchBookingForm from "@/components/BranchBookingForm";
-import { branchLocations, branchAddress, BRAND_NAME, BRANCH_PHONE, BRANCH_TEL, BRANCH_EMAIL, BRANCH_HOURS, ICBC_GLP_URL, type BranchLocation } from "@/data/branchLocations";
+import { branchLocations, branchAddress, BRANCH_PHONE, BRANCH_TEL, BRANCH_EMAIL, ICBC_GLP_URL, type BranchLocation } from "@/data/branchLocations";
 
 const primary = "inline-flex items-center justify-center rounded-full bg-[#F5B13A] px-6 py-3 text-center font-bold text-slate-950";
 const secondary = "inline-flex items-center justify-center rounded-full border border-current px-6 py-3 text-center font-bold";
@@ -24,14 +25,7 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
             <a href="#booking-request" className="mt-5 inline-block font-semibold underline underline-offset-4">Request a lesson on this page</a>
           </div>
           <div className="rounded-2xl bg-white p-6 text-slate-900 sm:p-8">
-            <h2 className="text-2xl font-bold">{branch.label}</h2>
-            <address className="mt-5 space-y-4 not-italic leading-relaxed">
-              <p className="font-bold">{BRAND_NAME}</p>
-              <p>{branch.street}<br />{branch.city}, BC {branch.postalCode}, Canada</p>
-              <p><a href={BRANCH_TEL} className="font-semibold text-[#1d52a1] underline">{BRANCH_PHONE}</a><br /><a href={`mailto:${BRANCH_EMAIL}`} className="break-words text-[#1d52a1] underline">{BRANCH_EMAIL}</a></p>
-            </address>
-            <p className="mt-4 leading-relaxed"><strong>Hours:</strong><br />{BRANCH_HOURS}</p>
-            <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block font-bold text-[#1d52a1] underline underline-offset-4">Get directions to this location</a>
+            <LocationContact branch={branch} heading="h2" />
           </div>
         </section>
       </div>

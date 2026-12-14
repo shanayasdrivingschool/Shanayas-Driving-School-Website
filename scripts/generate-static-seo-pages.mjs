@@ -1,4 +1,4 @@
-import { renderBranchBody, renderBranchFooter } from "./render-branch-pages.mjs";
+import { renderBranchBody, renderBranchFooter, renderLocationContact } from "./render-branch-pages.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1398,6 +1398,7 @@ const buildPolicyBody = (policy) => {
   (policy.sections ?? []).forEach((section) => {
     parts.push(`<section><h2>${escapeHtml(section.title)}</h2>`);
     (section.paragraphs ?? []).forEach((text) => parts.push(para(text)));
+    if (section.locationContacts) parts.push(content.branchData.branchLocations.map(branch => renderLocationContact(branch, content.branchData)).join(""));
     parts.push(list(section.bullets ?? []));
     if (section.note) {
       parts.push(para(section.note));

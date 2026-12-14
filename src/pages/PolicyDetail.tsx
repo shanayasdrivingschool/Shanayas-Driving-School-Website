@@ -1,3 +1,5 @@
+import LocationContact from "@/components/LocationContact";
+import { branchLocations } from "virtual:site-summaries";
 import { AlertTriangle } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import NotFound from "@/pages/NotFound";
@@ -131,6 +133,8 @@ const PolicyDetail = () => {
                       </p>
                     ))}
                   </div>
+
+                  {section.locationContacts ? <div className="mt-6 grid gap-8 text-sm text-slate-600 sm:grid-cols-2">{branchLocations.map(branch => <LocationContact key={branch.id} branch={branch} />)}</div> : null}
 
                   {section.bullets ? (
                     <ul className="mt-4 max-w-[68ch] space-y-2.5">

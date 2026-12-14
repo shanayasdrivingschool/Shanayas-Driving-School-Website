@@ -1,12 +1,10 @@
+import { branchContactLocations, BRANCH_PHONE, BRANCH_TEL, BRANCH_EMAIL, BRANCH_HOURS } from "./branchContactInfo";
+export { BRANCH_PHONE, BRANCH_TEL, BRANCH_EMAIL, BRANCH_HOURS } from "./branchContactInfo";
 import { localLessonPages } from "./localLessonPages";
 import type { SeoLandingPage } from "./seoLandingPages";
 
 export const BRAND_ORIGIN = "https://www.shanayasdrivingschool.com";
 export const BRAND_NAME = "Shanaya's Driving School";
-export const BRANCH_PHONE = "250-542-3673";
-export const BRANCH_TEL = "tel:+12505423673";
-export const BRANCH_EMAIL = "book@drivingschoolbc.ca";
-export const BRANCH_HOURS = "9:00 AM–9:00 PM, Monday to Sunday";
 export const ICBC_BOOKING_URL = "https://www.icbc.com/driver-licensing/visit-dl-office/Book-a-road-test";
 export const ICBC_LOCATOR_URL = "https://www.icbc.com/locators/driver-licensing-office";
 export const ICBC_GLP_URL = "https://www.icbc.com/driver-licensing/new-drivers/graduated-licensing-program-changes";
@@ -40,20 +38,13 @@ export type BranchLocation = {
 // 2026-11-23. Coordinates are the place pins in the supplied Google Maps links.
 export const branchLocations: BranchLocation[] = [
   {
-    id: "langford",
+    ...branchContactLocations[0],
     lessonGuide: localLessonPages.find(page => page.id === "driving-lessons-langford")!,
-    label: "Langford Location (Westshore)",
-    footerLabel: "Langford Location",
-    path: "/locations/langford/",
     title: "Langford Driving School, BC | Shanaya's Westshore",
     description: "Driving lessons in Langford and Westshore, BC. Find our Leigh Road location and ask about beginner lessons, road-test preparation and pickup.",
     h1: "Driving lessons in Langford, BC — built for the Westshore",
     subheadline: "Learn to drive in Langford and the Westshore. Build skills for neighbourhood streets, roundabouts and Highway 1 with automatic dual-control vehicles and door-to-door pickup across the Westshore.",
-    street: "Unit 124, 2770 Leigh Rd",
-    city: "Langford",
-    postalCode: "V9B 4G1",
     coordinates: { latitude: 48.451471, longitude: -123.5181913 },
-    mapUrl: "https://maps.app.goo.gl/dAwuQFZEFyyi8jt17",
     whyTitle: "Why learn with Shanaya's Driving School in Langford?",
     benefits: [
       { title: "Prepare for Westshore journeys", text: "Work towards the driving you need around Goldstream Avenue, Millstream Village and Westhills, with lessons focused on your current skills and everyday destinations." },
@@ -79,19 +70,12 @@ export const branchLocations: BranchLocation[] = [
     ],
   },
   {
-    id: "victoria-james-bay",
-    label: "Victoria Location (James Bay)",
-    footerLabel: "Victoria Location",
-    path: "/locations/victoria-james-bay/",
+    ...branchContactLocations[1],
     title: "James Bay Driving School, Victoria BC | Shanaya's",
     description: "Driving lessons in James Bay, Victoria, BC. Find our Niagara Street location and ask about beginner lessons, road-test preparation and pickup.",
     h1: "Driving lessons in James Bay, Victoria, BC",
     subheadline: "Build confidence for city driving from our Victoria location at 503 Niagara Street. Practise downtown traffic, parking and everyday journeys in an automatic dual-control vehicle, with door-to-door pickup across our Victoria service areas.",
-    street: "503 Niagara St",
-    city: "Victoria",
-    postalCode: "V8V 2G4",
     coordinates: { latitude: 48.4136212, longitude: -123.3754353 },
-    mapUrl: "https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6",
     whyTitle: "Why learn with Shanaya's Driving School in Victoria?",
     benefits: [
       { title: "Learn for everyday city journeys", text: "Focus on the skills you want for James Bay, Downtown Victoria and Fairfield, including observation, intersections and sharing busy streets with other road users." },

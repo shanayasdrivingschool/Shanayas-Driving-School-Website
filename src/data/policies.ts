@@ -13,6 +13,7 @@ export type PolicyContentSection = {
   title: string;
   paragraphs: string[];
   bullets?: string[];
+  locationContacts?: boolean;
   note?: string;
   links?: { label: string; href: string }[];
   /**
@@ -67,11 +68,7 @@ const allSitePolicies: SitePolicy[] = [
         paragraphs: [
           'Shanaya\'s Driving School provides Class 5 and Class 7 driver training. The school\'s location and contact information is listed below.',
         ],
-        bullets: [
-          '124-2770 Leigh Rd, Langford, BC V9B 4G1',
-          'Telephone and WhatsApp: +1 (250) 542-3673',
-          'Email: book@drivingschoolbc.ca',
-        ],
+        locationContacts: true,
       },
       {
         title: '2. Services, fees, and lesson lengths',
@@ -304,11 +301,7 @@ const allSitePolicies: SitePolicy[] = [
         paragraphs: [
           'Questions or requests regarding this Privacy Policy may be directed to Shanaya\'s Driving School using the contact details below.',
         ],
-        bullets: [
-          '124-2770 Leigh Rd, Langford, BC V9B 4G1',
-          'book@drivingschoolbc.ca',
-          '+1 (250) 542-3673',
-        ],
+        locationContacts: true,
         note: 'By using our website, services, or referral program, individuals confirm that they have read, understood, and agree to this Privacy Policy.',
       },
     ],
@@ -545,11 +538,7 @@ const allSitePolicies: SitePolicy[] = [
         paragraphs: [
           'Questions about promotional eligibility or this policy may be directed to Shanaya\'s Driving School using the details below.',
         ],
-        bullets: [
-          '124-2770 Leigh Rd, Langford, BC V9B 4G1',
-          'book@drivingschoolbc.ca',
-          '+1 (250) 542-3673',
-        ],
+        locationContacts: true,
       },
     ],
   },

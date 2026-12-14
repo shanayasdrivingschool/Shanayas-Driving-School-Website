@@ -1,3 +1,4 @@
+import LocationContact from "@/components/LocationContact";
 import ContactSection from "@/components/ContactSection";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -296,7 +297,7 @@ const FAQAndAreas = ({ config }: { config: PaidLandingPageConfig }) => (
         <ul className="mt-5 flex flex-wrap gap-2">{config.serviceAreas.map((area) => <li key={area} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm">{area}</li>)}</ul>
         <p className="mt-5 text-xs leading-relaxed text-slate-600">Pickup arrangements and availability are confirmed for your address and preferred time.</p>
         <div id="lesson-locations" className="mt-5 space-y-4 border-t border-slate-200 pt-4">
-          {branchLocations.map((branch) => <div key={branch.id}><h3 className="text-sm font-bold">{branch.label}</h3><p className="mt-1 text-sm text-slate-600">{branch.street}, {branch.city}, BC {branch.postalCode}</p><a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className={`${textLink} text-sm`}>Directions to {branch.city === "Victoria" ? "James Bay" : "Langford"}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a></div>)}
+          {branchLocations.map(branch => <LocationContact key={branch.id} branch={branch} className="text-sm text-slate-600" />)}
         </div>
       </div>
     </div>
@@ -355,7 +356,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
               </div>
               {!config.supportProgramme && <p className="mt-3 text-sm text-white/80">Free callback. No payment required to enquire.</p>}
               {config.id === "near-me" && <div className="mt-4 text-sm leading-relaxed text-white/85">
-                {branchLocations.map((branch) => <p key={branch.id}><span className="font-semibold">{branch.city === "Victoria" ? "James Bay" : "Langford"}:</span> {branch.street}</p>)}
+                {branchLocations.map(branch => <a key={branch.id} href={branch.path} className="mr-5 inline-block underline underline-offset-4">{branch.city}</a>)}
                 <p className="mt-1 text-xs text-white/75">Pickup and any travel charge confirmed for your address and time.</p>
               </div>}
               {config.supportProgramme && <p className="mt-3 text-sm text-white/80">No payment to enquire. We’ll confirm the package terms before you book.</p>}
@@ -379,7 +380,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
       </main>
       <footer className="border-t border-white/15 bg-[#0B1A33] py-8 text-white">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 sm:px-6 lg:flex-row">
-          <div><p className="font-black">Shanaya’s Driving School</p><div className="mt-2 space-y-2 text-sm text-white/70">{branchLocations.map((branch) => <p key={branch.id}><span className="font-semibold">{branch.footerLabel}:</span> {branch.street}, {branch.city}, BC {branch.postalCode}</p>)}</div><div className="mt-2 flex flex-col items-start"><a href={PHONE_HREF} onClick={() => pushClickToCall(tracking, "footer")} className="inline-flex min-h-[44px] items-center text-sm underline underline-offset-4">{PHONE_DISPLAY}</a><a href="mailto:book@drivingschoolbc.ca" className="inline-flex min-h-[44px] items-center break-all text-sm underline underline-offset-4">book@drivingschoolbc.ca</a></div></div>
+          <div className="grid gap-8 text-sm text-white/90 sm:grid-cols-2">{branchLocations.map(branch => <LocationContact key={branch.id} branch={branch} onCall={() => pushClickToCall(tracking, "footer")} />)}</div>
           <nav aria-label="Landing page policies" className="flex flex-wrap content-start gap-x-5 text-sm text-white/80">{[{ label: "Privacy Policy", path: "privacy-policy" }, { label: "Terms and Conditions", path: "terms-and-conditions" }, { label: "Cancellation Policy", path: "cancellation-and-rescheduling" }].map(({ label, path }) => <Link key={path} to={`/policies/${path}`} className="inline-flex min-h-[44px] items-center underline underline-offset-4">{label}</Link>)}<Link to="/contact" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Contact</Link></nav>
         </div>
       </footer>
