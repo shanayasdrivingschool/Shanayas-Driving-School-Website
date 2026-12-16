@@ -37,7 +37,7 @@ export default function VehicleGallery({ headingLevel: Heading = "h3", priority 
     }}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <Heading className="text-xl font-bold text-[#0B1A33]">Our training car</Heading>
+          <Heading id="training-car" className="text-xl font-bold text-[#0B1A33]">Our training car</Heading>
           <p id={hintId} className="mt-1 text-sm text-slate-600">Swipe or use the arrows</p>
         </div>
         <div className="flex gap-2">

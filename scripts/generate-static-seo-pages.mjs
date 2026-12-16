@@ -1858,6 +1858,7 @@ const renderPageHtml = (template, page, content) => {
     html = setMetaProperty(html, "article:modified_time", page.article.dateModified);
     html = setMetaProperty(html, "article:section", page.article.section);
   }
+  html = insertJsonLd(html, "home-page-schema", page.path === "/" ? content.homePageSchema : null);
   html = insertJsonLd(html, "local-business-schema", content.branchData.buildBranchGraph(page.canonicalPath ?? page.path, socialProfileUrls));
   html = insertJsonLd(html, "faq-schema", isCanonicalPage ? buildFaqSchema(page.faqs) : null);
   html = insertJsonLd(
@@ -1974,6 +1975,10 @@ const renderPageHtml = (template, page, content) => {
     );
   }
 
+  if (page.path === "/") {
+    let headingIndex = 0;
+    html = html.replace(/<h([1-6])([^>]*)>/g, (tag, level, attributes) => /\bid=/.test(attributes) ? tag : `<h${level} id="home-section-${++headingIndex}"${attributes}>`);
+  }
   return html;
 };
 
@@ -1998,6 +2003,7 @@ if (!/<p>\s*Shanaya's Driving School provides/i.test(template)) {
 
 const content = await loadSiteContent();
 const { blogPosts: blogContent, landingPages: landingContent } = content;
+Object.assign(pages.find(page => page.path === "/"), { title: content.homeSeo.title, description: content.homeSeo.description });
 // New data-driven service pages join the crawler route registry automatically.
 for (const [path, landing] of landingContent) {
   if (!pages.some(page => page.path === path)) {

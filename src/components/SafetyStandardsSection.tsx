@@ -1,3 +1,4 @@
+import { headingAnchor } from "@/lib/headingAnchor";
 import { useCallback, useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 
@@ -167,10 +168,11 @@ const SafetyCarousel = ({ items }: { items: string[] }) => {
         {looped.map((point, index) => (
           <article
             key={`${point}-${index}`}
+            aria-hidden={index >= items.length ? true : undefined}
             className="flex-shrink-0 rounded-2xl border border-slate-200 bg-white px-8 py-6 text-center shadow-sm"
           >
             <CheckCircle2 className="mx-auto h-6 w-6 text-[#1d52a1]" />
-            <h3 className="mt-3 whitespace-nowrap text-xl font-black text-slate-900">{point}</h3>
+            {index < items.length ? <h3 id={headingAnchor("safety", point)} className="mt-3 whitespace-nowrap text-xl font-black text-slate-900">{point}</h3> : <p className="mt-3 whitespace-nowrap text-xl font-black text-slate-900">{point}</p>}
           </article>
         ))}
       </div>
@@ -188,7 +190,7 @@ const SafetyStandardsSection = ({
   <section className={className}>
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <p className="text-center text-6xl font-black text-gray-300/80 sm:text-7xl lg:text-8xl">Safety</p>
-      <h2 className="text-center text-3xl font-black text-[#1d52a1] sm:text-4xl md:text-5xl">
+      <h2 id="safety-standards" className="text-center text-3xl font-black text-[#1d52a1] sm:text-4xl md:text-5xl">
         Standards & Verification
       </h2>
       <p className="mx-auto mt-4 max-w-3xl text-center text-base text-slate-600 sm:text-lg">

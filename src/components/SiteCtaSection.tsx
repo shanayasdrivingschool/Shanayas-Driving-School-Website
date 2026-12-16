@@ -1,3 +1,4 @@
+import { headingAnchor } from "@/lib/headingAnchor";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +52,7 @@ const SiteCtaSection = ({
         {eyebrow ? (
           <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1d52a1]">{eyebrow}</p>
         ) : null}
-        <h2
+        <h2 id={typeof title === "string" ? headingAnchor("cta", title) : undefined}
           className={cn("text-[clamp(2rem,6vw,3.6rem)] font-black leading-[1.02] text-[#274556]", titleClassName)}
           style={{ textWrap: "balance" }}
         >

@@ -4,14 +4,15 @@ import type { BranchLocation } from "@/data/branchLocations";
 type LocationDetails = Pick<BranchLocation, "id" | "footerLabel" | "path" | "street" | "city" | "postalCode" | "mapUrl">;
 
 /** Owner's shared display order: location, address, hours, phone, email. */
-export default function LocationContact({ branch, heading: Heading = "h3", className = "", onCall }: {
+export default function LocationContact({ branch, heading: Heading = "h3", className = "", onCall, headingId }: {
   branch: LocationDetails;
   heading?: "h2" | "h3";
   className?: string;
   onCall?: () => void;
+  headingId?: string;
 }) {
   return <section data-location-contact={branch.id} className={`min-w-0 text-left ${className}`}>
-    <Heading className="text-xl font-bold"><a href={branch.path} className="underline underline-offset-4">{branch.footerLabel}:</a></Heading>
+    <Heading id={headingId} className="text-xl font-bold"><a href={branch.path} className="underline underline-offset-4">{branch.footerLabel}:</a></Heading>
     <address className="mt-3 not-italic leading-relaxed">
       <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`Directions to ${branch.footerLabel}`}>
         {branch.street}<br />{branch.city}, BC {branch.postalCode}<br />Canada

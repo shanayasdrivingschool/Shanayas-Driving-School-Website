@@ -1,3 +1,4 @@
+import { headingAnchor } from "@/lib/headingAnchor";
 import { VehicleGallerySection } from "@/components/VehicleGallery";
 import { HERO_MASCOT_SRC, HERO_MASCOT_SIZES, heroMascot } from "@/data/responsiveImages";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -54,7 +55,7 @@ const programs: Program[] = [
   },
   {
     title: "Skill Builder",
-    description: "Focused prep for students who want a calm and confident test day.",
+    description: "Focused practice to help you prepare for test day.",
     highlights: [
       "Parking and merging confidence",
       "Busy-intersection practice",
@@ -65,7 +66,7 @@ const programs: Program[] = [
   },
   {
     title: "Final Lap",
-    description: "Designed for experienced drivers ready to complete their licensing journey",
+    description: "For experienced drivers preparing for their road test.",
     highlights: [
       "Private practice-drive sessions",
       "Road test evaluation checklist",
@@ -128,7 +129,7 @@ const processSteps: ProcessStep[] = [
   {
   step: "01",
   title: "Welcome & Assessment",
-  lead: "Your journey begins with a friendly introduction where we get to know you and understand your driving experience and goals.",
+  lead: "We start by asking about your driving experience and goals.",
   detail:
     "If you are new to driving, we guide you through the basics. If you already have experience, we begin with a short assessment drive to understand your strengths and areas for improvement. This helps us create a lesson plan that matches your comfort level and builds confidence from the start. Ruley believes every great driver begins with a strong foundation.",
   highlightText: "Ruley believes every great driver begins with a strong foundation.",
@@ -138,7 +139,7 @@ const processSteps: ProcessStep[] = [
 {
   step: "02",
   title: "Skill Building",
-  lead: "This is where real progress begins. Tailored lessons designed to help you feel comfortable behind the wheel.",
+  lead: "Work on the skills you want to improve, at a pace that suits you.",
   detail:
     "You will learn essential driving skills, including vehicle control, effective observation habits, smooth braking, parking techniques, and lane changes. Each lesson builds progressively to help you develop safe driving habits, improve road awareness, and gain confidence through consistent practice. Ruley says: The best drivers build confidence the right way: one skill, one lesson, one step at a time.",
   highlightText: "Ruley says: The best drivers build confidence the right way: one skill, one lesson, one step at a time.",
@@ -292,6 +293,27 @@ const HeroBackgroundMedia = () => {
 };
 
 const Index = () => {
+  // Resolve direct section URLs after this lazy route mounts, and on hash changes.
+  useEffect(() => {
+    let frame = 0;
+    const alignHeading = () => {
+      if (!window.location.hash) return;
+      let id: string;
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        let target = document.getElementById(id);
+        if (target && !target.getClientRects().length && /-(desktop|mobile)$/.test(id)) {
+          target = document.getElementById(id.replace(/-(desktop|mobile)$/, id.endsWith("desktop") ? "-mobile" : "-desktop"));
+        }
+        target?.scrollIntoView({ block: "start", inline: "nearest" });
+      });
+    };
+    alignHeading();
+    window.addEventListener("hashchange", alignHeading);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", alignHeading); };
+  }, []);
+
   const [visibleProcessRows, setVisibleProcessRows] = useState<boolean[]>(processSteps.map(() => false));
   const processRowRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -342,7 +364,7 @@ const Index = () => {
               <p className="text-[11px] font-semibold uppercase tracking-wider md:text-[13px]">
                 Victoria & Langford's driving school, serving Greater Victoria & the Gulf Islands.
               </p>
-              <h1
+              <h1 id="homepage-title"
                 className="mt-3 text-[clamp(1.7rem,5.4vw,3.12rem)] font-extrabold leading-[1.08] tracking-tight"
                 style={{ textWrap: "balance" }}
               >
@@ -417,7 +439,7 @@ const Index = () => {
           <p className="mt-2 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#1d52a1] sm:text-sm">
             Professional Driving Education for Every Learner
           </p>
-          <h2 className="responsive-section-title text-center font-black text-[#1d52a1]">
+          <h2 id="lesson-roadmap" className="responsive-section-title text-center font-black text-[#1d52a1]">
             Your Roadmap to <span className="text-[#1d52a1]">Success</span>
           </h2>
 
@@ -476,7 +498,7 @@ const Index = () => {
                   {item.icon}
                 </span>
                 <div>
-                  <h3 className="text-xl font-black text-[#202121] sm:text-2xl">{item.title}</h3>
+                  <h3 id={headingAnchor("roadmap", item.title)} className="text-xl font-black text-[#202121] sm:text-2xl">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{item.text}</p>
                 </div>
               </div>
@@ -490,7 +512,7 @@ const Index = () => {
         <section className="bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="responsive-section-label text-center font-black text-gray-300/80">Why Us</p>
-            <h2 className="responsive-section-title text-center font-black text-[#1d52a1]">Why Choose Us</h2>
+            <h2 id="why-choose-us" className="responsive-section-title text-center font-black text-[#1d52a1]">Why Choose Us</h2>
             <p className="mx-auto mt-3 max-w-3xl text-center text-base text-slate-600 sm:text-lg">
               Verify the school record, instructor credential, service terms, and availability before booking
             </p>
@@ -505,7 +527,7 @@ const Index = () => {
         <section id="services" className="bg-[#F2F2F2] py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="responsive-section-label text-center font-black text-gray-300/80">Courses</p>
-            <h2 className="responsive-section-title text-center font-black text-[#1d52a1]">
+            <h2 id="driving-packages" className="responsive-section-title text-center font-black text-[#1d52a1]">
               Driving Courses Designed for all levels
             </h2>
             <p className="mx-auto mt-4 max-w-3xl text-center text-base text-slate-600 sm:text-lg">
@@ -518,7 +540,7 @@ const Index = () => {
                   key={program.title}
                   className="flex h-full flex-col rounded-3xl bg-gradient-to-b from-[#F2F2F2] from-30% via-[#e8edf5] via-70% to-[#d0ddef] p-6 shadow-[0_16px_34px_rgba(14,30,64,0.10)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_rgba(29,82,161,0.18)]"
                 >
-                  <h3 className="text-3xl font-black text-[#202121]">{program.title}</h3>
+                  <h3 id={headingAnchor("package", program.title)} className="text-3xl font-black text-[#202121]">{program.title}</h3>
                   <p className="mt-3 min-h-[56px] text-base leading-relaxed text-slate-600">{program.description}</p>
                   <ul className="mt-5 space-y-2 text-sm text-slate-700">
                     {program.highlights.map((item) => (
@@ -532,7 +554,7 @@ const Index = () => {
                     to={program.cta}
                     className="mt-6 inline-flex w-fit rounded-full bg-[#E6242A] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C41E23]"
                   >
-                    Learn more
+                    Explore {program.title}
                   </Link>
                 </article>
               ))}
@@ -569,7 +591,7 @@ const Index = () => {
         <section className="bg-[#F2F2F2] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="responsive-section-label text-center font-black text-gray-300/80">Our process</p>
-          <h2 className="responsive-section-title text-center font-black text-[#1d52a1]">How we do it</h2>
+          <h2 id="how-lessons-work" className="responsive-section-title text-center font-black text-[#1d52a1]">How we do it</h2>
 
           <div className="relative mt-16">
             {processSteps.map((step, index) => {
@@ -603,7 +625,7 @@ const Index = () => {
                           <span className={`pointer-events-none absolute top-0 right-0 text-7xl font-black leading-none select-none ${numberTone}`}>
                             {step.step}
                           </span>
-                          <h3 className="relative text-3xl font-black leading-tight text-slate-800">{step.title}</h3>
+                          <h3 id={`process-${step.step}-desktop`} className="relative text-3xl font-black leading-tight text-slate-800">{step.title}</h3>
                           <p className="mt-3 text-base font-bold leading-snug text-slate-700">{step.lead}</p>
                           <p className="mt-3 text-sm leading-relaxed text-slate-500">{renderProcessDetail(step)}</p>
                         </div>
@@ -628,7 +650,7 @@ const Index = () => {
                           <span className={`pointer-events-none absolute top-0 left-0 text-7xl font-black leading-none select-none ${numberTone}`}>
                             {step.step}
                           </span>
-                          <h3 className="relative text-3xl font-black leading-tight text-slate-800">{step.title}</h3>
+                          <h3 id={`process-${step.step}-desktop`} className="relative text-3xl font-black leading-tight text-slate-800">{step.title}</h3>
                           <p className="mt-3 text-base font-bold leading-snug text-slate-700">{step.lead}</p>
                           <p className="mt-3 text-sm leading-relaxed text-slate-500">{renderProcessDetail(step)}</p>
                         </div>
@@ -651,7 +673,7 @@ const Index = () => {
                       <span className={`pointer-events-none absolute top-0 left-0 text-7xl font-black leading-none select-none ${numberTone}`}>
                         {step.step}
                       </span>
-                      <h3 className="relative text-2xl font-black leading-tight text-slate-800">{step.title}</h3>
+                      <h3 id={`process-${step.step}-mobile`} className="relative text-2xl font-black leading-tight text-slate-800">{step.title}</h3>
                       <p className="mt-3 text-base font-bold leading-snug text-slate-700">{step.lead}</p>
                       <p className="mt-3 text-sm leading-relaxed text-slate-500">{renderProcessDetail(step)}</p>
                     </div>
@@ -676,7 +698,7 @@ const Index = () => {
         <section className="bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="responsive-section-label text-center font-black text-gray-300/80">Knowledge Centre</p>
-            <h2 className="text-center text-[clamp(1.75rem,5vw,2.75rem)] font-black text-[#1d52a1]">
+            <h2 id="driving-resources" className="text-center text-[clamp(1.75rem,5vw,2.75rem)] font-black text-[#1d52a1]">
               Educational Resources for New Drivers
             </h2>
 
@@ -699,13 +721,13 @@ const Index = () => {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-xl font-bold text-gray-900 group-hover:text-[#1d52a1] transition-colors">
+                    <h3 id={`resource-${post.slug}`} className="text-xl font-bold text-gray-900 group-hover:text-[#1d52a1] transition-colors">
                       {post.title}
                     </h3>
                     <p className="mt-3 flex-1 text-sm text-slate-600">{post.description}</p>
                     <div className="mt-6">
                       <span className="inline-block rounded-full bg-[#1d52a1] px-6 py-2.5 text-sm font-bold text-white transition-colors group-hover:bg-[#174291]">
-                        Read more
+                        Read this driving guide
                       </span>
                     </div>
                   </div>
@@ -735,7 +757,7 @@ const Index = () => {
         <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="responsive-section-label text-center font-black text-gray-300/80">Local</p>
-          <h2 className="responsive-section-title text-center font-black text-[#1d52a1]">Service Area</h2>
+          <h2 id="service-areas" className="responsive-section-title text-center font-black text-[#1d52a1]">Service Area</h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-base text-slate-600 sm:text-lg">
             Current catalogue locations are shown below; confirm availability for your date and address
           </p>

@@ -811,3 +811,6 @@
     margin-right: 0 !important;
   }
 }
+
+/* Keep linked section headings clear of the sticky navigation. */
+:where(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 10rem; }

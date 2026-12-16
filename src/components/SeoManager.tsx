@@ -1,3 +1,4 @@
+import { homeSeo, buildHomePageSchema } from "@/data/homeSeo";
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import type { BlogPostData } from "@/data/blogPosts";
@@ -156,8 +157,8 @@ const staticRouteSeo: Record<string, Omit<SeoDetails, "path">> = {
   "/partnerships": { title: partnershipsPage.title, description: partnershipsPage.description, image: partnershipsPage.image, faqs: partnershipsPage.faqs },
   "/free-trial": { title: freeTrialPage.title, description: freeTrialPage.description, image: freeTrialPage.image, faqs: [...freeTrialPage.faqs] },
   "/": {
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    title: homeSeo.title,
+    description: homeSeo.description,
   },
   "/courses": {
     title: "Driving Courses in Victoria & Langford, BC",
@@ -712,6 +713,7 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
     setMetaByName("twitter:image", imageUrl);
     setMetaByName("twitter:image:alt", seo.imageAlt ?? `${SITE_NAME} branded social preview`);
 
+    setJsonLd("home-page-schema", seo.path === "/" ? buildHomePageSchema() : null);
     setJsonLd("local-business-schema", buildBranchGraph(seo.canonicalPath ?? seo.path, socialProfileUrls));
     setJsonLd("faq-schema", isCanonicalPage ? buildFaqJsonLd(seo.faqs) : null);
     setJsonLd(

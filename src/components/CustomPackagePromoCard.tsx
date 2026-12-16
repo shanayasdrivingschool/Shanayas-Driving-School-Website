@@ -1,3 +1,4 @@
+import { headingAnchor } from "@/lib/headingAnchor";
 import type { ReactNode } from "react";
 
 type CustomPackagePromoCardProps = {
@@ -20,7 +21,7 @@ const CustomPackagePromoCard = ({
   >
     <div className="max-w-3xl">
       {eyebrow ? <p className="text-sm font-black uppercase tracking-[0.2em] text-[#E6242A]">{eyebrow}</p> : null}
-      <h3 className={`${eyebrow ? "mt-3" : ""} text-3xl font-black text-slate-900 sm:text-4xl`.trim()}>{title}</h3>
+      <h3 id={headingAnchor("custom", title)} className={`${eyebrow ? "mt-3" : ""} text-3xl font-black text-slate-900 sm:text-4xl`.trim()}>{title}</h3>
       {description ? <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">{description}</p> : null}
     </div>
 

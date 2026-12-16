@@ -1,3 +1,4 @@
+import { headingAnchor } from "@/lib/headingAnchor";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -53,7 +54,7 @@ const SlideCard = ({ item, index, activeIndex, totalCards }: SlideCardProps) => 
         className="h-40 w-full object-cover sm:h-48 md:h-52"
       />
       <div className="p-4 sm:p-6">
-        <h3 className="text-xl font-black text-slate-900 sm:text-2xl">{item.title}</h3>
+        <h3 id={headingAnchor("why", item.title)} className="text-xl font-black text-slate-900 sm:text-2xl">{item.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
       </div>
     </motion.article>
