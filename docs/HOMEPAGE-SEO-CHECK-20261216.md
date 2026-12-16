@@ -37,3 +37,9 @@ Current source is the maintained copy; no separate article draft. Readiness and 
 - These are programmatic/browser checks, not a claimed Google Rich Results Test, Search Console result, external schema-validator result or rerun of the user's unidentified scoring tool. No numerical reading-ease or GEO-score improvement is claimed.
 
 Focused-edit page quality: **Ready**. Intent satisfaction: **Ready** for resolving the applicable supplied homepage warnings and documenting non-applicable findings. Existing unrelated homepage content was not given a full subject review. Publication state: **implemented locally**, inspected December 16, 2026. Live confirmation follows separately.
+
+## Live confirmation — December 16, 2026
+
+Source release `baaca522`; deployment release `37e3bcae`. Publication state: **live confirmed**, https://www.shanayasdrivingschool.com/. All 266 published files returned HTTP 200 and matched the tested build byte-for-byte; JavaScript MIME checks passed. Older chunks were retained, and the merged tree passed 12,655 module/preload reference checks.
+
+Live mobile (390px) and desktop (1440px) checks passed: 146-character matching metadata/social descriptions, 59/59 heading IDs, zero duplicate IDs or generic standalone links, WebSite/WebPage/Organization/LocalBusiness relationships, zero visible below-fold non-lazy images, and working section links. Also verified a fresh homepage navigation with a section fragment from a different page, homepage-schema removal after client navigation, existing blog author/publication/update fields, and admin login rendering. No runtime errors or horizontal overflow. Records: `tmp/home-seo-20261216/live-checks.json` and `live-assets.json`. Focused quality/intent remain Ready; no ranking, indexing, grader-score or third-party rich-result validation is inferred.
