@@ -1,21 +1,16 @@
+import LanguageRotator from "@/components/LanguageRotator";
 import VehicleGallery from "@/components/VehicleGallery";
 import type { ReactNode } from "react";
 import { multilingualPage as page } from "@/data/multilingualPage";
 import { vehiclePhotos } from "@/data/vehiclePhotos";
 import pageStyles from "./MultilingualContent.css?inline";
 
-const languages = [
-  { name: "English", native: "English", code: "en" },
-  { name: "Hindi", native: "हिन्दी", code: "hi" },
-  { name: "Urdu", native: "اردو", code: "ur" },
-  { name: "Punjabi", native: "ਪੰਜਾਬੀ", code: "pa" },
-];
 const Arrow = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>;
 const Phone = () => <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m7 3 3 5-2 2a14 14 0 0 0 6 6l2-2 5 3-1 4C10 23 1 14 3 4l4-1Z" /></svg>;
 
-type Props = { header?: ReactNode; form?: ReactNode; selectedLanguage?: string; languageChoicesDisabled?: boolean; onLanguageSelect?: (language: string) => void };
+type Props = { header?: ReactNode; form?: ReactNode };
 
-export default function MultilingualContent({ header, form, selectedLanguage, languageChoicesDisabled = false, onLanguageSelect }: Props) {
+export default function MultilingualContent({ header, form }: Props) {
   const car = vehiclePhotos[1];
   return <div className="language-page">
     <style dangerouslySetInnerHTML={{ __html: pageStyles }} />
@@ -26,15 +21,8 @@ export default function MultilingualContent({ header, form, selectedLanguage, la
           <p className="language-eyebrow"><span aria-hidden="true" />Victoria &amp; Langford · Multilingual lessons</p>
           <h1 id="language-title">Driving lessons.<br /><em>In a language<br className="hidden sm:block" /> you know.</em></h1>
           <p className="language-lead">{page.intro}</p>
-          <div className="language-picker" role="group" aria-label="Choose your lesson language">
-            {languages.map(language => {
-              const label = <><span lang={language.code} dir={language.code === "ur" ? "rtl" : undefined} className="language-native">{language.native}</span><span className="language-choice-label">{language.name}<Arrow /></span></>;
-              return onLanguageSelect
-                ? <button key={language.name} type="button" aria-label={`Choose ${language.name}`} aria-pressed={selectedLanguage === language.name} disabled={languageChoicesDisabled} onClick={() => onLanguageSelect(language.name)} className="language-choice">{label}</button>
-                : <a key={language.name} href="#language-enquiry" className="language-choice" aria-label={`Enquire about ${language.name} lessons`}>{label}</a>;
-            })}
-          </div>
-          <p className="language-availability">Subject to instructor availability. <a href="#language-enquiry" data-language-cta="another-language" onClick={() => onLanguageSelect?.("")}>Another language? Tell us what you need.</a></p>
+          <LanguageRotator />
+          <p className="language-availability">Subject to instructor availability. <a href="#language-enquiry" data-language-cta="another-language">Another language? Tell us what you need.</a></p>
           <div className="language-car-note">
             <img src={car.src} srcSet={car.srcSet} sizes="(min-width: 1024px) 300px, (min-width: 640px) 260px, 48vw" width={car.width} height={car.height} loading="eager" decoding="async" alt={car.alt} />
             <div><span className="language-note-kicker">Your local driving school</span><p>Your questions.<br />Your next chapter.</p><a href="tel:+12505423673" data-language-cta="photo-call"><Phone />250-542-3673</a></div>
