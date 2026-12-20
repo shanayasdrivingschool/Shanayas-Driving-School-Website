@@ -60,7 +60,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",
@@ -128,7 +128,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",
@@ -196,7 +196,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",
@@ -264,7 +264,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",
@@ -332,7 +332,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",
@@ -400,7 +400,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",
@@ -468,7 +468,7 @@ export const serviceAreaPages: SeoLandingPage[] = [
       {
         "label": "Language support",
         "href": "/multilingual-driving-lessons/",
-        "description": "English, Hindi, Urdu and Punjabi; other requests confirmed before booking."
+        "description": "Explore eight lesson languages; confirm language and instructor availability for your location before booking."
       },
       {
         "label": "Explore lesson options",

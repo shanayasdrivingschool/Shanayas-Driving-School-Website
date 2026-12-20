@@ -1,0 +1,13 @@
+import { languageLessonOverview, languageLessonPriceNote, standardLanguageLessonRates } from "@/data/languageLessonFacts";
+import { branchContactLocations, BRANCH_HOURS, BRANCH_PHONE, BRANCH_TEL, BRANCH_EMAIL } from "@/data/branchContactInfo";
+import styles from "./LanguageLessonFacts.css?inline";
+
+export default function LanguageLessonFacts({ language }: { language?: string }) {
+  return <section className="lesson-facts language-wrap" aria-labelledby="lesson-details-title" id="lesson-details">
+    <style dangerouslySetInnerHTML={{ __html: styles }} />
+    <div className="lesson-facts-intro"><p className="language-section-kicker">The details that help you decide</p><h2 id="lesson-details-title">Your lessons, at a glance.</h2><p>{languageLessonOverview(language)}</p></div>
+    <div className="lesson-facts-grid"><div className="lesson-facts-prices"><h3 id="lesson-rates-title">Standard lesson prices</h3><dl>{standardLanguageLessonRates.map(rate => <div key={rate.duration}><dt>{rate.duration}</dt><dd>{rate.price}</dd></div>)}</dl><p>{languageLessonPriceNote}</p><a href="/pricing/">Compare lesson prices and conditions ↗</a></div><div className="lesson-facts-options"><h3 id="lesson-options-title">Plan around your starting point</h3><ul><li><a href="/courses/beginner-driving-course/">Beginner driving lessons</a> and Class 7 learner/novice support.</li><li><a href="/courses/road-test-prep-course/">Road-test preparation</a>, including Class 5 preparation where required.</li><li><a href="/courses/refresher-driving-course/">Refresher lessons</a> and <a href="/courses/confidence-booster-course/">confidence lessons</a> for returning drivers.</li><li>Automatic dual-control vehicles; confirm the instructor, car and lesson arrangements for your date.</li></ul><p>Request pickup or tell us your preferred meeting point. Confirm the location, schedule and any travel charge before payment.</p></div></div>
+    <div className="lesson-facts-locations">{branchContactLocations.map(location => <article key={location.id}><h3 id={`lesson-location-${location.id}`}>{location.footerLabel}:</h3><address>{location.street}<br />{location.city}, BC {location.postalCode}<br />Canada</address><p>{BRANCH_HOURS}</p><a href={BRANCH_TEL}>{BRANCH_PHONE}</a><a href={`mailto:${BRANCH_EMAIL}`}>{BRANCH_EMAIL}</a><a className="lesson-location-link" href={location.path}>View {location.city} location details ↗</a></article>)}</div>
+    <p className="lesson-facts-note">Contact us before travelling to confirm your lesson meeting point. Listed hours do not guarantee a particular instructor or language at every time.</p>
+  </section>;
+}

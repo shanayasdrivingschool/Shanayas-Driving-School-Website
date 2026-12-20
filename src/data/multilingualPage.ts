@@ -1,3 +1,4 @@
+import { languageLessonDetailFaqs } from "./languageLessonFacts";
 import { vehiclePhotos } from "@/data/vehiclePhotos";
 import { lessonLanguages } from "./lessonLanguages";
 
@@ -22,6 +23,7 @@ export const multilingualPage = {
     { title: "Confirm before booking", text: "We’ll confirm the support available, instructor availability and lesson arrangements with you." },
   ],
   faqs: [
+    ...languageLessonDetailFaqs,
     { question: "Can I request any language?", answer: "Yes. You can request any language using the form or by contacting us. We’ll check what language support is available for your lessons and confirm the arrangements before booking. A request is not a guarantee that every language is available." },
     { question: "Which languages are available for my lessons?", answer: "Lesson languages include English, Punjabi, Hindi, Urdu, Mandarin, Cantonese, Tagalog and French, subject to instructor availability. You can also request another language. Tell us your preferred language, location and times so we can confirm the arrangements before booking." },
     { question: "Can I ask for help understanding English driving terms?", answer: "Yes. Include that preference in your enquiry, along with any terms or explanations you would like help with. We’ll discuss how your lessons can support your learning goals." },

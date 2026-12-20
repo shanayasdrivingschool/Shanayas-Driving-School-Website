@@ -1,3 +1,4 @@
+import LanguageLessonFacts from "./LanguageLessonFacts";
 import LanguageRotator from "@/components/LanguageRotator";
 import VehicleGallery from "@/components/VehicleGallery";
 import type { ReactNode } from "react";
@@ -34,6 +35,8 @@ export default function MultilingualContent({ header, form }: Props) {
         </div>
       </div>
     </section>
+
+    <LanguageLessonFacts />
 
     <section className="language-comfort language-wrap" aria-labelledby="language-comfort-title">
       <div className="language-section-intro"><p className="language-section-kicker">Room for your questions</p><h2 id="language-comfort-title">A familiar language.<br /><em>A comfortable place to start.</em></h2><p>Tell us what helps you learn. We’ll talk through the options with you.</p></div>

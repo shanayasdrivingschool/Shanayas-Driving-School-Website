@@ -344,10 +344,10 @@ export const siteFaqs: SiteFaq[] = [
   {
     id: "female-and-multilingual-instructors",
     category: "schools",
-    question: "Do you offer female instructors or instruction in other languages?",
+    question: "Which languages can I request, and how do I confirm instructor availability?",
     answer:
-      "Lessons are available in English, Hindi, Urdu and Punjabi. Tell us which you'd prefer when you book and we'll match you with an instructor who speaks it, subject to that instructor being free on your date. On the other half of the question: we don't currently have any female instructors on the team. If that matters to you, it's better to know now than on lesson day. Two related things that might help: the [ICBC knowledge test comes in 12 languages](#knowledge-test-online-and-languages), including Punjabi, so the written stage doesn't depend on your instructor at all, and the [New to Canada course](/courses/new-to-canada) is built for drivers adjusting to local road rules and test expectations.",
-    keywords: ["female", "woman", "lady instructor", "male", "language", "punjabi", "hindi", "urdu", "english", "mandarin", "translator", "multilingual", "gender"],
+      "Lessons are offered in English, Punjabi, Hindi, Urdu, Mandarin, Cantonese, Tagalog and French, subject to instructor availability. Share your preferred language, location and dates so we can confirm the arrangement before booking. For any specific instructor preference, ask our team about current availability. See our [multilingual lesson details](/multilingual-driving-lessons/) for language options, standard prices and contact information.",
+    keywords: ["female", "woman", "lady instructor", "male", "language", "punjabi", "hindi", "urdu", "english", "mandarin", "cantonese", "tagalog", "french", "translator", "multilingual", "gender"],
   },
   {
     id: "accessible-and-adaptive-driving",
