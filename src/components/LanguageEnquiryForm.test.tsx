@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import LanguageEnquiryForm from "./LanguageEnquiryForm";
@@ -21,6 +22,31 @@ const setup = (language = "العربية") => {
 };
 
 describe("language support enquiry", () => {
+  it("uses the selected hero language, lets the learner change it, and submits the current choice", async () => {
+    function ConnectedForm() {
+      const [language, setLanguage] = useState("Hindi");
+      return <><button onClick={() => setLanguage("Punjabi")}>Choose Punjabi</button><LanguageEnquiryForm language={language} onLanguageChange={setLanguage} /></>;
+    }
+    render(<ConnectedForm />);
+    expect(screen.getByLabelText("Preferred language")).toHaveValue("Hindi");
+    fill("Your name", "Test Learner"); fill("Phone number", "250-555-0123");
+    fireEvent.click(screen.getByRole("button", { name: "Choose Punjabi" }));
+    expect(screen.getByLabelText("Preferred language")).toHaveValue("Punjabi");
+    expect(screen.getByLabelText("Your name")).toHaveValue("Test Learner");
+    fill("Preferred language", "اردو"); submit();
+    await waitFor(() => expect(mocks.invoke).toHaveBeenCalledTimes(1));
+    expect(mocks.invoke.mock.calls[0][1].body.payload.goal).toBe("Language support: اردو");
+  });
+  it("opens optional fields and focuses an invalid email even after the learner collapses them", () => {
+    setup("English");
+    const disclosure = screen.getByText("Add email or learning preferences (optional)").closest("details")!;
+    disclosure.open = true;
+    fill(/Email/, "invalid-email"); disclosure.open = false; submit();
+    expect(disclosure.open).toBe(true);
+    expect(screen.getByLabelText(/Email/)).toHaveFocus();
+    expect(mocks.invoke).not.toHaveBeenCalled();
+  });
+
   it("validates required fields before CAPTCHA or storage and focuses the first error", () => {
     render(<LanguageEnquiryForm />); submit();
     expect(screen.getByLabelText("Preferred language")).toHaveFocus();

@@ -1,17 +1,19 @@
+import { vehiclePhotos } from "@/data/vehiclePhotos";
+
 export const multilingualPage = {
   path: "/multilingual-driving-lessons/",
   title: "Multilingual Driving Lessons | Victoria & Langford",
   description: "Driving lessons in English, Hindi, Urdu and Punjabi in Victoria and Langford. Request another language and confirm availability before booking.",
-  image: "/why-choose/multi-language-v2.webp",
+  image: vehiclePhotos[1].src,
   languages: ["English", "Hindi", "Urdu", "Punjabi"],
-  heading: "Driving lessons in your preferred language.",
-  intro: "Learn in English, Hindi, Urdu or Punjabi. Prefer another language? Tell us, and we’ll confirm available support for your lessons in Victoria or Langford before you book.",
+  heading: "Driving lessons. In a language you know.",
+  intro: "Learn in English, Hindi, Urdu or Punjabi. Tell us your goals and what helps you feel comfortable.",
   languageHeading: "Languages we teach in.",
   languageText: "We teach in English, Hindi, Urdu and Punjabi, subject to instructor availability. Prefer another language? Tell us what you need. We welcome requests for any language and will confirm the support we can offer before you book.",
   benefits: [
-    { title: "Ask in your own words", text: "Let us know when you would like a driving term clarified or an explanation repeated. Your questions are a useful starting point for planning your lessons." },
-    { title: "Share what helps you learn", text: "Tell us your language preference and whether you would like more time for questions, help with English driving terms or a clear explanation of the lesson plan." },
-    { title: "Know the arrangements first", text: "We’ll discuss available support, scheduling and lesson details with you. Sending a language request does not book a lesson or require payment." },
+    { title: "Ask in your own words", text: "Ask us to explain a driving term or repeat an instruction. Start with the questions that matter to you." },
+    { title: "Share what helps you learn", text: "More time for questions? Help with English driving terms? Tell us what would make your lessons easier to follow." },
+    { title: "Know the arrangements first", text: "Discuss your language preference, lesson options and price with us before you decide to book." },
   ],
   steps: [
     { title: "Tell us your language", text: "Use the form or call. You can write your language preference in your own language." },
