@@ -932,8 +932,11 @@ const setHreflang = (html, hreflang, href) => {
   return html.replace("</head>", `    ${tag}\n  </head>`);
 };
 
-const setHreflangLinks = (html, href) =>
-  ["en-ca", "x-default"].reduce((currentHtml, hreflang) => setHreflang(currentHtml, hreflang, href), html);
+const setHreflangLinks = (html, href, alternates) => {
+  const clean = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=)[^>]*>/gi, "");
+  return (alternates ?? [{ lang: "en-ca", path: href }, { lang: "x-default", path: href }])
+    .reduce((current, alternate) => setHreflang(current, alternate.lang, absoluteUrl(alternate.path)), clean);
+};
 
 const removeJsonLd = (html, id) =>
   html.replace(new RegExp(`\\s*<script\\s+id=["']${escapeRegExp(id)}["']\\s+type=["']application/ld\\+json["']>[\\s\\S]*?<\\/script>`, "i"), "");
@@ -1818,6 +1821,7 @@ const buildBlogBody = (post, page) => [
       post.category,
     ],
   }),
+  post.coverHtml,
   post.html,
   post.sourceOrigin === "cms_publication" && post.faqs?.length
     ? `<section><h2>Frequently asked questions</h2>${post.faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3>${para(faq.answer)}`).join("")}</section>`
@@ -1836,7 +1840,8 @@ const renderPageHtml = (template, page, content) => {
 
   html = setTitle(html, page.title);
   html = setCanonical(html, canonical);
-  html = setHreflangLinks(html, canonical);
+  html = setHreflangLinks(html, canonical, page.alternates);
+  html = html.replace(/<html\b[^>]*>/i, `<html lang="${escapeHtml(page.htmlLang ?? "en-CA")}" dir="${page.direction === "rtl" ? "rtl" : "ltr"}">`);
   html = setMetaName(html, "description", page.description);
   html = setMetaName(html, "robots", page.robots ?? "index, follow, max-image-preview:large");
   html = setMetaName(html, "author", siteName);
@@ -1846,7 +1851,7 @@ const renderPageHtml = (template, page, content) => {
   html = setMetaName(html, "twitter:image", image);
   html = setMetaName(html, "twitter:image:alt", page.imageAlt ?? `${siteName} branded social preview`);
   html = setMetaProperty(html, "og:type", type);
-  html = setMetaProperty(html, "og:locale", "en_CA");
+  html = setMetaProperty(html, "og:locale", page.ogLocale ?? "en_CA");
   html = setMetaProperty(html, "og:site_name", siteName);
   html = setMetaProperty(html, "og:url", canonical);
   html = setMetaProperty(html, "og:title", page.title);
@@ -1947,6 +1952,10 @@ const renderPageHtml = (template, page, content) => {
     html = replaceFallback(html, page, () => buildLandingBody(landing));
   } else if (page.path === content.multilingualPage.path) {
     html = replaceFallback(html, page, () => content.multilingualHtml);
+  } else if (content.nativeLanguageHtml[page.path]) {
+    html = html.replace(fallbackPattern, (_match, start, _body, end) => `${start}${content.nativeLanguageHtml[page.path]}${end}`);
+  } else if (content.languageLessonHtml[page.path]) {
+    html = replaceFallback(html, page, () => content.languageLessonHtml[page.path]);
   } else if (page.path === content.partnershipsPage.path) {
     html = replaceFallback(html, page, () => content.partnershipsHtml);
   } else if (page.path === content.eraCourseContent.path) {
@@ -2101,6 +2110,9 @@ for (const paid of content.paidLandingPages.values()) {
    drift from what React renders at /faq. Schema wants plain text, so the inline
    [label](href) citations are stripped for that copy only. */
 pages.push({ path: content.multilingualPage.path, title: content.multilingualPage.title, description: content.multilingualPage.description, image: `${siteOrigin}${content.multilingualPage.image}`, faqs: content.multilingualPage.faqs });
+for (const languagePage of [...content.languageLessonPages, ...content.nativeLanguagePages]) {
+  pages.push({ path: languagePage.path, title: languagePage.title, description: languagePage.description, image: `${siteOrigin}${languagePage.image}`, faqs: languagePage.faqs, breadcrumbs: languagePage.breadcrumbs, htmlLang: languagePage.htmlLang, direction: languagePage.direction, ogLocale: languagePage.ogLocale, alternates: languagePage.alternates, imageAlt: languagePage.imageAlt });
+}
 
 pages.push({ path: content.partnershipsPage.path, title: content.partnershipsPage.title, description: content.partnershipsPage.description, image: `${siteOrigin}${content.partnershipsPage.image}`, faqs: content.partnershipsPage.faqs });
 

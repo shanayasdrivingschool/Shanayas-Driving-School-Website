@@ -111,3 +111,12 @@
 }
 @media (hover: hover) { .language-rotator-control:hover { background: #29485f; } }
 @media (max-width: 639px) { .language-rotator { margin-top: 24px; gap: 12px; } .language-rotator-static { column-gap: 10px; font-size: 18px; } }
+
+.language-directory { padding-block: 0 64px; }
+.language-directory nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 28px; margin-top: 24px; }
+.language-directory nav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid #cad3dc; font-size: 16px; font-weight: 700; }
+.language-directory nav a[aria-current="page"] { border-bottom-color: #c3232b; color: #a11d25; }
+.language-directory nav span { font-size: 14px; font-weight: 500; color: #52697b; }
+.language-directory > p:last-child { margin-top: 22px; max-width: 780px; color: #41556a; font-size: 14px; line-height: 1.8; }
+.language-directory > p a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) { .language-directory nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; } .language-directory nav a { flex-direction: column; align-items: flex-start; gap: 4px; } .language-directory { padding-bottom: 40px; } }

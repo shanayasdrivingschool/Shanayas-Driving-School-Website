@@ -1,0 +1,688 @@
+{
+  "pa": {
+    "title": "ਵਿਕਟੋਰੀਆ ਅਤੇ ਲੈਂਗਫੋਰਡ ਵਿੱਚ ਪੰਜਾਬੀ ਡਰਾਈਵਿੰਗ ਲੈਸਨ",
+    "description": "ਵਿਕਟੋਰੀਆ ਅਤੇ ਲੈਂਗਫੋਰਡ ਵਿੱਚ ਪੰਜਾਬੀ ਡਰਾਈਵਿੰਗ ਲੈਸਨਾਂ ਬਾਰੇ ਪੁੱਛੋ। ਆਪਣੀ ਪਸੰਦ ਦੱਸੋ ਅਤੇ ਬੁਕਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਭਾਸ਼ਾ, ਸਮਾਂ ਅਤੇ ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+    "heading": "ਡਰਾਈਵਿੰਗ ਲੈਸਨ।\nਪੰਜਾਬੀ ਵਿੱਚ।",
+    "intro": "ਆਪਣੇ ਸਵਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਪੁੱਛੋ। ਸਾਨੂੰ ਆਪਣਾ ਡਰਾਈਵਿੰਗ ਤਜਰਬਾ ਅਤੇ ਪਸੰਦੀਦਾ ਸਮਾਂ ਦੱਸੋ। ਬੁਕਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਉਪਲਬਧ ਪ੍ਰਬੰਧਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਾਂਗੇ।",
+    "availability": "ਪੰਜਾਬੀ ਲੈਸਨ ਇੰਸਟ੍ਰਕਟਰ ਦੀ ਉਪਲਬਧਤਾ ਅਨੁਸਾਰ ਮਿਲਦੇ ਹਨ। ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਕਰਵਾਓ।",
+    "focusTitle": "ਗੱਲਬਾਤ ਪੰਜਾਬੀ ਵਿੱਚ। ਸਿੱਖਣ ਦਾ ਢੰਗ ਤੁਹਾਡੀ ਪਸੰਦ ਦਾ।",
+    "focus": "ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਪੰਜਾਬੀ ਵਿੱਚ ਸਮਝਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਪੰਜਾਬੀ ਦੇ ਨਾਲ ਅੰਗਰੇਜ਼ੀ ਦੇ ਡਰਾਈਵਿੰਗ ਸ਼ਬਦ ਵੀ ਸਮਝਣਾ ਚਾਹੁੰਦੇ ਹੋ। ਬੋਲਣ ਦੀ ਭਾਸ਼ਾ ਅਤੇ ਪੜ੍ਹਨ ਦੀ ਲਿਪੀ ਵੱਖਰੀਆਂ ਪਸੰਦਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਪੰਨੇ ਉੱਤੇ ਗੁਰਮੁਖੀ ਵਰਤੀ ਗਈ ਹੈ।",
+    "preferences": [
+      "ਪੰਜਾਬੀ ਜਾਂ ਪੰਜਾਬੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਦਾ ਮਿਲਿਆ-ਜੁਲਿਆ ਵਰਤੋਂ ਚਾਹੀਦੀ ਹੈ ਤਾਂ ਦੱਸੋ।",
+      "ਜਿਹੜੇ ਸ਼ਬਦ ਜਾਂ ਸਵਾਲ ਸਮਝਣੇ ਹਨ, ਉਹ ਲਿਖੋ।",
+      "ਆਪਣਾ ਇਲਾਕਾ, ਪਸੰਦੀਦਾ ਸਮਾਂ ਅਤੇ ਪੜ੍ਹਨ ਦੀ ਲਿਪੀ, ਜੇ ਲੋੜ ਹੋਵੇ, ਦੱਸੋ।"
+    ],
+    "example": "ਮੈਂ ਲੈਂਗਫੋਰਡ ਵਿੱਚ ਰਹਿੰਦਾ/ਰਹਿੰਦੀ ਹਾਂ ਅਤੇ ਪੰਜਾਬੀ ਵਿੱਚ ਡਰਾਈਵਿੰਗ ਲੈਸਨ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਮੈਂ ਅੰਗਰੇਜ਼ੀ ਦੇ ਡਰਾਈਵਿੰਗ ਸ਼ਬਦ ਵੀ ਸਮਝਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਸਮੇਂ, ਲੈਸਨ ਦੀ ਮਿਆਦ ਅਤੇ ਪੂਰੀ ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+    "resourcesTitle": "ਪੰਜਾਬੀ ਵਿੱਚ ਪੜ੍ਹਾਈ ਲਈ ਸਰੋਤ",
+    "resourceIntro": "ਉਹ ਸਮੱਗਰੀ ਚੁਣੋ ਜੋ ਤੁਸੀਂ ਆਸਾਨੀ ਨਾਲ ਪੜ੍ਹ ਸਕਦੇ ਹੋ। ਕਿਸੇ ਸ਼ਬਦ ਜਾਂ ਉਦਾਹਰਨ ਬਾਰੇ ਸਵਾਲ ਹੋਵੇ ਤਾਂ ਆਪਣੀ ਪੁੱਛਗਿੱਛ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ।",
+    "resources": [
+      {
+        "title": "ICBC ਦੀ ਪੰਜਾਬੀ ਡਰਾਈਵਿੰਗ ਗਾਈਡ",
+        "text": "ਅਧਿਕਾਰਤ ਗਾਈਡ ਪੰਨੇ ਤੋਂ ਪੰਜਾਬੀ ਵਿੱਚ Learn to Drive Smart ਲੱਭੋ।",
+        "kind": "guide"
+      },
+      {
+        "title": "ICBC ਦੇ ਪੰਜਾਬੀ ਅਭਿਆਸ ਸਵਾਲ",
+        "text": "ਅਧਿਕਾਰਤ ਅਭਿਆਸ ਟੈਸਟ ਵਿੱਚ ਪੰਜਾਬੀ ਭਾਸ਼ਾ ਦਾ ਵਿਕਲਪ ਵੇਖੋ।",
+        "kind": "practice"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "ਕੀ ਪੰਜਾਬੀ ਲੈਸਨਾਂ ਲਈ ਗੁਰਮੁਖੀ ਪੜ੍ਹਨੀ ਲਾਜ਼ਮੀ ਹੈ?",
+        "answer": "ਨਹੀਂ। ਆਪਣੀ ਬੋਲਣ ਦੀ ਭਾਸ਼ਾ ਅਤੇ, ਜੇ ਲੋੜ ਹੋਵੇ, ਪੜ੍ਹਨ ਦੀ ਲਿਪੀ ਦੱਸੋ। ਬੁਕਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਉਪਲਬਧ ਪ੍ਰਬੰਧਾਂ ਬਾਰੇ ਗੱਲ ਕਰਾਂਗੇ।"
+      },
+      {
+        "question": "ਕੀ ਫਾਰਮ ਭਰਨ ਨਾਲ ਲੈਸਨ ਬੁੱਕ ਹੋ ਜਾਂਦਾ ਹੈ?",
+        "answer": "ਨਹੀਂ। ਇਹ ਸਿਰਫ਼ ਸਾਡੇ ਨਾਲ ਗੱਲ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਪੁੱਛਗਿੱਛ ਹੈ। ਬੁਕਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਭਾਸ਼ਾ, ਸਮਾਂ, ਮਿਲਣ ਦੀ ਥਾਂ, ਲੈਸਨ ਦੀ ਮਿਆਦ ਅਤੇ ਕੀਮਤ ਦੀ ਪੁਸ਼ਟੀ ਹੋਵੇਗੀ।"
+      }
+    ],
+    "ui": {
+      "home": "ਮੁੱਖ ਪੰਨਾ",
+      "hub": "ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ",
+      "enquire": "ਲੈਸਨਾਂ ਬਾਰੇ ਪੁੱਛੋ",
+      "call": "ਫ਼ੋਨ ਕਰੋ",
+      "preferences": "ਆਪਣੀ ਪਸੰਦ ਦੱਸੋ",
+      "example": "ਆਪਣੇ ਲਈ ਬਦਲ ਸਕਣ ਵਾਲਾ ਸੁਨੇਹਾ",
+      "exampleNote": "ਇਹ ਉਦਾਹਰਨ ਹੈ, ਕਿਸੇ ਵਿਦਿਆਰਥੀ ਦੀ ਰਾਏ ਨਹੀਂ। ਆਪਣੀ ਲੋੜ ਮੁਤਾਬਕ ਬਦਲੋ।",
+      "resources": "ਅਧਿਕਾਰਤ ICBC ਸਰੋਤ",
+      "officialNote": "ਨਿੱਜੀ ਲੈਸਨ ਦੀ ਭਾਸ਼ਾ ਨਾਲ ਅਧਿਕਾਰਤ ਟੈਸਟ ਦੀ ਭਾਸ਼ਾ ਤੈਅ ਨਹੀਂ ਹੁੰਦੀ। ਟੈਸਟ ਲਈ ICBC ਨਾਲ ਵੱਖਰੇ ਤੌਰ ਉੱਤੇ ਪੁਸ਼ਟੀ ਕਰੋ।",
+      "questions": "ਤੁਹਾਡੇ ਸਵਾਲ",
+      "otherLanguages": "ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਪੜ੍ਹੋ",
+      "footer": "ਵਿਕਟੋਰੀਆ ਅਤੇ ਲੈਂਗਫੋਰਡ ਵਿੱਚ ਡਰਾਈਵਿੰਗ ਲੈਸਨ",
+      "privacy": "ਗੋਪਨੀਯਤਾ ਨੀਤੀ",
+      "prices": "ਕੀਮਤਾਂ ਅਤੇ ਸ਼ਰਤਾਂ",
+      "englishNote": "ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ",
+      "formFallback": "ਜਾਵਾਸਕ੍ਰਿਪਟ ਤੋਂ ਬਿਨਾਂ ਪੁੱਛਗਿੱਛ ਲਈ ਫ਼ੋਨ ਜਾਂ ਈਮੇਲ ਕਰੋ। ਆਪਣੀ ਭਾਸ਼ਾ, ਨਾਮ ਅਤੇ ਇਲਾਕਾ ਦੱਸੋ।",
+      "carTitle": "ਸਾਡੀ ਸਿਖਲਾਈ ਵਾਲੀ ਕਾਰ",
+      "carHint": "ਸਵਾਈਪ ਕਰੋ ਜਾਂ ਤੀਰ ਵਰਤੋ",
+      "previous": "ਪਿਛਲੀ ਤਸਵੀਰ",
+      "next": "ਅਗਲੀ ਤਸਵੀਰ",
+      "choose": "ਤਸਵੀਰ ਚੁਣੋ",
+      "photo": "ਤਸਵੀਰ",
+      "photoAlt": "Shanaya’s Driving School ਦੀ ਨਿਸ਼ਾਨ ਵਾਲੀ ਚਿੱਟੀ ਸਿਖਲਾਈ ਕਾਰ",
+      "carousel": "ਤਸਵੀਰਾਂ ਦਾ ਕੈਰੋਸੈਲ",
+      "show": "ਤਸਵੀਰ ਦਿਖਾਓ"
+    },
+    "form": {
+      "ariaLabel": "ਭਾਸ਼ਾ ਸਹਾਇਤਾ ਲਈ ਪੁੱਛਗਿੱਛ",
+      "kicker": "ਆਓ ਅਗਲਾ ਕਦਮ ਲੱਭੀਏ",
+      "heading": "ਤੁਹਾਡੀ ਭਾਸ਼ਾ।\nਤੁਹਾਡੇ ਡਰਾਈਵਿੰਗ ਲੈਸਨ।",
+      "intro": "ਕੁਝ ਵੇਰਵੇ ਦਿਓ। ਬੁਕਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਭਾਸ਼ਾ ਅਤੇ ਲੈਸਨ ਦੇ ਵਿਕਲਪਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਾਂਗੇ।",
+      "legend": "ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਅਤੇ ਸੰਪਰਕ ਵੇਰਵੇ",
+      "language": "ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ",
+      "languagePlaceholder": "ਭਾਸ਼ਾ ਚੁਣੋ ਜਾਂ ਲਿਖੋ",
+      "name": "ਤੁਹਾਡਾ ਨਾਮ",
+      "phone": "ਫ਼ੋਨ ਨੰਬਰ",
+      "area": "ਸ਼ਹਿਰ ਜਾਂ ਇਲਾਕਾ",
+      "optional": "(ਵਿਕਲਪਿਕ)",
+      "disclosure": "ਈਮੇਲ ਜਾਂ ਸਿੱਖਣ ਦੀ ਪਸੰਦ ਜੋੜੋ (ਵਿਕਲਪਿਕ)",
+      "email": "ਈਮੇਲ",
+      "message": "ਸਿੱਖਣ ਵਿੱਚ ਤੁਹਾਨੂੰ ਕੀ ਮਦਦ ਕਰੇਗਾ?",
+      "messagePlaceholder": "ਤਜਰਬਾ, ਲੈਸਨ ਦੇ ਟੀਚੇ ਜਾਂ ਪਸੰਦੀਦਾ ਸਮਾਂ",
+      "consent": "ਇਹ ਬੇਨਤੀ ਭੇਜ ਕੇ ਤੁਸੀਂ Shanaya’s Driving School ਨੂੰ ਭਾਸ਼ਾ ਸਹਾਇਤਾ ਅਤੇ ਲੈਸਨਾਂ ਬਾਰੇ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਲਈ ਕਹਿੰਦੇ ਹੋ।",
+      "privacy": "ਗੋਪਨੀਯਤਾ ਨੀਤੀ (ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ)",
+      "sending": "ਬੇਨਤੀ ਭੇਜੀ ਜਾ ਰਹੀ ਹੈ…",
+      "submit": "ਲੈਸਨਾਂ ਬਾਰੇ ਪੁੱਛੋ",
+      "reassurance": "ਪੁੱਛਗਿੱਛ ਲਈ ਭੁਗਤਾਨ ਨਹੀਂ। ਅਜੇ ਕੋਈ ਲੈਸਨ ਰਾਖਵਾਂ ਨਹੀਂ ਹੋਇਆ।",
+      "languageError": "ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਦੱਸੋ।",
+      "nameError": "ਆਪਣਾ ਨਾਮ ਲਿਖੋ।",
+      "phoneError": "10 ਤੋਂ 15 ਅੰਕਾਂ ਵਾਲਾ ਫ਼ੋਨ ਨੰਬਰ ਲਿਖੋ।",
+      "emailError": "ਸਹੀ ਈਮੇਲ ਲਿਖੋ ਜਾਂ ਖਾਲੀ ਛੱਡੋ।",
+      "failure": "ਬੇਨਤੀ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਤੁਹਾਡੇ ਵੇਰਵੇ ਇੱਥੇ ਹਨ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ 250-542-3673 ਉੱਤੇ ਫ਼ੋਨ ਕਰੋ।",
+      "received": "ਬੇਨਤੀ ਮਿਲ ਗਈ",
+      "successHeading": "ਆਓ ਤੁਹਾਡੇ ਲੈਸਨਾਂ ਬਾਰੇ ਗੱਲ ਕਰੀਏ।",
+      "success": "ਆਪਣੀ ਭਾਸ਼ਾ ਦੱਸਣ ਲਈ ਧੰਨਵਾਦ। ਅਸੀਂ ਉਪਲਬਧ ਸਹਾਇਤਾ ਅਤੇ ਅਗਲੇ ਕਦਮ ਬਾਰੇ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰਾਂਗੇ।",
+      "bookingNote": "ਇਹ ਬੇਨਤੀ ਲੈਸਨ ਦੀ ਪੁਸ਼ਟੀ ਕੀਤੀ ਬੁਕਿੰਗ ਨਹੀਂ ਹੈ।",
+      "call": "250-542-3673 ਉੱਤੇ ਫ਼ੋਨ ਕਰੋ"
+    }
+  },
+  "hi": {
+    "title": "विक्टोरिया और लैंगफोर्ड में हिन्दी ड्राइविंग लेसन",
+    "description": "विक्टोरिया और लैंगफोर्ड में हिन्दी ड्राइविंग लेसन के बारे में पूछें। बुकिंग से पहले भाषा, समय, अवधि और पूरी कीमत की पुष्टि करें।",
+    "heading": "ड्राइविंग लेसन।\nहिन्दी में।",
+    "intro": "अपने ड्राइविंग से जुड़े सवाल हिन्दी में पूछें। अपना अनुभव और पसंदीदा समय बताएँ। बुकिंग से पहले हम उपलब्ध भाषा सहायता और लेसन के विकल्पों पर बात करेंगे।",
+    "availability": "हिन्दी लेसन प्रशिक्षक की उपलब्धता पर निर्भर हैं। बुकिंग से पहले पुष्टि ज़रूर करें।",
+    "focusTitle": "अपनी बात हिन्दी में कहें।",
+    "focus": "किसी दूसरी भाषा में अध्ययन सामग्री मिलने का मतलब यह नहीं कि आपको उसी भाषा में लेसन लेना होगा। बताएँ कि आप हिन्दी में समझना चाहते हैं या हिन्दी के साथ अंग्रेज़ी ड्राइविंग शब्दों पर भी चर्चा करना चाहते हैं। आप देवनागरी में अपनी बात लिख सकते हैं।",
+    "preferences": [
+      "हिन्दी या हिन्दी और अंग्रेज़ी, दोनों में समझाने की पसंद बताएँ।",
+      "जिन शब्दों या सवालों पर बात करनी है, उन्हें लिखें।",
+      "अपना ड्राइविंग अनुभव, इलाका और सुविधाजनक समय बताएँ।"
+    ],
+    "example": "मैं विक्टोरिया में हिन्दी ड्राइविंग लेसन लेना चाहता/चाहती हूँ। मैं कुछ अंग्रेज़ी पढ़ सकता/सकती हूँ, लेकिन नए ड्राइविंग शब्द हिन्दी में समझना चाहता/चाहती हूँ। कृपया भाषा की उपलब्धता और लेसन की पूरी कीमत की पुष्टि करें।",
+    "resourcesTitle": "लेसन और आधिकारिक टेस्ट के विकल्प अलग हैं",
+    "resourceIntro": "हिन्दी में लेसन माँगने से ICBC का टेस्ट हिन्दी में तय नहीं होता। अपने टेस्ट के लिए उपलब्ध विकल्प सीधे ICBC से पूछें। पढ़ने की सामग्री की भाषा भी अलग से देखें।",
+    "resources": [
+      {
+        "title": "ICBC के टेस्ट की भाषा के विकल्प",
+        "text": "अपने टेस्ट और भाषा सहायता के लिए आधिकारिक जानकारी देखें।",
+        "kind": "tests"
+      },
+      {
+        "title": "आधिकारिक ड्राइविंग गाइड",
+        "text": "उपलब्ध भाषाएँ देखें और वह सामग्री चुनें जिसे आप आसानी से पढ़ सकें।",
+        "kind": "guide"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "क्या मैं अपना अनुरोध हिन्दी में लिख सकता/सकती हूँ?",
+        "answer": "हाँ। फॉर्म में हिन्दी लिख सकते हैं। भाषा के नाम के लिए Hindi भी लिख सकते हैं। अपना फोन नंबर दें, ताकि बुकिंग से पहले हम उपलब्धता पर बात कर सकें।"
+      },
+      {
+        "question": "क्या अनुरोध भेजने से लेसन बुक हो जाता है?",
+        "answer": "नहीं। फॉर्म बातचीत शुरू करने के लिए है। बुकिंग से पहले भाषा, समय, मिलने की जगह, लेसन की अवधि और कीमत की पुष्टि होगी।"
+      }
+    ],
+    "ui": {
+      "home": "मुख्य पृष्ठ",
+      "hub": "सभी भाषाएँ",
+      "enquire": "लेसन के बारे में पूछें",
+      "call": "फोन करें",
+      "preferences": "अपनी पसंद बताएँ",
+      "example": "अपने अनुसार बदलने के लिए संदेश",
+      "exampleNote": "यह उदाहरण है, किसी विद्यार्थी का अनुभव नहीं। विवरण अपनी ज़रूरत के अनुसार बदलें।",
+      "resources": "आधिकारिक ICBC संसाधन",
+      "officialNote": "निजी लेसन की भाषा से आधिकारिक टेस्ट की व्यवस्था तय नहीं होती। टेस्ट के लिए सीधे ICBC से पुष्टि करें।",
+      "questions": "आपके सवाल",
+      "otherLanguages": "दूसरी भाषाओं में पढ़ें",
+      "footer": "विक्टोरिया और लैंगफोर्ड में ड्राइविंग लेसन",
+      "privacy": "गोपनीयता नीति",
+      "prices": "कीमतें और शर्तें",
+      "englishNote": "अंग्रेज़ी में",
+      "formFallback": "जावास्क्रिप्ट के बिना पूछताछ के लिए फोन या ईमेल करें। अपनी भाषा, नाम और इलाका बताएँ।",
+      "carTitle": "हमारी प्रशिक्षण कार",
+      "carHint": "स्वाइप करें या तीर का उपयोग करें",
+      "previous": "पिछली तस्वीर",
+      "next": "अगली तस्वीर",
+      "choose": "तस्वीर चुनें",
+      "photo": "तस्वीर",
+      "photoAlt": "Shanaya’s Driving School के चिह्न वाली सफेद प्रशिक्षण कार",
+      "carousel": "तस्वीरों का कैरसेल",
+      "show": "तस्वीर दिखाएँ"
+    },
+    "form": {
+      "ariaLabel": "भाषा सहायता के लिए पूछताछ",
+      "kicker": "आइए अगला कदम तय करें",
+      "heading": "आपकी भाषा।\nआपके ड्राइविंग लेसन।",
+      "intro": "कुछ जानकारी दें। बुकिंग से पहले हम भाषा की उपलब्धता और लेसन के विकल्पों की पुष्टि करेंगे।",
+      "legend": "आपकी भाषा और संपर्क जानकारी",
+      "language": "पसंदीदा भाषा",
+      "languagePlaceholder": "भाषा चुनें या लिखें",
+      "name": "आपका नाम",
+      "phone": "फोन नंबर",
+      "area": "शहर या इलाका",
+      "optional": "(वैकल्पिक)",
+      "disclosure": "ईमेल या सीखने की पसंद जोड़ें (वैकल्पिक)",
+      "email": "ईमेल",
+      "message": "सीखने में आपको किससे मदद मिलेगी?",
+      "messagePlaceholder": "आपका अनुभव, लक्ष्य या पसंदीदा समय",
+      "consent": "यह अनुरोध भेजकर आप Shanaya’s Driving School से भाषा सहायता और लेसन के बारे में आपसे संपर्क करने को कहते हैं।",
+      "privacy": "गोपनीयता नीति (अंग्रेज़ी में)",
+      "sending": "अनुरोध भेजा जा रहा है…",
+      "submit": "लेसन के बारे में पूछें",
+      "reassurance": "पूछताछ का कोई भुगतान नहीं। अभी कोई लेसन आरक्षित नहीं हुआ है।",
+      "languageError": "अपनी पसंदीदा भाषा बताएँ।",
+      "nameError": "अपना नाम लिखें।",
+      "phoneError": "10 से 15 अंकों का फोन नंबर लिखें।",
+      "emailError": "सही ईमेल पता लिखें या खाली छोड़ें।",
+      "failure": "अनुरोध नहीं भेजा जा सका। आपकी जानकारी यहीं है। फिर कोशिश करें या 250-542-3673 पर फोन करें।",
+      "received": "अनुरोध मिल गया",
+      "successHeading": "आइए आपके लेसन पर बात करें।",
+      "success": "अपनी पसंदीदा भाषा बताने के लिए धन्यवाद। हम उपलब्ध सहायता और अगले कदम पर बात करने के लिए संपर्क करेंगे।",
+      "bookingNote": "यह अनुरोध लेसन की पक्की बुकिंग नहीं है।",
+      "call": "250-542-3673 पर फोन करें"
+    }
+  },
+  "ur": {
+    "title": "وکٹوریا اور لینگفورڈ میں اردو ڈرائیونگ اسباق",
+    "description": "وکٹوریا اور لینگفورڈ میں اردو ڈرائیونگ اسباق کے بارے میں پوچھیں۔ بکنگ سے پہلے زبان کی دستیابی، وقت، سبق کی مدت اور مکمل قیمت کی تصدیق کریں۔",
+    "heading": "ڈرائیونگ کے اسباق۔\nاردو میں۔",
+    "intro": "اپنے ڈرائیونگ سے متعلق سوال اردو میں پوچھیں۔ اپنا تجربہ، پسندیدہ وقت اور وہ باتیں بتائیں جنہیں سمجھنے میں مدد چاہیے۔ بکنگ سے پہلے ہم دستیاب انتظامات کی تصدیق کریں گے۔",
+    "availability": "اردو اسباق انسٹرکٹر کی دستیابی کے مطابق ملتے ہیں۔ بکنگ سے پہلے تصدیق ضروری ہے۔",
+    "focusTitle": "اردو میں سوال کریں۔ بکنگ سے پہلے بات کریں۔",
+    "focus": "آپ فارم میں اردو لکھ سکتے ہیں یا زبان کے نام کے لیے Urdu لکھ سکتے ہیں۔ بتائیں کہ آپ اردو میں وضاحت چاہتے ہیں، انگریزی ڈرائیونگ الفاظ سمجھنا چاہتے ہیں یا دونوں۔ بول چال کی زبان کی درخواست سے دستاویزات کے ترجمے کا انتظام نہیں ہوتا۔",
+    "preferences": [
+      "اردو یا اردو اور انگریزی میں وضاحت کی پسند بتائیں۔",
+      "وہ الفاظ یا سوال لکھیں جن پر بات کرنا چاہتے ہیں۔",
+      "اپنا علاقہ، ڈرائیونگ کا تجربہ اور مناسب وقت بتائیں۔"
+    ],
+    "example": "میں لینگفورڈ میں رہتا/رہتی ہوں اور ڈرائیونگ اسباق کے دوران اردو میں وضاحت چاہتا/چاہتی ہوں۔ مجھے پہلے سے ڈرائیونگ کا تجربہ ہے۔ براہِ کرم دستیابی، سبق کی مدت اور مکمل قیمت کی تصدیق کریں۔",
+    "resourcesTitle": "اسباق اور سرکاری زبان کی خدمات الگ ہیں",
+    "resourceIntro": "اسکول سے ڈرائیونگ اسباق کے بارے میں بات کریں۔ ٹیسٹ کی زبان یا ڈرائیونگ ریکارڈ کے ترجمے کے لیے ICBC سے متعلقہ شرائط پوچھیں۔ اردو میں اسباق دینے کا مطلب یہ نہیں کہ اسکول منظور شدہ دستاویزی مترجم ہے۔",
+    "resources": [
+      {
+        "title": "ICBC کے ٹیسٹ کی زبان کے انتظامات",
+        "text": "اپنے ٹیسٹ کے لیے سرکاری معلومات اور زبان کے اختیارات دیکھیں۔",
+        "kind": "tests"
+      },
+      {
+        "title": "ICBC کی زبان اور ترجمے کی معلومات",
+        "text": "دستاویز کا ترجمہ کروانے سے پہلے متعلقہ سرکاری ہدایات پڑھیں۔",
+        "kind": "translation"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "کیا فارم میں اردو لکھی جا سکتی ہے؟",
+        "answer": "جی ہاں۔ زبان اور سیکھنے کی ترجیحات والے خانوں میں اردو لکھی جا سکتی ہے۔ یہ درخواست بات چیت شروع کرتی ہے؛ کسی سبق یا ترجمان کی بکنگ نہیں کرتی۔"
+      },
+      {
+        "question": "کیا درخواست بھیجنے سے سبق بک ہو جاتا ہے؟",
+        "answer": "نہیں۔ بکنگ سے پہلے ہم زبان، وقت، ملاقات کی جگہ، سبق کی مدت اور قیمت کی تصدیق کریں گے۔"
+      }
+    ],
+    "ui": {
+      "home": "مرکزی صفحہ",
+      "hub": "تمام زبانیں",
+      "enquire": "اسباق کے بارے میں پوچھیں",
+      "call": "فون کریں",
+      "preferences": "اپنی ترجیحات بتائیں",
+      "example": "اپنی ضرورت کے مطابق پیغام بدلیں",
+      "exampleNote": "یہ صرف مثالی پیغام ہے، کسی طالب علم کی رائے نہیں۔ تفصیلات اپنی ضرورت کے مطابق بدلیں۔",
+      "resources": "ICBC کا سرکاری ذریعہ",
+      "officialNote": "نجی سبق کی زبان سے سرکاری ٹیسٹ کے انتظامات طے نہیں ہوتے۔ ٹیسٹ کے لیے ICBC سے الگ تصدیق کریں۔",
+      "questions": "آپ کے سوالات",
+      "otherLanguages": "دوسری زبانوں میں پڑھیں",
+      "footer": "وکٹوریا اور لینگفورڈ میں ڈرائیونگ اسباق",
+      "privacy": "رازداری کی پالیسی",
+      "prices": "قیمتیں اور شرائط",
+      "englishNote": "انگریزی میں",
+      "formFallback": "جاوا اسکرپٹ کے بغیر رابطے کے لیے فون یا ای میل کریں۔ اپنی زبان، نام اور علاقہ بتائیں۔",
+      "carTitle": "ہماری تربیتی گاڑی",
+      "carHint": "سوائپ کریں یا تیروں کا استعمال کریں",
+      "previous": "پچھلی تصویر",
+      "next": "اگلی تصویر",
+      "choose": "تصویر منتخب کریں",
+      "photo": "تصویر",
+      "photoAlt": "Shanaya’s Driving School کے نشان والی سفید تربیتی گاڑی",
+      "carousel": "تصویروں کا کیروسل",
+      "show": "تصویر دکھائیں"
+    },
+    "form": {
+      "ariaLabel": "زبان کی سہولت کے لیے رابطہ",
+      "kicker": "آئیے اگلا قدم طے کریں",
+      "heading": "آپ کی زبان۔\nآپ کے ڈرائیونگ اسباق۔",
+      "intro": "چند تفصیلات دیں۔ بکنگ سے پہلے ہم زبان کی دستیابی اور اسباق کے اختیارات کی تصدیق کریں گے۔",
+      "legend": "آپ کی پسندیدہ زبان اور رابطے کی تفصیلات",
+      "language": "پسندیدہ زبان",
+      "languagePlaceholder": "زبان منتخب کریں یا لکھیں",
+      "name": "آپ کا نام",
+      "phone": "فون نمبر",
+      "area": "شہر یا علاقہ",
+      "optional": "(اختیاری)",
+      "disclosure": "ای میل یا سیکھنے کی ترجیحات شامل کریں (اختیاری)",
+      "email": "ای میل",
+      "message": "سیکھنے میں آپ کو کس چیز سے مدد ملے گی؟",
+      "messagePlaceholder": "آپ کا تجربہ، مقاصد یا پسندیدہ وقت",
+      "consent": "یہ درخواست بھیج کر آپ Shanaya’s Driving School سے زبان کی سہولت اور اسباق کے بارے میں آپ سے رابطہ کرنے کو کہتے ہیں۔",
+      "privacy": "رازداری کی پالیسی (انگریزی میں)",
+      "sending": "درخواست بھیجی جا رہی ہے…",
+      "submit": "اسباق کے بارے میں پوچھیں",
+      "reassurance": "پوچھ گچھ کے لیے ادائیگی نہیں۔ ابھی کوئی سبق محفوظ نہیں ہوا۔",
+      "languageError": "اپنی پسندیدہ زبان بتائیں۔",
+      "nameError": "اپنا نام لکھیں۔",
+      "phoneError": "10 سے 15 ہندسوں کا فون نمبر لکھیں۔",
+      "emailError": "درست ای میل پتہ لکھیں یا خالی چھوڑ دیں۔",
+      "failure": "درخواست نہیں بھیجی جا سکی۔ آپ کی تفصیلات یہاں موجود ہیں۔ دوبارہ کوشش کریں یا 250-542-3673 پر فون کریں۔",
+      "received": "درخواست موصول ہو گئی",
+      "successHeading": "آئیے آپ کے اسباق کے بارے میں بات کریں۔",
+      "success": "اپنی پسندیدہ زبان بتانے کا شکریہ۔ دستیاب سہولت اور اگلے قدم پر بات کرنے کے لیے ہم آپ سے رابطہ کریں گے۔",
+      "bookingNote": "یہ درخواست سبق کی تصدیق شدہ بکنگ نہیں ہے۔",
+      "call": "250-542-3673 پر فون کریں"
+    }
+  },
+  "zh-Hans": {
+    "title": "维多利亚及兰福德普通话驾驶课程",
+    "description": "咨询维多利亚及兰福德的普通话驾驶课程。告诉我们您的驾驶经验、语言偏好和方便上课的时间；预约前确认教练语言、课程时长、见面地点及完整费用。",
+    "heading": "学开车，\n用普通话沟通。",
+    "intro": "欢迎咨询普通话驾驶课程。告诉我们您的学习目标、驾驶经验和方便上课的时间。预约前，我们会与您确认可提供的语言支持和课程安排。",
+    "availability": "普通话课程取决于教练的实际安排，请在预约前确认。",
+    "focusTitle": "口语和阅读偏好，请分别告诉我们。",
+    "focus": "请明确说明您需要普通话，而不只是填写“中文”。如果您想讨论书面学习材料，也请说明偏好简体中文还是繁体中文。口语和书写形式是两种不同的偏好。",
+    "preferences": [
+      "明确填写普通话为您希望使用的课程语言。",
+      "如需讨论书面资料，请说明简体或繁体的阅读偏好。",
+      "告诉我们您是否也想了解英语驾驶术语，以及所在地区和方便的时间。"
+    ],
+    "example": "我想在维多利亚咨询普通话驾驶课程。我习惯阅读简体中文，也想了解英语驾驶术语。请在预约前确认普通话教练的时间、课程时长和完整费用。",
+    "resourcesTitle": "按阅读习惯选择中文学习资料",
+    "resourceIntro": "选择您读起来更方便的书写形式，并记录想讨论的词语。书面资料的语言选项并不代表私人课程或正式考试的语言安排。",
+    "resources": [
+      {
+        "title": "查找 ICBC 简体中文驾驶指南",
+        "text": "ICBC 的 Learn to Drive Smart 页面提供简体中文下载选项。",
+        "kind": "guide"
+      },
+      {
+        "title": "查看 ICBC 练习题的中文选项",
+        "text": "官方练习工具列有简体中文和繁体中文选项。",
+        "kind": "practice"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "普通话和粤语是同一种课程语言申请吗？",
+        "answer": "不是。如果您需要普通话，请明确填写普通话。粤语有单独的咨询页面。我们会在预约前确认语言和课程安排。"
+      },
+      {
+        "question": "提交表格后就算预约成功了吗？",
+        "answer": "不是。表格只是发起咨询。预约前还需确认语言、时间、见面地点、课程时长和价格。"
+      }
+    ],
+    "ui": {
+      "home": "首页",
+      "hub": "所有语言",
+      "enquire": "咨询驾驶课程",
+      "call": "致电",
+      "preferences": "告诉我们您的偏好",
+      "example": "可按需要修改的咨询示例",
+      "exampleNote": "这是示例信息，并非学员评价。请按实际情况修改。",
+      "resources": "ICBC 官方资料",
+      "officialNote": "私人驾驶课程的语言支持不能决定正式考试的语言安排。请另外向 ICBC 确认所需服务。",
+      "questions": "常见问题",
+      "otherLanguages": "阅读其他语言版本",
+      "footer": "维多利亚及兰福德驾驶课程",
+      "privacy": "隐私政策",
+      "prices": "价格及条件",
+      "englishNote": "英文页面",
+      "formFallback": "未启用 JavaScript 时，请致电或发邮件咨询，并说明您的姓名、语言和所在地区。",
+      "carTitle": "我们的教学车辆",
+      "carHint": "滑动照片或使用箭头",
+      "previous": "上一张照片",
+      "next": "下一张照片",
+      "choose": "选择照片",
+      "photo": "照片",
+      "photoAlt": "带有 Shanaya’s Driving School 标识的白色教学车辆",
+      "carousel": "照片轮播",
+      "show": "显示照片"
+    },
+    "form": {
+      "ariaLabel": "课程语言支持咨询",
+      "kicker": "一起了解下一步",
+      "heading": "您的语言，\n您的驾驶课程。",
+      "intro": "请填写一些信息。预约前，我们会确认语言支持和课程选项。",
+      "legend": "语言偏好及联系方式",
+      "language": "首选语言",
+      "languagePlaceholder": "选择或输入语言",
+      "name": "您的姓名",
+      "phone": "电话号码",
+      "area": "城市或社区",
+      "optional": "（选填）",
+      "disclosure": "添加邮箱或学习偏好（选填）",
+      "email": "电子邮箱",
+      "message": "什么样的沟通方式能帮助您学习？",
+      "messagePlaceholder": "驾驶经验、学习目标或方便上课的时间",
+      "consent": "提交此申请，即表示您请 Shanaya’s Driving School 就语言支持和驾驶课程与您联系。",
+      "privacy": "隐私政策（英文）",
+      "sending": "正在发送申请…",
+      "submit": "咨询驾驶课程",
+      "reassurance": "咨询无需付款，目前尚未预留课程。",
+      "languageError": "请填写您希望使用的语言。",
+      "nameError": "请填写姓名。",
+      "phoneError": "请填写 10 至 15 位数字的电话号码。",
+      "emailError": "请填写有效的邮箱地址，或留空。",
+      "failure": "申请未能发送。您填写的信息仍在这里，请重试或致电 250-542-3673。",
+      "received": "已收到申请",
+      "successHeading": "我们来聊聊您的驾驶课程。",
+      "success": "感谢您告知语言偏好。我们会联系您，讨论可提供的支持和下一步安排。",
+      "bookingNote": "此申请不代表课程预约已确认。",
+      "call": "致电 250-542-3673"
+    }
+  },
+  "zh-Hant": {
+    "title": "維多利亞及蘭福德廣東話駕駛課程",
+    "description": "想喺維多利亞或蘭福德用廣東話學車？同我哋講低駕駛經驗、語言偏好同方便上堂嘅時間。預約前確認教練語言、課程時長、見面地點同全部費用。",
+    "heading": "學車，\n用廣東話溝通。",
+    "intro": "想用廣東話問清楚學車嘅事？同我哋講低你嘅駕駛經驗、學習目標同方便上堂嘅時間。預約之前，我哋會同你確認可以提供嘅語言支援同課程安排。",
+    "availability": "廣東話課程要視乎教練嘅時間安排，預約之前請先確認。",
+    "focusTitle": "請清楚講明你想用廣東話。",
+    "focus": "請填寫「廣東話」，唔好只寫「中文」，亦唔好假設普通話課程可以代替你想要嘅安排。如果你想討論書面教材，請另外講明你習慣睇簡體定繁體字。口語同閱讀偏好要分開講。",
+    "preferences": [
+      "講明你希望用廣東話溝通。",
+      "如果需要書面資料，講低你嘅閱讀偏好。",
+      "列出想了解嘅英語駕駛詞語，並提供你嘅地區同方便嘅時間。"
+    ],
+    "example": "我住喺蘭福德，想了解廣東話駕駛課程。我習慣睇繁體中文。請喺預約之前確認廣東話教練嘅時間、課程時長同全部費用。",
+    "resourcesTitle": "書面練習同口語課程要分開睇",
+    "resourceIntro": "「繁體中文」係書面資料嘅選項，唔等於已確認廣東話教學。請按閱讀習慣揀教材，再另外查詢課程同正式考試嘅語言安排。",
+    "resources": [
+      {
+        "title": "睇吓 ICBC 練習題嘅文字選項",
+        "text": "官方練習工具有簡體中文同繁體中文選項。",
+        "kind": "practice"
+      },
+      {
+        "title": "確認 ICBC 考試語言安排",
+        "text": "請按你打算參加嘅考試，查閱 ICBC 嘅官方資料。",
+        "kind": "tests"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "可以分開申請廣東話同普通話課程嗎？",
+        "answer": "可以。如果你想用廣東話，請喺語言欄填寫「廣東話」。有需要先補充閱讀偏好。我哋會喺預約之前確認可以提供嘅支援同時間。"
+      },
+      {
+        "question": "交咗表格就等於預約成功嗎？",
+        "answer": "唔係。表格只係開始查詢。預約之前，仲要確認語言、時間、見面地點、課程時長同價錢。"
+      }
+    ],
+    "ui": {
+      "home": "首頁",
+      "hub": "所有語言",
+      "enquire": "查詢駕駛課程",
+      "call": "致電",
+      "preferences": "講低你嘅偏好",
+      "example": "可以按需要修改嘅查詢例子",
+      "exampleNote": "呢個係示例訊息，唔係學員評價。請按自己情況修改。",
+      "resources": "ICBC 官方資料",
+      "officialNote": "私人學車課程嘅語言支援唔會決定正式考試嘅語言安排。請另外向 ICBC 確認所需服務。",
+      "questions": "常見問題",
+      "otherLanguages": "睇其他語言版本",
+      "footer": "維多利亞及蘭福德駕駛課程",
+      "privacy": "私隱政策",
+      "prices": "價錢同條件",
+      "englishNote": "英文頁面",
+      "formFallback": "如果冇啟用 JavaScript，請打電話或發電郵查詢，並講低姓名、語言同所在地區。",
+      "carTitle": "我哋嘅教學車輛",
+      "carHint": "滑動相片或用箭嘴",
+      "previous": "上一張相片",
+      "next": "下一張相片",
+      "choose": "揀相片",
+      "photo": "相片",
+      "photoAlt": "印有 Shanaya’s Driving School 標誌嘅白色教學車輛",
+      "carousel": "相片輪播",
+      "show": "顯示相片"
+    },
+    "form": {
+      "ariaLabel": "課程語言支援查詢",
+      "kicker": "一齊了解下一步",
+      "heading": "你嘅語言，\n你嘅駕駛課程。",
+      "intro": "填寫少少資料。預約之前，我哋會確認語言支援同課程選項。",
+      "legend": "語言偏好同聯絡資料",
+      "language": "首選語言",
+      "languagePlaceholder": "揀選或輸入語言",
+      "name": "你嘅姓名",
+      "phone": "電話號碼",
+      "area": "城市或社區",
+      "optional": "（選填）",
+      "disclosure": "加入電郵或學習偏好（選填）",
+      "email": "電郵",
+      "message": "點樣溝通會幫到你學習？",
+      "messagePlaceholder": "駕駛經驗、學習目標或方便上堂嘅時間",
+      "consent": "提交呢份申請，即係你請 Shanaya’s Driving School 就語言支援同駕駛課程聯絡你。",
+      "privacy": "私隱政策（英文）",
+      "sending": "傳送申請中…",
+      "submit": "查詢駕駛課程",
+      "reassurance": "查詢唔使付款，暫時未預留課程。",
+      "languageError": "請填寫你希望使用嘅語言。",
+      "nameError": "請填寫姓名。",
+      "phoneError": "請填寫 10 至 15 位數字嘅電話號碼。",
+      "emailError": "請填寫有效電郵地址，或者留空。",
+      "failure": "申請未能傳送。你填寫嘅資料仍然喺度，請再試或致電 250-542-3673。",
+      "received": "已收到申請",
+      "successHeading": "一齊傾吓你嘅駕駛課程。",
+      "success": "多謝你話畀我哋知你嘅語言偏好。我哋會聯絡你，討論可以提供嘅支援同下一步安排。",
+      "bookingNote": "呢份申請唔代表課程預約已確認。",
+      "call": "致電 250-542-3673"
+    }
+  },
+  "tl": {
+    "title": "Aralin sa Pagmamaneho sa Tagalog | Victoria at Langford",
+    "description": "Magtanong tungkol sa aralin sa pagmamaneho sa Tagalog sa Victoria at Langford. Kumpirmahin ang wika, oras at buong presyo bago mag-book.",
+    "heading": "Mga aralin sa pagmamaneho.\nSa Tagalog.",
+    "intro": "Magtanong tungkol sa mga araling may paliwanag sa Tagalog. Sabihin ang karanasan mo sa pagmamaneho, mga layunin at oras na maginhawa para sa iyo. Kukumpirmahin natin ang mga detalye bago ka mag-book.",
+    "availability": "Nakabatay ang mga aralin sa Tagalog sa availability ng instruktor. Kumpirmahin muna bago mag-book.",
+    "focusTitle": "Sabihin kung paano ka gustong makipag-usap.",
+    "focus": "Maaaring mas gusto mong magtanong sa Tagalog habang gumagamit din ng ilang salitang Ingles sa pagmamaneho. Sabihin ang kombinasyong mas madaling sundan para sa iyo. Kung ibang wika sa Pilipinas ang gusto mo, pangalanan ito; hindi saklaw ng Tagalog ang lahat ng wika.",
+    "preferences": [
+      "Sabihin kung Tagalog, Ingles o kombinasyon ng dalawa ang gusto mo sa paliwanag.",
+      "Ibahagi kung baguhan ka, bumabalik sa pagmamaneho o may karanasan sa ibang lugar.",
+      "Ibigay ang iyong lugar at mga oras na puwede ka upang masuri ang iskedyul."
+    ],
+    "example": "Naghahanap ako ng mga aralin sa pagmamaneho sa Tagalog sa Victoria. May karanasan na ako at gusto kong magtanong tungkol sa mga lokal na aralin at ilang salitang Ingles. Pakikumpirma ang wika, iskedyul at buong presyo bago ako mag-book.",
+    "resourcesTitle": "Magkahiwalay ang pag-aaral at mga tanong tungkol sa pagsusulit",
+    "resourceIntro": "Ilista ang mga salitang gusto mong ipaliwanag sa pag-uusap tungkol sa aralin. Para sa tulong sa wika sa isang serbisyo ng ICBC, direktang itanong ang mga opsyon para sa serbisyong iyon.",
+    "resources": [
+      {
+        "title": "Tingnan ang mga wika para sa pagsusulit ng ICBC",
+        "text": "Basahin ang opisyal na impormasyon at kumpirmahin ang mga opsyon para sa iyong sitwasyon.",
+        "kind": "tests"
+      },
+      {
+        "title": "Pumili ng opisyal na materyal sa pag-aaral",
+        "text": "Tingnan ang mga wikang available at pumili ng materyal na madali mong mabasa.",
+        "kind": "guide"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Puwede bang Tagalog at Ingles ang gamitin?",
+        "answer": "Oo. Ilagay ang gusto mong kombinasyon sa iyong mensahe, pati ang mga salitang Ingles na hindi pamilyar sa iyo. Pag-uusapan natin kung ano ang maaaring ayusin bago ka mag-book."
+      },
+      {
+        "question": "Naka-book na ba ang aralin kapag naipadala ang form?",
+        "answer": "Hindi. Ang form ay para simulan ang pag-uusap. Kailangan munang kumpirmahin ang wika, oras, tagpuan, haba ng aralin at presyo bago mag-book."
+      }
+    ],
+    "ui": {
+      "home": "Home",
+      "hub": "Lahat ng wika",
+      "enquire": "Magtanong tungkol sa aralin",
+      "call": "Tumawag",
+      "preferences": "Ibahagi ang iyong mga gusto",
+      "example": "Halimbawang mensaheng maaari mong baguhin",
+      "exampleNote": "Halimbawa lamang ito, hindi patotoo ng estudyante. Baguhin ayon sa iyong pangangailangan.",
+      "resources": "Opisyal na sanggunian ng ICBC",
+      "officialNote": "Hindi itinatakda ng wika ng pribadong aralin ang wika o kaayusan ng opisyal na pagsusulit. Kumpirmahin ang serbisyong kailangan mo sa ICBC.",
+      "questions": "Mga tanong mo",
+      "otherLanguages": "Magbasa sa ibang wika",
+      "footer": "Mga aralin sa pagmamaneho sa Victoria at Langford",
+      "privacy": "Patakaran sa privacy",
+      "prices": "Mga presyo at kondisyon",
+      "englishNote": "sa Ingles",
+      "formFallback": "Kung walang JavaScript, tumawag o mag-email. Ibigay ang pangalan, gustong wika at iyong lugar.",
+      "carTitle": "Ang aming sasakyan sa pagsasanay",
+      "carHint": "Mag-swipe o gamitin ang mga arrow",
+      "previous": "Nakaraang larawan",
+      "next": "Susunod na larawan",
+      "choose": "Pumili ng larawan",
+      "photo": "Larawan",
+      "photoAlt": "Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School",
+      "carousel": "Carousel ng mga larawan",
+      "show": "Ipakita ang larawan"
+    },
+    "form": {
+      "ariaLabel": "Pagtatanong tungkol sa tulong sa wika",
+      "kicker": "Pag-usapan natin ang susunod mong hakbang",
+      "heading": "Wika mo.\nMga aralin mo sa pagmamaneho.",
+      "intro": "Magbigay ng ilang detalye. Kukumpirmahin namin ang tulong sa wika at mga opsyon sa aralin bago ka mag-book.",
+      "legend": "Gustong wika at mga detalye sa pakikipag-ugnayan",
+      "language": "Gustong wika",
+      "languagePlaceholder": "Pumili o mag-type ng wika",
+      "name": "Pangalan mo",
+      "phone": "Numero ng telepono",
+      "area": "Lungsod o lugar",
+      "optional": "(opsyonal)",
+      "disclosure": "Magdagdag ng email o mga gusto sa pag-aaral (opsyonal)",
+      "email": "Email",
+      "message": "Ano ang makatutulong sa iyong pag-aaral?",
+      "messagePlaceholder": "Karanasan, mga layunin o mga oras na puwede ka",
+      "consent": "Sa pagpapadala ng kahilingang ito, hinihiling mong makipag-ugnayan sa iyo ang Shanaya’s Driving School tungkol sa tulong sa wika at mga aralin.",
+      "privacy": "Patakaran sa privacy (sa Ingles)",
+      "sending": "Ipinapadala ang kahilingan…",
+      "submit": "Magtanong tungkol sa aralin",
+      "reassurance": "Walang bayad ang pagtatanong. Wala pang nakalaang aralin.",
+      "languageError": "Sabihin kung anong wika ang gusto mo.",
+      "nameError": "Ilagay ang pangalan mo.",
+      "phoneError": "Maglagay ng numero ng telepono na may 10–15 digit.",
+      "emailError": "Maglagay ng wastong email address o iwanang blangko.",
+      "failure": "Hindi naipadala ang kahilingan. Nandito pa ang iyong mga detalye. Subukan muli o tumawag sa 250-542-3673.",
+      "received": "Natanggap ang kahilingan",
+      "successHeading": "Pag-usapan natin ang iyong mga aralin.",
+      "success": "Salamat sa pagbabahagi ng gustong wika. Makikipag-ugnayan kami upang talakayin ang available na tulong at susunod na hakbang.",
+      "bookingNote": "Hindi pa kumpirmadong booking ng aralin ang kahilingang ito.",
+      "call": "Tumawag sa 250-542-3673"
+    }
+  },
+  "fr": {
+    "title": "Cours de conduite en français | Victoria et Langford",
+    "description": "Demandez des cours de conduite en français à Victoria et Langford. Confirmez la langue, les horaires et le prix complet avant de réserver.",
+    "heading": "Des cours de conduite.\nEn français.",
+    "intro": "Posez vos questions en français. Parlez-nous de votre expérience, de vos objectifs et des moments qui vous conviennent. Nous confirmerons les possibilités avant toute réservation.",
+    "availability": "Les cours en français dépendent de la disponibilité des moniteurs. Confirmez les modalités avant de réserver.",
+    "focusTitle": "Des explications en français. Vos objectifs à vous.",
+    "focus": "Être à l’aise en français ne nous indique pas votre expérience au volant. Précisez si vous débutez, reprenez la conduite ou avez déjà conduit ailleurs. Vous pouvez demander à discuter du vocabulaire anglais utilisé localement tout en préférant des explications en français.",
+    "preferences": [
+      "Indiquez si vous préférez des explications en français ou un mélange de français et d’anglais.",
+      "Décrivez votre expérience et ce que vous souhaitez aborder pendant les cours.",
+      "Donnez votre ville ou quartier et les horaires qui vous conviennent."
+    ],
+    "example": "J’habite à Victoria et je souhaite des cours de conduite en français. J’ai déjà conduit et j’aimerais aussi comprendre certains termes anglais utilisés ici. Merci de confirmer les disponibilités, la durée des cours et le prix complet avant la réservation.",
+    "resourcesTitle": "Des ressources officielles disponibles en français",
+    "resourceIntro": "Étudiez dans la langue qui vous convient et notez les questions à discuter. La langue des ressources et la disponibilité des cours privés se vérifient auprès de fournisseurs différents.",
+    "resources": [
+      {
+        "title": "Trouver le guide de conduite en français",
+        "text": "La page Learn to Drive Smart d’ICBC propose une version française à télécharger.",
+        "kind": "guide"
+      },
+      {
+        "title": "Essayer les questions d’entraînement en français",
+        "text": "Le français figure parmi les langues de l’outil officiel de préparation d’ICBC.",
+        "kind": "practice"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Puis-je consulter des ressources en français avant de vous contacter?",
+        "answer": "Oui. Les liens officiels de cette page proposent des options en français. Vous pouvez aussi nous contacter d’abord et préciser les sujets à aborder. Étudier ne réserve pas un cours et ne prouve pas que vous êtes prêt pour un examen."
+      },
+      {
+        "question": "L’envoi du formulaire réserve-t-il un cours?",
+        "answer": "Non. Il permet de commencer une discussion. Nous confirmerons la langue, l’horaire, le lieu de rendez-vous, la durée et le prix avant toute réservation."
+      }
+    ],
+    "ui": {
+      "home": "Accueil",
+      "hub": "Toutes les langues",
+      "enquire": "Se renseigner sur les cours",
+      "call": "Appeler",
+      "preferences": "Parlez-nous de vos préférences",
+      "example": "Un exemple de message à adapter",
+      "exampleNote": "Il s’agit d’un exemple, pas d’un témoignage. Adaptez les détails à votre situation.",
+      "resources": "Ressource officielle d’ICBC",
+      "officialNote": "La langue d’un cours privé ne détermine pas les modalités linguistiques d’un examen officiel. Vérifiez séparément le service nécessaire auprès d’ICBC.",
+      "questions": "Vos questions",
+      "otherLanguages": "Lire dans une autre langue",
+      "footer": "Cours de conduite à Victoria et Langford",
+      "privacy": "Politique de confidentialité",
+      "prices": "Tarifs et conditions",
+      "englishNote": "en anglais",
+      "formFallback": "Sans JavaScript, appelez-nous ou envoyez un courriel avec votre nom, votre langue préférée et votre quartier.",
+      "carTitle": "Notre véhicule de formation",
+      "carHint": "Faites glisser les photos ou utilisez les flèches",
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "choose": "Choisir une photo",
+      "photo": "Photo",
+      "photoAlt": "Voiture blanche de formation portant les inscriptions de Shanaya’s Driving School",
+      "carousel": "Carrousel de photos",
+      "show": "Afficher la photo"
+    },
+    "form": {
+      "ariaLabel": "Demande de cours dans votre langue",
+      "kicker": "Trouvons votre prochaine étape",
+      "heading": "Votre langue.\nVos cours de conduite.",
+      "intro": "Donnez quelques détails. Nous confirmerons les possibilités linguistiques et les cours disponibles avant votre réservation.",
+      "legend": "Votre langue préférée et vos coordonnées",
+      "language": "Langue préférée",
+      "languagePlaceholder": "Choisissez ou saisissez une langue",
+      "name": "Votre nom",
+      "phone": "Numéro de téléphone",
+      "area": "Ville ou quartier",
+      "optional": "(facultatif)",
+      "disclosure": "Ajouter un courriel ou des préférences d’apprentissage (facultatif)",
+      "email": "Courriel",
+      "message": "Qu’est-ce qui vous aiderait à apprendre?",
+      "messagePlaceholder": "Votre expérience, vos objectifs ou vos disponibilités",
+      "consent": "En envoyant cette demande, vous demandez à Shanaya’s Driving School de vous contacter au sujet du soutien linguistique et des cours.",
+      "privacy": "Politique de confidentialité (en anglais)",
+      "sending": "Envoi de votre demande…",
+      "submit": "Se renseigner sur les cours",
+      "reassurance": "Aucun paiement pour cette demande. Aucun cours n’est encore réservé.",
+      "languageError": "Indiquez votre langue préférée.",
+      "nameError": "Saisissez votre nom.",
+      "phoneError": "Saisissez un numéro de téléphone de 10 à 15 chiffres.",
+      "emailError": "Saisissez une adresse courriel valide ou laissez ce champ vide.",
+      "failure": "Votre demande n’a pas pu être envoyée. Vos informations sont toujours ici. Réessayez ou appelez le 250-542-3673.",
+      "received": "Demande reçue",
+      "successHeading": "Parlons de vos cours.",
+      "success": "Merci d’avoir indiqué votre langue préférée. Nous vous contacterons pour discuter des possibilités et de la prochaine étape.",
+      "bookingNote": "Cette demande n’est pas une réservation de cours confirmée.",
+      "call": "Appeler le 250-542-3673"
+    }
+  }
+}

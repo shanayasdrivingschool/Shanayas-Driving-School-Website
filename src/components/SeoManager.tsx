@@ -11,7 +11,7 @@ import { packageCatalog } from "@/data/packageCatalog";
 import type { SeoLandingPageFaq, SeoLandingPagePricingOffer } from "@/data/seoLandingPages";
 import { faqAnswerToPlainText } from "@/lib/faqAnswer";
 import {
-  multilingualPage, partnershipsPage, eraCourseContent, roadTestAssessment, freeTrialPage,
+  multilingualPage, languageLessonSeoByPath, partnershipsPage, eraCourseContent, roadTestAssessment, freeTrialPage,
   KNOWLEDGE_TEST_GUIDE_AUTHOR_ID, KNOWLEDGE_TEST_GUIDE_MODIFIED_ISO,
   KNOWLEDGE_TEST_GUIDE_PUBLISHED_ISO, KNOWLEDGE_TEST_GUIDE_REVIEWER_ID,
   knowledgeTestGuideFaqs, sitePolicies, paidLandingPagesByPath, paidLandingSeoVariants,
@@ -133,6 +133,10 @@ type SeoBreadcrumb = {
 };
 
 type SeoDetails = {
+  htmlLang?: string;
+  direction?: "ltr" | "rtl";
+  ogLocale?: string;
+  alternates?: { lang: string; path: string }[];
   title: string;
   description: string;
   path: string;
@@ -339,11 +343,9 @@ const setCanonical = (href: string) => {
   }
 };
 
-const setHreflangLinks = (href: string) => {
-  [
-    ["en-ca", href],
-    ["x-default", href],
-  ].forEach(([hreflang, url]) => {
+const setHreflangLinks = (href: string, alternates?: { lang: string; path: string }[]) => {
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(element => element.remove());
+  (alternates?.map(item => [item.lang, toAbsoluteUrl(toCanonicalPath(item.path))]) ?? [["en-ca", href], ["x-default", href]]).forEach(([hreflang, url]) => {
     const element =
       document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${hreflang}"]`) ??
       document.createElement("link");
@@ -492,6 +494,11 @@ const buildBreadcrumbJsonLd = (breadcrumbs?: SeoBreadcrumb[]): JsonLdObject | nu
 
 const getSeoForPath = (rawPathname: string, blogPosts: BlogPostData[]): SeoDetails => {
   const path = normalizePath(rawPathname);
+
+  if (path.startsWith("/multilingual-driving-lessons/")) {
+    const languagePage = languageLessonSeoByPath[path];
+    return languagePage ? { ...languagePage, path } : { title: "Page not found", description: "Explore Shanaya’s available driving lesson languages.", path, robots: "noindex, nofollow" };
+  }
 
   if (noIndexPrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`))) {
     return {
@@ -683,13 +690,15 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
 
     document.title = seo.title;
     setCanonical(canonicalUrl);
-    setHreflangLinks(canonicalUrl);
+    setHreflangLinks(canonicalUrl, seo.alternates);
+    document.documentElement.lang = seo.htmlLang ?? "en-CA";
+    document.documentElement.dir = seo.direction ?? "ltr";
     setMetaByName("description", seo.description);
     setMetaByName("robots", seo.robots ?? "index, follow, max-image-preview:large");
     setMetaByName("author", SITE_NAME);
 
     setMetaByProperty("og:type", seo.type ?? "website");
-    setMetaByProperty("og:locale", "en_CA");
+    setMetaByProperty("og:locale", seo.ogLocale ?? "en_CA");
     setMetaByProperty("og:site_name", SITE_NAME);
     setMetaByProperty("og:url", canonicalUrl);
     setMetaByProperty("og:title", seo.title);

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import LanguageEnquiryForm from "./LanguageEnquiryForm";
+import { nativeLanguagePages } from "@/data/nativeLanguagePages";
 
 const mocks = vi.hoisted(() => ({ invoke: vi.fn(), captcha: vi.fn(), conversion: vi.fn(), start: vi.fn(), stored: vi.fn() }));
 vi.mock("@/lib/supabaseClient", () => ({ supabase: { functions: { invoke: mocks.invoke } } }));
@@ -22,6 +23,40 @@ const setup = (language = "العربية") => {
 };
 
 describe("language support enquiry", () => {
+  it.each(nativeLanguagePages)("localises validation, retry and success for $name and keeps the native page source", async page => {
+    render(<LanguageEnquiryForm defaultLanguage={page.native} sourcePage={page.path} copy={page.form} />);
+    const form = screen.getByRole("form", { name: page.form.ariaLabel });
+    fireEvent.submit(form);
+    expect(screen.getByText(page.form.nameError)).toBeInTheDocument();
+    expect(screen.getByText(page.form.phoneError)).toBeInTheDocument();
+    expect(screen.getByLabelText(page.form.name)).toHaveFocus();
+    expect(mocks.captcha).not.toHaveBeenCalled();
+    fill(page.form.name, page.native + " Learner");
+    fill(page.form.phone, page.locale === "ur" ? "۲۵۰-۵۵۵-۰۱۲۳" : "250-555-0123");
+    mocks.invoke.mockResolvedValueOnce({ error: new Error("temporary failure") });
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(page.form.failure));
+    expect(screen.getByLabelText(page.form.language)).toHaveValue(page.native);
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(page.form.bookingNote));
+    expect(screen.getByRole("status")).toHaveFocus();
+    expect(mocks.invoke.mock.calls[1][1].body.source_page).toBe(page.path);
+    expect(mocks.invoke.mock.calls[1][1].body.phone).toBe("250-555-0123");
+    expect(mocks.invoke.mock.calls[1][1].body.payload.goal).toBe(`Language support: ${page.native}`);
+    expect(mocks.conversion).toHaveBeenCalledTimes(1);
+  });
+  it("prefills a language page without counting a form start and retains its source when the learner edits the language", async () => {
+    render(<LanguageEnquiryForm defaultLanguage="Mandarin" sourcePage="/multilingual-driving-lessons/mandarin/" />);
+    expect(screen.getByLabelText("Preferred language")).toHaveValue("Mandarin");
+    expect(mocks.start).not.toHaveBeenCalled();
+    fill("Preferred language", "Cantonese");
+    fill("Your name", "Test Learner"); fill("Phone number", "250-555-0123"); submit();
+    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+    expect(mocks.invoke.mock.calls[0][1].body.source_page).toBe("/multilingual-driving-lessons/mandarin/");
+    expect(mocks.invoke.mock.calls[0][1].body.payload.goal).toBe("Language support: Cantonese");
+    expect(mocks.invoke.mock.calls[0][1].body.payload.attribution.landing_page_id).toBe("multilingual-driving-lessons-mandarin");
+    expect(mocks.start).toHaveBeenCalledTimes(1);
+  });
   it("uses the selected hero language, lets the learner change it, and submits the current choice", async () => {
     function ConnectedForm() {
       const [language, setLanguage] = useState("Hindi");

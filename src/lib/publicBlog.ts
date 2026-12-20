@@ -68,7 +68,12 @@ export const mapPublicBlogRow = (row: PublicBlogRow): BlogPostData | null => {
 
 export const mergePublicBlogPosts = (published: BlogPostData[]) => {
   const bySlug = new Map(activeBlogPosts.map((post) => [post.slug, post]));
-  published.forEach((post) => bySlug.set(post.slug, post));
+  published.forEach((post) => {
+    const current = bySlug.get(post.slug);
+    if (!current || post.dateModified >= current.dateModified) {
+      bySlug.set(post.slug, post);
+    }
+  });
   return [...bySlug.values()];
 };
 

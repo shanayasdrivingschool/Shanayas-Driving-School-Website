@@ -78,6 +78,13 @@ export const loadSiteContent = async () => {
     const { multilingualPage } = await server.ssrLoadModule("/src/data/multilingualPage.ts");
     const { default: MultilingualContent } = await server.ssrLoadModule("/src/components/MultilingualContent.tsx");
     const multilingualHtml = renderToStaticMarkup(createElement(MultilingualContent));
+    const { languageLessonPages } = await server.ssrLoadModule("/src/data/languageLessonPages.ts");
+    const { default: LanguageLessonContent } = await server.ssrLoadModule("/src/components/LanguageLessonContent.tsx");
+    const { nativeLanguagePages } = await server.ssrLoadModule("/src/data/nativeLanguagePages.ts");
+    const { lessonLanguages, languageAlternates } = await server.ssrLoadModule("/src/data/lessonLanguages.ts");
+    const { default: NativeLanguageContent } = await server.ssrLoadModule("/src/components/NativeLanguageContent.tsx");
+    const nativeLanguageHtml = Object.fromEntries(nativeLanguagePages.map(page => [page.path, renderToStaticMarkup(createElement(NativeLanguageContent, { page }))]));
+    const languageLessonHtml = Object.fromEntries(languageLessonPages.map(page => [page.path, renderToStaticMarkup(createElement(LanguageLessonContent, { page }))]));
     const { partnershipsPage } = await server.ssrLoadModule("/src/data/partnershipsPage.ts");
     const { default: PartnershipsContent } = await server.ssrLoadModule("/src/components/PartnershipsContent.tsx");
     const partnershipsHtml = renderToStaticMarkup(createElement(PartnershipsContent));
@@ -115,7 +122,10 @@ export const loadSiteContent = async () => {
     ]);
     const publishedCmsPosts = await loadPublishedBlogs(buildEnv);
     const mergedBlogPosts = new Map(renderedCodePosts);
-    publishedCmsPosts.forEach((post) => mergedBlogPosts.set(post.slug, post));
+    publishedCmsPosts.forEach((post) => {
+      const current = mergedBlogPosts.get(post.slug);
+      if (!current || post.dateModified >= current.dateModified) mergedBlogPosts.set(post.slug, post);
+    });
 
     return {
       /* Named content authors, plus the schema builders src/ uses for them, so
@@ -124,6 +134,10 @@ export const loadSiteContent = async () => {
       homeSeo, homePageSchema,
       multilingualPage,
       multilingualHtml,
+      languageLessonPages: languageLessonPages.map(page => ({ ...page, alternates: languageAlternates(lessonLanguages.find(language => language.slug === page.slug)) })),
+      nativeLanguagePages,
+      nativeLanguageHtml,
+      languageLessonHtml,
       partnershipsPage,
       partnershipsHtml,
       eraCourseContent,

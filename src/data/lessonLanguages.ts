@@ -7,4 +7,12 @@ export const lessonLanguages = [
   { slug: "cantonese", name: "Cantonese", native: "廣東話", code: "yue" },
   { slug: "tagalog", name: "Tagalog", native: "Tagalog", code: "tl" },
   { slug: "french", name: "French", native: "Français", code: "fr" },
-].map(language => ({ ...language, path: `/multilingual-driving-lessons/${language.slug}/` }));
+].map(language => {
+  const path = `/multilingual-driving-lessons/${language.slug}/`;
+  const locale = language.code === "yue" ? "zh-Hant" : language.code;
+  return { ...language, path, locale, nativePath: language.code === "en" ? path : `${path}${locale.toLowerCase()}/` };
+});
+
+export const languageAlternates = (language: typeof lessonLanguages[number]) => language.code === "en"
+  ? [{ lang: "en", path: language.path }, { lang: "x-default", path: language.path }]
+  : [{ lang: "en", path: language.path }, { lang: language.locale, path: language.nativePath }, { lang: "x-default", path: language.path }];

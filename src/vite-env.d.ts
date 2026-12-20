@@ -46,6 +46,7 @@ declare module "virtual:site-summaries" {
   export const freeTrialPage: Pick<typeof import("./data/freeTrialPage").freeTrialPage, "title" | "description" | "image" | "faqs">;
   export const roadTestAssessment: Pick<typeof import("./data/roadTestAssessment").roadTestAssessment, "title" | "description" | "image" | "faqs">;
   export const multilingualPage: Pick<typeof import("./data/multilingualPage").multilingualPage, "title" | "description" | "image" | "faqs">;
+  export const languageLessonSeoByPath: Record<string, Pick<import("./data/languageLessonPages").LanguageLessonPage, "title" | "description" | "image" | "faqs" | "breadcrumbs"> & Partial<Pick<import("./data/nativeLanguagePages").NativeLanguagePage, "htmlLang" | "direction" | "ogLocale" | "alternates" | "imageAlt">>>;
   export const partnershipsPage: Pick<typeof import("./data/partnershipsPage").partnershipsPage, "title" | "description" | "image" | "faqs">;
   export const eraCourseContent: Pick<typeof import("./data/eraCourseContent").eraCourseContent, "seoTitle" | "description" | "faqs" | "heroImage">;
 }

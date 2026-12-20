@@ -1,3 +1,4 @@
+import { withMultilingualArticles } from "./multilingualBlogPosts";
 import type { ReactNode } from "react";
 import { icbcReflectorsPost } from "./icbcReflectorsPost";
 import { jamesBayGettingStartedPost, parentEraSupportPost, victoriaRefresherPost } from "./jamesBayPosts";
@@ -2701,6 +2702,6 @@ export const blogPosts: BlogPostData[] = [
 
 /* Retained above as redirect-source copy while links and historical references
    are consolidated into the surviving checklist article. */
-export const activeBlogPosts = blogPosts.filter(
+export const activeBlogPosts = withMultilingualArticles(blogPosts.filter(
   (post) => post.slug !== "how-to-pass-driving-test-victoria-bc",
-);
+));
