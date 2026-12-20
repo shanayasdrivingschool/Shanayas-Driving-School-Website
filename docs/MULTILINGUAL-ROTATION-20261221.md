@@ -6,7 +6,9 @@ CSS drives a 12-second cycle (three seconds per language) through transform/opac
 
 Remove the now-unused card selection wiring; users still choose/type their language in the existing form. Rotation never changes form input. The existing form submission/CAPTCHA/storage logic is untouched.
 
-Focused rendering and functional verification passed. Publication state: implemented locally. No new editorial claims requiring subject review.
+Focused rendering and functional verification passed. Publication state: live confirmed December 21, 2026 at https://www.shanayasdrivingschool.com/multilingual-driving-lessons/. No new editorial claims requiring subject review.
 
 
 Validation: scoped ESLint passed; isolated build produced 112 routes and 30 blogs, with 1,463 module/preload references verified. Browser checks passed at 320, 390, 768, 1024 and 1440 pixels, including each language phase, a naturally timed full cycle at mobile width, pause/resume, offscreen pause and a simulated document-visibility change. Rotation preserved the entered language and did not move the car-note block or cause horizontal overflow. Reduced-motion and no-JavaScript checks show four static language labels with no rotation controls/animations. Main headline and Inter styling retained; screenshots inspected. No production leads submitted. Other generated page content unchanged after normalizing asset references; 265 new/changed build files selected. CSS/code and browser behaviour were checked; no real-device GPU/frame-rate measurement is claimed.
+
+Live verification passed at 390px and 1440px, including the naturally timed cycle, pause/resume, offscreen and simulated hidden-document pause, and unchanged form input. Reduced-motion and no-JavaScript fallbacks also passed. All 265 published files returned HTTP 200, matched the tested bytes and had correct JavaScript MIME types. Source release `0528514c`; deployment `5fc0e16b`. Evidence and screenshots: `tmp/multilingual-rotation-20261221/`.
