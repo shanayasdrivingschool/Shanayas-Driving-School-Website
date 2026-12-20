@@ -27,7 +27,7 @@ Keep the existing March 14, 2027 content-review target, or review earlier if lan
 
 Focused review on December 20, 2026: **Page quality: Ready. Intent satisfaction: Ready.** The page leads with the language-specific lesson offer, retains the confirmed language conditions, offers direct calls and a compact enquiry near the opening, and works across the tested widths. This is a review of the redesigned page and enquiry flow, not a new audit of every shared site claim or an observed conversion improvement.
 
-Publication state: **implemented locally**; live confirmation follows deployment.
+Publication state: **live confirmed** for the initial redesign on December 20, 2026; a final anchor-spacing adjustment is being verified. Initial source release `8461de29`, deployment `b95c999f`; all 267 published files returned HTTP 200, matched the tested bytes and had correct JavaScript MIME types.
 
 Completed checks:
 - Scoped ESLint and whitespace checks passed.
@@ -40,3 +40,7 @@ Completed checks:
 - Corrected the existing site zoom's effect on this page, keeping form controls at a 16px input font size and native-language labels unbroken. Shared header/navigation typography is preserved. The school car gallery still contains all three owner-selected photographs.
 
 Visual polish and browser validation do not establish higher dwell time, more enquiries or rankings. No consumer research, real-device performance measurement or production notification-delivery test is claimed.
+
+Final polish: offset the enquiry anchor by 144px so returning from the closing CTA leaves the form heading below the fixed navigation. No business copy, form storage or other-page content changes.
+
+The final anchor adjustment passed the five-width browser suite, including an explicit check that the form heading stays below the fixed header. Initial live mobile/desktop, no-JavaScript and animation checks also passed. The spacing release selects 264 new/changed build files; other page content remains unchanged.
