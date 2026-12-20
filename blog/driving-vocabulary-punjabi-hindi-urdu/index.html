@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-CA" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
+    <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
+
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
+    <title>Driving Vocabulary in Punjabi, Hindi and Urdu</title>
+    <meta name="description" content="Explore English driving terms with Punjabi, Hindi and Urdu wording, plain-English explanations and questions to discuss with your instructor." />
+    <meta name="author" content="Shanaya's Driving School" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1d52a1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="canonical" href="https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/" />
+    
+    
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="Shanaya's Driving School" />
+    <meta property="og:url" content="https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/" />
+    <meta property="og:title" content="Driving Vocabulary in Punjabi, Hindi and Urdu" />
+    <meta property="og:description" content="Explore English driving terms with Punjabi, Hindi and Urdu wording, plain-English explanations and questions to discuss with your instructor." />
+    <meta property="og:image" content="https://www.shanayasdrivingschool.com/blog/multilingual/03-driving-vocabulary.webp" />
+    <meta property="og:image:alt" content="Illustration of blank vocabulary cards, a notebook and car-related study objects." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Driving Vocabulary in Punjabi, Hindi and Urdu" />
+    <meta name="twitter:description" content="Explore English driving terms with Punjabi, Hindi and Urdu wording, plain-English explanations and questions to discuss with your instructor." />
+    <meta name="twitter:image" content="https://www.shanayasdrivingschool.com/blog/multilingual/03-driving-vocabulary.webp" />
+    <meta name="twitter:image:alt" content="Illustration of blank vocabulary cards, a notebook and car-related study objects." />
+
+    <!-- Hide the SEO / no-JS fallback (#seo-fallback) so it doesn't flash unstyled before React mounts.
+         React replaces #root on load; no-JS users still get the fallback via the noscript override. -->
+    <style>
+      #seo-fallback { display: none; }
+    </style>
+    <noscript>
+      <style>
+        #seo-fallback { display: block; }
+      </style>
+    </noscript>
+    <script type="module" crossorigin src="/assets/index-HvrWp5Lj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-sjtSOjjr.css">
+      <link rel="alternate" hreflang="en-ca" href="https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/" />
+      <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/" />
+      <meta property="article:published_time" content="2026-12-21" />
+      <meta property="article:modified_time" content="2026-12-21" />
+      <meta property="article:section" content="Multilingual Driving Lessons" />
+      <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Location (Westshore)","description":"Driving lessons in Langford and Westshore, BC. Find our Leigh Road location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Location (James Bay)","description":"Driving lessons in James Bay, Victoria, BC. Find our Niagara Street location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
+      <script id="article-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/#article","url":"https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/"},"headline":"English Driving Vocabulary Explained in Punjabi, Hindi and Urdu","description":"Explore English driving terms with Punjabi, Hindi and Urdu wording, plain-English explanations and questions to discuss with your instructor.","image":"https://www.shanayasdrivingschool.com/blog/multilingual/03-driving-vocabulary.webp","datePublished":"2026-12-21","dateModified":"2026-12-21","articleSection":"Multilingual Driving Lessons","inLanguage":"en-CA","author":{"@type":"Organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/about/"},"publisher":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}</script>
+      <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.shanayasdrivingschool.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.shanayasdrivingschool.com/blog/"},{"@type":"ListItem","position":3,"name":"Multilingual Driving Lessons","item":"https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/"}]}</script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBHTLPVS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root">
+      <main id="seo-fallback">
+        <article>
+        <h1>English Driving Vocabulary Explained in Punjabi, Hindi and Urdu</h1>
+        <p>Explore English driving terms with Punjabi, Hindi and Urdu wording, plain-English explanations and questions to discuss with your instructor.</p>
+        <p>By Shanaya's Driving School · Published December 21, 2026 · 3 min read · Multilingual Driving Lessons</p>
+        <div><style>.multilingual-article{min-width:0}.multilingual-article .table-scroll{max-width:100%;overflow-x:auto;margin:1.5rem 0;border:1px solid #d9dfe3;border-radius:12px}.multilingual-article table{width:100%;min-width:570px;border-collapse:collapse}.multilingual-article td,.multilingual-article th{padding:14px;text-align:left;vertical-align:top;border:1px solid #d9dfe3}.multilingual-article thead{background:#17354a;color:white}.multilingual-article figure{margin:2rem 0}.multilingual-article figure img{display:block;width:100%;height:auto;border-radius:12px}.multilingual-article figcaption{font-size:14px;line-height:1.6;color:#536573;margin-top:10px}.multilingual-article [lang=ur]{direction:rtl;text-align:right;font-family:system-ui,sans-serif}.multilingual-article [lang=pa],.multilingual-article [lang=hi]{font-family:system-ui,sans-serif}</style><div class="multilingual-article">
+<p>A familiar word in your preferred language can help you ask a clearer question about an English driving term. This short glossary pairs common terms with Punjabi, Hindi and Urdu wording, followed by plain-English explanations. It is a discussion aid, not a complete driving lesson, legal definition or official ICBC translation.</p>
+<p>Punjabi is shown in Gurmukhi script, Hindi in Devanagari and Urdu in its usual right-to-left script. Everyday wording can vary. Ask for an explanation of the situation as well as the word, especially when a term describes a driving action or responsibility.</p>
+<h2 id="vehicle-words">Start with the vehicle and the road</h2>
+<div class="table-scroll" role="region" aria-label="Vehicle vocabulary in four languages" tabindex="0"><table><thead><tr><th scope="col">English</th><th scope="col">Punjabi</th><th scope="col">Hindi</th><th scope="col">Urdu</th></tr></thead><tbody>
+<tr><th scope="row">Steering wheel</th><td lang="pa">ਸਟੀਅਰਿੰਗ ਵ੍ਹੀਲ</td><td lang="hi">स्टीयरिंग व्हील</td><td lang="ur" dir="rtl">اسٹیئرنگ وہیل</td></tr>
+<tr><th scope="row">Brake</th><td lang="pa">ਬ੍ਰੇਕ</td><td lang="hi">ब्रेक</td><td lang="ur" dir="rtl">بریک</td></tr>
+<tr><th scope="row">Seat belt</th><td lang="pa">ਸੀਟ ਬੈਲਟ</td><td lang="hi">सीट बेल्ट</td><td lang="ur" dir="rtl">سیٹ بیلٹ</td></tr>
+<tr><th scope="row">Mirror</th><td lang="pa">ਸ਼ੀਸ਼ਾ</td><td lang="hi">शीशा</td><td lang="ur" dir="rtl">آئینہ</td></tr>
+<tr><th scope="row">Lane</th><td lang="pa">ਲੇਨ</td><td lang="hi">लेन</td><td lang="ur" dir="rtl">لین</td></tr>
+<tr><th scope="row">Pedestrian</th><td lang="pa">ਪੈਦਲ ਯਾਤਰੀ</td><td lang="hi">पैदल यात्री</td><td lang="ur" dir="rtl">پیدل چلنے والا</td></tr>
+</tbody></table></div>
+<p><strong>Steering wheel</strong> names the control used to steer the vehicle. <strong>Brake</strong> refers to the system or control used to slow or stop it. <strong>Seat belt</strong> names the restraint worn by an occupant. These labels identify things; they do not explain how to use them correctly.</p>
+<p><strong>Mirror</strong> may mean the inside rear-view mirror or an outside side mirror. Ask which one is being discussed. Ask your instructor to explain the word <strong>lane</strong> using a specific example from the official study guide. A <strong>pedestrian</strong> is a person travelling on foot.</p>
+<figure><img src="/blog/multilingual/03-driving-vocabulary.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustration of blank vocabulary cards, a notebook and car-related study objects."><figcaption>AI illustration of a vocabulary study setup. The written glossary is separate from the artwork.</figcaption></figure>
+<h2 id="words-and-explanations">Ask about the word and the situation</h2>
+<p>A translated label can help you begin a conversation. It cannot explain a traffic rule or show how to perform a driving skill. For unfamiliar instructions, ask your instructor to explain the meaning and discuss the relevant example with you. Use <a href="https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart">ICBC’s Learn to Drive Smart guide</a> for official study material.</p>
+<h2 id="build-a-personal-list">Make a word list for your next lesson discussion</h2>
+<p>Choose three unfamiliar words. Beside each one, write where you encountered it, your current understanding and one question. For example: “When you say mirror, which mirror do you mean?” This gives the instructor a specific misunderstanding to address.</p>
+<p>Keep the list for study and discussion. It is not a prompt to read or use a device while driving. Understanding a translation also does not establish that you can perform the related skill.</p>
+<p>For lesson enquiries, explore our <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/">Punjabi lessons</a>, <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/">Hindi lessons</a> and <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/">Urdu lessons</a>. Confirm the language arrangement before booking.</p>
+<h2 id="official-study-material">Use official study material with the glossary</h2>
+<p>ICBC provides a Punjabi download of <a href="https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart">Learn to Drive Smart</a>. Its <a href="https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test">practice knowledge test</a> is another study resource. Check each resource’s available languages rather than assuming all translations exist.</p>
+<p>For help discussing lesson language preferences in Victoria or Langford, <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/">enquire about multilingual lessons at Shanaya’s</a> or <a href="tel:+12505423673">call 250-542-3673</a>. Tell us the language and script you prefer; support is confirmed before booking.</p>
+</div></div>
+        </article>
+        <footer class="branch-footer"><nav aria-label="Our Greater Victoria locations" class="branch-offices">
+<section data-location-contact="langford">
+<h2><a href="/locations/langford/">Langford Location:</a></h2>
+<address><a href="https://maps.app.goo.gl/dAwuQFZEFyyi8jt17">Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada</a></address>
+<p>9:00 AM–9:00 PM, Monday to Sunday</p><p><a href="tel:+12505423673">250-542-3673</a></p><p><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a></p>
+</section>
+<section data-location-contact="victoria-james-bay">
+<h2><a href="/locations/victoria-james-bay/">Victoria Location:</a></h2>
+<address><a href="https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6">503 Niagara St<br>Victoria, BC V8V 2G4<br>Canada</a></address>
+<p>9:00 AM–9:00 PM, Monday to Sunday</p><p><a href="tel:+12505423673">250-542-3673</a></p><p><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a></p>
+</section>
+</nav><p><a href="/multilingual-driving-lessons/">Language support</a></p></footer>
+        <nav aria-label="Important pages">
+          <a href="https://www.shanayasdrivingschool.com/">Driving Lessons in Victoria &amp; Langford, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons/">ICBC driving lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-prep/">ICBC road test preparation in BC</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/">Driving Courses in Victoria &amp; Langford, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/">Driving Lesson Packages in Greater Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/pricing/">Driving lesson pricing and packages</a>
+          <a href="https://www.shanayasdrivingschool.com/apply/">Book Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/about/">About Shanaya's Driving School, Victoria BC</a>
+          <a href="https://www.shanayasdrivingschool.com/contact/">Contact Shanaya's Driving School</a>
+          <a href="https://www.shanayasdrivingschool.com/faq/">BC Knowledge Test, Road Test &amp; Lesson FAQ</a>
+        </nav>
+        <nav aria-label="Driving courses">
+          <a href="https://www.shanayasdrivingschool.com/courses/beginner-driving-course/">Beginner's Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/knowledge-test-prep-course/">Knowledge Test Prep Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/parking-course/">Parking Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/make-your-own-class/">Make Your Own Class</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/lesson-road-test-prep-course/">Road Test Package</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/road-test-prep-course/">Road Test Prep Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/defensive-driving-course/">Defensive Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/new-to-canada/">New to Canada</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/refresher-driving-course/">Refresher Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/mock-test-evaluation/">Mock Test Evaluation</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/confidence-booster-course/">Confidence Booster Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/advanced-driving-course/">Advanced Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/winter-driving-course/">Winter Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/seniors-driving-course/">Enhanced Road Assessment</a>
+        </nav>
+        <nav aria-label="Lesson packages, extras and payment plans">
+          <a href="https://www.shanayasdrivingschool.com/payment-plan-options/">Driving Lesson Payment Plans in B.C.</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/fresh-start/">Fresh Start</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/skill-builder/">Skill Builder</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/final-lap/">Final Lap</a>
+          <a href="https://www.shanayasdrivingschool.com/extras/car-rental/">Car Rental</a>
+        </nav>
+        <nav aria-label="Content authors">
+          <a href="https://www.shanayasdrivingschool.com/authors/joyce/">Joyce, Chief Executive Officer</a>
+          <a href="https://www.shanayasdrivingschool.com/authors/azy/">Azy, Driving instructor</a>
+          <a href="https://www.shanayasdrivingschool.com/authors/alden/">Alden, Administration officer</a>
+        </nav>
+        <nav aria-label="Guides and resources">
+          <a href="https://www.shanayasdrivingschool.com/knowledge-test-practice/">ICBC Knowledge Test Practice Victoria &amp; Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/knowledge-test-guide/">B.C. Class 7 Knowledge Test Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/bc-graduated-licensing-program/">Which B.C. GLP rules apply before and after October 19, 2026?</a>
+          <a href="https://www.shanayasdrivingschool.com/icbc-approved-driving-school/">Licensed driving school in Langford, BC</a>
+        </nav>
+        <nav aria-label="Service areas and specialist lessons">
+          <a href="https://www.shanayasdrivingschool.com/beginner-driving-lessons-victoria/">Beginner Driving Lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-langford/">Langford Location</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-colwood/">Driving lessons in Colwood, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-saanich/">Driving lessons in Saanich, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-view-royal/">Driving lessons in View Royal, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/">Nervous driver lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-prep-victoria/">Road test prep in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/mock-road-test-victoria/">Mock road test in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-vehicle/">ICBC road test car rental in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/intensive-driving-course/">Intensive driving course in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-instructor-victoria/">Find a driving instructor in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driver-education-training/">Four driver-education options in B.C.</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-sidney/">Driving lessons in Sidney</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-metchosin/">Driving lessons in Metchosin</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-sooke/">Driving lessons in Sooke</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-duncan/">Driving lessons in Duncan</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-salt-spring/">Driving lessons on Salt Spring Island</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-esquimalt/">Driving lessons in Esquimalt</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-oak-bay/">Driving lessons in Oak Bay</a>
+          <a href="https://www.shanayasdrivingschool.com/free-trial/">Free Trial Driving Lesson in Victoria &amp; Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/locations/langford/">Langford Driving School, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/locations/victoria-james-bay/">James Bay Driving School, Victoria BC</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/">Multilingual Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/english/">English Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/">Punjabi Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/">Hindi Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/">Urdu Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/">Mandarin Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/cantonese/">Cantonese Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/">Tagalog Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/french/">French Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/pa/">ਵਿਕਟੋਰੀਆ ਅਤੇ ਲੈਂਗਫੋਰਡ ਵਿੱਚ ਪੰਜਾਬੀ ਡਰਾਈਵਿੰਗ ਲੈਸਨ</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/hi/">विक्टोरिया और लैंगफोर्ड में हिन्दी ड्राइविंग लेसन</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/ur/">وکٹوریا اور لینگفورڈ میں اردو ڈرائیونگ اسباق</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/zh-hans/">维多利亚及兰福德普通话驾驶课程</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/cantonese/zh-hant/">維多利亞及蘭福德廣東話駕駛課程</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/">Aralin sa Pagmamaneho sa Tagalog</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/french/fr/">Cours de conduite en français</a>
+          <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/">Health, Illness Prevention &amp; Fitness-to-Drive Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/privacy-policy/">Privacy Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/installment-policy/">Installment Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/in-vehicle-passenger-policy/">In-Vehicle Passenger Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/promotions-and-discounts/">Promotions &amp; Discounts Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/cancellation-and-rescheduling/">Cancellation &amp; Rescheduling Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/terms-and-conditions/">Terms &amp; Conditions</a>
+        </nav>
+        <nav aria-label="Driving tips and guides">
+          <a href="https://www.shanayasdrivingschool.com/blog/">Driving tips and road test resources</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/multilingual-driving-lessons-shanayas-questions/">Multilingual Driving Lessons at Shanaya’s: Your Questions Answered</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/">English Driving Vocabulary Explained in Punjabi, Hindi and Urdu</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lesson-languages-vs-icbc-test-languages/">Driving Lesson Languages vs. ICBC Test Languages: What’s the Difference?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-victoria-english-second-language/">Learning to Drive in Victoria When English Isn’t Your First Language</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/free-icbc-reflectors-victoria-schools/">Free ICBC Reflectors: How Victoria Schools Can Request Them</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/helping-parent-era-preparation-victoria/">Helping a Parent Arrange ERA Preparation in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/returning-to-driving-victoria-refresher-lessons/">Returning to Driving in Victoria: Refresher Lessons for Everyday Trips</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lessons-james-bay-getting-started/">Driving Lessons in James Bay: Getting Started at Shanaya's</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/era-assessments-packages-victoria-langford/">ERA Assessments and Preparation Packages at Shanaya's Driving School</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/enhanced-road-assessment-victoria-preparation/">Enhanced Road Assessment in Victoria: What to Expect and How to Prepare</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/victoria-transit-strike-november-27-2026/">Victoria Transit Strike Planned for November 27: What Is Confirmed</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/greater-victoria-roadwork-route-alerts-november-2026/">Greater Victoria Roadwork and Route Alerts for Nov. 2–6, 2026</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/fog-malahat-island-highway-driving-checklist/">Fog on the Malahat and Island Highway: A Low-Visibility Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/lets-get-visible-greater-victoria-driver-pedestrian-checklist/">Let’s Get Visible Day in Greater Victoria: A Driver and Pedestrian Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/project-red-ribbon-sober-driving-pledge-victoria/">Project Red Ribbon and December's Impaired-Driving Campaign: A Victoria Travel Plan</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-confidence/">Knowledge Test Practice Langford: How to Build Confidence Before Your ICBC Knowledge Test</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-road-signs/">Knowledge Test Practice Langford: Road Signs and Rules You Need to Know</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-step-by-step/">Knowledge Test Practice Langford: A Step-by-Step Guide for New Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-common-questions/">Knowledge Test Practice Victoria: How to Prepare for Common ICBC Test Questions</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-what-to-study/">Knowledge Test Practice Victoria: What to Study Before Your ICBC Test</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/parents-teen-drivers-victoria-bc-guide/">For Parents of Teen Drivers in Victoria: A Practical Guide to Safer Practice</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-as-an-adult-victoria/">Learning to Drive as an Adult in Victoria: A Practical Starting Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/how-many-driving-lessons-before-victoria-driving-test/">How Many Driving Lessons Do You Need Before a Victoria Driving Test?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/six-mile-exit-pileup-lessons-student-drivers/">What a Four-Vehicle Collision Near Six Mile Exit Can Teach Student Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/late-night-crash-langford-night-driving-safety/">A Late-Night Crash Near Langford Is a Reminder Every Driver Needs</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/mckenzie-avenue-highway-collisions-safety-lessons/">Two McKenzie Avenue Highway Collisions: Essential Safety Lessons for New Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/choosing-driving-school-first-time-victoria-langford/">How to Choose a Driving School in Victoria and Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lessons-cost-victoria-bc-2026/">How Much Do Driving Lessons Cost in Victoria, BC in 2026?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/icbc-road-test-victoria-mckenzie-office/">ICBC's Victoria Road Test Office on McKenzie Avenue: What the Area Asks of You</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/bc-glp-changes-2026/">B.C. GLP Changes on October 19, 2026: Second Road Test, DRA and New Timelines</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/icbc-road-test-tips-victoria/">Class 7 Road Test Tips for Victoria Driving Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/pass-road-test/">B.C. Class 7 Road Test: Readiness and Test-Day Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/defensive-driving/">Defensive Driving in B.C.: A Practical Risk-Management Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/newcomers-guide-bc/">Moving to B.C.: A Driving Guide for Newcomers in Victoria</a>
+        </nav>
+        <nav aria-label="Helpful ICBC resources">
+          <a href="https://www.icbc.com/driver-licensing/visit-dl-office/Book-a-road-test">Book an ICBC road test</a>
+          <a href="https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test">ICBC practice knowledge test</a>
+          <a href="https://www.icbc.com/driver-licensing">ICBC driver licensing</a>
+        </nav>
+      </main>
+    </div>
+  </body>
+</html>

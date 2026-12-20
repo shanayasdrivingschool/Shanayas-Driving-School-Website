@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="tl" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
+    <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
+
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
+    <title>Aralin sa Pagmamaneho sa Tagalog | Victoria at Langford</title>
+    <meta name="description" content="Magtanong tungkol sa aralin sa pagmamaneho sa Tagalog sa Victoria at Langford. Kumpirmahin ang wika, oras at buong presyo bago mag-book." />
+    <meta name="author" content="Shanaya's Driving School" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1d52a1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="canonical" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/" />
+    
+    
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tl_PH" />
+    <meta property="og:site_name" content="Shanaya's Driving School" />
+    <meta property="og:url" content="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/" />
+    <meta property="og:title" content="Aralin sa Pagmamaneho sa Tagalog | Victoria at Langford" />
+    <meta property="og:description" content="Magtanong tungkol sa aralin sa pagmamaneho sa Tagalog sa Victoria at Langford. Kumpirmahin ang wika, oras at buong presyo bago mag-book." />
+    <meta property="og:image" content="https://www.shanayasdrivingschool.com/vehicles/school-car-front-960-b1665a91cf.webp" />
+    <meta property="og:image:alt" content="Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aralin sa Pagmamaneho sa Tagalog | Victoria at Langford" />
+    <meta name="twitter:description" content="Magtanong tungkol sa aralin sa pagmamaneho sa Tagalog sa Victoria at Langford. Kumpirmahin ang wika, oras at buong presyo bago mag-book." />
+    <meta name="twitter:image" content="https://www.shanayasdrivingschool.com/vehicles/school-car-front-960-b1665a91cf.webp" />
+    <meta name="twitter:image:alt" content="Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School" />
+
+    <!-- Hide the SEO / no-JS fallback (#seo-fallback) so it doesn't flash unstyled before React mounts.
+         React replaces #root on load; no-JS users still get the fallback via the noscript override. -->
+    <style>
+      #seo-fallback { display: none; }
+    </style>
+    <noscript>
+      <style>
+        #seo-fallback { display: block; }
+      </style>
+    </noscript>
+    <script type="module" crossorigin src="/assets/index-HvrWp5Lj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-sjtSOjjr.css">
+      <link rel="alternate" hreflang="en" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/" />
+      <link rel="alternate" hreflang="tl" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/" />
+      <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/" />
+      <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Location (Westshore)","description":"Driving lessons in Langford and Westshore, BC. Find our Leigh Road location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Location (James Bay)","description":"Driving lessons in James Bay, Victoria, BC. Find our Niagara Street location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
+      <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Puwede bang Tagalog at Ingles ang gamitin?","acceptedAnswer":{"@type":"Answer","text":"Oo. Ilagay ang gusto mong kombinasyon sa iyong mensahe, pati ang mga salitang Ingles na hindi pamilyar sa iyo. Pag-uusapan natin kung ano ang maaaring ayusin bago ka mag-book."}},{"@type":"Question","name":"Naka-book na ba ang aralin kapag naipadala ang form?","acceptedAnswer":{"@type":"Answer","text":"Hindi. Ang form ay para simulan ang pag-uusap. Kailangan munang kumpirmahin ang wika, oras, tagpuan, haba ng aralin at presyo bago mag-book."}}]}</script>
+      <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.shanayasdrivingschool.com/"},{"@type":"ListItem","position":2,"name":"Lahat ng wika","item":"https://www.shanayasdrivingschool.com/multilingual-driving-lessons/"},{"@type":"ListItem","position":3,"name":"Tagalog","item":"https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/"}]}</script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBHTLPVS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root">
+      <main id="seo-fallback"><div class="language-page native-language-page" lang="tl" dir="ltr"><style>.site-page-scale:has(.language-page) { zoom: 1; }
+.language-page { font-family: Inter, sans-serif; --language-navy: #102e49; --language-cream: #fffaf1; --language-gold: #f2cc91; color: var(--language-navy); background: #fff; overflow-wrap: anywhere; }
+.language-wrap { width: min(1240px, 100% - 64px); margin-inline: auto; }
+.language-page h1, .language-page h2, .language-page h3 { font-family: inherit; font-weight: 700; letter-spacing: -.035em; }
+.language-page em { font-family: inherit; font-style: normal; font-weight: inherit; }
+.language-page a, .language-page button { -webkit-tap-highlight-color: transparent; }
+.language-page :is(a, button, summary):focus-visible { outline: 3px solid #d9a24e; outline-offset: 5px; }
+.language-header, .language-hero { background: var(--language-navy); color: var(--language-cream); }
+.language-hero { position: relative; padding: 48px 0 64px; border-bottom: 6px solid var(--language-gold); }
+.language-hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 5vw, 80px); }
+.language-eyebrow, .language-section-kicker, .language-form-kicker { font-size: 11px; line-height: 1.8; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.language-eyebrow { display: flex; align-items: center; gap: 10px; color: var(--language-gold); }
+.language-eyebrow > span { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: currentColor; }
+.language-page h1 { margin-top: 22px; font-size: clamp(44px, 4.5vw, 66px); line-height: 1.06; }
+.language-page h1 em { color: var(--language-gold); letter-spacing: -.045em; }
+.language-lead { max-width: 490px; margin-top: 24px; color: #d9e3eb; font-size: 17px; line-height: 1.8; }
+.language-availability { margin-top: 14px; max-width: 490px; color: #ccd9e4; font-size: 12px; line-height: 1.8; }
+.language-availability a { text-decoration: underline; text-underline-offset: 3px; }
+.language-car-note { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; margin-top: 30px; border-top: 1px solid #496178; padding-top: 24px; }
+.language-car-note img { width: 100%; height: auto; border-radius: 12px 32px 12px 12px; }
+.language-note-kicker { display: block; font-size: 10px; line-height: 1.7; letter-spacing: .1em; text-transform: uppercase; color: #d9e3eb; }
+.language-car-note p { margin-top: 8px; font-family: inherit; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.25; font-style: normal; font-weight: 600; color: var(--language-gold); }
+.language-car-note a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 12px; font-weight: 600; }
+.language-enquiry { scroll-margin-top: 144px; }
+.language-form { color: var(--language-navy); background: var(--language-cream); border-top: 4px solid var(--language-gold); border-radius: 20px; padding: clamp(24px, 2.6vw, 36px); box-shadow: 0 18px 60px #061d3433; }
+.language-form-kicker { color: #795a33; }
+.language-page .language-form h2, .language-form-fallback h2 { font-size: clamp(28px, 2.5vw, 36px); line-height: 1.12; margin-top: 10px; }
+.language-form-intro { font-size: 13px; line-height: 1.7; margin-top: 12px; color: #506170; }
+.language-form fieldset { margin-top: 22px; gap: 16px; }
+.language-form label { font-size: 13px; }
+.language-form input, .language-form textarea { border-radius: 8px; border-color: #b7c4cd; margin-top: 6px; font-size: 16px; min-height: 48px; padding: 10px 12px; }
+.language-form input { scroll-margin-top: 120px; }
+.language-form .language-form-optional { grid-column: 1 / -1; border-top: 1px solid #ddd9d2; padding-top: 12px; }
+.language-form-optional summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 16px; cursor: pointer; font-size: 13px; font-weight: 600; list-style: none; }
+.language-form-optional summary::-webkit-details-marker { display: none; }
+.language-form-optional summary::after { content: "+"; font-size: 22px; font-weight: 400; }
+.language-form-optional[open] summary::after { content: "−"; }
+.language-optional-fields { display: grid; gap: 16px; margin-top: 10px; }
+.language-form .language-consent { font-size: 11px; line-height: 1.7; color: #506170; }
+.language-form .language-submit { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 14px; min-height: 54px; border-radius: 9px; }
+.language-form-reassurance { text-align: center; font-size: 11px; color: #506170; margin-top: 12px; }
+.language-hero-call { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 52px; margin-top: 14px; color: #e5edf4; font-size: 12px; }
+.language-hero-call strong { display: inline-block; color: var(--language-gold); font-weight: 600; }
+.language-form-fallback { padding: 32px; background: var(--language-cream); border-radius: 20px; color: var(--language-navy); }
+.language-form-fallback p:not(.language-form-kicker) { margin-block: 20px; line-height: 1.8; }
+.language-form-fallback a { display: flex; margin-top: 20px; }
+.language-comfort, .language-how { padding-block: 80px; }
+.language-section-kicker { color: #816137; margin-bottom: 16px; }
+.language-page h2 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.15; }
+.language-section-intro > p:last-child:not(.language-section-kicker) { margin-top: 20px; color: #526475; line-height: 1.8; }
+.language-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 40px; }
+.language-benefits article { border-top: 1px solid #cbd4db; padding-top: 24px; }
+.language-step-number { font-size: 12px; color: #816137; }
+.language-benefits h3, .language-steps h3 { font-size: 21px; line-height: 1.3; margin-top: 14px; }
+.language-benefits p, .language-steps p { font-size: 15px; line-height: 1.85; color: #526475; margin-top: 12px; }
+.language-local { background: #f1f4f4; padding-block: 64px; }
+.language-local-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+.language-gallery { min-width: 0; background: #fff; padding: 24px; border-radius: 22px; }
+.language-gallery h2 { font-size: 22px; }
+.language-local-copy > p:not(.language-section-kicker) { line-height: 1.85; color: #526475; margin-top: 22px; }
+.language-location-links { margin-top: 24px; display: flex; flex-direction: column; align-items: start; gap: 4px; }
+.language-location-links a { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 48px; min-width: 210px; border-bottom: 1px solid #b9c9d4; font-weight: 600; }
+.language-local-copy .language-newcomer { font-size: 13px; }
+.language-newcomer a { text-decoration: underline; text-underline-offset: 3px; }
+.language-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; list-style: none; }
+.language-steps li { display: flex; align-items: start; gap: 18px; }
+.language-steps li > span { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #d0b484; border-radius: 50%; font-size: 12px; }
+.language-steps h3 { margin-top: 8px; font-size: 19px; }
+.language-faq { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 64px; padding-block: 16px 80px; }
+.language-faq > div:first-child > p:not(.language-section-kicker) { margin-top: 24px; font-size: 14px; color: #526475; }
+.language-faq > div > a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; font-weight: 600; font-size: 14px; }
+.language-faq details { border-bottom: 1px solid #cbd4db; padding: 8px 0; }
+.language-faq details:first-child { border-top: 1px solid #cbd4db; }
+.language-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 18px; font-weight: 600; font-size: 15px; list-style: none; cursor: pointer; }
+.language-faq summary::-webkit-details-marker { display: none; }
+.language-faq summary span { font-size: 24px; font-weight: 400; transition: transform 180ms ease; }
+.language-faq details[open] summary span { transform: rotate(45deg); }
+.language-faq details > p { font-size: 14px; line-height: 1.85; color: #526475; padding: 0 28px 20px 0; }
+.language-closing { background: var(--language-navy); color: var(--language-cream); padding-block: 64px; }
+.language-closing .language-wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.language-closing h2 { margin-top: 18px; }
+.language-closing h2 em { color: var(--language-gold); }
+.language-closing p:last-child { max-width: 480px; margin-top: 20px; font-size: 14px; line-height: 1.8; color: #d9e3eb; }
+.language-closing-actions { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+.language-closing-actions > a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; font-size: 14px; }
+.language-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px; background: #c3232b; color: #fff; border-radius: 9px; min-height: 54px; font-weight: 700; }
+@media (hover: hover) { .language-button:hover { background: #a51b23; } }
+@keyframes language-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .language-enter { animation: language-arrive 550ms ease-out both; } .language-enter-delay { animation-delay: 90ms; } }
+@media (max-width: 1023px) { .language-wrap { width: min(740px, 100% - 48px); } .language-hero-grid { grid-template-columns: 1fr; gap: 40px; } .language-page h1 { font-size: 58px; } .language-intro { max-width: 620px; } .language-car-note { max-width: 500px; } .language-local-grid { gap: 36px; } .language-benefits { gap: 24px; } .language-steps { grid-template-columns: 1fr; gap: 24px; } .language-faq { gap: 32px; } .language-closing .language-wrap { align-items: start; flex-direction: column; } }
+@media (max-width: 639px) { .language-wrap { width: calc(100% - 40px); } .language-hero { padding: 28px 0 40px; } .language-eyebrow { font-size: 9px; letter-spacing: .08em; gap: 8px; } .language-page h1 { margin-top: 20px; font-size: clamp(37px, 10.5vw, 52px); line-height: 1.1; } .language-lead { font-size: 15px; line-height: 1.8; margin-top: 20px; } .language-availability { font-size: 11px; } .language-car-note { margin-top: 22px; padding-top: 20px; gap: 16px; } .language-note-kicker { font-size: 8px; } .language-car-note p { font-size: 20px; } .language-car-note a { font-size: 11px; gap: 5px; margin-top: 4px; } .language-hero-grid { gap: 28px; } .language-form { padding: 24px 20px; border-radius: 16px; } .language-page .language-form h2 { font-size: 30px; } .language-form fieldset { grid-template-columns: 1fr; } .language-hero-call { font-size: 11px; gap: 8px; } .language-comfort, .language-how { padding-block: 48px; } .language-section-kicker { font-size: 10px; } .language-page h2 { font-size: 30px; } .language-benefits { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; } .language-benefits article { padding-top: 18px; } .language-benefits h3 { margin-top: 8px; } .language-benefits p { margin-top: 8px; } .language-local { padding-block: 32px; } .language-local-grid, .language-faq { grid-template-columns: 1fr; gap: 32px; } .language-gallery { padding: 16px; border-radius: 16px; } .language-gallery h2 { font-size: 20px; } .language-faq { padding-block: 0 48px; } .language-steps { margin-top: 28px; } .language-closing { padding-block: 40px; } .language-closing-actions { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { html:has(.language-page) { scroll-behavior: auto; } .language-page *, .language-page *::before, .language-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+
+.language-rotator { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 16px; margin-top: 28px; padding: 18px 0 10px; border-block: 1px solid #496178; }
+.language-rotator-label { color: #d9e3eb; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.language-rotator-display { position: relative; min-height: 72px; margin-top: 4px; }
+.language-rotator-static { display: flex; align-content: center; align-items: center; flex-wrap: wrap; gap: 4px 14px; min-height: 72px; color: var(--language-gold); font-size: 20px; line-height: 1.5; }
+.language-rotator-stage { display: none; position: absolute; inset: 0; perspective: 400px; }
+.language-rotator-word { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; transform-origin: center center; opacity: 0; }
+.language-rotator-native { font-family: inherit; color: var(--language-gold); font-size: clamp(32px, 4vw, 44px); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.language-rotator-translation { color: #d9e3eb; font-size: 12px; }
+.language-rotator-control { display: none; align-items: center; justify-content: center; height: 44px; width: 44px; border: 1px solid #718699; border-radius: 50%; color: var(--language-cream); }
+@keyframes language-turn { 0%, 10% { opacity: 1; transform: translateY(0) rotateX(0); } 12%, 98% { opacity: 0; transform: translateY(-12px) rotateX(65deg); } 99% { opacity: 0; transform: translateY(12px) rotateX(-65deg); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .language-rotator[data-enhanced="true"] .language-rotator-static { display: none; }
+  .language-rotator[data-enhanced="true"] .language-rotator-stage { display: block; }
+  .language-rotator[data-enhanced="true"] .language-rotator-control { display: inline-flex; }
+  .language-rotator[data-enhanced="true"] .language-rotator-word { animation-name: language-turn; animation-duration: 24s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+  .language-rotator[data-running="true"] .language-rotator-word { animation-play-state: running; }
+}
+@media (hover: hover) { .language-rotator-control:hover { background: #29485f; } }
+@media (max-width: 639px) { .language-rotator { margin-top: 24px; gap: 12px; } .language-rotator-static { -moz-column-gap: 10px; column-gap: 10px; font-size: 18px; } }
+
+.language-directory { padding-block: 0 64px; }
+.language-directory nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 28px; margin-top: 24px; }
+.language-directory nav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid #cad3dc; font-size: 16px; font-weight: 700; }
+.language-directory nav a[aria-current="page"] { border-bottom-color: #c3232b; color: #a11d25; }
+.language-directory nav span { font-size: 14px; font-weight: 500; color: #52697b; }
+.language-directory > p:last-child { margin-top: 22px; max-width: 780px; color: #41556a; font-size: 14px; line-height: 1.8; }
+.language-directory > p a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) { .language-directory nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; } .language-directory nav a { flex-direction: column; align-items: flex-start; gap: 4px; } .language-directory { padding-bottom: 40px; } }
+.native-language-page { overflow-wrap: anywhere; }
+.native-language-page h1, .native-language-page .language-form-fallback h2 { white-space: pre-line; }
+.native-language-page h1 { font-size: clamp(36px,4.3vw,64px); line-height: 1.3; letter-spacing: -.035em; }
+.native-language-page:lang(pa) h1, .native-language-page:lang(hi) h1, .native-language-page:lang(ur) h1 { line-height: 1.55; letter-spacing: normal; }
+.native-language-page[dir="rtl"] { text-align: right; }
+.native-language-page[dir="rtl"] .language-eyebrow, .native-language-page[dir="rtl"] .language-section-kicker, .native-language-page[dir="rtl"] .language-form-kicker { letter-spacing: normal; }
+.native-language-page[dir="rtl"] input:not([dir="ltr"]), .native-language-page[dir="rtl"] textarea { text-align: start; }
+.native-header { background: #102e49; color: #fffaf1; }
+.native-header > div { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 16px; }
+.native-header img { width: 84px; height: 84px; -o-object-fit: contain; object-fit: contain; }
+.native-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.native-header a { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.native-header nav a { text-decoration: underline; text-underline-offset: 5px; }
+.native-language-page .language-hero { padding-top: 20px; }
+.native-breadcrumbs { font-size: 13px; line-height: 1.8; margin-block-end: 32px; color: #d9e3eb; }
+.native-breadcrumbs a { text-decoration: underline; text-underline-offset: 4px; }
+.native-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-block: 24px; }
+.native-actions > a:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.native-language-page .language-button { white-space: normal; text-align: start; }
+.native-language-page #language-enquiry { scroll-margin-top: 24px; }
+.native-focus { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 52px; padding-block: 64px; }
+.native-focus p, .native-focus li, .native-resources p { margin-block-start: 18px; font-size: 17px; line-height: 1.9; color: #41556a; }
+.native-focus ul { padding-inline-start: 24px; list-style: disc; }
+.native-example { background: #fffaf1; padding: 32px; border: 1px solid #eadfc9; border-radius: 12px 36px 12px 12px; align-self: start; }
+.native-example h3, .native-resource-grid h3 { font-size: 24px; line-height: 1.6; }
+.native-example blockquote { margin-block-start: 18px; font-size: 18px; line-height: 1.9; }
+.native-example p { font-size: 13px; }
+.native-example a { display: inline-flex; min-height: 44px; align-items: center; margin-block-start: 16px; font-weight: 700; text-decoration: underline; }
+.native-resources { padding-block: 56px; background: #f2f5f7; }
+.native-resources > div > p { max-width: 900px; }
+.native-resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-block-start: 28px; }
+.native-resource-grid a { padding: 28px; background: white; border-block-start: 3px solid #c3232b; border-radius: 0 0 12px 12px; }
+.native-resource-grid span { font-size: 13px; color: #52697b; }
+.native-resource-grid h3 { margin-block-start: 12px; }
+.native-resources .native-official-note { font-size: 14px; }
+.native-car { max-width: 860px; padding-block: 56px; }
+.native-price-link { display: inline-flex; min-height: 44px; align-items: center; margin-block-start: 16px; text-decoration: underline; }
+.native-directory { padding-block: 0 56px; }
+.native-directory nav { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 24px; }
+.native-directory nav a { display: inline-flex; min-height: 48px; align-items: center; padding: 10px 20px; border: 1px solid #cad3dc; border-radius: 28px; }
+.native-directory nav a[aria-current="page"] { color: #a11d25; border-color: #c3232b; }
+.native-footer { padding-block: 30px; background: #102e49; color: #fffaf1; }
+.native-footer > div { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+.native-footer a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+@media(max-width:767px) { .native-header > div { gap: 16px; } .native-header img { width: 64px; height: 64px; } .native-header nav { gap: 4px 16px; font-size: 13px; justify-content: flex-end; } .native-focus, .native-resource-grid { grid-template-columns: 1fr; gap: 24px; } .native-focus, .native-resources, .native-car { padding-block: 36px; } .native-example, .native-resource-grid a { padding: 22px; } .native-language-page .language-closing h2 { font-size: 36px; line-height: 1.4; } }
+
+.native-language-page:lang(pa) :is(h1,h2,h3), .native-language-page:lang(hi) :is(h1,h2,h3), .native-language-page:lang(ur) :is(h1,h2,h3) { line-height: 1.55; letter-spacing: normal; }
+.native-language-page:lang(pa) :is(.language-eyebrow,.language-section-kicker,.language-form-kicker), .native-language-page:lang(hi) :is(.language-eyebrow,.language-section-kicker,.language-form-kicker) { letter-spacing: normal; }
+</style><header class="native-header"><div class="language-wrap"><a href="/" aria-label="Home"><img src="/logos/Driving School Logo Vertical - white.png" alt="Shanaya’s Driving School" width="100" height="100"/></a><nav aria-label="Lahat ng wika"><a href="/multilingual-driving-lessons/tagalog/" lang="en" hrefLang="en">English</a><a href="tel:+12505423673">Tumawag <bdi>250-542-3673</bdi></a></nav></div></header><div class="native-main"><section class="language-hero" aria-labelledby="language-title"><div class="language-wrap"><nav class="native-breadcrumbs" aria-label="Lahat ng wika"><a href="/multilingual-driving-lessons/">Lahat ng wika (sa Ingles)</a><span aria-hidden="true"> / </span><span aria-current="page">Tagalog</span></nav><div class="language-hero-grid"><div class="language-intro"><p class="language-eyebrow">Mga aralin sa pagmamaneho sa Victoria at Langford</p><h1 id="language-title">Mga aralin sa pagmamaneho.
+Sa Tagalog.</h1><p class="language-lead">Magtanong tungkol sa mga araling may paliwanag sa Tagalog. Sabihin ang karanasan mo sa pagmamaneho, mga layunin at oras na maginhawa para sa iyo. Kukumpirmahin natin ang mga detalye bago ka mag-book.</p><div class="native-actions"><a class="language-button" href="#language-enquiry" data-language-cta="native-hero-enquire">Magtanong tungkol sa aralin<span aria-hidden="true">↗</span></a><a href="tel:+12505423673" data-language-cta="native-hero-call">Tumawag <bdi>250-542-3673</bdi></a></div><p class="language-availability">Nakabatay ang mga aralin sa Tagalog sa availability ng instruktor. Kumpirmahin muna bago mag-book.</p><div class="language-car-note"><img src="/vehicles/school-car-front-960-b1665a91cf.webp" srcSet="/vehicles/school-car-front-480-70109d86c3.webp 480w, /vehicles/school-car-front-960-b1665a91cf.webp 960w, /vehicles/school-car-front-1280-c97ef7d39c.webp 1280w" sizes="(min-width:1024px) 300px, (min-width:640px) 260px, 48vw" alt="Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School" width="960" height="540" loading="eager" decoding="async"/><div><span class="language-note-kicker" lang="en">Shanaya’s Driving School</span><p>Ang aming sasakyan sa pagsasanay</p></div></div></div><div id="language-enquiry" class="language-enquiry"><div class="language-form-fallback"><p class="language-form-kicker">Pag-usapan natin ang susunod mong hakbang</p><h2 id="language-enquiry-title">Wika mo.
+Mga aralin mo sa pagmamaneho.</h2><p>Kung walang JavaScript, tumawag o mag-email. Ibigay ang pangalan, gustong wika at iyong lugar.</p><a class="language-button" href="tel:+12505423673">Tumawag sa 250-542-3673</a><a href="mailto:book@drivingschoolbc.ca" dir="ltr">book@drivingschoolbc.ca</a><p>Walang bayad ang pagtatanong. Wala pang nakalaang aralin.</p></div></div></div></div></section><section class="language-wrap native-focus" aria-labelledby="native-focus-title"><div><p class="language-section-kicker">Ibahagi ang iyong mga gusto</p><h2 id="native-focus-title">Sabihin kung paano ka gustong makipag-usap.</h2><p>Maaaring mas gusto mong magtanong sa Tagalog habang gumagamit din ng ilang salitang Ingles sa pagmamaneho. Sabihin ang kombinasyong mas madaling sundan para sa iyo. Kung ibang wika sa Pilipinas ang gusto mo, pangalanan ito; hindi saklaw ng Tagalog ang lahat ng wika.</p><ul><li>Sabihin kung Tagalog, Ingles o kombinasyon ng dalawa ang gusto mo sa paliwanag.</li><li>Ibahagi kung baguhan ka, bumabalik sa pagmamaneho o may karanasan sa ibang lugar.</li><li>Ibigay ang iyong lugar at mga oras na puwede ka upang masuri ang iskedyul.</li></ul></div><aside class="native-example"><h3 id="native-example-title">Halimbawang mensaheng maaari mong baguhin</h3><blockquote>Naghahanap ako ng mga aralin sa pagmamaneho sa Tagalog sa Victoria. May karanasan na ako at gusto kong magtanong tungkol sa mga lokal na aralin at ilang salitang Ingles. Pakikumpirma ang wika, iskedyul at buong presyo bago ako mag-book.</blockquote><p>Halimbawa lamang ito, hindi patotoo ng estudyante. Baguhin ayon sa iyong pangangailangan.</p><a href="#language-enquiry" data-language-cta="native-example-enquire">Magtanong tungkol sa aralin ↗</a></aside></section><section class="native-resources" aria-labelledby="native-resources-title"><div class="language-wrap"><h2 id="native-resources-title">Magkahiwalay ang pag-aaral at mga tanong tungkol sa pagsusulit</h2><p>Ilista ang mga salitang gusto mong ipaliwanag sa pag-uusap tungkol sa aralin. Para sa tulong sa wika sa isang serbisyo ng ICBC, direktang itanong ang mga opsyon para sa serbisyong iyon.</p><div class="native-resource-grid"><a href="https://www.icbc.com/driver-licensing/visit-dl-office/Translation-service"><span>Opisyal na sanggunian ng ICBC (sa Ingles)</span><h3 id="native-resource-1">Tingnan ang mga wika para sa pagsusulit ng ICBC ↗</h3><p>Basahin ang opisyal na impormasyon at kumpirmahin ang mga opsyon para sa iyong sitwasyon.</p></a><a href="https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart"><span>Opisyal na sanggunian ng ICBC (sa Ingles)</span><h3 id="native-resource-2">Pumili ng opisyal na materyal sa pag-aaral ↗</h3><p>Tingnan ang mga wikang available at pumili ng materyal na madali mong mabasa.</p></a></div><p class="native-official-note">Hindi itinatakda ng wika ng pribadong aralin ang wika o kaayusan ng opisyal na pagsusulit. Kumpirmahin ang serbisyong kailangan mo sa ICBC.</p></div></section><section class="language-wrap native-car"><div data-vehicle-gallery="true" dir="ltr" role="region" aria-roledescription="Carousel ng mga larawan" aria-label="Ang aming sasakyan sa pagsasanay" class="min-w-0 w-full text-slate-900"><div class="mb-4 flex items-center justify-between gap-3"><div dir="ltr"><h2 id="training-car" class="text-xl font-bold text-[#0B1A33]">Ang aming sasakyan sa pagsasanay</h2><p id=":R33:-car-hint" class="mt-1 text-sm text-slate-600">Mag-swipe o gamitin ang mga arrow</p></div><div class="flex gap-2"><button type="button" aria-label="Nakaraang larawan" aria-controls=":R33:-car-photos" disabled="" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[#1d52a1] hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-5 w-5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><button type="button" aria-label="Susunod na larawan" aria-controls=":R33:-car-photos" disabled="" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[#1d52a1] hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><div id=":R33:-car-photos" tabindex="0" aria-describedby=":R33:-car-hint" class="overflow-hidden rounded-2xl bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><div class="flex touch-pan-y"><div role="group" aria-roledescription="Larawan" aria-label="Larawan 1 / 3" class="min-w-0 shrink-0 grow-0 basis-full"><img src="/vehicles/school-car-side-960-ee435c8aac.webp" srcSet="/vehicles/school-car-side-480-5c0139526f.webp 480w, /vehicles/school-car-side-960-ee435c8aac.webp 960w, /vehicles/school-car-side-1280-951694dedb.webp 1280w" sizes="(min-width: 1024px) 736px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" alt="Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School" width="960" height="720" loading="lazy" decoding="async" draggable="false" class="aspect-[4/3] w-full object-contain"/></div><div role="group" aria-roledescription="Larawan" aria-label="Larawan 2 / 3" class="min-w-0 shrink-0 grow-0 basis-full"><img src="/vehicles/school-car-front-960-b1665a91cf.webp" srcSet="/vehicles/school-car-front-480-70109d86c3.webp 480w, /vehicles/school-car-front-960-b1665a91cf.webp 960w, /vehicles/school-car-front-1280-c97ef7d39c.webp 1280w" sizes="(min-width: 1024px) 736px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" alt="Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School" width="960" height="540" loading="lazy" decoding="async" draggable="false" class="aspect-[4/3] w-full object-contain"/></div><div role="group" aria-roledescription="Larawan" aria-label="Larawan 3 / 3" class="min-w-0 shrink-0 grow-0 basis-full"><img src="/vehicles/school-car-licensing-960-e96f2973be.webp" srcSet="/vehicles/school-car-licensing-480-64fd1b4b6f.webp 480w, /vehicles/school-car-licensing-960-e96f2973be.webp 960w, /vehicles/school-car-licensing-1280-09c1592a94.webp 1280w" sizes="(min-width: 1024px) 736px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" alt="Puting sasakyan sa pagsasanay na may tatak ng Shanaya’s Driving School" width="960" height="720" loading="lazy" decoding="async" draggable="false" class="aspect-[4/3] w-full object-contain"/></div></div></div><div class="mt-2 flex items-center justify-between gap-3"><p role="status" aria-live="polite" aria-atomic="true" class="text-sm tabular-nums text-slate-600">Larawan 1 / 3</p><div class="flex" aria-label="Pumili ng larawan"><button type="button" aria-label="Ipakita ang larawan 1" aria-current="true" aria-controls=":R33:-car-photos" class="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><span class="h-2 rounded-full w-5 bg-[#1d52a1]"></span></button><button type="button" aria-label="Ipakita ang larawan 2" aria-controls=":R33:-car-photos" class="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><span class="h-2 rounded-full w-2 bg-slate-300"></span></button><button type="button" aria-label="Ipakita ang larawan 3" aria-controls=":R33:-car-photos" class="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><span class="h-2 rounded-full w-2 bg-slate-300"></span></button></div></div></div><a class="native-price-link" href="/pricing/">Mga presyo at kondisyon (sa Ingles) ↗</a></section><section class="language-wrap language-faq" aria-labelledby="native-questions"><div><p class="language-section-kicker">Tagalog</p><h2 id="native-questions">Mga tanong mo</h2><a href="mailto:book@drivingschoolbc.ca" dir="ltr">book@drivingschoolbc.ca</a></div><div class="language-faq-list"><details><summary>Puwede bang Tagalog at Ingles ang gamitin?<span aria-hidden="true">+</span></summary><p>Oo. Ilagay ang gusto mong kombinasyon sa iyong mensahe, pati ang mga salitang Ingles na hindi pamilyar sa iyo. Pag-uusapan natin kung ano ang maaaring ayusin bago ka mag-book.</p></details><details><summary>Naka-book na ba ang aralin kapag naipadala ang form?<span aria-hidden="true">+</span></summary><p>Hindi. Ang form ay para simulan ang pag-uusap. Kailangan munang kumpirmahin ang wika, oras, tagpuan, haba ng aralin at presyo bago mag-book.</p></details></div></section><section class="language-wrap native-directory" aria-labelledby="native-directory-title"><h2 id="native-directory-title">Magbasa sa ibang wika</h2><nav aria-label="Magbasa sa ibang wika"><a href="/multilingual-driving-lessons/english/" lang="en" hrefLang="en" dir="ltr">English</a><a href="/multilingual-driving-lessons/punjabi/pa/" lang="pa" hrefLang="pa" dir="ltr">ਪੰਜਾਬੀ</a><a href="/multilingual-driving-lessons/hindi/hi/" lang="hi" hrefLang="hi" dir="ltr">हिन्दी</a><a href="/multilingual-driving-lessons/urdu/ur/" lang="ur" hrefLang="ur" dir="rtl">اردو</a><a href="/multilingual-driving-lessons/mandarin/zh-hans/" lang="zh-Hans" hrefLang="zh-Hans" dir="ltr">普通话</a><a href="/multilingual-driving-lessons/cantonese/zh-hant/" lang="yue" hrefLang="yue" dir="ltr">廣東話</a><a href="/multilingual-driving-lessons/tagalog/tl/" lang="tl" hrefLang="tl" dir="ltr" aria-current="page">Tagalog</a><a href="/multilingual-driving-lessons/french/fr/" lang="fr" hrefLang="fr" dir="ltr">Français</a></nav></section><section class="language-closing" aria-labelledby="native-closing-title"><div class="language-wrap"><div><p class="language-eyebrow">Mga aralin sa pagmamaneho sa Victoria at Langford</p><h2 id="native-closing-title">Pag-usapan natin ang iyong mga aralin.</h2><p>Nakabatay ang mga aralin sa Tagalog sa availability ng instruktor. Kumpirmahin muna bago mag-book.</p></div><div class="language-closing-actions"><a class="language-button" href="#language-enquiry" data-language-cta="native-closing-enquire">Magtanong tungkol sa aralin ↗</a><a href="tel:+12505423673" data-language-cta="native-closing-call">Tumawag sa 250-542-3673</a></div></div></section></div><footer class="native-footer"><div class="language-wrap"><p lang="en">Shanaya’s Driving School</p><a href="mailto:book@drivingschoolbc.ca" dir="ltr">book@drivingschoolbc.ca</a><a href="/policies/privacy-policy/">Patakaran sa privacy (sa Ingles)</a><a href="/multilingual-driving-lessons/tagalog/" lang="en" hrefLang="en">Read this page in English</a></div></footer></div></main>
+    </div>
+  </body>
+</html>

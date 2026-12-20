@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en-CA" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Self-hosted Inter: same font, no external blocking stylesheet. -->
+    <link data-site-font rel="preload" as="font" type="font/woff2" href="/fonts/site-inter-latin-7607354f1c.woff2" crossorigin />
+    <!-- Preload the LCP hero poster so the browser fetches it before React mounts -->
+
+    <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
+    <script data-marketing-loader>
+      (function (w, d) {
+        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        if (isPrivate()) return;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var pending = [], started = false, idle, frame, timer, paintObserver;
+        var events = ['pointerdown', 'keydown', 'touchstart', 'pagehide'];
+        function flush() {
+          if (started || isPrivate()) return;
+          started = true;
+          w.clearTimeout(timer);
+          if (paintObserver) paintObserver.disconnect();
+          if (frame) w.cancelAnimationFrame(frame);
+          if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+          events.forEach(function (event) { w.removeEventListener(event, flush, true); });
+          pending.splice(0).forEach(function (load) { load(); });
+        }
+        function whenIdle() {
+          if (started) return;
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(flush, { timeout: 1000 });
+          else { w.clearTimeout(timer); timer = w.setTimeout(flush, 0); }
+        }
+        function afterContentPaint() {
+          if (started) return;
+          if (w.PerformanceObserver && w.PerformanceObserver.supportedEntryTypes &&
+              w.PerformanceObserver.supportedEntryTypes.indexOf('paint') !== -1 &&
+              !w.performance.getEntriesByName('first-contentful-paint').length) {
+            if (paintObserver) paintObserver.disconnect();
+            paintObserver = new w.PerformanceObserver(function (list) {
+              if (list.getEntries().some(function (entry) { return entry.name === 'first-contentful-paint'; })) {
+                paintObserver.disconnect();
+                whenIdle();
+              }
+            });
+            paintObserver.observe({ type: 'paint', buffered: true });
+          } else whenIdle();
+        }
+        w.sdsMarketing = {
+          schedule: function (load) { if (started) load(); else pending.push(load); },
+          afterPaint: function () {
+            if (started || isPrivate()) return;
+            if (frame) w.cancelAnimationFrame(frame);
+            frame = w.requestAnimationFrame(function () {
+              frame = w.requestAnimationFrame(afterContentPaint);
+            });
+          }
+        };
+        events.forEach(function (event) { w.addEventListener(event, flush, { capture: true, passive: true }); });
+        // Bounded fallback also covers a failed app mount or a background tab.
+        timer = w.setTimeout(flush, 3000);
+        w.sdsMarketing.schedule(function () {
+          var script = d.createElement('script');
+          script.id = 'google-tag-manager';
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WBHTLPVS';
+          d.head.appendChild(script);
+        });
+      })(window, document);
+    </script>
+    <title>Mandarin Driving Lessons | Victoria &amp; Langford</title>
+    <meta name="description" content="Mandarin driving lessons in Victoria and Langford. Share spoken and written language preferences, view study resources and enquire about availability." />
+    <meta name="author" content="Shanaya's Driving School" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1d52a1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="canonical" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/" />
+    
+    
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="Shanaya's Driving School" />
+    <meta property="og:url" content="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/" />
+    <meta property="og:title" content="Mandarin Driving Lessons | Victoria &amp; Langford" />
+    <meta property="og:description" content="Mandarin driving lessons in Victoria and Langford. Share spoken and written language preferences, view study resources and enquire about availability." />
+    <meta property="og:image" content="https://www.shanayasdrivingschool.com/vehicles/school-car-front-960-b1665a91cf.webp" />
+    <meta property="og:image:alt" content="Shanaya's Driving School branded social preview" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mandarin Driving Lessons | Victoria &amp; Langford" />
+    <meta name="twitter:description" content="Mandarin driving lessons in Victoria and Langford. Share spoken and written language preferences, view study resources and enquire about availability." />
+    <meta name="twitter:image" content="https://www.shanayasdrivingschool.com/vehicles/school-car-front-960-b1665a91cf.webp" />
+    <meta name="twitter:image:alt" content="Shanaya's Driving School branded social preview" />
+
+    <!-- Hide the SEO / no-JS fallback (#seo-fallback) so it doesn't flash unstyled before React mounts.
+         React replaces #root on load; no-JS users still get the fallback via the noscript override. -->
+    <style>
+      #seo-fallback { display: none; }
+    </style>
+    <noscript>
+      <style>
+        #seo-fallback { display: block; }
+      </style>
+    </noscript>
+    <script type="module" crossorigin src="/assets/index-HvrWp5Lj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-sjtSOjjr.css">
+      <link rel="alternate" hreflang="en" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/" />
+      <link rel="alternate" hreflang="zh-Hans" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/zh-hans/" />
+      <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/" />
+      <script id="local-business-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shanayasdrivingschool.com/#organization","name":"Shanaya's Driving School","url":"https://www.shanayasdrivingschool.com/","telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","logo":"https://www.shanayasdrivingschool.com/logos/Driving%20School%20Logo%20Horizontal.png","sameAs":["https://www.facebook.com/drivingschoolvictoria","https://www.instagram.com/drivingschoolvictoria"],"subOrganization":[{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school"},{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school"}]},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/langford/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Langford Location (Westshore)","description":"Driving lessons in Langford and Westshore, BC. Find our Leigh Road location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/langford/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/langford/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"Unit 124, 2770 Leigh Rd","addressLocality":"Langford","addressRegion":"BC","postalCode":"V9B 4G1","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.451471,"longitude":-123.5181913},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/dAwuQFZEFyyi8jt17","areaServed":["Langford, British Columbia, Canada","Goldstream Avenue, British Columbia, Canada","Millstream Village, British Columbia, Canada","Westhills, British Columbia, Canada","Colwood, British Columbia, Canada","View Royal, British Columbia, Canada","Metchosin, British Columbia, Canada","Sooke, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}},{"@type":"LocalBusiness","@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#driving-school","name":"Shanaya's Driving School","alternateName":"Shanaya's Driving School — Victoria Location (James Bay)","description":"Driving lessons in James Bay, Victoria, BC. Find our Niagara Street location and ask about beginner lessons, road-test preparation and pickup.","url":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/","mainEntityOfPage":{"@id":"https://www.shanayasdrivingschool.com/locations/victoria-james-bay/#webpage"},"telephone":"+1-250-542-3673","email":"book@drivingschoolbc.ca","address":{"@type":"PostalAddress","streetAddress":"503 Niagara St","addressLocality":"Victoria","addressRegion":"BC","postalCode":"V8V 2G4","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":48.4136212,"longitude":-123.3754353},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday","https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"21:00"}],"hasMap":"https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6","areaServed":["James Bay, British Columbia, Canada","Beacon Hill Park area, British Columbia, Canada","Downtown Victoria, British Columbia, Canada","Fairfield, British Columbia, Canada","Oak Bay, British Columbia, Canada","Fernwood, British Columbia, Canada","Esquimalt, British Columbia, Canada","Saanich, British Columbia, Canada"],"parentOrganization":{"@id":"https://www.shanayasdrivingschool.com/#organization"}}]}</script>
+      <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do standard driving lessons cost?","acceptedAnswer":{"@type":"Answer","text":"Our standard individual rates are $89 CAD plus GST for 60 minutes and $133.50 CAD plus GST for 90 minutes in our standard service areas. Confirm language availability, any travel charges and the full quote before booking. Packages, fixed-price services and promotions have separate conditions."}},{"@type":"Question","name":"Which lesson types and vehicles can I ask about?","acceptedAnswer":{"@type":"Answer","text":"We offer Class 7 learner and novice support, Class 5 road-test preparation where required, and beginner, refresher and confidence lessons using automatic dual-control vehicles. Tell us your licence stage and preferred language so we can confirm a suitable instructor and arrangement."}},{"@type":"Question","name":"Can I request pickup for a language-supported lesson?","acceptedAnswer":{"@type":"Answer","text":"Yes. Share your exact pickup address or preferred meeting point, language and dates. Pickup depends on the location, instructor, lesson and schedule. Confirm the arrangement and any travel charges before paying; a language enquiry does not reserve a pickup or lesson."}},{"@type":"Question","name":"Does Shanaya’s offer Mandarin driving lessons?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mandarin is one of our lesson language options. Share your location, experience and preferred times so we can confirm language support and appointment arrangements before booking."}},{"@type":"Question","name":"Are Mandarin and Cantonese the same booking request?","acceptedAnswer":{"@type":"Answer","text":"No. Please specify Mandarin if that is the language you want. Cantonese has its own enquiry page. We confirm the requested language and appointment arrangements before booking."}},{"@type":"Question","name":"Does this enquiry reserve a lesson?","acceptedAnswer":{"@type":"Answer","text":"No. Sending the form asks our team to contact you about your preferences. We’ll confirm available support, lesson details, the meeting point and price before a booking is made."}}]}</script>
+      <script id="breadcrumb-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.shanayasdrivingschool.com/"},{"@type":"ListItem","position":2,"name":"Multilingual lessons","item":"https://www.shanayasdrivingschool.com/multilingual-driving-lessons/"},{"@type":"ListItem","position":3,"name":"Mandarin lessons","item":"https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/"}]}</script>
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBHTLPVS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root">
+      <main id="seo-fallback">
+        <div class="language-page language-detail"><style>.site-page-scale:has(.language-page) { zoom: 1; }
+.language-page { font-family: Inter, sans-serif; --language-navy: #102e49; --language-cream: #fffaf1; --language-gold: #f2cc91; color: var(--language-navy); background: #fff; overflow-wrap: anywhere; }
+.language-wrap { width: min(1240px, 100% - 64px); margin-inline: auto; }
+.language-page h1, .language-page h2, .language-page h3 { font-family: inherit; font-weight: 700; letter-spacing: -.035em; }
+.language-page em { font-family: inherit; font-style: normal; font-weight: inherit; }
+.language-page a, .language-page button { -webkit-tap-highlight-color: transparent; }
+.language-page :is(a, button, summary):focus-visible { outline: 3px solid #d9a24e; outline-offset: 5px; }
+.language-header, .language-hero { background: var(--language-navy); color: var(--language-cream); }
+.language-hero { position: relative; padding: 48px 0 64px; border-bottom: 6px solid var(--language-gold); }
+.language-hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 5vw, 80px); }
+.language-eyebrow, .language-section-kicker, .language-form-kicker { font-size: 11px; line-height: 1.8; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.language-eyebrow { display: flex; align-items: center; gap: 10px; color: var(--language-gold); }
+.language-eyebrow > span { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: currentColor; }
+.language-page h1 { margin-top: 22px; font-size: clamp(44px, 4.5vw, 66px); line-height: 1.06; }
+.language-page h1 em { color: var(--language-gold); letter-spacing: -.045em; }
+.language-lead { max-width: 490px; margin-top: 24px; color: #d9e3eb; font-size: 17px; line-height: 1.8; }
+.language-availability { margin-top: 14px; max-width: 490px; color: #ccd9e4; font-size: 12px; line-height: 1.8; }
+.language-availability a { text-decoration: underline; text-underline-offset: 3px; }
+.language-car-note { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; margin-top: 30px; border-top: 1px solid #496178; padding-top: 24px; }
+.language-car-note img { width: 100%; height: auto; border-radius: 12px 32px 12px 12px; }
+.language-note-kicker { display: block; font-size: 10px; line-height: 1.7; letter-spacing: .1em; text-transform: uppercase; color: #d9e3eb; }
+.language-car-note p { margin-top: 8px; font-family: inherit; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.25; font-style: normal; font-weight: 600; color: var(--language-gold); }
+.language-car-note a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 12px; font-weight: 600; }
+.language-enquiry { scroll-margin-top: 144px; }
+.language-form { color: var(--language-navy); background: var(--language-cream); border-top: 4px solid var(--language-gold); border-radius: 20px; padding: clamp(24px, 2.6vw, 36px); box-shadow: 0 18px 60px #061d3433; }
+.language-form-kicker { color: #795a33; }
+.language-page .language-form h2, .language-form-fallback h2 { font-size: clamp(28px, 2.5vw, 36px); line-height: 1.12; margin-top: 10px; }
+.language-form-intro { font-size: 13px; line-height: 1.7; margin-top: 12px; color: #506170; }
+.language-form fieldset { margin-top: 22px; gap: 16px; }
+.language-form label { font-size: 13px; }
+.language-form input, .language-form textarea { border-radius: 8px; border-color: #b7c4cd; margin-top: 6px; font-size: 16px; min-height: 48px; padding: 10px 12px; }
+.language-form input { scroll-margin-top: 120px; }
+.language-form .language-form-optional { grid-column: 1 / -1; border-top: 1px solid #ddd9d2; padding-top: 12px; }
+.language-form-optional summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 16px; cursor: pointer; font-size: 13px; font-weight: 600; list-style: none; }
+.language-form-optional summary::-webkit-details-marker { display: none; }
+.language-form-optional summary::after { content: "+"; font-size: 22px; font-weight: 400; }
+.language-form-optional[open] summary::after { content: "−"; }
+.language-optional-fields { display: grid; gap: 16px; margin-top: 10px; }
+.language-form .language-consent { font-size: 11px; line-height: 1.7; color: #506170; }
+.language-form .language-submit { display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 14px; min-height: 54px; border-radius: 9px; }
+.language-form-reassurance { text-align: center; font-size: 11px; color: #506170; margin-top: 12px; }
+.language-hero-call { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 52px; margin-top: 14px; color: #e5edf4; font-size: 12px; }
+.language-hero-call strong { display: inline-block; color: var(--language-gold); font-weight: 600; }
+.language-form-fallback { padding: 32px; background: var(--language-cream); border-radius: 20px; color: var(--language-navy); }
+.language-form-fallback p:not(.language-form-kicker) { margin-block: 20px; line-height: 1.8; }
+.language-form-fallback a { display: flex; margin-top: 20px; }
+.language-comfort, .language-how { padding-block: 80px; }
+.language-section-kicker { color: #816137; margin-bottom: 16px; }
+.language-page h2 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.15; }
+.language-section-intro > p:last-child:not(.language-section-kicker) { margin-top: 20px; color: #526475; line-height: 1.8; }
+.language-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 40px; }
+.language-benefits article { border-top: 1px solid #cbd4db; padding-top: 24px; }
+.language-step-number { font-size: 12px; color: #816137; }
+.language-benefits h3, .language-steps h3 { font-size: 21px; line-height: 1.3; margin-top: 14px; }
+.language-benefits p, .language-steps p { font-size: 15px; line-height: 1.85; color: #526475; margin-top: 12px; }
+.language-local { background: #f1f4f4; padding-block: 64px; }
+.language-local-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+.language-gallery { min-width: 0; background: #fff; padding: 24px; border-radius: 22px; }
+.language-gallery h2 { font-size: 22px; }
+.language-local-copy > p:not(.language-section-kicker) { line-height: 1.85; color: #526475; margin-top: 22px; }
+.language-location-links { margin-top: 24px; display: flex; flex-direction: column; align-items: start; gap: 4px; }
+.language-location-links a { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 48px; min-width: 210px; border-bottom: 1px solid #b9c9d4; font-weight: 600; }
+.language-local-copy .language-newcomer { font-size: 13px; }
+.language-newcomer a { text-decoration: underline; text-underline-offset: 3px; }
+.language-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; list-style: none; }
+.language-steps li { display: flex; align-items: start; gap: 18px; }
+.language-steps li > span { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #d0b484; border-radius: 50%; font-size: 12px; }
+.language-steps h3 { margin-top: 8px; font-size: 19px; }
+.language-faq { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 64px; padding-block: 16px 80px; }
+.language-faq > div:first-child > p:not(.language-section-kicker) { margin-top: 24px; font-size: 14px; color: #526475; }
+.language-faq > div > a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; font-weight: 600; font-size: 14px; }
+.language-faq details { border-bottom: 1px solid #cbd4db; padding: 8px 0; }
+.language-faq details:first-child { border-top: 1px solid #cbd4db; }
+.language-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 18px; font-weight: 600; font-size: 15px; list-style: none; cursor: pointer; }
+.language-faq summary::-webkit-details-marker { display: none; }
+.language-faq summary span { font-size: 24px; font-weight: 400; transition: transform 180ms ease; }
+.language-faq details[open] summary span { transform: rotate(45deg); }
+.language-faq details > p { font-size: 14px; line-height: 1.85; color: #526475; padding: 0 28px 20px 0; }
+.language-closing { background: var(--language-navy); color: var(--language-cream); padding-block: 64px; }
+.language-closing .language-wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.language-closing h2 { margin-top: 18px; }
+.language-closing h2 em { color: var(--language-gold); }
+.language-closing p:last-child { max-width: 480px; margin-top: 20px; font-size: 14px; line-height: 1.8; color: #d9e3eb; }
+.language-closing-actions { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+.language-closing-actions > a { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; font-size: 14px; }
+.language-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px; background: #c3232b; color: #fff; border-radius: 9px; min-height: 54px; font-weight: 700; }
+@media (hover: hover) { .language-button:hover { background: #a51b23; } }
+@keyframes language-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .language-enter { animation: language-arrive 550ms ease-out both; } .language-enter-delay { animation-delay: 90ms; } }
+@media (max-width: 1023px) { .language-wrap { width: min(740px, 100% - 48px); } .language-hero-grid { grid-template-columns: 1fr; gap: 40px; } .language-page h1 { font-size: 58px; } .language-intro { max-width: 620px; } .language-car-note { max-width: 500px; } .language-local-grid { gap: 36px; } .language-benefits { gap: 24px; } .language-steps { grid-template-columns: 1fr; gap: 24px; } .language-faq { gap: 32px; } .language-closing .language-wrap { align-items: start; flex-direction: column; } }
+@media (max-width: 639px) { .language-wrap { width: calc(100% - 40px); } .language-hero { padding: 28px 0 40px; } .language-eyebrow { font-size: 9px; letter-spacing: .08em; gap: 8px; } .language-page h1 { margin-top: 20px; font-size: clamp(37px, 10.5vw, 52px); line-height: 1.1; } .language-lead { font-size: 15px; line-height: 1.8; margin-top: 20px; } .language-availability { font-size: 11px; } .language-car-note { margin-top: 22px; padding-top: 20px; gap: 16px; } .language-note-kicker { font-size: 8px; } .language-car-note p { font-size: 20px; } .language-car-note a { font-size: 11px; gap: 5px; margin-top: 4px; } .language-hero-grid { gap: 28px; } .language-form { padding: 24px 20px; border-radius: 16px; } .language-page .language-form h2 { font-size: 30px; } .language-form fieldset { grid-template-columns: 1fr; } .language-hero-call { font-size: 11px; gap: 8px; } .language-comfort, .language-how { padding-block: 48px; } .language-section-kicker { font-size: 10px; } .language-page h2 { font-size: 30px; } .language-benefits { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; } .language-benefits article { padding-top: 18px; } .language-benefits h3 { margin-top: 8px; } .language-benefits p { margin-top: 8px; } .language-local { padding-block: 32px; } .language-local-grid, .language-faq { grid-template-columns: 1fr; gap: 32px; } .language-gallery { padding: 16px; border-radius: 16px; } .language-gallery h2 { font-size: 20px; } .language-faq { padding-block: 0 48px; } .language-steps { margin-top: 28px; } .language-closing { padding-block: 40px; } .language-closing-actions { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { html:has(.language-page) { scroll-behavior: auto; } .language-page *, .language-page *::before, .language-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+
+.language-rotator { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 16px; margin-top: 28px; padding: 18px 0 10px; border-block: 1px solid #496178; }
+.language-rotator-label { color: #d9e3eb; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.language-rotator-display { position: relative; min-height: 72px; margin-top: 4px; }
+.language-rotator-static { display: flex; align-content: center; align-items: center; flex-wrap: wrap; gap: 4px 14px; min-height: 72px; color: var(--language-gold); font-size: 20px; line-height: 1.5; }
+.language-rotator-stage { display: none; position: absolute; inset: 0; perspective: 400px; }
+.language-rotator-word { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; transform-origin: center center; opacity: 0; }
+.language-rotator-native { font-family: inherit; color: var(--language-gold); font-size: clamp(32px, 4vw, 44px); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.language-rotator-translation { color: #d9e3eb; font-size: 12px; }
+.language-rotator-control { display: none; align-items: center; justify-content: center; height: 44px; width: 44px; border: 1px solid #718699; border-radius: 50%; color: var(--language-cream); }
+@keyframes language-turn { 0%, 10% { opacity: 1; transform: translateY(0) rotateX(0); } 12%, 98% { opacity: 0; transform: translateY(-12px) rotateX(65deg); } 99% { opacity: 0; transform: translateY(12px) rotateX(-65deg); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .language-rotator[data-enhanced="true"] .language-rotator-static { display: none; }
+  .language-rotator[data-enhanced="true"] .language-rotator-stage { display: block; }
+  .language-rotator[data-enhanced="true"] .language-rotator-control { display: inline-flex; }
+  .language-rotator[data-enhanced="true"] .language-rotator-word { animation-name: language-turn; animation-duration: 24s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+  .language-rotator[data-running="true"] .language-rotator-word { animation-play-state: running; }
+}
+@media (hover: hover) { .language-rotator-control:hover { background: #29485f; } }
+@media (max-width: 639px) { .language-rotator { margin-top: 24px; gap: 12px; } .language-rotator-static { -moz-column-gap: 10px; column-gap: 10px; font-size: 18px; } }
+
+.language-directory { padding-block: 0 64px; }
+.language-directory nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 28px; margin-top: 24px; }
+.language-directory nav a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid #cad3dc; font-size: 16px; font-weight: 700; }
+.language-directory nav a[aria-current="page"] { border-bottom-color: #c3232b; color: #a11d25; }
+.language-directory nav span { font-size: 14px; font-weight: 500; color: #52697b; }
+.language-directory > p:last-child { margin-top: 22px; max-width: 780px; color: #41556a; font-size: 14px; line-height: 1.8; }
+.language-directory > p a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) { .language-directory nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; } .language-directory nav a { flex-direction: column; align-items: flex-start; gap: 4px; } .language-directory { padding-bottom: 40px; } }
+.language-detail .language-hero { padding-top: 24px; }
+.language-breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12px; line-height: 1.8; color: #d9e3eb; margin-bottom: 30px; }
+.language-breadcrumbs a { text-decoration: underline; text-underline-offset: 4px; }
+.language-native-label { margin: 20px 0; font-size: 26px; line-height: 1.6; color: var(--language-gold); width: -moz-fit-content; width: fit-content; }
+.language-detail-actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.language-detail-actions > a:last-child { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.language-detail-focus { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 64px; padding-block: 64px; align-items: start; }
+.language-detail-focus h2 { max-width: 600px; }
+.language-detail-focus p, .language-detail-focus li { font-size: 16px; line-height: 1.85; margin-top: 18px; color: #41556a; }
+.language-detail-focus ul { margin-top: 20px; padding-left: 22px; list-style: disc; }
+.language-detail-focus li { padding-left: 4px; margin-top: 10px; }
+.language-message-example { padding: 32px; background: var(--language-cream); border-radius: 12px 36px 12px 12px; border: 1px solid #eadfc9; }
+.language-message-example h3 { font-size: 24px; margin-top: 12px; }
+.language-message-example blockquote { margin-top: 20px; font-size: 18px; line-height: 1.8; }
+.language-message-example .language-example-note { font-size: 12px; line-height: 1.7; }
+.language-message-example a { display: inline-flex; gap: 14px; margin-top: 22px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.language-detail-resources { padding: 56px 0; background: #f2f5f7; }
+.language-detail-resources .language-section-intro { max-width: 780px; }
+.language-resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.language-resource-grid a { padding: 28px; background: white; border-top: 3px solid #c3232b; border-radius: 0 0 12px 12px; }
+.language-resource-grid h3 { font-size: 23px; line-height: 1.4; margin-top: 12px; }
+.language-resource-grid p, .language-official-note { margin-top: 16px; font-size: 15px; line-height: 1.8; color: #41556a; }
+.language-official-note a { text-decoration: underline; text-underline-offset: 3px; }
+.language-detail-reading { padding-block: 48px 64px; }
+.language-detail-reading > div { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.language-detail-reading a { padding-block: 18px; border-bottom: 1px solid #cad3dc; font-size: 17px; line-height: 1.6; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) { .language-detail-focus { grid-template-columns: 1fr; gap: 28px; padding-block: 40px; } .language-message-example { padding: 24px; } .language-resource-grid, .language-detail-reading > div { grid-template-columns: 1fr; } .language-resource-grid a { padding: 22px; } .language-detail-resources { padding-block: 40px; } .language-detail-reading { padding-block: 36px 48px; } .language-detail-actions { gap: 14px; } .language-breadcrumbs { font-size: 11px; gap: 7px; } }
+
+.language-native-switch { display: inline-flex; margin-top: 18px; min-height: 44px; align-items: center; padding: 8px 16px; border: 1px solid #718699; border-radius: 24px; color: var(--language-gold); text-decoration: underline; text-underline-offset: 4px; }
+</style><div class="language-header"></div><section class="language-hero" aria-labelledby="language-title"><div class="language-wrap"><nav class="language-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/multilingual-driving-lessons/">Multilingual lessons</a><span aria-hidden="true">/</span><span aria-current="page">Mandarin</span></nav><div class="language-hero-grid"><div class="language-intro language-enter"><p class="language-eyebrow">Victoria &amp; Langford · Mandarin lessons</p><h1 id="language-title">Driving lessons.<br/><em>In Mandarin.</em></h1><p class="language-lead">Ask about driving lessons in Mandarin. Tell us your learning goals and preferred times, and we’ll confirm the arrangements with you before booking.</p><a class="language-native-switch" href="/multilingual-driving-lessons/mandarin/zh-hans/" hrefLang="zh-Hans" lang="zh-Hans">普通话 ↗</a><p class="language-native-label" lang="zh-Hans">普通话</p><div class="language-detail-actions"><a class="language-button" href="#language-enquiry" data-language-cta="hero-enquire">Ask about Mandarin lessons <span aria-hidden="true">↗</span></a><a href="tel:+12505423673" data-language-cta="hero-call">Call 250-542-3673</a></div><p class="language-availability">Subject to instructor availability. We confirm the language arrangement before you book.</p><div class="language-car-note"><img src="/vehicles/school-car-front-960-b1665a91cf.webp" srcSet="/vehicles/school-car-front-480-70109d86c3.webp 480w, /vehicles/school-car-front-960-b1665a91cf.webp 960w, /vehicles/school-car-front-1280-c97ef7d39c.webp 1280w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 260px, 48vw" width="960" height="540" loading="eager" decoding="async" alt="Front view of Shanaya’s branded white driving-school car in a parking lot."/><div><span class="language-note-kicker">Shanaya’s Driving School</span><p>Your questions.<br/>Your next chapter.</p></div></div></div><div id="language-enquiry" class="language-enquiry language-enter language-enter-delay"><div class="language-form-fallback"><p class="language-form-kicker">A conversation before booking</p><h2 id="language-enquiry-title">Ask about Mandarin lessons.</h2><p>Call or email with your preferred language, name, phone number and neighbourhood. We’ll discuss available support and lesson options.</p><a class="language-button" href="tel:+12505423673">Call 250-542-3673</a><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a><p>No payment to enquire. No lesson reserved yet.</p></div></div></div></div></section><section class="lesson-facts language-wrap" aria-labelledby="lesson-details-title" id="lesson-details"><style>.lesson-facts { padding-block: 64px; }
+.lesson-facts-intro { max-width: 940px; }
+.lesson-facts-intro > p:last-child { margin-top: 22px; font-size: 17px; line-height: 1.9; color: #41556a; }
+.lesson-facts-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; margin-top: 32px; }
+.lesson-facts h3 { font-size: 24px; line-height: 1.4; }
+.lesson-facts-prices { background: #fffaf1; padding: 30px; border: 1px solid #eadfc9; border-radius: 12px 32px 12px 12px; }
+.lesson-facts-prices dl { margin-top: 20px; }
+.lesson-facts-prices dl > div { padding-block: 14px; border-bottom: 1px solid #e4d9c7; }
+.lesson-facts-prices dt { font-size: 14px; color: #41556a; }
+.lesson-facts-prices dd { margin: 6px 0 0; font-size: 25px; font-weight: 700; color: #102e49; }
+.lesson-facts-prices > p, .lesson-facts-options > p { font-size: 14px; line-height: 1.85; color: #41556a; margin-top: 20px; }
+.lesson-facts a { text-decoration: underline; text-underline-offset: 4px; }
+.lesson-facts-prices > a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; font-size: 14px; font-weight: 700; }
+.lesson-facts-options { padding: 24px 0; }
+.lesson-facts-options ul { list-style: disc; padding-left: 22px; margin-top: 20px; }
+.lesson-facts-options li { margin-top: 12px; font-size: 16px; line-height: 1.8; color: #41556a; }
+.lesson-facts-locations { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 36px; }
+.lesson-facts-locations article { padding-top: 24px; border-top: 1px solid #cad3dc; }
+.lesson-facts-locations address { margin-top: 18px; font-style: normal; font-size: 16px; line-height: 1.8; }
+.lesson-facts-locations p { margin-block: 14px; font-size: 14px; line-height: 1.8; color: #41556a; }
+.lesson-facts-locations a { display: block; width: -moz-fit-content; width: fit-content; min-height: 34px; font-size: 15px; line-height: 1.8; }
+.lesson-facts-locations .lesson-location-link { margin-top: 12px; font-weight: 700; }
+.lesson-facts .lesson-facts-note { max-width: 850px; margin-top: 24px; color: #41556a; font-size: 14px; line-height: 1.8; }
+@media(max-width:767px) { .lesson-facts { padding-block: 40px; } .lesson-facts-grid, .lesson-facts-locations { grid-template-columns: 1fr; gap: 20px; } .lesson-facts-prices { padding: 24px; } .lesson-facts-options { padding-block: 10px; } .lesson-facts-intro > p:last-child { font-size: 16px; } }
+</style><div class="lesson-facts-intro"><p class="language-section-kicker">The details that help you decide</p><h2 id="lesson-details-title">Your lessons, at a glance.</h2><p>Shanaya’s Driving School offers Mandarin driving lessons in Victoria and Langford, subject to instructor availability. Lesson options include Class 7 learner and novice support and Class 5 road-test preparation where that test is required. Training uses automatic dual-control vehicles. Call 250-542-3673 to discuss your language, experience and preferred lesson times.</p></div><div class="lesson-facts-grid"><div class="lesson-facts-prices"><h3 id="lesson-rates-title">Standard lesson prices</h3><dl><div><dt>60-minute individual lesson</dt><dd>$89 CAD + GST</dd></div><div><dt>90-minute individual lesson</dt><dd>$133.50 CAD + GST</dd></div></dl><p>These are standard individual lesson rates for our standard service areas. Packages, fixed-price services, other areas and promotions have their own terms. Confirm the language, duration, any travel charges and full itemised price for your booking.</p><a href="/pricing/">Compare lesson prices and conditions ↗</a></div><div class="lesson-facts-options"><h3 id="lesson-options-title">Plan around your starting point</h3><ul><li><a href="/courses/beginner-driving-course/">Beginner driving lessons</a> and Class 7 learner/novice support.</li><li><a href="/courses/road-test-prep-course/">Road-test preparation</a>, including Class 5 preparation where required.</li><li><a href="/courses/refresher-driving-course/">Refresher lessons</a> and <a href="/courses/confidence-booster-course/">confidence lessons</a> for returning drivers.</li><li>Automatic dual-control vehicles; confirm the instructor, car and lesson arrangements for your date.</li></ul><p>Request pickup or tell us your preferred meeting point. Confirm the location, schedule and any travel charge before payment.</p></div></div><div class="lesson-facts-locations"><article><h3 id="lesson-location-langford">Langford Location:</h3><address>Unit 124, 2770 Leigh Rd<br/>Langford, BC V9B 4G1<br/>Canada</address><p>9:00 AM–9:00 PM, Monday to Sunday</p><a href="tel:+12505423673">250-542-3673</a><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a><a class="lesson-location-link" href="/locations/langford/">View Langford location details ↗</a></article><article><h3 id="lesson-location-victoria-james-bay">Victoria Location:</h3><address>503 Niagara St<br/>Victoria, BC V8V 2G4<br/>Canada</address><p>9:00 AM–9:00 PM, Monday to Sunday</p><a href="tel:+12505423673">250-542-3673</a><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a><a class="lesson-location-link" href="/locations/victoria-james-bay/">View Victoria location details ↗</a></article></div><p class="lesson-facts-note">Contact us before travelling to confirm your lesson meeting point. Listed hours do not guarantee a particular instructor or language at every time.</p></section><section class="language-wrap language-detail-focus" aria-labelledby="language-focus-title"><div><p class="language-section-kicker">What helps you learn?</p><h2 id="language-focus-title">Name the spoken language. Share your reading preference.</h2><p>Request Mandarin explicitly so the team does not have to guess what you mean by Chinese. If you want to discuss written material, say whether you prefer Simplified or Traditional Chinese. A writing system and a spoken language are separate preferences.</p><ul><li>Mandarin as your preferred spoken lesson language.</li><li>Simplified or Traditional Chinese for any written resources you want to discuss.</li><li>Whether you would also like help understanding English driving terms.</li></ul></div><aside class="language-message-example" aria-labelledby="language-example-title"><p class="language-section-kicker">Make the first message yours</p><h3 id="language-example-title">An enquiry you can adapt</h3><blockquote>I would like Mandarin driving lessons in Victoria. I prefer Simplified Chinese when reading and would like to discuss English driving terms. Can you confirm the available lesson arrangements?</blockquote><p class="language-example-note">Example message, not a student testimonial. Change the details to match your needs.</p><a href="#language-enquiry" data-language-cta="example-enquire">Share your preferences <span aria-hidden="true">↗</span></a></aside></section><section class="language-detail-resources" aria-labelledby="language-resources-title"><div class="language-wrap"><div class="language-section-intro"><p class="language-section-kicker">Useful reading before you book</p><h2 id="language-resources-title">Read the labels on Chinese study resources</h2><p>Choose materials by the writing system you use, then discuss any unfamiliar terms. The label on a written resource does not confirm the language of a private lesson or the arrangements for an official test.</p></div><div class="language-resource-grid"><a href="https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart"><span class="language-section-kicker">Official ICBC resource</span><h3 id="language-resource-1">Find the Simplified Chinese guide <span aria-hidden="true">↗</span></h3><p>ICBC’s guide page includes a Simplified Chinese download.</p></a><a href="https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test"><span class="language-section-kicker">Official ICBC resource</span><h3 id="language-resource-2">Compare practice-test reading options <span aria-hidden="true">↗</span></h3><p>ICBC labels its written practice choices Simplified and Traditional Chinese.</p></a></div><p class="language-official-note">Private lesson language support does not determine official test arrangements. <a href="https://www.icbc.com/driver-licensing/visit-dl-office/Translation-service">Check ICBC’s test-language guidance</a> for the service you need.</p></div></section><section class="language-local" aria-labelledby="language-local-title"><div class="language-wrap language-local-grid"><div class="language-gallery"><div data-vehicle-gallery="true" dir="ltr" role="region" aria-roledescription="carousel" aria-label="Our training car" class="min-w-0 w-full text-slate-900"><div class="mb-4 flex items-center justify-between gap-3"><div dir="ltr"><h2 id="training-car" class="text-xl font-bold text-[#0B1A33]">Our training car</h2><p id=":Rn:-car-hint" class="mt-1 text-sm text-slate-600">Swipe or use the arrows</p></div><div class="flex gap-2"><button type="button" aria-label="Previous car photo" aria-controls=":Rn:-car-photos" disabled="" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[#1d52a1] hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-5 w-5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><button type="button" aria-label="Next car photo" aria-controls=":Rn:-car-photos" disabled="" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-[#1d52a1] hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-5 w-5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><div id=":Rn:-car-photos" tabindex="0" aria-describedby=":Rn:-car-hint" class="overflow-hidden rounded-2xl bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><div class="flex touch-pan-y"><div role="group" aria-roledescription="slide" aria-label="Car photo 1 of 3" class="min-w-0 shrink-0 grow-0 basis-full"><img src="/vehicles/school-car-side-960-ee435c8aac.webp" srcSet="/vehicles/school-car-side-480-5c0139526f.webp 480w, /vehicles/school-car-side-960-ee435c8aac.webp 960w, /vehicles/school-car-side-1280-951694dedb.webp 1280w" sizes="(min-width: 1024px) 736px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" alt="Side view of Shanaya’s branded white driving-school car on a street." width="960" height="720" loading="lazy" decoding="async" draggable="false" class="aspect-[4/3] w-full object-contain"/></div><div role="group" aria-roledescription="slide" aria-label="Car photo 2 of 3" class="min-w-0 shrink-0 grow-0 basis-full"><img src="/vehicles/school-car-front-960-b1665a91cf.webp" srcSet="/vehicles/school-car-front-480-70109d86c3.webp 480w, /vehicles/school-car-front-960-b1665a91cf.webp 960w, /vehicles/school-car-front-1280-c97ef7d39c.webp 1280w" sizes="(min-width: 1024px) 736px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" alt="Front view of Shanaya’s branded white driving-school car in a parking lot." width="960" height="540" loading="lazy" decoding="async" draggable="false" class="aspect-[4/3] w-full object-contain"/></div><div role="group" aria-roledescription="slide" aria-label="Car photo 3 of 3" class="min-w-0 shrink-0 grow-0 basis-full"><img src="/vehicles/school-car-licensing-960-e96f2973be.webp" srcSet="/vehicles/school-car-licensing-480-64fd1b4b6f.webp 480w, /vehicles/school-car-licensing-960-e96f2973be.webp 960w, /vehicles/school-car-licensing-1280-09c1592a94.webp 1280w" sizes="(min-width: 1024px) 736px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" alt="Side view of Shanaya’s branded white driving-school car parked outside a driver licensing building." width="960" height="720" loading="lazy" decoding="async" draggable="false" class="aspect-[4/3] w-full object-contain"/></div></div></div><div class="mt-2 flex items-center justify-between gap-3"><p role="status" aria-live="polite" aria-atomic="true" class="text-sm tabular-nums text-slate-600">Photo 1 of 3</p><div class="flex" aria-label="Choose a car photo"><button type="button" aria-label="Show car photo 1" aria-current="true" aria-controls=":Rn:-car-photos" class="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><span class="h-2 rounded-full w-5 bg-[#1d52a1]"></span></button><button type="button" aria-label="Show car photo 2" aria-controls=":Rn:-car-photos" class="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><span class="h-2 rounded-full w-2 bg-slate-300"></span></button><button type="button" aria-label="Show car photo 3" aria-controls=":Rn:-car-photos" class="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"><span class="h-2 rounded-full w-2 bg-slate-300"></span></button></div></div></div></div><div class="language-local-copy"><p class="language-section-kicker">Your local driving school</p><h2 id="language-local-title">Tell us where<br/>you’d like to learn.</h2><p>Share your city or neighbourhood, driving experience and preferred times. Confirm the meeting point, lesson duration, full price and language arrangement before booking or travelling.</p><div class="language-location-links"><a href="/locations/langford/">Langford location ↗</a><a href="/locations/victoria-james-bay/">Victoria location ↗</a></div><p class="language-newcomer"><a href="/pricing/">Explore lesson prices and conditions</a>, then ask for the quote that applies to your booking.</p></div></div></section><section class="language-wrap language-detail-reading" aria-labelledby="language-reading-title"><h2 id="language-reading-title">Plan your next step.</h2><div><a href="/blog/choosing-driving-school-first-time-victoria-langford/">Questions to ask when choosing a driving school ↗</a><a href="/courses/new-to-canada/">Explore lessons for drivers new to Canada ↗</a></div></section><section class="language-wrap language-faq" aria-labelledby="language-questions"><div><p class="language-section-kicker">Before you enquire</p><h2 id="language-questions">Your Mandarin<br/>lesson questions.</h2><p>Something else on your mind?</p><a href="mailto:book@drivingschoolbc.ca">Email our team ↗</a></div><div class="language-faq-list"><details><summary>What do standard driving lessons cost?<span aria-hidden="true">+</span></summary><p>Our standard individual rates are $89 CAD plus GST for 60 minutes and $133.50 CAD plus GST for 90 minutes in our standard service areas. Confirm language availability, any travel charges and the full quote before booking. Packages, fixed-price services and promotions have separate conditions.</p></details><details><summary>Which lesson types and vehicles can I ask about?<span aria-hidden="true">+</span></summary><p>We offer Class 7 learner and novice support, Class 5 road-test preparation where required, and beginner, refresher and confidence lessons using automatic dual-control vehicles. Tell us your licence stage and preferred language so we can confirm a suitable instructor and arrangement.</p></details><details><summary>Can I request pickup for a language-supported lesson?<span aria-hidden="true">+</span></summary><p>Yes. Share your exact pickup address or preferred meeting point, language and dates. Pickup depends on the location, instructor, lesson and schedule. Confirm the arrangement and any travel charges before paying; a language enquiry does not reserve a pickup or lesson.</p></details><details><summary>Does Shanaya’s offer Mandarin driving lessons?<span aria-hidden="true">+</span></summary><p>Yes. Mandarin is one of our lesson language options. Share your location, experience and preferred times so we can confirm language support and appointment arrangements before booking.</p></details><details><summary>Are Mandarin and Cantonese the same booking request?<span aria-hidden="true">+</span></summary><p>No. Please specify Mandarin if that is the language you want. Cantonese has its own enquiry page. We confirm the requested language and appointment arrangements before booking.</p></details><details><summary>Does this enquiry reserve a lesson?<span aria-hidden="true">+</span></summary><p>No. Sending the form asks our team to contact you about your preferences. We’ll confirm available support, lesson details, the meeting point and price before a booking is made.</p></details></div></section><section class="language-directory language-wrap" aria-labelledby="language-directory-title"><h2 id="language-directory-title">Explore our lesson languages.</h2><nav aria-label="Lesson languages"><a href="/multilingual-driving-lessons/english/">English<span lang="en">English</span></a><a href="/multilingual-driving-lessons/punjabi/">Punjabi<span lang="pa">ਪੰਜਾਬੀ</span></a><a href="/multilingual-driving-lessons/hindi/">Hindi<span lang="hi">हिन्दी</span></a><a href="/multilingual-driving-lessons/urdu/">Urdu<span lang="ur" dir="rtl">اردو</span></a><a href="/multilingual-driving-lessons/mandarin/" aria-current="page">Mandarin<span lang="zh-Hans">普通话</span></a><a href="/multilingual-driving-lessons/cantonese/">Cantonese<span lang="yue">廣東話</span></a><a href="/multilingual-driving-lessons/tagalog/">Tagalog<span lang="tl">Tagalog</span></a><a href="/multilingual-driving-lessons/french/">French<span lang="fr">Français</span></a></nav><p>Prefer another language? <a href="/multilingual-driving-lessons/#language-enquiry">Send a language request</a> and we’ll confirm what’s available.</p></section><section class="language-closing" aria-labelledby="language-closing-title"><div class="language-wrap"><div><p class="language-eyebrow">Your language. Your lesson enquiry.</p><h2 id="language-closing-title">Let’s talk<br/><em>about Mandarin lessons.</em></h2><p>Share your preferences. Confirm the details before booking.</p></div><div class="language-closing-actions"><a class="language-button" href="#language-enquiry" data-language-cta="closing-enquire">Enquire about Mandarin lessons ↗</a><a href="tel:+12505423673" data-language-cta="closing-call">Call 250-542-3673</a></div></div></section></div>
+        <footer class="branch-footer"><nav aria-label="Our Greater Victoria locations" class="branch-offices">
+<section data-location-contact="langford">
+<h2><a href="/locations/langford/">Langford Location:</a></h2>
+<address><a href="https://maps.app.goo.gl/dAwuQFZEFyyi8jt17">Unit 124, 2770 Leigh Rd<br>Langford, BC V9B 4G1<br>Canada</a></address>
+<p>9:00 AM–9:00 PM, Monday to Sunday</p><p><a href="tel:+12505423673">250-542-3673</a></p><p><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a></p>
+</section>
+<section data-location-contact="victoria-james-bay">
+<h2><a href="/locations/victoria-james-bay/">Victoria Location:</a></h2>
+<address><a href="https://maps.app.goo.gl/vF3YEBfLAFXMs7hc6">503 Niagara St<br>Victoria, BC V8V 2G4<br>Canada</a></address>
+<p>9:00 AM–9:00 PM, Monday to Sunday</p><p><a href="tel:+12505423673">250-542-3673</a></p><p><a href="mailto:book@drivingschoolbc.ca">book@drivingschoolbc.ca</a></p>
+</section>
+</nav><p><a href="/multilingual-driving-lessons/">Language support</a></p></footer>
+        <nav aria-label="Important pages">
+          <a href="https://www.shanayasdrivingschool.com/">Driving Lessons in Victoria &amp; Langford, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons/">ICBC driving lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-prep/">ICBC road test preparation in BC</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/">Driving Courses in Victoria &amp; Langford, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/">Driving Lesson Packages in Greater Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/pricing/">Driving lesson pricing and packages</a>
+          <a href="https://www.shanayasdrivingschool.com/apply/">Book Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/about/">About Shanaya's Driving School, Victoria BC</a>
+          <a href="https://www.shanayasdrivingschool.com/contact/">Contact Shanaya's Driving School</a>
+          <a href="https://www.shanayasdrivingschool.com/faq/">BC Knowledge Test, Road Test &amp; Lesson FAQ</a>
+        </nav>
+        <nav aria-label="Driving courses">
+          <a href="https://www.shanayasdrivingschool.com/courses/beginner-driving-course/">Beginner's Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/knowledge-test-prep-course/">Knowledge Test Prep Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/parking-course/">Parking Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/make-your-own-class/">Make Your Own Class</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/lesson-road-test-prep-course/">Road Test Package</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/road-test-prep-course/">Road Test Prep Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/defensive-driving-course/">Defensive Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/new-to-canada/">New to Canada</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/refresher-driving-course/">Refresher Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/mock-test-evaluation/">Mock Test Evaluation</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/confidence-booster-course/">Confidence Booster Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/advanced-driving-course/">Advanced Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/winter-driving-course/">Winter Driving Course</a>
+          <a href="https://www.shanayasdrivingschool.com/courses/seniors-driving-course/">Enhanced Road Assessment</a>
+        </nav>
+        <nav aria-label="Lesson packages, extras and payment plans">
+          <a href="https://www.shanayasdrivingschool.com/payment-plan-options/">Driving Lesson Payment Plans in B.C.</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/fresh-start/">Fresh Start</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/skill-builder/">Skill Builder</a>
+          <a href="https://www.shanayasdrivingschool.com/packages/final-lap/">Final Lap</a>
+          <a href="https://www.shanayasdrivingschool.com/extras/car-rental/">Car Rental</a>
+        </nav>
+        <nav aria-label="Content authors">
+          <a href="https://www.shanayasdrivingschool.com/authors/joyce/">Joyce, Chief Executive Officer</a>
+          <a href="https://www.shanayasdrivingschool.com/authors/azy/">Azy, Driving instructor</a>
+          <a href="https://www.shanayasdrivingschool.com/authors/alden/">Alden, Administration officer</a>
+        </nav>
+        <nav aria-label="Guides and resources">
+          <a href="https://www.shanayasdrivingschool.com/knowledge-test-practice/">ICBC Knowledge Test Practice Victoria &amp; Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/knowledge-test-guide/">B.C. Class 7 Knowledge Test Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/bc-graduated-licensing-program/">Which B.C. GLP rules apply before and after October 19, 2026?</a>
+          <a href="https://www.shanayasdrivingschool.com/icbc-approved-driving-school/">Licensed driving school in Langford, BC</a>
+        </nav>
+        <nav aria-label="Service areas and specialist lessons">
+          <a href="https://www.shanayasdrivingschool.com/beginner-driving-lessons-victoria/">Beginner Driving Lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-langford/">Langford Location</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-colwood/">Driving lessons in Colwood, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-saanich/">Driving lessons in Saanich, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-view-royal/">Driving lessons in View Royal, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/">Nervous driver lessons in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-prep-victoria/">Road test prep in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/mock-road-test-victoria/">Mock road test in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/road-test-vehicle/">ICBC road test car rental in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/intensive-driving-course/">Intensive driving course in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-instructor-victoria/">Find a driving instructor in Victoria, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/driver-education-training/">Four driver-education options in B.C.</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-sidney/">Driving lessons in Sidney</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-metchosin/">Driving lessons in Metchosin</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-sooke/">Driving lessons in Sooke</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-duncan/">Driving lessons in Duncan</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-salt-spring/">Driving lessons on Salt Spring Island</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-esquimalt/">Driving lessons in Esquimalt</a>
+          <a href="https://www.shanayasdrivingschool.com/driving-lessons-oak-bay/">Driving lessons in Oak Bay</a>
+          <a href="https://www.shanayasdrivingschool.com/free-trial/">Free Trial Driving Lesson in Victoria &amp; Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/locations/langford/">Langford Driving School, BC</a>
+          <a href="https://www.shanayasdrivingschool.com/locations/victoria-james-bay/">James Bay Driving School, Victoria BC</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/">Multilingual Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/english/">English Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/">Punjabi Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/">Hindi Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/">Urdu Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/cantonese/">Cantonese Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/">Tagalog Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/french/">French Driving Lessons</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/pa/">ਵਿਕਟੋਰੀਆ ਅਤੇ ਲੈਂਗਫੋਰਡ ਵਿੱਚ ਪੰਜਾਬੀ ਡਰਾਈਵਿੰਗ ਲੈਸਨ</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/hi/">विक्टोरिया और लैंगफोर्ड में हिन्दी ड्राइविंग लेसन</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/ur/">وکٹوریا اور لینگفورڈ میں اردو ڈرائیونگ اسباق</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/zh-hans/">维多利亚及兰福德普通话驾驶课程</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/cantonese/zh-hant/">維多利亞及蘭福德廣東話駕駛課程</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/">Aralin sa Pagmamaneho sa Tagalog</a>
+          <a href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/french/fr/">Cours de conduite en français</a>
+          <a href="https://www.shanayasdrivingschool.com/partnerships/">Local Business &amp; Institution Partnerships</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/">Policies</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/">$99 Road Test Car Rental — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/">$49.99 Mock Test — Terms &amp; Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/student-safety-policy/">Student Safety Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/">Health, Illness Prevention &amp; Fitness-to-Drive Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/">Student Service &amp; Road Test Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/privacy-policy/">Privacy Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/installment-policy/">Installment Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/in-vehicle-passenger-policy/">In-Vehicle Passenger Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/promotions-and-discounts/">Promotions &amp; Discounts Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/cancellation-and-rescheduling/">Cancellation &amp; Rescheduling Policy</a>
+          <a href="https://www.shanayasdrivingschool.com/policies/terms-and-conditions/">Terms &amp; Conditions</a>
+        </nav>
+        <nav aria-label="Driving tips and guides">
+          <a href="https://www.shanayasdrivingschool.com/blog/">Driving tips and road test resources</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/multilingual-driving-lessons-shanayas-questions/">Multilingual Driving Lessons at Shanaya’s: Your Questions Answered</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/">English Driving Vocabulary Explained in Punjabi, Hindi and Urdu</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lesson-languages-vs-icbc-test-languages/">Driving Lesson Languages vs. ICBC Test Languages: What’s the Difference?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-victoria-english-second-language/">Learning to Drive in Victoria When English Isn’t Your First Language</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/free-icbc-reflectors-victoria-schools/">Free ICBC Reflectors: How Victoria Schools Can Request Them</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/helping-parent-era-preparation-victoria/">Helping a Parent Arrange ERA Preparation in Victoria</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/returning-to-driving-victoria-refresher-lessons/">Returning to Driving in Victoria: Refresher Lessons for Everyday Trips</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lessons-james-bay-getting-started/">Driving Lessons in James Bay: Getting Started at Shanaya's</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/era-assessments-packages-victoria-langford/">ERA Assessments and Preparation Packages at Shanaya's Driving School</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/enhanced-road-assessment-victoria-preparation/">Enhanced Road Assessment in Victoria: What to Expect and How to Prepare</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/victoria-transit-strike-november-27-2026/">Victoria Transit Strike Planned for November 27: What Is Confirmed</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/greater-victoria-roadwork-route-alerts-november-2026/">Greater Victoria Roadwork and Route Alerts for Nov. 2–6, 2026</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/fog-malahat-island-highway-driving-checklist/">Fog on the Malahat and Island Highway: A Low-Visibility Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/lets-get-visible-greater-victoria-driver-pedestrian-checklist/">Let’s Get Visible Day in Greater Victoria: A Driver and Pedestrian Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/project-red-ribbon-sober-driving-pledge-victoria/">Project Red Ribbon and December's Impaired-Driving Campaign: A Victoria Travel Plan</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-confidence/">Knowledge Test Practice Langford: How to Build Confidence Before Your ICBC Knowledge Test</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-road-signs/">Knowledge Test Practice Langford: Road Signs and Rules You Need to Know</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-step-by-step/">Knowledge Test Practice Langford: A Step-by-Step Guide for New Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-common-questions/">Knowledge Test Practice Victoria: How to Prepare for Common ICBC Test Questions</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-what-to-study/">Knowledge Test Practice Victoria: What to Study Before Your ICBC Test</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/parents-teen-drivers-victoria-bc-guide/">For Parents of Teen Drivers in Victoria: A Practical Guide to Safer Practice</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-as-an-adult-victoria/">Learning to Drive as an Adult in Victoria: A Practical Starting Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/how-many-driving-lessons-before-victoria-driving-test/">How Many Driving Lessons Do You Need Before a Victoria Driving Test?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/six-mile-exit-pileup-lessons-student-drivers/">What a Four-Vehicle Collision Near Six Mile Exit Can Teach Student Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/late-night-crash-langford-night-driving-safety/">A Late-Night Crash Near Langford Is a Reminder Every Driver Needs</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/mckenzie-avenue-highway-collisions-safety-lessons/">Two McKenzie Avenue Highway Collisions: Essential Safety Lessons for New Drivers</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/choosing-driving-school-first-time-victoria-langford/">How to Choose a Driving School in Victoria and Langford</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/driving-lessons-cost-victoria-bc-2026/">How Much Do Driving Lessons Cost in Victoria, BC in 2026?</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/icbc-road-test-victoria-mckenzie-office/">ICBC's Victoria Road Test Office on McKenzie Avenue: What the Area Asks of You</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/bc-glp-changes-2026/">B.C. GLP Changes on October 19, 2026: Second Road Test, DRA and New Timelines</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/icbc-road-test-tips-victoria/">Class 7 Road Test Tips for Victoria Driving Conditions</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/pass-road-test/">B.C. Class 7 Road Test: Readiness and Test-Day Checklist</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/defensive-driving/">Defensive Driving in B.C.: A Practical Risk-Management Guide</a>
+          <a href="https://www.shanayasdrivingschool.com/blog/newcomers-guide-bc/">Moving to B.C.: A Driving Guide for Newcomers in Victoria</a>
+        </nav>
+        <nav aria-label="Helpful ICBC resources">
+          <a href="https://www.icbc.com/driver-licensing/visit-dl-office/Book-a-road-test">Book an ICBC road test</a>
+          <a href="https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test">ICBC practice knowledge test</a>
+          <a href="https://www.icbc.com/driver-licensing">ICBC driver licensing</a>
+        </nav>
+      </main>
+    </div>
+  </body>
+</html>
