@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
-const languages = [
-  { name: "English", native: "English", code: "en" },
-  { name: "Hindi", native: "हिन्दी", code: "hi" },
-  { name: "Urdu", native: "اردو", code: "ur" },
-  { name: "Punjabi", native: "ਪੰਜਾਬੀ", code: "pa" },
-];
+import { lessonLanguages as languages } from "@/data/lessonLanguages";
 
 export default function LanguageRotator() {
   const root = useRef<HTMLDivElement>(null);
@@ -27,7 +21,7 @@ export default function LanguageRotator() {
   return <div ref={root} className="language-rotator" role="group" aria-label="Lesson languages" data-enhanced={enhanced} data-running={onScreen && visible && !paused}>
     <div>
       <p className="language-rotator-label">Lessons in</p>
-      <p className="sr-only">English, Hindi, Urdu and Punjabi.</p>
+      <p className="sr-only">{languages.map(language => language.name).join(", ")}.</p>
       <div className="language-rotator-display" aria-hidden="true">
         <div className="language-rotator-static">{languages.map(language => <span key={language.code} lang={language.code} dir={language.code === "ur" ? "rtl" : undefined}>{language.native}</span>)}</div>
         <div className="language-rotator-stage">{languages.map((language, index) => <span key={language.code} className="language-rotator-word" style={{ animationDelay: `${index === 0 ? 0 : (index - languages.length) * 3}s` }}>
