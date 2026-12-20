@@ -27,7 +27,7 @@ Keep the existing March 14, 2027 content-review target, or review earlier if lan
 
 Focused review on December 20, 2026: **Page quality: Ready. Intent satisfaction: Ready.** The page leads with the language-specific lesson offer, retains the confirmed language conditions, offers direct calls and a compact enquiry near the opening, and works across the tested widths. This is a review of the redesigned page and enquiry flow, not a new audit of every shared site claim or an observed conversion improvement.
 
-Publication state: **live confirmed** for the initial redesign on December 20, 2026; a final anchor-spacing adjustment is being verified. Initial source release `8461de29`, deployment `b95c999f`; all 267 published files returned HTTP 200, matched the tested bytes and had correct JavaScript MIME types.
+Publication state: **live confirmed** on December 20, 2026 at https://www.shanayasdrivingschool.com/multilingual-driving-lessons/, including the final anchor-spacing adjustment. Initial source release `8461de29`, deployment `b95c999f`; all 267 published files returned HTTP 200, matched the tested bytes and had correct JavaScript MIME types.
 
 Completed checks:
 - Scoped ESLint and whitespace checks passed.
@@ -44,3 +44,8 @@ Visual polish and browser validation do not establish higher dwell time, more en
 Final polish: offset the enquiry anchor by 144px so returning from the closing CTA leaves the form heading below the fixed navigation. No business copy, form storage or other-page content changes.
 
 The final anchor adjustment passed the five-width browser suite, including an explicit check that the form heading stays below the fixed header. Initial live mobile/desktop, no-JavaScript and animation checks also passed. The spacing release selects 264 new/changed build files; other page content remains unchanged.
+
+
+Final release: source `b96edab9`, deployment `2d9f7420`. All 264 final-release files returned HTTP 200, matched the tested bytes, and had correct JavaScript MIME types. The merged deployment verifies 15,562 module/preload references while retaining historical chunks. Live 390px and 1440px checks passed for the selected-language form flow, optional-email errors, gallery controls, FAQs, anchor clearance, metadata, images and runtime errors. Live no-JavaScript fallback and one-time/reduced-motion checks passed. No production form submissions were made.
+
+Artifacts: `tmp/multilingual-redesign-20261220/preview-checks.json`, `live-checks.json`, `live-assets.json`, `tests.log`, `build.log`, `publish-final.log` and viewport screenshots. The original release verification is preserved in the `first-*` files. These are implementation checks, not a new third-party SEO score or conversion measurement.
