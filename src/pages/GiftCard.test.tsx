@@ -18,7 +18,7 @@ beforeEach(() => { vi.clearAllMocks(); window.history.replaceState(null, "", "/g
 const openGift = async () => {
   render(<MemoryRouter><GiftCard /></MemoryRouter>);
   fireEvent.change(screen.getByLabelText("Gift voucher code"), { target: { value: gift.code } });
-  fireEvent.click(screen.getByRole("button", { name: "View gift voucher" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check status" }));
   await screen.findByText("A gift for Test Recipient");
 };
 describe("gift voucher page", () => {
@@ -44,7 +44,7 @@ describe("gift voucher page", () => {
     vi.mocked(giftRequest).mockRejectedValue(new Error("Gift not found"));
     render(<MemoryRouter><GiftCard /></MemoryRouter>);
     fireEvent.change(screen.getByLabelText("Gift voucher code"), { target: { value: "bad-code" } });
-    fireEvent.click(screen.getByRole("button", { name: "View gift voucher" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check status" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Gift not found");
     expect(screen.queryByText("Ready to use")).not.toBeInTheDocument();
   });
@@ -79,4 +79,33 @@ it("shows a custom lesson bundle and opens its exact checkout selection", async 
   expect(url.pathname).toBe("/checkout");
   expect(Object.fromEntries(url.searchParams)).toEqual({ course: "make-your-own-class", location: "langford", quantity: "3", duration: "60" });
   expect(destination).not.toContain(gift.code);
+});
+
+it("starts with the code bar and reveals a details letter only after a successful check", async () => {
+  vi.mocked(giftRequest).mockResolvedValue({ gift, reservations: [] });
+  render(<MemoryRouter><GiftCard /></MemoryRouter>);
+  expect(screen.getByRole("button", { name: "Check status" })).toBeInTheDocument();
+  expect(screen.queryByRole("article")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Gift voucher code"), { target: { value: gift.code } });
+  fireEvent.click(screen.getByRole("button", { name: "Check status" }));
+  expect(await screen.findByRole("article", { name: "$250.00" })).toBeInTheDocument();
+  expect(screen.getByText("$125.00 CAD")).toBeInTheDocument();
+  vi.mocked(giftRequest).mockRejectedValue(new Error("Gift not found"));
+  fireEvent.change(screen.getByLabelText("Gift voucher code"), { target: { value: "bad-code" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check status" }));
+  await screen.findByRole("alert");
+  expect(screen.queryByRole("article")).not.toBeInTheDocument();
+});
+
+it("refreshes released credit without replacing the open letter", async () => {
+  const reserved = { order_id: "order", amount_cents: 5000, created_at: gift.created_at };
+  vi.mocked(giftRequest).mockResolvedValueOnce({ gift, reservations: [reserved] })
+    .mockResolvedValueOnce({ gift, reservations: [] })
+    .mockResolvedValueOnce({ gift: { ...gift, available_cents: 17500, reserved_cents: 0 }, reservations: [] });
+  await openGift();
+  const letter = screen.getByRole("article");
+  fireEvent.click(screen.getByRole("button", { name: "Cancel unfinished checkout" }));
+  await vi.waitFor(() => expect(screen.queryByRole("button", { name: "Cancel unfinished checkout" })).not.toBeInTheDocument());
+  expect(screen.getByRole("article")).toBe(letter);
+  expect(giftRequest).toHaveBeenCalledWith("cancel", gift.code, "order");
 });
