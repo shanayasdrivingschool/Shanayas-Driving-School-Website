@@ -121,3 +121,10 @@ Owner requested a code-entry bar, **Check status** button and an envelope openin
 Motion uses CSS transforms and opacity: seal fades, flap rotates, paper rises and the envelope recedes over 1.1 seconds. No layout property is animated and no animation runs through React state on each frame. Reduced-motion preferences skip the reveal and show all details immediately. The letter uses natural content height with wrapping for long names/codes/inclusions; no fixed-height clipping or internal detail scrolling. Inputs stay 16px on mobile, controls have visible focus styles, and loading/results/errors are announced. This is a scoped transactional UI update with no new business, pricing, safety or licensing claims.
 
 Browser access still fails with “The browser access host is unavailable”; no live screenshot, mobile/desktop visual review or real-device animation performance result is claimed. Functional/build/live-file checks will be recorded separately below.
+
+
+### Envelope UI — live confirmed, December 23, 2026
+
+Source `9ab149fc2f1ffe957a349ff376ff84e9d1bd12fa`; website deployment `b715f6472b33d662047e57670df95ca74bd60f27`. All 303 published files returned HTTP 200 and matched the isolated build exactly, including JavaScript MIME checks and the new gift-page CSS. Eight gift-page component tests passed, including the code bar, successful/failed reveal, QR lookup, credit and custom package details, booking selection and in-place reservation refresh. Focused lint, production build/static generation (140 routes, 34 blog posts) and 1,583 isolated-build module/preload references passed. Unrelated drafts were excluded and historical assets retained.
+
+Publication is **live confirmed** at https://www.shanayasdrivingschool.com/giftcard/. Functional intent is implemented and tested; visual page-quality review and real-device animation smoothness remain unverified because browser access was unavailable. No backend, voucher balance, customer payment or message changed in this UI release. Evidence and guarded frontend rollback are in `tmp/gift-envelope-release-20261223/`; rollback restores the previous gift layout without changing the voucher backend.
