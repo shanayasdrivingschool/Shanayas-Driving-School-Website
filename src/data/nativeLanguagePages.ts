@@ -15,8 +15,8 @@ export const nativeLanguagePages = lessonLanguages.filter(language => language.c
   return {
     ...copy, form, slug: language.slug, name: language.name, native: language.native,
     locale: language.locale, htmlLang: language.code === "yue" ? "yue-Hant" : language.code,
-    direction: language.code === "ur" ? "rtl" as const : "ltr" as const,
-    ogLocale: ({ pa: "pa_IN", hi: "hi_IN", ur: "ur_PK", "zh-Hans": "zh_CN", "zh-Hant": "zh_HK", tl: "tl_PH", fr: "fr_CA" } as Record<string,string>)[language.locale],
+    direction: language.direction,
+    ogLocale: ({ pa: "pa_IN", hi: "hi_IN", ur: "ur_PK", "zh-Hans": "zh_CN", "zh-Hant": "zh_HK", tl: "tl_PH", fr: "fr_CA", ar: "ar_AR", es: "es_ES", ko: "ko_KR", fa: "fa_IR" } as Record<string,string>)[language.locale],
     path: language.nativePath, englishPath: language.path, image: vehiclePhotos[1].src, imageAlt: copy.ui.photoAlt,
     alternates: languageAlternates(language),
     breadcrumbs: [{ name: copy.ui.home, path: "/" }, { name: copy.ui.hub, path: "/multilingual-driving-lessons/" }, { name: language.native, path: language.nativePath }],

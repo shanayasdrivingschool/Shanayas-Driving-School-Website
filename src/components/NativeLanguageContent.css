@@ -46,3 +46,6 @@
 
 .native-language-page:lang(pa) :is(h1,h2,h3), .native-language-page:lang(hi) :is(h1,h2,h3), .native-language-page:lang(ur) :is(h1,h2,h3) { line-height: 1.55; letter-spacing: normal; }
 .native-language-page:lang(pa) :is(.language-eyebrow,.language-section-kicker,.language-form-kicker), .native-language-page:lang(hi) :is(.language-eyebrow,.language-section-kicker,.language-form-kicker) { letter-spacing: normal; }
+
+.native-language-page:lang(ar) :is(h1,h2,h3), .native-language-page:lang(fa) :is(h1,h2,h3) { line-height: 1.55; letter-spacing: normal; }
+.native-language-page:lang(ar) :is(.language-eyebrow,.language-section-kicker,.language-form-kicker), .native-language-page:lang(fa) :is(.language-eyebrow,.language-section-kicker,.language-form-kicker) { letter-spacing: normal; }

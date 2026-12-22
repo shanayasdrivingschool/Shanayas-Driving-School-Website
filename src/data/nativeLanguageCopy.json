@@ -684,5 +684,397 @@
       "bookingNote": "Cette demande n’est pas une réservation de cours confirmée.",
       "call": "Appeler le 250-542-3673"
     }
+  },
+  "ar": {
+    "title": "معلومات بالعربية عن دروس القيادة في فيكتوريا ولانغفورد",
+    "description": "معلومات بالعربية عن دروس القيادة في فيكتوريا ولانغفورد. لا يوجد لدينا مدرب يتحدث العربية. تعرّف على مصادر الدراسة وناقش خيارات التواصل قبل الحجز.",
+    "heading": "معلومات بالعربية.\nلنتحدث عن التواصل أولاً.",
+    "intro": "لا يوجد لدينا حالياً مدرب يتحدث العربية. يدرّس مدربونا بالإنجليزية والهندية والبنجابية والأردية. هذه الصفحة ترجمة لمعلومات الخدمة، وليست عرضاً لدروس يقدمها مدرب يتحدث العربية.",
+    "availability": "قبل الحجز أو الدفع، اسأل إن كانت المساعدة بالذكاء الاصطناعي في التواصل تناسب احتياجاتك. هذه المساعدة لا تعادل وجود مدرب يتحدث العربية.",
+    "focusTitle": "لغة الصفحة ليست بالضرورة لغة المدرب.",
+    "focus": "قد تحتوي ترجمة الذكاء الاصطناعي على أخطاء. أخبرنا باللغة التي تستطيع التواصل بها مباشرة، والمعلومات التي تحتاج إلى فهمها. ناقش طريقة التواصل وحدودها قبل أن تقرر الحجز.",
+    "preferences": [
+      "هل تستطيع التواصل مباشرة بالإنجليزية أو الهندية أو البنجابية أو الأردية؟",
+      "ما المعلومات التي تحتاج إلى فهمها قبل اتخاذ قرار الحجز؟",
+      "اذكر منطقتك وخبرتك والأوقات المناسبة لك لمناقشة الخيارات الفعلية."
+    ],
+    "example": "أفضل التواصل بالعربية، وأفهم أنه لا يوجد لديكم مدرب يتحدث العربية. أسكن في فيكتوريا أو لانغفورد. أرجو توضيح خيارات التواصل وحدودها قبل أن أقرر الحجز.",
+    "resourcesTitle": "مصادر الدراسة بالعربية الفصحى",
+    "resourceIntro": "تدرج ICBC دليلاً وخياراً للتدريب على الأسئلة بالعربية الفصحى. توفر مادة مكتوبة بالعربية لا يعني أن المدرب يتحدث لهجتك أو أن المدرسة تقدم دروساً بالعربية.",
+    "resources": [
+      {
+        "title": "دليل القيادة بالعربية",
+        "text": "تدرج صفحة Learn to Drive Smart التابعة لـ ICBC نسخة بالعربية الفصحى للتنزيل.",
+        "kind": "guide"
+      },
+      {
+        "title": "الأسئلة التدريبية بالعربية",
+        "text": "تدرج أداة التدريب الرسمية العربية الفصحى ضمن خياراتها.",
+        "kind": "practice"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "هل لديكم مدرب يتحدث العربية؟",
+        "answer": "لا، ليس حالياً. يدرّس مدربونا بالإنجليزية والهندية والبنجابية والأردية. يمكنك الاستفسار عن مساعدة الذكاء الاصطناعي في التواصل، لكن ذلك ليس وعداً بتدريس القيادة بالعربية."
+      },
+      {
+        "question": "هل إرسال النموذج يحجز درساً؟",
+        "answer": "لا. يبدأ الطلب محادثة فقط. يجب تأكيد طريقة التواصل والموعد ونقطة اللقاء والمدة والسعر قبل الحجز."
+      }
+    ],
+    "ui": {
+      "home": "الرئيسية",
+      "hub": "جميع اللغات",
+      "enquire": "ناقش خيارات التواصل",
+      "call": "اتصل",
+      "preferences": "أخبرنا بتفضيلاتك",
+      "example": "مثال لرسالة يمكنك تعديلها",
+      "exampleNote": "هذا مثال وليس شهادة طالب. عدّل التفاصيل لتناسب وضعك.",
+      "resources": "مصدر رسمي من ICBC",
+      "officialNote": "لغة الدرس الخاص لا تحدد ترتيبات اللغة في الاختبار الرسمي. تحقق من الخدمة المطلوبة مباشرة مع ICBC.",
+      "questions": "أسئلتك",
+      "otherLanguages": "اقرأ بلغة أخرى",
+      "footer": "معلومات الدروس في فيكتوريا ولانغفورد",
+      "privacy": "سياسة الخصوصية",
+      "prices": "الأسعار والشروط",
+      "englishNote": "بالإنجليزية",
+      "formFallback": "إذا كان JavaScript غير متاح، اتصل بنا أو أرسل بريداً إلكترونياً يتضمن اسمك ولغتك المفضلة ومنطقتك.",
+      "carTitle": "سيارة التدريب لدينا",
+      "carHint": "اسحب الصور أو استخدم الأسهم",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "choose": "اختر صورة",
+      "photo": "صورة",
+      "photoAlt": "سيارة تدريب بيضاء تحمل شعار Shanaya’s Driving School",
+      "carousel": "معرض صور السيارة",
+      "show": "عرض الصورة"
+    },
+    "form": {
+      "ariaLabel": "استفسار عن اللغة والتواصل",
+      "kicker": "لنحدد خطوتك التالية",
+      "heading": "أسئلتك.\nقبل الحجز.",
+      "intro": "لا يوجد لدينا حالياً مدرب يتحدث العربية. يدرّس مدربونا بالإنجليزية والهندية والبنجابية والأردية. هذه الصفحة ترجمة لمعلومات الخدمة، وليست عرضاً لدروس يقدمها مدرب يتحدث العربية. قبل الحجز أو الدفع، اسأل إن كانت المساعدة بالذكاء الاصطناعي في التواصل تناسب احتياجاتك. هذه المساعدة لا تعادل وجود مدرب يتحدث العربية.",
+      "legend": "لغتك المفضلة وبيانات الاتصال",
+      "language": "اللغة المفضلة",
+      "languagePlaceholder": "اختر لغة أو اكتبها",
+      "name": "اسمك",
+      "phone": "رقم الهاتف",
+      "area": "المدينة أو الحي",
+      "optional": "(اختياري)",
+      "disclosure": "إضافة البريد الإلكتروني أو تفضيلات التعلم (اختياري)",
+      "email": "البريد الإلكتروني",
+      "message": "ما الذي تريد مناقشته؟",
+      "messagePlaceholder": "خبرتك أو أهدافك أو الأوقات المناسبة لك",
+      "consent": "بإرسال هذا الطلب، تطلب من Shanaya’s Driving School التواصل معك بشأن اللغة والدروس.",
+      "privacy": "سياسة الخصوصية (بالإنجليزية)",
+      "sending": "جارٍ إرسال الطلب…",
+      "submit": "ناقش خيارات التواصل",
+      "reassurance": "لا يوجد دفع لهذا الاستفسار. لم يتم حجز درس بعد.",
+      "languageError": "أدخل لغتك المفضلة.",
+      "nameError": "أدخل اسمك.",
+      "phoneError": "أدخل رقم هاتف يتكون من 10 إلى 15 رقماً.",
+      "emailError": "أدخل بريداً إلكترونياً صحيحاً أو اترك الحقل فارغاً.",
+      "failure": "تعذر إرسال طلبك. ما زالت بياناتك هنا. حاول مجدداً أو اتصل بالرقم 250-542-3673.",
+      "received": "تم استلام الطلب",
+      "successHeading": "لنناقش الخطوة التالية.",
+      "success": "استلمنا استفسارك. سنناقش احتياجاتك وخيارات التواصل قبل أي حجز.",
+      "bookingNote": "هذا الطلب ليس حجزاً مؤكداً لدرس.",
+      "call": "اتصل بالرقم 250-542-3673"
+    }
+  },
+  "es": {
+    "title": "Información en español | Clases en Victoria y Langford",
+    "description": "Información en español sobre clases en Victoria y Langford. No tenemos instructor que hable español. Consulta recursos y comunicación antes de reservar.",
+    "heading": "Información en español.\nHablemos antes de reservar.",
+    "intro": "Actualmente no tenemos un instructor que hable español. Nuestros instructores enseñan en inglés, hindi, panyabí y urdu. Esta página traduce información sobre el servicio; no ofrece clases impartidas en español.",
+    "availability": "Antes de reservar o pagar, consulta si la comunicación asistida por IA podría responder a tus necesidades. No equivale a contar con un instructor que hable español.",
+    "focusTitle": "El idioma de esta página no es el del instructor.",
+    "focus": "La traducción por IA puede contener errores. Indica en qué idioma puedes comunicarte directamente y qué información necesitas entender. Habla con nosotros sobre el método y sus límites antes de decidir si reservas.",
+    "preferences": [
+      "¿Puedes comunicarte directamente en inglés, hindi, panyabí o urdu?",
+      "¿Qué información necesitas entender antes de decidir si reservas?",
+      "Indica tu zona, experiencia y horarios preferidos para hablar de las opciones reales."
+    ],
+    "example": "Prefiero el español y entiendo que no tienen un instructor que lo hable. Vivo en Victoria o Langford. ¿Pueden explicar las opciones de comunicación y sus límites antes de que decida reservar?",
+    "resourcesTitle": "Preguntas de práctica en español y opciones de guía",
+    "resourceIntro": "ICBC incluye preguntas de práctica en español, pero su lista de descargas de Learn to Drive Smart no incluye una edición en español. Consulta las listas oficiales y elige un idioma que puedas leer. Un recurso de estudio no confirma el idioma de un instructor.",
+    "resources": [
+      {
+        "title": "Explorar la práctica en español",
+        "text": "El español figura entre los idiomas de la herramienta oficial de práctica de ICBC.",
+        "kind": "practice"
+      },
+      {
+        "title": "Consultar las ediciones de la guía",
+        "text": "Revisa la lista actual de descargas; no supongas que existe una edición en español.",
+        "kind": "guide"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "¿Tienen un instructor que hable español?",
+        "answer": "No, actualmente no. Nuestros instructores enseñan en inglés, hindi, panyabí y urdu. Puedes consultar sobre comunicación asistida por IA, pero no es una promesa de clases impartidas en español."
+      },
+      {
+        "question": "¿Enviar el formulario reserva una clase?",
+        "answer": "No. Inicia una conversación. Hay que confirmar el método de comunicación, horario, lugar de encuentro, duración y precio antes de reservar."
+      }
+    ],
+    "ui": {
+      "home": "Inicio",
+      "hub": "Todos los idiomas",
+      "enquire": "Consultar la comunicación",
+      "call": "Llamar",
+      "preferences": "Cuéntanos tus preferencias",
+      "example": "Un ejemplo de mensaje para adaptar",
+      "exampleNote": "Es un ejemplo, no un testimonio. Adapta los detalles a tu situación.",
+      "resources": "Recurso oficial de ICBC",
+      "officialNote": "El idioma de una clase privada no determina las opciones de idioma de un examen oficial. Consulta el servicio que necesitas directamente con ICBC.",
+      "questions": "Tus preguntas",
+      "otherLanguages": "Leer en otro idioma",
+      "footer": "Información sobre clases en Victoria y Langford",
+      "privacy": "Política de privacidad",
+      "prices": "Precios y condiciones",
+      "englishNote": "en inglés",
+      "formFallback": "Si no tienes JavaScript, llama o envía un correo con tu nombre, idioma preferido y zona.",
+      "carTitle": "Nuestro vehículo de formación",
+      "carHint": "Desliza las fotos o utiliza las flechas",
+      "previous": "Foto anterior",
+      "next": "Foto siguiente",
+      "choose": "Elegir una foto",
+      "photo": "Foto",
+      "photoAlt": "Coche blanco de formación con la identificación de Shanaya’s Driving School",
+      "carousel": "Galería de fotos del vehículo",
+      "show": "Mostrar foto"
+    },
+    "form": {
+      "ariaLabel": "Consulta sobre idioma y comunicación",
+      "kicker": "Busquemos tu siguiente paso",
+      "heading": "Tus preguntas.\nAntes de reservar.",
+      "intro": "Actualmente no tenemos un instructor que hable español. Nuestros instructores enseñan en inglés, hindi, panyabí y urdu. Esta página traduce información sobre el servicio; no ofrece clases impartidas en español. Antes de reservar o pagar, consulta si la comunicación asistida por IA podría responder a tus necesidades. No equivale a contar con un instructor que hable español.",
+      "legend": "Tu idioma preferido y datos de contacto",
+      "language": "Idioma preferido",
+      "languagePlaceholder": "Elige o escribe un idioma",
+      "name": "Tu nombre",
+      "phone": "Número de teléfono",
+      "area": "Ciudad o barrio",
+      "optional": "(opcional)",
+      "disclosure": "Añadir correo o preferencias de aprendizaje (opcional)",
+      "email": "Correo electrónico",
+      "message": "¿Qué te gustaría comentar?",
+      "messagePlaceholder": "Tu experiencia, objetivos o disponibilidad",
+      "consent": "Al enviar esta consulta, pides a Shanaya’s Driving School que se comunique contigo sobre idiomas y clases.",
+      "privacy": "Política de privacidad (en inglés)",
+      "sending": "Enviando tu consulta…",
+      "submit": "Consultar la comunicación",
+      "reassurance": "Esta consulta no requiere pago. Todavía no hay ninguna clase reservada.",
+      "languageError": "Indica tu idioma preferido.",
+      "nameError": "Escribe tu nombre.",
+      "phoneError": "Escribe un número de teléfono de entre 10 y 15 dígitos.",
+      "emailError": "Escribe un correo válido o deja el campo vacío.",
+      "failure": "No se pudo enviar tu consulta. Tus datos siguen aquí. Inténtalo de nuevo o llama al 250-542-3673.",
+      "received": "Consulta recibida",
+      "successHeading": "Hablemos del siguiente paso.",
+      "success": "Hemos recibido tu consulta. Hablaremos de tus necesidades y de las opciones de comunicación antes de reservar.",
+      "bookingNote": "Esta consulta no es una reserva de clase confirmada.",
+      "call": "Llamar al 250-542-3673"
+    }
+  },
+  "ko": {
+    "title": "한국어 안내 | 빅토리아·랭퍼드 운전 수업 문의",
+    "description": "빅토리아와 랭퍼드 운전 수업에 관한 한국어 안내입니다. 현재 한국어를 구사하는 강사는 없습니다. 예약 전에 공식 학습 자료와 의사소통 방법을 확인하세요.",
+    "heading": "한국어로 읽는 안내.\n예약 전 의사소통부터 확인하세요.",
+    "intro": "현재 한국어를 구사하는 강사는 없습니다. 강사는 영어, 힌디어, 펀자브어, 우르두어로 수업합니다. 이 페이지는 서비스 정보를 번역한 것이며, 한국어로 진행하는 수업을 제공한다는 뜻이 아닙니다.",
+    "availability": "예약하거나 결제하기 전에 AI를 활용한 의사소통이 필요한 도움을 줄 수 있는지 문의하세요. 이는 한국어를 구사하는 강사에게 배우는 것과 다릅니다.",
+    "focusTitle": "안내문의 언어와 강사가 사용하는 언어는 다릅니다.",
+    "focus": "AI 번역에는 오류가 있을 수 있습니다. 직접 대화할 수 있는 언어와 이해가 필요한 정보를 알려주세요. 예약을 결정하기 전에 의사소통 방법과 한계를 확인하세요.",
+    "preferences": [
+      "영어, 힌디어, 펀자브어, 우르두어 중 직접 대화할 수 있는 언어가 있나요?",
+      "예약을 결정하기 전에 어떤 정보를 이해해야 하나요?",
+      "실제 가능한 옵션을 논의할 수 있도록 거주 지역, 운전 경험, 선호 시간을 알려주세요."
+    ],
+    "example": "한국어를 선호하며, 한국어를 구사하는 강사가 없다는 점을 이해합니다. 빅토리아 또는 랭퍼드에 거주합니다. 예약을 결정하기 전에 가능한 의사소통 방법과 한계를 설명해 주실 수 있나요?",
+    "resourcesTitle": "한국어 학습 자료의 제공 여부를 따로 확인하세요.",
+    "resourceIntro": "확인한 ICBC 운전 안내서 다운로드 목록과 연습시험 언어 목록에는 한국어가 없습니다. 공식 페이지에서 현재 옵션을 확인하고 필요한 서비스에 대해 ICBC에 문의하세요. 번역된 학원 웹페이지는 공식 한국어 운전 안내서가 아닙니다.",
+    "resources": [
+      {
+        "title": "ICBC 시험 언어 안내 확인",
+        "text": "필요한 서비스와 허용되는 언어 지원 방식은 ICBC에 직접 문의하세요.",
+        "kind": "tests"
+      },
+      {
+        "title": "공식 안내서의 언어 목록 확인",
+        "text": "한국어판이 있다고 가정하지 말고, 이해할 수 있는 자료를 선택하세요.",
+        "kind": "guide"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "한국어를 구사하는 강사가 있나요?",
+        "answer": "현재는 없습니다. 강사는 영어, 힌디어, 펀자브어, 우르두어로 수업합니다. AI를 활용한 의사소통을 문의할 수 있지만 한국어 수업을 약속하는 것은 아닙니다."
+      },
+      {
+        "question": "양식을 보내면 수업이 예약되나요?",
+        "answer": "아니요. 상담을 시작하는 문의입니다. 예약 전에 의사소통 방법, 시간, 만날 장소, 수업 길이와 가격을 확인해야 합니다."
+      }
+    ],
+    "ui": {
+      "home": "홈",
+      "hub": "모든 언어",
+      "enquire": "의사소통 방법 문의",
+      "call": "전화",
+      "preferences": "선호 사항을 알려주세요",
+      "example": "상황에 맞게 바꿀 수 있는 문의 예시",
+      "exampleNote": "실제 수강 후기가 아닌 예시입니다. 본인의 상황에 맞게 바꾸세요.",
+      "resources": "ICBC 공식 자료",
+      "officialNote": "개인 운전 수업의 언어가 공식 시험의 언어 지원 방식을 결정하지는 않습니다. 필요한 서비스는 ICBC에 별도로 확인하세요.",
+      "questions": "자주 묻는 질문",
+      "otherLanguages": "다른 언어로 읽기",
+      "footer": "빅토리아·랭퍼드 수업 안내",
+      "privacy": "개인정보 처리방침",
+      "prices": "가격 및 조건",
+      "englishNote": "영어",
+      "formFallback": "JavaScript를 사용할 수 없으면 전화하거나 이름, 선호 언어, 거주 지역을 이메일로 보내주세요.",
+      "carTitle": "우리 학원의 교육 차량",
+      "carHint": "사진을 밀거나 화살표를 누르세요",
+      "previous": "이전 사진",
+      "next": "다음 사진",
+      "choose": "사진 선택",
+      "photo": "사진",
+      "photoAlt": "Shanaya’s Driving School 표시가 있는 흰색 교육 차량",
+      "carousel": "차량 사진 갤러리",
+      "show": "사진 보기"
+    },
+    "form": {
+      "ariaLabel": "언어 및 의사소통 문의",
+      "kicker": "다음 단계를 함께 확인하세요",
+      "heading": "궁금한 점을\n예약 전에 물어보세요.",
+      "intro": "현재 한국어를 구사하는 강사는 없습니다. 강사는 영어, 힌디어, 펀자브어, 우르두어로 수업합니다. 이 페이지는 서비스 정보를 번역한 것이며, 한국어로 진행하는 수업을 제공한다는 뜻이 아닙니다. 예약하거나 결제하기 전에 AI를 활용한 의사소통이 필요한 도움을 줄 수 있는지 문의하세요. 이는 한국어를 구사하는 강사에게 배우는 것과 다릅니다.",
+      "legend": "선호 언어와 연락처",
+      "language": "선호 언어",
+      "languagePlaceholder": "언어를 선택하거나 입력하세요",
+      "name": "이름",
+      "phone": "전화번호",
+      "area": "도시 또는 동네",
+      "optional": "(선택 사항)",
+      "disclosure": "이메일 또는 학습 선호 사항 추가 (선택 사항)",
+      "email": "이메일",
+      "message": "어떤 내용을 상담하고 싶으신가요?",
+      "messagePlaceholder": "운전 경험, 목표 또는 가능한 시간",
+      "consent": "이 문의를 보내면 언어 지원과 수업에 관해 Shanaya’s Driving School에서 연락하도록 요청하게 됩니다.",
+      "privacy": "개인정보 처리방침 (영어)",
+      "sending": "문의 전송 중…",
+      "submit": "의사소통 방법 문의",
+      "reassurance": "문의에는 결제가 필요하지 않습니다. 아직 수업이 예약되지 않았습니다.",
+      "languageError": "선호 언어를 입력하세요.",
+      "nameError": "이름을 입력하세요.",
+      "phoneError": "10~15자리 전화번호를 입력하세요.",
+      "emailError": "유효한 이메일을 입력하거나 비워 두세요.",
+      "failure": "문의를 보내지 못했습니다. 입력한 내용은 그대로 있습니다. 다시 시도하거나 250-542-3673으로 전화하세요.",
+      "received": "문의가 접수되었습니다",
+      "successHeading": "다음 단계를 상담하세요.",
+      "success": "문의가 접수되었습니다. 예약 전에 필요한 도움과 의사소통 방법을 상담하겠습니다.",
+      "bookingNote": "이 문의는 확정된 수업 예약이 아닙니다.",
+      "call": "250-542-3673으로 전화"
+    }
+  },
+  "fa": {
+    "title": "اطلاعات فارسی | کلاس‌های رانندگی در ویکتوریا و لنگفورد",
+    "description": "اطلاعات فارسی درباره کلاس‌های رانندگی در ویکتوریا و لنگفورد. مربی فارسی‌زبان نداریم. پیش از رزرو، منابع رسمی و روش‌های ارتباط را بررسی کنید.",
+    "heading": "اطلاعات به فارسی.\nپیش از رزرو درباره ارتباط بپرسید.",
+    "intro": "در حال حاضر مربی فارسی‌زبان نداریم. مربیان ما به انگلیسی، هندی، پنجابی و اردو آموزش می‌دهند. این صفحه ترجمه اطلاعات خدمات است و به معنای ارائه کلاس با مربی فارسی‌زبان نیست.",
+    "availability": "پیش از رزرو یا پرداخت، بپرسید آیا ارتباط با کمک هوش مصنوعی می‌تواند نیاز شما را برآورده کند. این کمک جای مربی فارسی‌زبان را نمی‌گیرد.",
+    "focusTitle": "زبان این صفحه با زبان مربی یکی نیست.",
+    "focus": "ترجمه هوش مصنوعی ممکن است اشتباه داشته باشد. بگویید به چه زبانی می‌توانید مستقیم صحبت کنید و چه اطلاعاتی را باید بفهمید. پیش از تصمیم به رزرو، درباره روش ارتباط و محدودیت‌های آن گفت‌وگو کنید.",
+    "preferences": [
+      "آیا می‌توانید مستقیم به انگلیسی، هندی، پنجابی یا اردو صحبت کنید؟",
+      "پیش از تصمیم به رزرو، چه اطلاعاتی را باید بفهمید؟",
+      "برای بررسی گزینه‌های واقعی، منطقه سکونت، تجربه رانندگی و زمان‌های مناسب خود را بنویسید."
+    ],
+    "example": "فارسی را ترجیح می‌دهم و می‌دانم که مربی فارسی‌زبان ندارید. در ویکتوریا یا لنگفورد زندگی می‌کنم. لطفاً پیش از تصمیم من به رزرو، روش‌های ارتباط و محدودیت‌های آن‌ها را توضیح دهید.",
+    "resourcesTitle": "منابع فارسی و نوشتن درخواست شما",
+    "resourceIntro": "ICBC راهنمای فارسی و گزینه فارسی آزمون تمرینی را با نام Farsi معرفی می‌کند. آن‌ها را از صفحات رسمی پیدا کنید. می‌توانید درخواست خود را به فارسی بنویسید؛ دریافت این پیام به معنای فارسی‌زبان بودن مربی یا رزرو کلاس نیست.",
+    "resources": [
+      {
+        "title": "پیدا کردن راهنمای فارسی رانندگی",
+        "text": "ICBC نسخه فارسی Learn to Drive Smart را در فهرست دانلودها دارد.",
+        "kind": "guide"
+      },
+      {
+        "title": "بررسی گزینه فارسی آزمون تمرینی",
+        "text": "ابزار رسمی تمرین، فارسی را در میان گزینه‌های خود فهرست کرده است.",
+        "kind": "practice"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "آیا مربی فارسی‌زبان دارید؟",
+        "answer": "خیر، در حال حاضر نداریم. مربیان ما به انگلیسی، هندی، پنجابی و اردو آموزش می‌دهند. می‌توانید درباره ارتباط با کمک هوش مصنوعی بپرسید، اما این به معنای وعده کلاس به زبان فارسی نیست."
+      },
+      {
+        "question": "آیا ارسال فرم، کلاس را رزرو می‌کند؟",
+        "answer": "خیر. این درخواست فقط شروع گفت‌وگو است. پیش از رزرو باید روش ارتباط، زمان، محل ملاقات، مدت کلاس و قیمت تأیید شود."
+      }
+    ],
+    "ui": {
+      "home": "صفحه اصلی",
+      "hub": "همه زبان‌ها",
+      "enquire": "پرسش درباره روش ارتباط",
+      "call": "تماس",
+      "preferences": "ترجیحات خود را بگویید",
+      "example": "نمونه پیامی که می‌توانید تغییر دهید",
+      "exampleNote": "این یک مثال است، نه نظر یک هنرجو. جزئیات را با شرایط خود هماهنگ کنید.",
+      "resources": "منبع رسمی ICBC",
+      "officialNote": "زبان کلاس خصوصی تعیین‌کننده ترتیبات زبانی آزمون رسمی نیست. خدمات مورد نیاز را جداگانه با ICBC بررسی کنید.",
+      "questions": "پرسش‌های شما",
+      "otherLanguages": "خواندن به زبان دیگر",
+      "footer": "اطلاعات کلاس‌ها در ویکتوریا و لنگفورد",
+      "privacy": "سیاست حفظ حریم خصوصی",
+      "prices": "قیمت‌ها و شرایط",
+      "englishNote": "به انگلیسی",
+      "formFallback": "اگر JavaScript در دسترس نیست، تماس بگیرید یا نام، زبان ترجیحی و منطقه خود را ایمیل کنید.",
+      "carTitle": "خودروی آموزشی ما",
+      "carHint": "عکس‌ها را بکشید یا از فلش‌ها استفاده کنید",
+      "previous": "عکس قبلی",
+      "next": "عکس بعدی",
+      "choose": "انتخاب عکس",
+      "photo": "عکس",
+      "photoAlt": "خودروی آموزشی سفید با نشان Shanaya’s Driving School",
+      "carousel": "گالری عکس خودرو",
+      "show": "نمایش عکس"
+    },
+    "form": {
+      "ariaLabel": "پرسش درباره زبان و ارتباط",
+      "kicker": "گام بعدی را مشخص کنیم",
+      "heading": "پرسش‌های شما.\nپیش از رزرو.",
+      "intro": "در حال حاضر مربی فارسی‌زبان نداریم. مربیان ما به انگلیسی، هندی، پنجابی و اردو آموزش می‌دهند. این صفحه ترجمه اطلاعات خدمات است و به معنای ارائه کلاس با مربی فارسی‌زبان نیست. پیش از رزرو یا پرداخت، بپرسید آیا ارتباط با کمک هوش مصنوعی می‌تواند نیاز شما را برآورده کند. این کمک جای مربی فارسی‌زبان را نمی‌گیرد.",
+      "legend": "زبان ترجیحی و اطلاعات تماس شما",
+      "language": "زبان ترجیحی",
+      "languagePlaceholder": "یک زبان را انتخاب یا وارد کنید",
+      "name": "نام شما",
+      "phone": "شماره تلفن",
+      "area": "شهر یا محله",
+      "optional": "(اختیاری)",
+      "disclosure": "افزودن ایمیل یا ترجیحات یادگیری (اختیاری)",
+      "email": "ایمیل",
+      "message": "درباره چه موضوعی می‌خواهید صحبت کنید؟",
+      "messagePlaceholder": "تجربه، هدف‌ها یا زمان‌های مناسب شما",
+      "consent": "با ارسال این درخواست، از Shanaya’s Driving School می‌خواهید درباره زبان و کلاس‌ها با شما تماس بگیرد.",
+      "privacy": "سیاست حفظ حریم خصوصی (به انگلیسی)",
+      "sending": "در حال ارسال درخواست…",
+      "submit": "پرسش درباره روش ارتباط",
+      "reassurance": "این درخواست پرداختی ندارد. هنوز کلاسی رزرو نشده است.",
+      "languageError": "زبان ترجیحی خود را وارد کنید.",
+      "nameError": "نام خود را وارد کنید.",
+      "phoneError": "شماره تلفن ۱۰ تا ۱۵ رقمی وارد کنید.",
+      "emailError": "ایمیل معتبر وارد کنید یا این قسمت را خالی بگذارید.",
+      "failure": "درخواست شما ارسال نشد. اطلاعات شما هنوز اینجا است. دوباره تلاش کنید یا با 250-542-3673 تماس بگیرید.",
+      "received": "درخواست دریافت شد",
+      "successHeading": "درباره گام بعدی صحبت کنیم.",
+      "success": "درخواست شما دریافت شد. پیش از هر رزرو، نیازها و روش‌های ارتباط را بررسی خواهیم کرد.",
+      "bookingNote": "این درخواست، رزرو تأییدشده کلاس نیست.",
+      "call": "تماس با 250-542-3673"
+    }
   }
 }

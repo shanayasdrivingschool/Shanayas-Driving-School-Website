@@ -13,6 +13,119 @@ type LanguageCopy = {
   question: string; answer: string;
 };
 const copy: Record<string, LanguageCopy> = {
+  arabic: {
+  "description": "Arabic information for driving lesson enquiries in Victoria and Langford. No Arabic-speaking instructor; check resources and communication options.",
+  "intro": "We do not currently have a Arabic-speaking instructor. Our instructors teach in English, Hindi, Punjabi and Urdu. Read the service information and official resource links before deciding whether to enquire.",
+  "focusTitle": "Arabic information. Know what to expect.",
+  "focus": "This translated information does not mean your instructor speaks Arabic. Ask whether AI-assisted communication could help with your enquiry. AI translation can make mistakes and does not replace an instructor you can communicate with directly. Discuss the method and its limits before booking or payment.",
+  "preferences": [
+    "Which of our four instructor-spoken languages, if any, you can communicate in directly.",
+    "The information you want to understand before deciding whether to book.",
+    "Your neighbourhood, experience and preferred times, so the team can discuss the actual options."
+  ],
+  "example": "I prefer Arabic and understand you do not have a Arabic-speaking instructor. I live in Victoria or Langford. Please explain the communication options and their limits before I decide whether to book.",
+  "resourceTitle": "Modern Standard Arabic study resources",
+  "resourceText": "ICBC lists a Modern Standard Arabic guide and practice option. A written Arabic resource does not establish which spoken dialect an instructor uses. Tell us which language you can communicate in directly and what information you need translated.",
+  "resources": [
+    {
+      "title": "Find the Arabic driving guide",
+      "text": "ICBC’s Learn to Drive Smart page lists a Modern Standard Arabic download.",
+      "url": "https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart"
+    },
+    {
+      "title": "Explore Arabic practice questions",
+      "text": "The official practice tool lists Modern Standard Arabic.",
+      "url": "https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test"
+    }
+  ],
+  "question": "Does an Arabic study guide mean you offer Arabic lessons?",
+  "answer": "No. ICBC’s Arabic study materials and our instructor languages are separate. We do not have an Arabic-speaking instructor. You can read the official resources and ask about communication options before deciding whether to book."
+},
+  spanish: {
+  "description": "Spanish information for driving lesson enquiries in Victoria and Langford. No Spanish-speaking instructor; check resources and communication options.",
+  "intro": "We do not currently have a Spanish-speaking instructor. Our instructors teach in English, Hindi, Punjabi and Urdu. Read the service information and official resource links before deciding whether to enquire.",
+  "focusTitle": "Spanish information. Know what to expect.",
+  "focus": "This translated information does not mean your instructor speaks Spanish. Ask whether AI-assisted communication could help with your enquiry. AI translation can make mistakes and does not replace an instructor you can communicate with directly. Discuss the method and its limits before booking or payment.",
+  "preferences": [
+    "Which of our four instructor-spoken languages, if any, you can communicate in directly.",
+    "The information you want to understand before deciding whether to book.",
+    "Your neighbourhood, experience and preferred times, so the team can discuss the actual options."
+  ],
+  "example": "I prefer Spanish and understand you do not have a Spanish-speaking instructor. I live in Victoria or Langford. Please explain the communication options and their limits before I decide whether to book.",
+  "resourceTitle": "Spanish practice questions and guide options",
+  "resourceText": "ICBC lists Spanish practice questions, but its Learn to Drive Smart download list does not include a Spanish edition. Choose a guide language you can read and check the official list for changes. A Spanish practice tool does not mean a school provides Spanish instruction.",
+  "resources": [
+    {
+      "title": "Try ICBC’s Spanish practice option",
+      "text": "Spanish is listed among the official practice-test choices.",
+      "url": "https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test"
+    },
+    {
+      "title": "Check the available guide editions",
+      "text": "Read the current download list rather than assuming there is a Spanish edition.",
+      "url": "https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart"
+    }
+  ],
+  "question": "Is a Spanish practice test the same as a Spanish driving lesson?",
+  "answer": "No. The practice tool is an ICBC study resource. Our instructors speak English, Hindi, Punjabi and Urdu, and we do not currently have a Spanish-speaking instructor."
+},
+  korean: {
+  "description": "Korean information for driving lesson enquiries in Victoria and Langford. No Korean-speaking instructor; check resources and communication options.",
+  "intro": "We do not currently have a Korean-speaking instructor. Our instructors teach in English, Hindi, Punjabi and Urdu. Read the service information and official resource links before deciding whether to enquire.",
+  "focusTitle": "Korean information. Know what to expect.",
+  "focus": "This translated information does not mean your instructor speaks Korean. Ask whether AI-assisted communication could help with your enquiry. AI translation can make mistakes and does not replace an instructor you can communicate with directly. Discuss the method and its limits before booking or payment.",
+  "preferences": [
+    "Which of our four instructor-spoken languages, if any, you can communicate in directly.",
+    "The information you want to understand before deciding whether to book.",
+    "Your neighbourhood, experience and preferred times, so the team can discuss the actual options."
+  ],
+  "example": "I prefer Korean and understand you do not have a Korean-speaking instructor. I live in Victoria or Langford. Please explain the communication options and their limits before I decide whether to book.",
+  "resourceTitle": "Check Korean resource availability separately",
+  "resourceText": "Korean is not on the inspected ICBC guide-download or practice-test language lists. Use the official pages to check current choices and contact ICBC about your specific service. Do not treat a translated school website as an official Korean study guide or a promise of Korean instruction.",
+  "resources": [
+    {
+      "title": "Check ICBC’s test-language arrangements",
+      "text": "Ask ICBC directly about the service and permitted language arrangements you need.",
+      "url": "https://www.icbc.com/driver-licensing/visit-dl-office/Translation-service"
+    },
+    {
+      "title": "Review the official guide language list",
+      "text": "Choose only a resource you can understand; do not assume a Korean edition is available.",
+      "url": "https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart"
+    }
+  ],
+  "question": "Does this page provide an official Korean driving guide?",
+  "answer": "No. It explains the school’s service and communication limits. Check ICBC’s own resource list and ask ICBC about your circumstances. We do not currently have a Korean-speaking instructor."
+},
+  farsi: {
+  "description": "Farsi information for driving lesson enquiries in Victoria and Langford. No Farsi-speaking instructor; check resources and communication options.",
+  "intro": "We do not currently have a Farsi-speaking instructor. Our instructors teach in English, Hindi, Punjabi and Urdu. Read the service information and official resource links before deciding whether to enquire.",
+  "focusTitle": "Farsi information. Know what to expect.",
+  "focus": "This translated information does not mean your instructor speaks Farsi. Ask whether AI-assisted communication could help with your enquiry. AI translation can make mistakes and does not replace an instructor you can communicate with directly. Discuss the method and its limits before booking or payment.",
+  "preferences": [
+    "Which of our four instructor-spoken languages, if any, you can communicate in directly.",
+    "The information you want to understand before deciding whether to book.",
+    "Your neighbourhood, experience and preferred times, so the team can discuss the actual options."
+  ],
+  "example": "I prefer Farsi and understand you do not have a Farsi-speaking instructor. I live in Victoria or Langford. Please explain the communication options and their limits before I decide whether to book.",
+  "resourceTitle": "Farsi resources and your enquiry",
+  "resourceText": "ICBC labels its Persian-language guide and practice choices Farsi. Use the linked official pages to find those resources. You can write your enquiry in Persian script; receiving that message does not mean the instructor speaks Farsi or that a lesson has been booked.",
+  "resources": [
+    {
+      "title": "Find the Farsi driving guide",
+      "text": "ICBC lists a Farsi edition of Learn to Drive Smart.",
+      "url": "https://www.icbc.com/driver-licensing/driving-guides/Learn-to-Drive-Smart"
+    },
+    {
+      "title": "Explore the Farsi practice option",
+      "text": "The official practice tool lists Farsi among its choices.",
+      "url": "https://www.icbc.com/driver-licensing/new-drivers/practice-knowledge-test"
+    }
+  ],
+  "question": "Can I write my enquiry in Persian script?",
+  "answer": "Yes. The enquiry fields accept Persian text and this page has a right-to-left version. Our instructors do not speak Farsi; discuss communication limitations before booking. A translated message does not reserve a lesson."
+},
+
   english: {
     description: "English driving lessons in Victoria and Langford. Discuss your experience, learning preferences and lesson options with Shanaya’s before booking.",
     intro: "Learn in English, with room to ask questions. Tell us whether you are starting out, returning to driving or getting familiar with local roads.",
