@@ -79,7 +79,7 @@ const installMetaPixel = () => {
 
 const MarketingScripts = () => {
   const location = useLocation();
-  const isPrivateWorkspace = /^\/(?:admin|seo)(?:\/|$)/.test(location.pathname);
+  const isPrivateWorkspace = /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(location.pathname);
 
   useEffect(() => {
     if (isPrivateWorkspace) return;

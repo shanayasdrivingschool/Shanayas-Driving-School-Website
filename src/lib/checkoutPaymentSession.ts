@@ -1,6 +1,7 @@
 import type { CheckoutInstallmentCount, CheckoutPaymentMode } from "@/lib/checkoutPaymentPlan";
 
 export type CheckoutAppliedCoupon = {
+  giftVoucher?: import("@/lib/giftVoucherService").GiftVoucher;
   id: string;
   code: string;
   label: string;
@@ -9,6 +10,7 @@ export type CheckoutAppliedCoupon = {
 };
 
 export type CheckoutPaymentSession = {
+  giftAppliedAmount?: number;
   appliedCoupons: CheckoutAppliedCoupon[];
   amountDueToday: number;
   bundleDiscountAmount: number;
@@ -102,6 +104,7 @@ export const readCheckoutPaymentSession = (): CheckoutPaymentSession | null => {
     }
 
     return {
+      giftAppliedAmount: typeof parsed.giftAppliedAmount === "number" ? parsed.giftAppliedAmount : 0,
       appliedCoupons,
       clientSecret: parsed.clientSecret,
       orderId: parsed.orderId,

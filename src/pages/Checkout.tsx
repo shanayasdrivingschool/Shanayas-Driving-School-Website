@@ -11,6 +11,7 @@ import { useCheckoutSelection } from "@/hooks/useCheckoutSelection";
 import "./booking-flow.css";
 import { STUDENT_SERVICE_POLICY_PATH, STUDENT_SERVICE_POLICY_VERSION } from "@/data/policies";
 import { getCaptchaVerification } from "@/lib/captcha";
+import { giftRequest, giftAsCoupon, giftMatchesItems, giftContributionCents, giftMoney, isGiftCode } from "@/lib/giftVoucherService";
 import { findPublicCouponByCode } from "@/lib/couponService";
 import {
   CHECKOUT_FORM_STORAGE_KEY,
@@ -82,9 +83,13 @@ const calculateCouponAdjustedSummary = (
   const couponDiscountAmount = roundMoney(subtotalAfterBundleDiscount * (couponDiscountPercent / 100));
   const subtotal = roundMoney(Math.max(subtotalAfterBundleDiscount - couponDiscountAmount, 0));
   const estimatedTaxes = roundMoney(subtotal * ESTIMATED_GST_RATE);
-  const total = roundMoney(subtotal + estimatedTaxes);
+  const beforeGift = roundMoney(subtotal + estimatedTaxes);
+  const gift = appliedCoupons.find((coupon) => coupon.giftVoucher)?.giftVoucher;
+  const giftAppliedAmount = gift ? giftContributionCents(gift, beforeGift) / 100 : 0;
+  const total = roundMoney(beforeGift - giftAppliedAmount);
 
   return {
+    giftAppliedAmount,
     appliedCoupons,
     bundleDiscountAmount: pricingSummary.bundleDiscountAmount,
     bundleDiscountPercent: pricingSummary.bundleDiscountPercent,
@@ -113,6 +118,7 @@ const buildInvoiceSummary = (amount: number) => {
   const normalizedAmount = roundMoney(amount);
 
   return {
+    giftAppliedAmount: 0,
     appliedCoupons: [] as CheckoutAppliedCoupon[],
     bundleDiscountAmount: 0,
     bundleDiscountPercent: 0,
@@ -144,6 +150,11 @@ const didPaymentIntentApplyRequestedCoupons = (
 
 const getCouponErrorMessage = (error: unknown) => {
   const message = error instanceof Error ? error.message.toLowerCase() : "";
+
+  if (message.includes("gift_")) {
+    if (message.includes("gift_remainder_too_small")) return "The card remainder is under $0.50 CAD. Please contact the school to complete this booking.";
+    return "This gift cannot be applied to this booking. Check its balance, package and location at /giftcard, then try again.";
+  }
 
   if (message.includes("invalid_coupon_code")) {
     return "That coupon code is no longer valid. Please review it and try again.";
@@ -451,6 +462,7 @@ const PaymentSubmissionPanel = ({
 };
 
 const Checkout = () => {
+  const navigate = useNavigate();
   const [isSummaryExpanded, setIsSummaryExpanded] = useState(false);
   const {
     activeItems,
@@ -475,12 +487,13 @@ const Checkout = () => {
   const [preparedPaymentSession, setPreparedPaymentSession] = useState<CheckoutPaymentSession | null>(() =>
     readCheckoutPaymentSession(),
   );
-  const [couponCodeInput, setCouponCodeInput] = useState(() => readCheckoutPaymentSession()?.appliedCoupons[0]?.code ?? "");
+  const [couponCodeInput, setCouponCodeInput] = useState(() => window.sessionStorage.getItem("checkout-gift-code") || readCheckoutPaymentSession()?.appliedCoupons[0]?.code || "");
   const [appliedCoupon, setAppliedCoupon] = useState<CheckoutAppliedCoupon | null>(
     () => readCheckoutPaymentSession()?.appliedCoupons[0] ?? null,
   );
   const [couponError, setCouponError] = useState("");
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
+  const [isConfirmingGift, setIsConfirmingGift] = useState(false);
   const [blockedAutoPrepareKey, setBlockedAutoPrepareKey] = useState<string | null>(null);
   const effectiveAppliedCouponCode = isInvoiceCheckout ? "" : appliedCoupon?.code ?? "";
   const paymentPreparationSignature = useMemo(
@@ -608,7 +621,7 @@ const Checkout = () => {
     (preparedPaymentSession.appliedCoupons[0]?.code ?? "") === effectiveAppliedCouponCode;
 
   const activePaymentSession = paymentSessionMatchesSelection ? preparedPaymentSession : null;
-  const stripeOptions = activePaymentSession
+  const stripeOptions = activePaymentSession?.clientSecret
     ? {
         clientSecret: activePaymentSession.clientSecret,
         appearance: {
@@ -630,6 +643,7 @@ const Checkout = () => {
 
   const summaryValues = activePaymentSession
     ? {
+        giftAppliedAmount: activePaymentSession.giftAppliedAmount ?? 0,
         appliedCoupons: activePaymentSession.appliedCoupons,
         bundleDiscountAmount: activePaymentSession.bundleDiscountAmount,
         bundleDiscountPercent: activePaymentSession.bundleDiscountPercent,
@@ -645,10 +659,15 @@ const Checkout = () => {
       }
     : isInvoiceCheckout
       ? (invoiceSummaryValues ?? buildInvoiceSummary(0))
-      : calculateCouponAdjustedSummary(pricingSummary, appliedCoupon ? [appliedCoupon] : []);
+      : calculateCouponAdjustedSummary(pricingSummary, appliedCoupon && (!appliedCoupon.giftVoucher || giftMatchesItems(appliedCoupon.giftVoucher,
+        activeItems.map((item) => ({ ...item, lessonDurationMinutes: item.customization?.lessonDurationMinutes })))) ? [appliedCoupon] : []);
 
   useEffect(() => {
     if (preparedPaymentSession && !paymentSessionMatchesSelection) {
+      const gift = preparedPaymentSession.appliedCoupons.find((c) => c.giftVoucher);
+      if (gift) void giftRequest("cancel", gift.code, preparedPaymentSession.orderId).catch(() => {
+        setCouponError("Credit is reserved for the previous checkout. Open /giftcard to release it.");
+      });
       clearCheckoutPaymentSession();
       setPreparedPaymentSession(null);
     }
@@ -688,7 +707,16 @@ const Checkout = () => {
     setBlockedAutoPrepareKey(null);
 
     try {
-      const coupon = await findPublicCouponByCode(normalizedCouponCode);
+      const coupon = isGiftCode(normalizedCouponCode)
+        ? giftAsCoupon((await giftRequest("lookup", normalizedCouponCode)).gift)
+        : await findPublicCouponByCode(normalizedCouponCode);
+      if (coupon && "giftVoucher" in coupon) {
+        const gift = coupon.giftVoucher;
+        if (!gift.is_active || gift.available_cents <= 0) throw new Error("This gift has no available credit. Open /giftcard to check its balance and reserved checkouts.");
+        if (!giftMatchesItems(gift, activeItems.map((item) => ({ ...item, lessonDurationMinutes: item.customization?.lessonDurationMinutes })))) {
+          throw new Error("This voucher is for a specific package, location and lesson duration. Open /giftcard and choose Book this package.");
+        }
+      }
       if (!coupon) {
         setCouponError("That coupon code is not valid right now.");
         return;
@@ -698,14 +726,21 @@ const Checkout = () => {
       setCouponCodeInput(coupon.code);
       setCouponError("");
       resetPreparedPayment();
-    } catch {
-      setCouponError("Coupon validation is unavailable right now. Please try again shortly.");
+    } catch (error) {
+      setCouponError(error instanceof Error ? error.message : "Code validation is unavailable right now. Please try again shortly.");
     } finally {
       setIsApplyingCoupon(false);
     }
   };
 
-  const removeCoupon = () => {
+  const removeCoupon = async () => {
+    if (appliedCoupon?.giftVoucher && preparedPaymentSession) {
+      setIsApplyingCoupon(true);
+      try { await giftRequest("cancel", appliedCoupon.code, preparedPaymentSession.orderId); }
+      catch (error) { setCouponError(error instanceof Error ? error.message : "Unable to release credit."); return; }
+      finally { setIsApplyingCoupon(false); }
+    }
+    window.sessionStorage.removeItem("checkout-gift-code");
     setAppliedCoupon(null);
     setCouponCodeInput("");
     setCouponError("");
@@ -719,7 +754,7 @@ const Checkout = () => {
 
     if ((!isInvoiceCheckout && activeItems.length === 0) || isPreparingPayment) return;
     if (isInvoiceCheckout && !activeInvoice) return;
-    if (!isStripeConfigured) {
+    if (!isStripeConfigured && !(appliedCoupon?.giftVoucher && summaryValues.total === 0)) {
       setPrepareError("Stripe is not configured. Add the publishable key and try again.");
       return;
     }
@@ -785,10 +820,12 @@ const Checkout = () => {
       }
 
       if (latestPreparationRequestKeyRef.current !== requestKey) {
+        if (appliedCoupon?.giftVoucher) await giftRequest("cancel", appliedCoupon.code, order.orderId);
         return;
       }
 
       const nextPaymentSession: CheckoutPaymentSession = {
+        giftAppliedAmount: paymentIntent.giftAppliedAmount,
         appliedCoupons: paymentIntent.appliedCoupons,
         amountDueToday: paymentIntent.amountDueToday,
         bundleDiscountAmount: paymentIntent.bundleDiscountAmount,
@@ -843,6 +880,7 @@ const Checkout = () => {
       ((!isInvoiceCheckout && activeItems.length === 0) || (isInvoiceCheckout && !activeInvoice)) ||
       !isStripeConfigured ||
       activePaymentSession ||
+      appliedCoupon?.giftVoucher ||
       isPreparingPayment ||
       !isBillingDetailsComplete ||
       blockedAutoPrepareKey === paymentPreparationRequestKey
@@ -861,6 +899,7 @@ const Checkout = () => {
     activeInvoice,
     activeItems.length,
     activePaymentSession,
+    appliedCoupon?.giftVoucher,
     effectiveAppliedCouponCode,
     blockedAutoPrepareKey,
     isBillingDetailsComplete,
@@ -1237,7 +1276,7 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    {!isStripeConfigured ? (
+                    {!isStripeConfigured && !(appliedCoupon?.giftVoucher && summaryValues.total === 0) ? (
                       <p className="mt-3 text-sm font-semibold text-[#E6242A]">
                         Payment is temporarily unavailable. Please contact the school or try again later.
                       </p>
@@ -1260,7 +1299,41 @@ const Checkout = () => {
                     </div>
                   </div>
 
-                  {activePaymentSession && stripeOptions ? (
+                  {appliedCoupon?.giftVoucher && !activePaymentSession ? (
+                    <div className="mt-6 space-y-3">
+                      <p className="text-sm text-slate-600">Your gift will be reserved when you continue. {summaryValues.total === 0 ? "It covers this booking in full." : "Pay the remaining amount in the secure checkout."}</p>
+                      <button type="button" disabled={isPreparingPayment || hasValidationErrors} className="min-h-12 rounded-lg bg-[#1d52a1] px-6 py-3 text-sm font-semibold text-white disabled:opacity-50" onClick={() => void preparePayment()}>{isPreparingPayment ? "Applying gift…" : "Continue with gift voucher"}</button>
+                      {hasValidationErrors && <p className="text-sm text-slate-600">{getPaymentBlockingMessage()}</p>}
+                    </div>
+                  ) : activePaymentSession && activePaymentSession.total === 0 && activePaymentSession.giftAppliedAmount > 0 ? (
+                    <div className="mt-6 space-y-3">
+                      <p className="text-sm text-slate-600">Your gift covers this booking. No card payment is needed.</p>
+                      <button type="button" disabled={isConfirmingGift || hasValidationErrors} className="min-h-12 rounded-lg bg-[#1d52a1] px-6 py-3 text-sm font-semibold text-white disabled:opacity-50" onClick={async () => {
+                        setIsConfirmingGift(true); setPrepareError("");
+                        try {
+                          // Refresh contact details against the same immutable reservation before confirming.
+                          const refreshed = await createCheckoutPaymentIntent({
+                            appliedCouponCodes: [activePaymentSession.appliedCoupons[0].code],
+                            orderId: activePaymentSession.orderId, items: activeItems,
+                            billingDetails: {
+                              fullName: formValues.fullName, email: formValues.email, phone: formValues.phone,
+                              addressLine1: formValues.addressLine1, city: formValues.city,
+                              country: formValues.country, province: formValues.province, postalCode: formValues.postalCode,
+                            },
+                          }).catch((error: unknown) => {
+                            // A previous confirmation may have succeeded before its response was lost.
+                            if (error instanceof Error && error.message.includes("order_already_paid")) return null;
+                            throw error;
+                          });
+                          if (refreshed && refreshed.total !== 0) throw new Error("Please review the updated booking total.");
+                          await giftRequest("confirm", activePaymentSession.appliedCoupons[0].code, activePaymentSession.orderId);
+                          window.sessionStorage.removeItem("checkout-gift-code");
+                          navigate(`/checkout/success?order_id=${encodeURIComponent(activePaymentSession.orderId)}&status=succeeded`);
+                        } catch (e) { setPrepareError(e instanceof Error ? e.message : "Unable to confirm your booking."); }
+                        finally { setIsConfirmingGift(false); }
+                      }}>{isConfirmingGift ? "Confirming…" : "Confirm booking with gift voucher"}</button>
+                    </div>
+                  ) : activePaymentSession && stripeOptions ? (
                     <div className="mt-6 space-y-4">
                       <p className="text-sm leading-relaxed text-slate-600">
                         Today you will pay the full amount of {formatCoursePrice(activePaymentSession.amountDueToday)}.
@@ -1353,6 +1426,7 @@ const Checkout = () => {
                         This amount is fixed by the private invoice link.
                       </p>
                     )}
+                    {summaryValues.giftAppliedAmount > 0 && <div className="flex items-center justify-between gap-4 text-sm text-[#1d52a1]"><span>Gift voucher credit</span><span>-{formatCoursePrice(summaryValues.giftAppliedAmount)}</span></div>}
                     <div className="border-t border-slate-300 pt-4">
                       <div className="flex items-center justify-between gap-4">
                         <span className="text-base font-semibold text-slate-900">Total due (CAD)</span>
@@ -1361,7 +1435,7 @@ const Checkout = () => {
                     </div>
                     {!isInvoiceCheckout ? (
                     <div className="border-t border-slate-300 pt-4">
-                      <label htmlFor="checkout-coupon" className="text-sm font-medium text-slate-600">Coupon code</label>
+                      <label htmlFor="checkout-coupon" className="text-sm font-medium text-slate-600">Promo or gift voucher code</label>
                       <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                         <input
                           type="text"
@@ -1381,16 +1455,18 @@ const Checkout = () => {
                             }
                           }}
                           id="checkout-coupon"
-                          placeholder="Coupon code"
+                          placeholder="Promo or gift voucher code"
+                          readOnly={Boolean(appliedCoupon?.giftVoucher)}
                           className={`${inputClass} sm:flex-1`}
                         />
                         {appliedCoupon ? (
                           <button
                             type="button"
-                            onClick={removeCoupon}
+                            onClick={() => void removeCoupon()}
+                            disabled={isApplyingCoupon || isPreparingPayment || isConfirmingGift}
                             className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-6 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
                           >
-                            Remove coupon
+                            Remove code
                           </button>
                         ) : (
                           <button
@@ -1401,14 +1477,18 @@ const Checkout = () => {
                               isApplyingCoupon ? "cursor-wait opacity-60" : ""
                             }`}
                           >
-                            {isApplyingCoupon ? "Checking..." : "Apply coupon"}
+                            {isApplyingCoupon ? "Checking..." : "Apply code"}
                           </button>
                         )}
                       </div>
                       {summaryValues.appliedCoupons.length > 0 ? (
                         <p className="mt-2 text-xs font-semibold text-[#1d52a1]">
                           {summaryValues.appliedCoupons.map((coupon) => `${coupon.label} (${coupon.code})`).join(", ")} -{" "}
-                          {summaryValues.couponDiscountPercent}% off
+                          {appliedCoupon?.giftVoucher ? (appliedCoupon.giftVoucher.kind === "package" ? "Gift package" : `${giftMoney(appliedCoupon.giftVoucher.balance_cents)} CAD balance`) : `${summaryValues.couponDiscountPercent}% off`}
+                          {appliedCoupon?.giftVoucher && <button type="button" className="ml-2 min-h-11 underline" onClick={() => {
+                            window.sessionStorage.setItem("gift-view-code", appliedCoupon.code);
+                            window.location.assign("/giftcard");
+                          }}>View gift details</button>}
                         </p>
                       ) : null}
                       {couponError ? <p className="mt-2 text-xs font-semibold text-[#E6242A]">{couponError}</p> : null}

@@ -84,7 +84,7 @@ describe("marketing loading timing", () => {
     frames.shift()!(0); frames.shift()!(16); vi.advanceTimersByTime(0);
     expect(scripts()).toHaveLength(1);
   });
-  it.each(["/admin", "/admin/login", "/seo/login"])("keeps %s excluded", path => {
+  it.each(["/admin", "/admin/login", "/seo/login", "/giftcard", "/giftcard/#GIFT-PRIVATE"])("keeps %s excluded", path => {
     window.history.replaceState({}, "", path); start(); vi.runAllTimers();
     expect(scripts()).toHaveLength(0); expect(window.dataLayer).toBeUndefined();
   });

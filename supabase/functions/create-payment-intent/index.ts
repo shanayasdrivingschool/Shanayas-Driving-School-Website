@@ -1,5 +1,5 @@
 import Stripe from "npm:stripe@21.0.0";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders, readAllowedOrigins } from "../_shared/cors.ts";
 import { calculateCheckoutTotals, normalizeCheckoutPricingItems } from "../_shared/checkoutPricing.ts";
 import {
@@ -7,6 +7,8 @@ import {
   normalizeCheckoutCouponCodes,
   validateCheckoutCouponCodes,
 } from "../_shared/checkoutCoupons.ts";
+
+import { isGiftCode, giftAsCoupon, type GiftVoucher } from "../_shared/giftVouchers.ts";
 
 type PaymentMode = "full" | "installment";
 type InstallmentCount = 2 | 3;
@@ -201,7 +203,7 @@ const isExpiredTimestamp = (value: string | null) => {
 };
 
 const resolveCheckoutInvoice = async (
-  admin: ReturnType<typeof createClient>,
+  admin: SupabaseClient,
   invoiceToken: string,
 ) => {
   const { data, error } = await admin
@@ -314,10 +316,6 @@ Deno.serve(async (request) => {
     return jsonResponse(405, { error: "method_not_allowed" }, corsHeaders);
   }
 
-  if (!stripe) {
-    return jsonResponse(500, { error: "missing_stripe_secret_key" }, corsHeaders);
-  }
-
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
@@ -390,6 +388,15 @@ Deno.serve(async (request) => {
 
   let pricing: CheckoutPricingResult;
   let invoice: CheckoutInvoiceRecord | null = null;
+  let giftAppliedAmount = 0;
+  const giftCodes = body.applied_coupon_codes.filter(isGiftCode);
+  const { data: existingGiftReservation, error: reservationLookupError } = await admin.from("gift_voucher_reservations")
+    .select("order_id").eq("order_id", body.order_id).maybeSingle();
+  if (reservationLookupError) return jsonResponse(503, { error: "gift_service_unavailable" }, corsHeaders);
+  if (existingGiftReservation && giftCodes.length === 0) return jsonResponse(409, { error: "gift_checkout_changed" }, corsHeaders);
+  if (giftCodes.length > 0 && body.applied_coupon_codes.length !== 1) {
+    return jsonResponse(400, { error: "gift_cannot_combine_codes" }, corsHeaders);
+  }
 
   if (invoiceToken) {
     if (body.applied_coupon_codes.length > 0) {
@@ -417,9 +424,22 @@ Deno.serve(async (request) => {
     pricing = buildInvoicePricing(invoice);
   } else {
     try {
-      const validatedCoupons = await validateCheckoutCouponCodes(admin, body.applied_coupon_codes);
+      // Keep the helper's small query interface instead of expanding PostgREST's recursive generics.
+      const couponClient = admin as unknown as Parameters<typeof validateCheckoutCouponCodes>[0];
+      const validatedCoupons = await validateCheckoutCouponCodes(couponClient, body.applied_coupon_codes.filter((code) => !isGiftCode(code)));
       const normalizedItems = normalizeCheckoutPricingItems(body.items);
       pricing = applyCouponsToCheckoutPricing(calculateCheckoutTotals(normalizedItems), validatedCoupons);
+      if (giftCodes.length) {
+        const { data: gift, error: giftError } = await admin.from("gift_vouchers").select("*").eq("code", giftCodes[0]).single();
+        if (giftError || !gift) throw new Error("gift_unavailable");
+        const { data: reserved, error: reserveError } = await admin.rpc("reserve_gift_voucher", {
+          p_code: giftCodes[0], p_order_id: body.order_id, p_total_cents: toCents(pricing.total), p_items: normalizedItems,
+        });
+        if (reserveError) throw new Error(reserveError.message);
+        giftAppliedAmount = Number(reserved) / 100;
+        pricing.appliedCoupons = [giftAsCoupon({ ...gift, available_cents: Number(reserved), reserved_cents: Number(reserved) } as GiftVoucher)];
+        pricing.total = Number(Math.max(0, pricing.total - giftAppliedAmount).toFixed(2));
+      }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "invalid_coupon_code";
       return jsonResponse(
@@ -430,6 +450,36 @@ Deno.serve(async (request) => {
     }
   }
 
+  if (giftAppliedAmount > 0 && pricing.total > 0 && pricing.total < 0.50) {
+    // Stripe CAD minimum is 50 cents. Avoid stranding a tiny card remainder.
+    await admin.from("orders").update({ payment_status: "cancelled" }).eq("id", body.order_id);
+    return jsonResponse(400, { error: "gift_remainder_too_small" }, corsHeaders);
+  }
+
+  if (giftAppliedAmount > 0 && pricing.total === 0) {
+    const { error: updateError } = await admin.from("orders").update({
+      amount: 0, payment_status: "pending_payment",
+      package_name: pricing.lineItems.map((item) => item.productName).join(", "),
+      metadata: { ...currentMetadata, applied_coupon_codes: [], applied_coupons: pricing.appliedCoupons,
+        gift_applied_amount: giftAppliedAmount, selected_items: pricing.items,
+        contact: body.billing_details,
+        pricing_summary: { subtotal: pricing.subtotal, estimated_taxes: pricing.estimatedTaxes,
+          gift_applied_amount: giftAppliedAmount, total: 0, currency: "CAD" } },
+    }).eq("id", body.order_id);
+    if (updateError) return jsonResponse(409, { error: "gift_order_update_failed" }, corsHeaders);
+    const { error: preparedError } = await admin.from("gift_voucher_reservations")
+      .update({ is_prepared: true }).eq("order_id", body.order_id).eq("status", "held");
+    if (preparedError) return jsonResponse(409, { error: "gift_order_update_failed" }, corsHeaders);
+    // Preparing a quote never redeems a voucher. The customer must explicitly confirm.
+    return jsonResponse(200, { ok: true, order_id: body.order_id, client_secret: "", payment_intent_id: "",
+      applied_coupons: pricing.appliedCoupons, gift_applied_amount: giftAppliedAmount,
+      subtotal_before_discount: pricing.subtotalBeforeDiscount, subtotal_after_bundle_discount: pricing.subtotalAfterBundleDiscount,
+      bundle_discount_amount: pricing.bundleDiscountAmount, bundle_discount_percent: pricing.bundleDiscountPercent,
+      coupon_discount_amount: 0, coupon_discount_percent: 0, subtotal: pricing.subtotal,
+      estimated_taxes: pricing.estimatedTaxes, amount_due_today: 0, total: 0, currency: "CAD", payment_mode: "full" }, corsHeaders);
+  }
+
+  if (!stripe) return jsonResponse(500, { error: "missing_stripe_secret_key" }, corsHeaders);
   const isLegacyInstallmentOrder = currentPaymentPlan.payment_mode === "installment";
   const paymentPlan = calculatePaymentPlan(
     pricing.total,
@@ -438,7 +488,7 @@ Deno.serve(async (request) => {
   );
   const chargeAmountCents = toCents(paymentPlan.amountDueToday);
   const shouldEnableDynamicPaymentMethods = true;
-  const hasDiscount = pricing.totalDiscountAmount > 0;
+  const hasDiscount = pricing.totalDiscountAmount > 0 || giftAppliedAmount > 0;
   const amountDetails =
     paymentPlan.paymentMode === "full" && !hasDiscount
       ? {
@@ -514,7 +564,7 @@ Deno.serve(async (request) => {
     amount_due_today_cents: String(chargeAmountCents),
     order_total_cents: String(toCents(paymentPlan.orderTotal)),
     remaining_balance_cents: String(toCents(paymentPlan.remainingBalance)),
-    applied_coupon_codes: pricing.appliedCoupons.map((coupon) => coupon.code).join(","),
+    applied_coupon_codes: pricing.appliedCoupons.filter((coupon) => !coupon.giftVoucher).map((coupon) => coupon.code).join(","),
   };
   const canUpdateExistingIntent =
     paymentIntent &&
@@ -539,7 +589,7 @@ Deno.serve(async (request) => {
         shipping: shippingDetails,
         setup_future_usage: paymentPlan.paymentMode === "installment" ? "off_session" : undefined,
         metadata: stripeMetadata,
-      });
+      }, giftAppliedAmount > 0 ? { idempotencyKey: `gift-order-${order.id}` } : undefined);
     } else if (paymentIntent.status === "succeeded") {
       return jsonResponse(409, { error: "payment_intent_already_succeeded" }, corsHeaders);
     } else if (!canUpdateExistingIntent && paymentIntent.amount !== chargeAmountCents) {
@@ -578,12 +628,15 @@ Deno.serve(async (request) => {
     .from("orders")
     .update({
       amount: pricing.total,
+      ...(giftAppliedAmount > 0 ? { package_name: pricing.lineItems.map((item) => item.productName).join(", ") } : {}),
       external_order_id: paymentIntent.id,
       payment_status: "pending_payment",
       metadata: {
         ...currentMetadata,
-        applied_coupon_codes: pricing.appliedCoupons.map((coupon) => coupon.code),
+        applied_coupon_codes: pricing.appliedCoupons.filter((coupon) => !coupon.giftVoucher).map((coupon) => coupon.code),
         applied_coupons: pricing.appliedCoupons,
+        gift_applied_amount: giftAppliedAmount,
+        selected_items: pricing.items,
         ...(invoice
           ? {
               invoice: {
@@ -626,6 +679,7 @@ Deno.serve(async (request) => {
           subtotal: pricing.subtotal,
           estimated_taxes: pricing.estimatedTaxes,
           total: pricing.total,
+          gift_applied_amount: giftAppliedAmount,
           currency: invoice?.currency ?? "CAD",
         },
         payment_plan: {
@@ -670,6 +724,7 @@ Deno.serve(async (request) => {
       payment_intent_id: paymentIntent.id,
       client_secret: paymentIntent.client_secret,
       applied_coupons: pricing.appliedCoupons,
+      gift_applied_amount: giftAppliedAmount,
       subtotal_before_discount: pricing.subtotalBeforeDiscount,
       subtotal_after_bundle_discount: pricing.subtotalAfterBundleDiscount,
       bundle_discount_amount: pricing.bundleDiscountAmount,

@@ -1900,7 +1900,10 @@ const renderPageHtml = (template, page, content) => {
   html = setBlogNav(html, content.blogPosts);
   html = setSiteNav(html, page, content);
 
-  if (paidLanding) {
+  if (page.path === "/giftcard/") {
+    html = replaceFallback(html, page, () => `<article><h1>Your gift voucher</h1><p>Enable JavaScript to open your gift code and view your driving lesson credit or package.</p><p><a href="/contact">Contact the school</a> if you need help with your voucher.</p></article>`);
+    html = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
+  } else if (paidLanding) {
     html = replaceFallback(html, page, () => [
       `<h1>${escapeHtml(paidLanding.hero.h1)}</h1>`,
       para(paidLanding.hero.subhead),
@@ -2022,6 +2025,8 @@ for (const [path, landing] of landingContent) {
 }
 pages.push({ ...content.roadTestAssessment, robots: "noindex, follow", faqs: [...content.roadTestAssessment.faqs] });
 pages.push({ ...content.freeTrialPage, faqs: [...content.freeTrialPage.faqs] });
+pages.push({ path: "/giftcard/", title: "Your gift voucher | Shanaya’s Driving School",
+  description: "View your driving lesson gift credit or package and booking details.", robots: "noindex, nofollow", faqs: [] });
 for (const branch of content.branchData.branchLocations) {
   pages.push({ path: branch.path, title: branch.title, description: branch.description, faqs: branch.faqs,
     breadcrumbs: [{ name: "Home", path: "/" }, { name: branch.label, path: branch.path }] });

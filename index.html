@@ -12,7 +12,7 @@
     <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
     <script data-marketing-loader>
       (function (w, d) {
-        var isPrivate = function () { return /^\/(?:admin|seo)(?:\/|$)/.test(w.location.pathname); };
+        var isPrivate = function () { return /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(w.location.pathname); };
         if (isPrivate()) return;
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });

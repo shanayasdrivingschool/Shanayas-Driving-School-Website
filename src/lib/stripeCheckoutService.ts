@@ -25,6 +25,7 @@ type CreateCheckoutPaymentIntentInput = {
 };
 
 type CreateCheckoutPaymentIntentResult = {
+  giftAppliedAmount: number;
   appliedCoupons: CheckoutAppliedCoupon[];
   amountDueToday: number;
   bundleDiscountAmount: number;
@@ -209,6 +210,7 @@ export const createCheckoutPaymentIntent = async (
       : Number(Math.max(payload.total - amountDueToday, 0).toFixed(2));
 
   return {
+    giftAppliedAmount: Number(payload.gift_applied_amount ?? 0),
     appliedCoupons,
     amountDueToday,
     bundleDiscountAmount,

@@ -9,6 +9,7 @@ const ReferralTracker = () => {
   const latestSearchRef = useRef<string | null>(null);
 
   useEffect(() => {
+    if (/^\/giftcard(?:\/|$)/.test(location.pathname)) return;
     const params = new URLSearchParams(location.search);
     const ref = params.get("ref");
     if (!ref) return;

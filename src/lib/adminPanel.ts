@@ -16,6 +16,7 @@ export const ADMIN_NAV_LINKS = [
   { label: "Knowledge test", to: "/admin/knowledge-test" },
   { label: "Leads", to: "/admin/leads" },
   { label: "Coupons", to: "/admin/coupons" },
+  { label: "Gift vouchers", to: "/admin/gift-vouchers" },
   { label: "Affiliates", to: "/admin/affiliates" },
   { label: "Referrals", to: "/admin/referrals" },
   { label: "Orders", to: "/admin/orders" },

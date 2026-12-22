@@ -176,6 +176,9 @@ const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
               <Link to="/packages">Packages</Link>
             </li>
             <li>
+              <a href="/giftcard">View Gift Voucher</a>
+            </li>
+            <li>
               <Link to="/payment-plan-options">Payment Plans</Link>
             </li>
             <li>

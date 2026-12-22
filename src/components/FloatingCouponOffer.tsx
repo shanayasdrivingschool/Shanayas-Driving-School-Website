@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CreditCard, Sparkles, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-const hiddenPathPrefixes = ["/admin", "/affiliate", "/careers", "/cart", "/checkout"];
+const hiddenPathPrefixes = ["/admin", "/affiliate", "/careers", "/cart", "/checkout", "/giftcard"];
 
 const FloatingCouponOffer = () => {
   const { pathname } = useLocation();

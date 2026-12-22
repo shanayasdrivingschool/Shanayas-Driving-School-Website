@@ -493,6 +493,10 @@ const buildBreadcrumbJsonLd = (breadcrumbs?: SeoBreadcrumb[]): JsonLdObject | nu
 };
 
 const getSeoForPath = (rawPathname: string, blogPosts: BlogPostData[]): SeoDetails => {
+  if (rawPathname.replace(/\/$/, "") === "/giftcard") return {
+    title: "Your gift voucher | Shanaya’s Driving School", path: "/giftcard",
+    description: "View your driving lesson gift credit or package and booking details.", robots: "noindex, nofollow",
+  };
   const path = normalizePath(rawPathname);
 
   if (path.startsWith("/multilingual-driving-lessons/")) {

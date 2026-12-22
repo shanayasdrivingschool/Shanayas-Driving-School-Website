@@ -20,6 +20,7 @@ type CouponRow = {
 };
 
 export type ValidatedCheckoutCoupon = {
+  giftVoucher?: import("./giftVouchers.ts").GiftVoucher;
   id: string;
   code: string;
   label: string;
@@ -105,7 +106,7 @@ export const validateCheckoutCouponCodes = async (
   admin: {
     from: (table: string) => {
       select: (columns: string) => {
-        in: (column: string, values: string[]) => Promise<{ data: CouponRow[] | null; error: { message: string } | null }>;
+        in: (column: string, values: string[]) => PromiseLike<{ data: CouponRow[] | null; error: { message: string } | null }>;
       };
     };
   },

@@ -77,6 +77,8 @@ const AdminCourses = lazy(ADMIN_ROUTE_MODULES["/admin/courses"]);
 const AdminKnowledgeTestQuestions = lazy(ADMIN_ROUTE_MODULES["/admin/knowledge-test"]);
 const AdminLeads = lazy(ADMIN_ROUTE_MODULES["/admin/leads"]);
 const AdminCoupons = lazy(ADMIN_ROUTE_MODULES["/admin/coupons"]);
+const AdminGiftVouchers = lazy(ADMIN_ROUTE_MODULES["/admin/gift-vouchers"]);
+const GiftCard = lazy(() => import("@/pages/GiftCard"));
 const AdminAffiliates = lazy(ADMIN_ROUTE_MODULES["/admin/affiliates"]);
 const AdminReferrals = lazy(ADMIN_ROUTE_MODULES["/admin/referrals"]);
 const AdminOrders = lazy(ADMIN_ROUTE_MODULES["/admin/orders"]);
@@ -160,6 +162,7 @@ const App = () => (
                 <Route path="/course-quiz" element={<CourseQuiz />} />
                 <Route path="/packages" element={<Packages />} />
                 <Route path="/cart" element={<Cart />} />
+                <Route path="/giftcard" element={<GiftCard />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route path="/checkout/information" element={<CheckoutPayment />} />
                 <Route path="/checkout/payment" element={<CheckoutSecurePayment />} />
@@ -209,6 +212,7 @@ const App = () => (
                   <Route path="/admin/knowledge-test" element={<AdminKnowledgeTestQuestions />} />
                   <Route path="/admin/leads" element={<AdminLeads />} />
                   <Route path="/admin/coupons" element={<AdminCoupons />} />
+                  <Route path="/admin/gift-vouchers" element={<AdminGiftVouchers />} />
                   <Route path="/admin/affiliates" element={<AdminAffiliates />} />
                   <Route path="/admin/referrals" element={<AdminReferrals />} />
                   <Route path="/admin/orders" element={<AdminOrders />} />

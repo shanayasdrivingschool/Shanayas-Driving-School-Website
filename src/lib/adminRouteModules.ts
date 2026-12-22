@@ -14,6 +14,7 @@ export const ADMIN_ROUTE_MODULES = {
   "/admin/knowledge-test": () => import("@/pages/AdminKnowledgeTestQuestions"),
   "/admin/leads": () => import("@/pages/AdminLeads"),
   "/admin/coupons": () => import("@/pages/AdminCoupons"),
+  "/admin/gift-vouchers": () => import("@/pages/AdminGiftVouchers"),
   "/admin/affiliates": () => import("@/pages/AdminAffiliates"),
   "/admin/referrals": () => import("@/pages/AdminReferrals"),
   "/admin/orders": () => import("@/pages/AdminOrders"),
