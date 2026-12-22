@@ -227,7 +227,7 @@ const copy: Record<string, LanguageCopy> = {
 export const languageLessonPages = lessonLanguages.map(language => {
   const details = copy[language.slug];
   return {
-    ...language, ...details,
+    ...language, ...details, direction: "ltr" as const,
     title: language.instructorSpoken ? `${language.name} Driving Lessons | Victoria & Langford` : `${language.name} Information | Language Support Enquiries`,
     image: vehiclePhotos[1].src,
     breadcrumbs: [{ name: "Home", path: "/" }, { name: "Multilingual lessons", path: "/multilingual-driving-lessons/" }, { name: language.instructorSpoken ? `${language.name} lessons` : `${language.name} information`, path: language.path }],
