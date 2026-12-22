@@ -1,4 +1,4 @@
-import { lessonLanguages } from "./lessonLanguages";
+import { instructorLanguages } from "./lessonLanguages";
 import { STANDARD_SIXTY_MINUTE_RATE, STANDARD_NINETY_MINUTE_RATE } from "./coursePricing";
 import { BRANCH_PHONE } from "./branchContactInfo";
 
@@ -9,7 +9,7 @@ export const standardLanguageLessonRates = [
 ];
 export const languageLessonPriceNote = "These are standard individual lesson rates for our standard service areas. Packages, fixed-price services, other areas and promotions have their own terms. Confirm the language, duration, any travel charges and full itemised price for your booking.";
 export const languageLessonOverview = (language?: string) => {
-  const names = lessonLanguages.map(item => item.name);
+  const names = instructorLanguages.map(item => item.name);
   const languageText = language ?? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   return `Shanaya’s Driving School offers ${languageText} driving lessons in Victoria and Langford, subject to instructor availability. Lesson options include Class 7 learner and novice support and Class 5 road-test preparation where that test is required. Training uses automatic dual-control vehicles. Call ${BRANCH_PHONE} to discuss your language, experience and preferred lesson times.`;
 };

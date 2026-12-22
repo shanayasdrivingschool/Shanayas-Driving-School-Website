@@ -294,21 +294,21 @@
     }
   },
   "zh-Hans": {
-    "title": "维多利亚及兰福德普通话驾驶课程",
-    "description": "咨询维多利亚及兰福德的普通话驾驶课程。告诉我们您的驾驶经验、语言偏好和方便上课的时间；预约前确认教练语言、课程时长、见面地点及完整费用。",
-    "heading": "学开车，\n用普通话沟通。",
-    "intro": "欢迎咨询普通话驾驶课程。告诉我们您的学习目标、驾驶经验和方便上课的时间。预约前，我们会与您确认可提供的语言支持和课程安排。",
-    "availability": "普通话课程取决于教练的实际安排，请在预约前确认。",
-    "focusTitle": "口语和阅读偏好，请分别告诉我们。",
-    "focus": "请明确说明您需要普通话，而不只是填写“中文”。如果您想讨论书面学习材料，也请说明偏好简体中文还是繁体中文。口语和书写形式是两种不同的偏好。",
+    "title": "普通话读者信息与沟通咨询 | Shanaya’s Driving School",
+    "description": "维多利亚和兰福德驾驶课程的普通话读者信息。我们没有说普通话的教练；教练使用英语、印地语、旁遮普语和乌尔都语。预约或付款前，请咨询人工智能辅助沟通的方式和限制。",
+    "heading": "普通话读者信息。\n先了解沟通方式。",
+    "intro": "我们目前没有说普通话的教练。教练使用英语、印地语、旁遮普语和乌尔都语授课。本页是翻译后的服务信息，不代表提供普通话授课。",
+    "availability": "预约或付款前，请询问人工智能辅助沟通是否能满足您的需要。这不等于由说普通话的教练授课。",
+    "focusTitle": "翻译信息与教练授课语言不同。",
+    "focus": "人工智能翻译可能出错，也不能代替能与您直接沟通的教练。请先说明您的沟通需要，并了解拟采用的方法及其限制，然后再决定是否预约。",
     "preferences": [
-      "明确填写普通话为您希望使用的课程语言。",
-      "如需讨论书面资料，请说明简体或繁体的阅读偏好。",
-      "告诉我们您是否也想了解英语驾驶术语，以及所在地区和方便的时间。"
+      "您是否能使用英语、印地语、旁遮普语或乌尔都语与教练直接沟通。",
+      "您希望通过人工智能辅助沟通了解哪些信息。",
+      "预约前确认沟通方式、课程安排和费用。"
     ],
-    "example": "我想在维多利亚咨询普通话驾驶课程。我习惯阅读简体中文，也想了解英语驾驶术语。请在预约前确认普通话教练的时间、课程时长和完整费用。",
+    "example": "我习惯使用普通话，也了解贵校目前没有说普通话的教练。请先说明可讨论的沟通方式及其限制，我再决定是否预约。",
     "resourcesTitle": "按阅读习惯选择中文学习资料",
-    "resourceIntro": "选择您读起来更方便的书写形式，并记录想讨论的词语。书面资料的语言选项并不代表私人课程或正式考试的语言安排。",
+    "resourceIntro": "预约或付款前，请询问人工智能辅助沟通是否能满足您的需要。这不等于由说普通话的教练授课。",
     "resources": [
       {
         "title": "查找 ICBC 简体中文驾驶指南",
@@ -323,8 +323,8 @@
     ],
     "faqs": [
       {
-        "question": "普通话和粤语是同一种课程语言申请吗？",
-        "answer": "不是。如果您需要普通话，请明确填写普通话。粤语有单独的咨询页面。我们会在预约前确认语言和课程安排。"
+        "question": "你们有说普通话的教练吗？",
+        "answer": "没有。我们的教练使用英语、印地语、旁遮普语和乌尔都语。本页提供翻译后的信息。您可以咨询人工智能辅助沟通，但这不是普通话授课的承诺。"
       },
       {
         "question": "提交表格后就算预约成功了吗？",
@@ -334,7 +334,7 @@
     "ui": {
       "home": "首页",
       "hub": "所有语言",
-      "enquire": "咨询驾驶课程",
+      "enquire": "咨询沟通方式",
       "call": "致电",
       "preferences": "告诉我们您的偏好",
       "example": "可按需要修改的咨询示例",
@@ -343,7 +343,7 @@
       "officialNote": "私人驾驶课程的语言支持不能决定正式考试的语言安排。请另外向 ICBC 确认所需服务。",
       "questions": "常见问题",
       "otherLanguages": "阅读其他语言版本",
-      "footer": "维多利亚及兰福德驾驶课程",
+      "footer": "维多利亚和兰福德的课程信息",
       "privacy": "隐私政策",
       "prices": "价格及条件",
       "englishNote": "英文页面",
@@ -361,8 +361,8 @@
     "form": {
       "ariaLabel": "课程语言支持咨询",
       "kicker": "一起了解下一步",
-      "heading": "您的语言，\n您的驾驶课程。",
-      "intro": "请填写一些信息。预约前，我们会确认语言支持和课程选项。",
+      "heading": "您的问题。\n预约前先沟通。",
+      "intro": "我们目前没有说普通话的教练。教练使用英语、印地语、旁遮普语和乌尔都语授课。本页是翻译后的服务信息，不代表提供普通话授课。 预约或付款前，请询问人工智能辅助沟通是否能满足您的需要。这不等于由说普通话的教练授课。",
       "legend": "语言偏好及联系方式",
       "language": "首选语言",
       "languagePlaceholder": "选择或输入语言",
@@ -377,7 +377,7 @@
       "consent": "提交此申请，即表示您请 Shanaya’s Driving School 就语言支持和驾驶课程与您联系。",
       "privacy": "隐私政策（英文）",
       "sending": "正在发送申请…",
-      "submit": "咨询驾驶课程",
+      "submit": "咨询沟通方式",
       "reassurance": "咨询无需付款，目前尚未预留课程。",
       "languageError": "请填写您希望使用的语言。",
       "nameError": "请填写姓名。",
@@ -385,28 +385,28 @@
       "emailError": "请填写有效的邮箱地址，或留空。",
       "failure": "申请未能发送。您填写的信息仍在这里，请重试或致电 250-542-3673。",
       "received": "已收到申请",
-      "successHeading": "我们来聊聊您的驾驶课程。",
-      "success": "感谢您告知语言偏好。我们会联系您，讨论可提供的支持和下一步安排。",
+      "successHeading": "您的问题。\n预约前先沟通。",
+      "success": "预约或付款前，请询问人工智能辅助沟通是否能满足您的需要。这不等于由说普通话的教练授课。",
       "bookingNote": "此申请不代表课程预约已确认。",
       "call": "致电 250-542-3673"
     }
   },
   "zh-Hant": {
-    "title": "維多利亞及蘭福德廣東話駕駛課程",
-    "description": "想喺維多利亞或蘭福德用廣東話學車？同我哋講低駕駛經驗、語言偏好同方便上堂嘅時間。預約前確認教練語言、課程時長、見面地點同全部費用。",
-    "heading": "學車，\n用廣東話溝通。",
-    "intro": "想用廣東話問清楚學車嘅事？同我哋講低你嘅駕駛經驗、學習目標同方便上堂嘅時間。預約之前，我哋會同你確認可以提供嘅語言支援同課程安排。",
-    "availability": "廣東話課程要視乎教練嘅時間安排，預約之前請先確認。",
-    "focusTitle": "請清楚講明你想用廣東話。",
-    "focus": "請填寫「廣東話」，唔好只寫「中文」，亦唔好假設普通話課程可以代替你想要嘅安排。如果你想討論書面教材，請另外講明你習慣睇簡體定繁體字。口語同閱讀偏好要分開講。",
+    "title": "廣東話讀者資訊及溝通查詢 | Shanaya’s Driving School",
+    "description": "維多利亞同蘭福德駕駛課程嘅廣東話讀者資訊。我哋冇講廣東話嘅教練；教練用英語、印地語、旁遮普語同烏爾都語授課。預約或付款前，請先查詢人工智能輔助溝通嘅方式同限制。",
+    "heading": "廣東話讀者資訊。\n先了解溝通安排。",
+    "intro": "我哋目前冇講廣東話嘅教練。教練用英語、印地語、旁遮普語同烏爾都語授課。呢頁係翻譯咗嘅服務資訊，唔代表提供廣東話授課。",
+    "availability": "預約或付款前，請先問人工智能輔助溝通係咪適合你。呢個唔等於由講廣東話嘅教練授課。",
+    "focusTitle": "網頁翻譯同教練授課語言係兩回事。",
+    "focus": "人工智能翻譯可能出錯，亦代替唔到可以同你直接溝通嘅教練。請先講清楚你嘅需要，了解建議嘅溝通方法同限制，再決定係咪預約。",
     "preferences": [
-      "講明你希望用廣東話溝通。",
-      "如果需要書面資料，講低你嘅閱讀偏好。",
-      "列出想了解嘅英語駕駛詞語，並提供你嘅地區同方便嘅時間。"
+      "你可唔可以用英語、印地語、旁遮普語或烏爾都語同教練直接溝通。",
+      "你想用人工智能輔助溝通了解啲乜。",
+      "預約前確認溝通方法、課程安排同費用。"
     ],
-    "example": "我住喺蘭福德，想了解廣東話駕駛課程。我習慣睇繁體中文。請喺預約之前確認廣東話教練嘅時間、課程時長同全部費用。",
+    "example": "我習慣講廣東話，亦知道你哋目前冇講廣東話嘅教練。請先講解可以討論嘅溝通安排同限制，我再決定係咪預約。",
     "resourcesTitle": "書面練習同口語課程要分開睇",
-    "resourceIntro": "「繁體中文」係書面資料嘅選項，唔等於已確認廣東話教學。請按閱讀習慣揀教材，再另外查詢課程同正式考試嘅語言安排。",
+    "resourceIntro": "預約或付款前，請先問人工智能輔助溝通係咪適合你。呢個唔等於由講廣東話嘅教練授課。",
     "resources": [
       {
         "title": "睇吓 ICBC 練習題嘅文字選項",
@@ -421,8 +421,8 @@
     ],
     "faqs": [
       {
-        "question": "可以分開申請廣東話同普通話課程嗎？",
-        "answer": "可以。如果你想用廣東話，請喺語言欄填寫「廣東話」。有需要先補充閱讀偏好。我哋會喺預約之前確認可以提供嘅支援同時間。"
+        "question": "你哋有講廣東話嘅教練嗎？",
+        "answer": "冇。我哋嘅教練用英語、印地語、旁遮普語同烏爾都語。呢頁係翻譯資訊。你可以查詢人工智能輔助溝通，但唔代表我哋承諾提供廣東話授課。"
       },
       {
         "question": "交咗表格就等於預約成功嗎？",
@@ -432,7 +432,7 @@
     "ui": {
       "home": "首頁",
       "hub": "所有語言",
-      "enquire": "查詢駕駛課程",
+      "enquire": "查詢溝通安排",
       "call": "致電",
       "preferences": "講低你嘅偏好",
       "example": "可以按需要修改嘅查詢例子",
@@ -441,7 +441,7 @@
       "officialNote": "私人學車課程嘅語言支援唔會決定正式考試嘅語言安排。請另外向 ICBC 確認所需服務。",
       "questions": "常見問題",
       "otherLanguages": "睇其他語言版本",
-      "footer": "維多利亞及蘭福德駕駛課程",
+      "footer": "維多利亞同蘭福德嘅課程資訊",
       "privacy": "私隱政策",
       "prices": "價錢同條件",
       "englishNote": "英文頁面",
@@ -459,8 +459,8 @@
     "form": {
       "ariaLabel": "課程語言支援查詢",
       "kicker": "一齊了解下一步",
-      "heading": "你嘅語言，\n你嘅駕駛課程。",
-      "intro": "填寫少少資料。預約之前，我哋會確認語言支援同課程選項。",
+      "heading": "你嘅問題。\n預約前先傾清楚。",
+      "intro": "我哋目前冇講廣東話嘅教練。教練用英語、印地語、旁遮普語同烏爾都語授課。呢頁係翻譯咗嘅服務資訊，唔代表提供廣東話授課。 預約或付款前，請先問人工智能輔助溝通係咪適合你。呢個唔等於由講廣東話嘅教練授課。",
       "legend": "語言偏好同聯絡資料",
       "language": "首選語言",
       "languagePlaceholder": "揀選或輸入語言",
@@ -475,7 +475,7 @@
       "consent": "提交呢份申請，即係你請 Shanaya’s Driving School 就語言支援同駕駛課程聯絡你。",
       "privacy": "私隱政策（英文）",
       "sending": "傳送申請中…",
-      "submit": "查詢駕駛課程",
+      "submit": "查詢溝通安排",
       "reassurance": "查詢唔使付款，暫時未預留課程。",
       "languageError": "請填寫你希望使用嘅語言。",
       "nameError": "請填寫姓名。",
@@ -483,28 +483,28 @@
       "emailError": "請填寫有效電郵地址，或者留空。",
       "failure": "申請未能傳送。你填寫嘅資料仍然喺度，請再試或致電 250-542-3673。",
       "received": "已收到申請",
-      "successHeading": "一齊傾吓你嘅駕駛課程。",
-      "success": "多謝你話畀我哋知你嘅語言偏好。我哋會聯絡你，討論可以提供嘅支援同下一步安排。",
+      "successHeading": "你嘅問題。\n預約前先傾清楚。",
+      "success": "預約或付款前，請先問人工智能輔助溝通係咪適合你。呢個唔等於由講廣東話嘅教練授課。",
       "bookingNote": "呢份申請唔代表課程預約已確認。",
       "call": "致電 250-542-3673"
     }
   },
   "tl": {
-    "title": "Aralin sa Pagmamaneho sa Tagalog | Victoria at Langford",
-    "description": "Magtanong tungkol sa aralin sa pagmamaneho sa Tagalog sa Victoria at Langford. Kumpirmahin ang wika, oras at buong presyo bago mag-book.",
-    "heading": "Mga aralin sa pagmamaneho.\nSa Tagalog.",
-    "intro": "Magtanong tungkol sa mga araling may paliwanag sa Tagalog. Sabihin ang karanasan mo sa pagmamaneho, mga layunin at oras na maginhawa para sa iyo. Kukumpirmahin natin ang mga detalye bago ka mag-book.",
-    "availability": "Nakabatay ang mga aralin sa Tagalog sa availability ng instruktor. Kumpirmahin muna bago mag-book.",
-    "focusTitle": "Sabihin kung paano ka gustong makipag-usap.",
-    "focus": "Maaaring mas gusto mong magtanong sa Tagalog habang gumagamit din ng ilang salitang Ingles sa pagmamaneho. Sabihin ang kombinasyong mas madaling sundan para sa iyo. Kung ibang wika sa Pilipinas ang gusto mo, pangalanan ito; hindi saklaw ng Tagalog ang lahat ng wika.",
+    "title": "Impormasyon sa Tagalog | Mga Tanong Bago Mag-book",
+    "description": "Impormasyon sa Tagalog tungkol sa mga aralin sa Victoria at Langford. Wala kaming instruktor na nagsasalita ng Tagalog. Magtanong bago mag-book.",
+    "heading": "Impormasyon sa Tagalog.\nPag-usapan muna ang komunikasyon.",
+    "intro": "Wala kaming instruktor na nagsasalita ng Tagalog sa ngayon. English, Hindi, Punjabi at Urdu ang mga wikang ginagamit ng aming mga instruktor. Salin ng impormasyon ang pahinang ito, hindi alok ng pagtuturo sa Tagalog.",
+    "availability": "Bago mag-book o magbayad, itanong kung ang komunikasyong may tulong ng AI ay angkop sa iyo. Hindi ito katumbas ng instruktor na nagsasalita ng Tagalog.",
+    "focusTitle": "Magkaiba ang salin ng website at wika ng instruktor.",
+    "focus": "Maaaring magkamali ang pagsasalin ng AI. Hindi nito napapalitan ang instruktor na direktang nakakausap mo. Ipaalam ang iyong pangangailangan at alamin muna ang paraan at mga limitasyon ng komunikasyon bago mag-book.",
     "preferences": [
-      "Sabihin kung Tagalog, Ingles o kombinasyon ng dalawa ang gusto mo sa paliwanag.",
-      "Ibahagi kung baguhan ka, bumabalik sa pagmamaneho o may karanasan sa ibang lugar.",
-      "Ibigay ang iyong lugar at mga oras na puwede ka upang masuri ang iskedyul."
+      "Kung maaari kang direktang makipag-usap sa English, Hindi, Punjabi o Urdu.",
+      "Anong impormasyon ang nais mong talakayin sa tulong ng AI.",
+      "Kumpirmahin ang paraan ng komunikasyon, detalye ng aralin at presyo bago mag-book."
     ],
-    "example": "Naghahanap ako ng mga aralin sa pagmamaneho sa Tagalog sa Victoria. May karanasan na ako at gusto kong magtanong tungkol sa mga lokal na aralin at ilang salitang Ingles. Pakikumpirma ang wika, iskedyul at buong presyo bago ako mag-book.",
+    "example": "Mas komportable ako sa Tagalog at nauunawaan kong wala kayong instruktor na nagsasalita nito. Maaari bang ipaliwanag muna ang mga opsyon at limitasyon ng komunikasyon bago ako magpasya?",
     "resourcesTitle": "Magkahiwalay ang pag-aaral at mga tanong tungkol sa pagsusulit",
-    "resourceIntro": "Ilista ang mga salitang gusto mong ipaliwanag sa pag-uusap tungkol sa aralin. Para sa tulong sa wika sa isang serbisyo ng ICBC, direktang itanong ang mga opsyon para sa serbisyong iyon.",
+    "resourceIntro": "Bago mag-book o magbayad, itanong kung ang komunikasyong may tulong ng AI ay angkop sa iyo. Hindi ito katumbas ng instruktor na nagsasalita ng Tagalog.",
     "resources": [
       {
         "title": "Tingnan ang mga wika para sa pagsusulit ng ICBC",
@@ -519,8 +519,8 @@
     ],
     "faqs": [
       {
-        "question": "Puwede bang Tagalog at Ingles ang gamitin?",
-        "answer": "Oo. Ilagay ang gusto mong kombinasyon sa iyong mensahe, pati ang mga salitang Ingles na hindi pamilyar sa iyo. Pag-uusapan natin kung ano ang maaaring ayusin bago ka mag-book."
+        "question": "May instruktor ba kayong nagsasalita ng Tagalog?",
+        "answer": "Wala sa ngayon. English, Hindi, Punjabi at Urdu ang ginagamit ng aming mga instruktor. Maaari kang magtanong tungkol sa komunikasyong may tulong ng AI, ngunit hindi ito pangako ng pagtuturo sa Tagalog."
       },
       {
         "question": "Naka-book na ba ang aralin kapag naipadala ang form?",
@@ -530,7 +530,7 @@
     "ui": {
       "home": "Home",
       "hub": "Lahat ng wika",
-      "enquire": "Magtanong tungkol sa aralin",
+      "enquire": "Magtanong tungkol sa komunikasyon",
       "call": "Tumawag",
       "preferences": "Ibahagi ang iyong mga gusto",
       "example": "Halimbawang mensaheng maaari mong baguhin",
@@ -539,7 +539,7 @@
       "officialNote": "Hindi itinatakda ng wika ng pribadong aralin ang wika o kaayusan ng opisyal na pagsusulit. Kumpirmahin ang serbisyong kailangan mo sa ICBC.",
       "questions": "Mga tanong mo",
       "otherLanguages": "Magbasa sa ibang wika",
-      "footer": "Mga aralin sa pagmamaneho sa Victoria at Langford",
+      "footer": "Impormasyon sa mga aralin sa Victoria at Langford",
       "privacy": "Patakaran sa privacy",
       "prices": "Mga presyo at kondisyon",
       "englishNote": "sa Ingles",
@@ -557,8 +557,8 @@
     "form": {
       "ariaLabel": "Pagtatanong tungkol sa tulong sa wika",
       "kicker": "Pag-usapan natin ang susunod mong hakbang",
-      "heading": "Wika mo.\nMga aralin mo sa pagmamaneho.",
-      "intro": "Magbigay ng ilang detalye. Kukumpirmahin namin ang tulong sa wika at mga opsyon sa aralin bago ka mag-book.",
+      "heading": "Mga tanong mo.\nBago ka mag-book.",
+      "intro": "Wala kaming instruktor na nagsasalita ng Tagalog sa ngayon. English, Hindi, Punjabi at Urdu ang mga wikang ginagamit ng aming mga instruktor. Salin ng impormasyon ang pahinang ito, hindi alok ng pagtuturo sa Tagalog. Bago mag-book o magbayad, itanong kung ang komunikasyong may tulong ng AI ay angkop sa iyo. Hindi ito katumbas ng instruktor na nagsasalita ng Tagalog.",
       "legend": "Gustong wika at mga detalye sa pakikipag-ugnayan",
       "language": "Gustong wika",
       "languagePlaceholder": "Pumili o mag-type ng wika",
@@ -573,7 +573,7 @@
       "consent": "Sa pagpapadala ng kahilingang ito, hinihiling mong makipag-ugnayan sa iyo ang Shanaya’s Driving School tungkol sa tulong sa wika at mga aralin.",
       "privacy": "Patakaran sa privacy (sa Ingles)",
       "sending": "Ipinapadala ang kahilingan…",
-      "submit": "Magtanong tungkol sa aralin",
+      "submit": "Magtanong tungkol sa komunikasyon",
       "reassurance": "Walang bayad ang pagtatanong. Wala pang nakalaang aralin.",
       "languageError": "Sabihin kung anong wika ang gusto mo.",
       "nameError": "Ilagay ang pangalan mo.",
@@ -581,28 +581,28 @@
       "emailError": "Maglagay ng wastong email address o iwanang blangko.",
       "failure": "Hindi naipadala ang kahilingan. Nandito pa ang iyong mga detalye. Subukan muli o tumawag sa 250-542-3673.",
       "received": "Natanggap ang kahilingan",
-      "successHeading": "Pag-usapan natin ang iyong mga aralin.",
-      "success": "Salamat sa pagbabahagi ng gustong wika. Makikipag-ugnayan kami upang talakayin ang available na tulong at susunod na hakbang.",
+      "successHeading": "Mga tanong mo.\nBago ka mag-book.",
+      "success": "Bago mag-book o magbayad, itanong kung ang komunikasyong may tulong ng AI ay angkop sa iyo. Hindi ito katumbas ng instruktor na nagsasalita ng Tagalog.",
       "bookingNote": "Hindi pa kumpirmadong booking ng aralin ang kahilingang ito.",
       "call": "Tumawag sa 250-542-3673"
     }
   },
   "fr": {
-    "title": "Cours de conduite en français | Victoria et Langford",
-    "description": "Demandez des cours de conduite en français à Victoria et Langford. Confirmez la langue, les horaires et le prix complet avant de réserver.",
-    "heading": "Des cours de conduite.\nEn français.",
-    "intro": "Posez vos questions en français. Parlez-nous de votre expérience, de vos objectifs et des moments qui vous conviennent. Nous confirmerons les possibilités avant toute réservation.",
-    "availability": "Les cours en français dépendent de la disponibilité des moniteurs. Confirmez les modalités avant de réserver.",
-    "focusTitle": "Des explications en français. Vos objectifs à vous.",
-    "focus": "Être à l’aise en français ne nous indique pas votre expérience au volant. Précisez si vous débutez, reprenez la conduite ou avez déjà conduit ailleurs. Vous pouvez demander à discuter du vocabulaire anglais utilisé localement tout en préférant des explications en français.",
+    "title": "Informations en français | Communication avant réservation",
+    "description": "Informations en français sur les cours à Victoria et Langford. Aucun moniteur francophone actuellement. Renseignez-vous sur la communication assistée par IA.",
+    "heading": "Informations en français.\nParlons de la communication.",
+    "intro": "Nous n’avons actuellement aucun moniteur francophone. Nos moniteurs enseignent en anglais, hindi, pendjabi et ourdou. Cette page traduit les informations sur nos services ; elle ne propose pas des cours dispensés en français.",
+    "availability": "Avant de réserver ou de payer, demandez si une communication assistée par IA pourrait répondre à vos besoins. Elle ne remplace pas un moniteur francophone.",
+    "focusTitle": "La langue de cette page n’est pas celle du moniteur.",
+    "focus": "La traduction par IA peut comporter des erreurs. Elle ne remplace pas un moniteur avec qui vous pouvez communiquer directement. Expliquez vos besoins et discutez de la méthode et de ses limites avant toute réservation.",
     "preferences": [
-      "Indiquez si vous préférez des explications en français ou un mélange de français et d’anglais.",
-      "Décrivez votre expérience et ce que vous souhaitez aborder pendant les cours.",
-      "Donnez votre ville ou quartier et les horaires qui vous conviennent."
+      "Pouvez-vous communiquer directement en anglais, hindi, pendjabi ou ourdou ?",
+      "Quelles informations souhaitez-vous discuter avec une aide à la traduction par IA ?",
+      "Confirmez le mode de communication, les modalités et le prix avant de réserver."
     ],
-    "example": "J’habite à Victoria et je souhaite des cours de conduite en français. J’ai déjà conduit et j’aimerais aussi comprendre certains termes anglais utilisés ici. Merci de confirmer les disponibilités, la durée des cours et le prix complet avant la réservation.",
+    "example": "Je préfère le français et comprends que vous n’avez pas de moniteur francophone. Pouvez-vous expliquer les possibilités de communication et leurs limites avant que je décide de réserver ?",
     "resourcesTitle": "Des ressources officielles disponibles en français",
-    "resourceIntro": "Étudiez dans la langue qui vous convient et notez les questions à discuter. La langue des ressources et la disponibilité des cours privés se vérifient auprès de fournisseurs différents.",
+    "resourceIntro": "Avant de réserver ou de payer, demandez si une communication assistée par IA pourrait répondre à vos besoins. Elle ne remplace pas un moniteur francophone.",
     "resources": [
       {
         "title": "Trouver le guide de conduite en français",
@@ -617,8 +617,8 @@
     ],
     "faqs": [
       {
-        "question": "Puis-je consulter des ressources en français avant de vous contacter?",
-        "answer": "Oui. Les liens officiels de cette page proposent des options en français. Vous pouvez aussi nous contacter d’abord et préciser les sujets à aborder. Étudier ne réserve pas un cours et ne prouve pas que vous êtes prêt pour un examen."
+        "question": "Avez-vous un moniteur francophone ?",
+        "answer": "Non, pas actuellement. Nos moniteurs enseignent en anglais, hindi, pendjabi et ourdou. Vous pouvez vous renseigner sur une communication assistée par IA ; cela ne constitue pas une promesse de cours dispensés en français."
       },
       {
         "question": "L’envoi du formulaire réserve-t-il un cours?",
@@ -628,7 +628,7 @@
     "ui": {
       "home": "Accueil",
       "hub": "Toutes les langues",
-      "enquire": "Se renseigner sur les cours",
+      "enquire": "Discuter de la communication",
       "call": "Appeler",
       "preferences": "Parlez-nous de vos préférences",
       "example": "Un exemple de message à adapter",
@@ -637,7 +637,7 @@
       "officialNote": "La langue d’un cours privé ne détermine pas les modalités linguistiques d’un examen officiel. Vérifiez séparément le service nécessaire auprès d’ICBC.",
       "questions": "Vos questions",
       "otherLanguages": "Lire dans une autre langue",
-      "footer": "Cours de conduite à Victoria et Langford",
+      "footer": "Informations sur les cours à Victoria et Langford",
       "privacy": "Politique de confidentialité",
       "prices": "Tarifs et conditions",
       "englishNote": "en anglais",
@@ -655,8 +655,8 @@
     "form": {
       "ariaLabel": "Demande de cours dans votre langue",
       "kicker": "Trouvons votre prochaine étape",
-      "heading": "Votre langue.\nVos cours de conduite.",
-      "intro": "Donnez quelques détails. Nous confirmerons les possibilités linguistiques et les cours disponibles avant votre réservation.",
+      "heading": "Vos questions.\nAvant de réserver.",
+      "intro": "Nous n’avons actuellement aucun moniteur francophone. Nos moniteurs enseignent en anglais, hindi, pendjabi et ourdou. Cette page traduit les informations sur nos services ; elle ne propose pas des cours dispensés en français. Avant de réserver ou de payer, demandez si une communication assistée par IA pourrait répondre à vos besoins. Elle ne remplace pas un moniteur francophone.",
       "legend": "Votre langue préférée et vos coordonnées",
       "language": "Langue préférée",
       "languagePlaceholder": "Choisissez ou saisissez une langue",
@@ -671,7 +671,7 @@
       "consent": "En envoyant cette demande, vous demandez à Shanaya’s Driving School de vous contacter au sujet du soutien linguistique et des cours.",
       "privacy": "Politique de confidentialité (en anglais)",
       "sending": "Envoi de votre demande…",
-      "submit": "Se renseigner sur les cours",
+      "submit": "Discuter de la communication",
       "reassurance": "Aucun paiement pour cette demande. Aucun cours n’est encore réservé.",
       "languageError": "Indiquez votre langue préférée.",
       "nameError": "Saisissez votre nom.",
@@ -679,8 +679,8 @@
       "emailError": "Saisissez une adresse courriel valide ou laissez ce champ vide.",
       "failure": "Votre demande n’a pas pu être envoyée. Vos informations sont toujours ici. Réessayez ou appelez le 250-542-3673.",
       "received": "Demande reçue",
-      "successHeading": "Parlons de vos cours.",
-      "success": "Merci d’avoir indiqué votre langue préférée. Nous vous contacterons pour discuter des possibilités et de la prochaine étape.",
+      "successHeading": "Vos questions.\nAvant de réserver.",
+      "success": "Avant de réserver ou de payer, demandez si une communication assistée par IA pourrait répondre à vos besoins. Elle ne remplace pas un moniteur francophone.",
       "bookingNote": "Cette demande n’est pas une réservation de cours confirmée.",
       "call": "Appeler le 250-542-3673"
     }

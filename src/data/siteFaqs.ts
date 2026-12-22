@@ -346,7 +346,7 @@ export const siteFaqs: SiteFaq[] = [
     category: "schools",
     question: "Which languages can I request, and how do I confirm instructor availability?",
     answer:
-      "Lessons are offered in English, Punjabi, Hindi, Urdu, Mandarin, Cantonese, Tagalog and French, subject to instructor availability. Share your preferred language, location and dates so we can confirm the arrangement before booking. For any specific instructor preference, ask our team about current availability. See our [multilingual lesson details](/multilingual-driving-lessons/) for language options, standard prices and contact information.",
+      "Our instructors teach in English, Hindi, Punjabi and Urdu. We do not currently have Mandarin-, Cantonese-, Tagalog- or French-speaking instructors. Ask before booking whether AI-assisted communication could meet your needs; it is not instruction from a speaker of those languages. See our [multilingual lesson details](/multilingual-driving-lessons/) for language options, standard prices and contact information.",
     keywords: ["female", "woman", "lady instructor", "male", "language", "punjabi", "hindi", "urdu", "english", "mandarin", "cantonese", "tagalog", "french", "translator", "multilingual", "gender"],
   },
   {

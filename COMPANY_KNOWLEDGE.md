@@ -267,3 +267,8 @@ The owner confirmed instruction in English, Hindi, Urdu and Punjabi and requeste
 ## Location contact format — owner instruction December 14, 2026
 
 Wherever location contact details are displayed, use **Langford Location:** and **Victoria Location:** followed by **address, timings, phone number, email**, in that order. Do not repeat the business name or add “Office”, “Campus”, Westshore or James Bay subtitles inside these contact blocks. Keep both confirmed addresses and the shared hours/contact details. Navbar entries remain place names only; this format applies to location contact details, not every prose mention of a place. Implementation and verification: `docs/LOCATION-CONTACT-FORMAT-20261214.md`.
+
+
+## Language service correction — owner clarification December 22, 2026
+
+The owner clarified that instructors speak **English, Hindi, Punjabi and Urdu only**. Mandarin, Cantonese, Tagalog and French are not instructor-spoken services. The earlier eight-language service claim is superseded. Other-language pages may provide translated information and invite discussion of possible AI-assisted communication, with an explicit disclosure that there is no instructor who speaks those languages. Do not describe ChatGPT translation as fluent instruction, universal language availability, or ICBC/insurer-approved. The owner reports using ChatGPT; whether this happens while parked, during driving, or both remains unanswered. See `docs/LANGUAGE-ACCURACY-20261222.md` for the correction, checks, outstanding evidence and unsent follow-up drafts.

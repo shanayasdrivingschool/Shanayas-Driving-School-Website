@@ -101,12 +101,12 @@
 .language-rotator-native { font-family: inherit; color: var(--language-gold); font-size: clamp(32px, 4vw, 44px); font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .language-rotator-translation { color: #d9e3eb; font-size: 12px; }
 .language-rotator-control { display: none; align-items: center; justify-content: center; height: 44px; width: 44px; border: 1px solid #718699; border-radius: 50%; color: var(--language-cream); }
-@keyframes language-turn { 0%, 10% { opacity: 1; transform: translateY(0) rotateX(0); } 12%, 98% { opacity: 0; transform: translateY(-12px) rotateX(65deg); } 99% { opacity: 0; transform: translateY(12px) rotateX(-65deg); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
+@keyframes language-turn { 0%, 20% { opacity: 1; transform: translateY(0) rotateX(0); } 24%, 98% { opacity: 0; transform: translateY(-12px) rotateX(65deg); } 99% { opacity: 0; transform: translateY(12px) rotateX(-65deg); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
 @media (prefers-reduced-motion: no-preference) {
   .language-rotator[data-enhanced="true"] .language-rotator-static { display: none; }
   .language-rotator[data-enhanced="true"] .language-rotator-stage { display: block; }
   .language-rotator[data-enhanced="true"] .language-rotator-control { display: inline-flex; }
-  .language-rotator[data-enhanced="true"] .language-rotator-word { animation-name: language-turn; animation-duration: 24s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
+  .language-rotator[data-enhanced="true"] .language-rotator-word { animation-name: language-turn; animation-duration: 12s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-play-state: paused; }
   .language-rotator[data-running="true"] .language-rotator-word { animation-play-state: running; }
 }
 @media (hover: hover) { .language-rotator-control:hover { background: #29485f; } }

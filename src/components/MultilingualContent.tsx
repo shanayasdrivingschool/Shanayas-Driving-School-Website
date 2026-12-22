@@ -4,7 +4,7 @@ import VehicleGallery from "@/components/VehicleGallery";
 import type { ReactNode } from "react";
 import { multilingualPage as page } from "@/data/multilingualPage";
 import { vehiclePhotos } from "@/data/vehiclePhotos";
-import { lessonLanguages } from "@/data/lessonLanguages";
+import { lessonLanguages, languageAvailabilityNotice } from "@/data/lessonLanguages";
 import pageStyles from "./MultilingualContent.css?inline";
 
 const Arrow = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>;
@@ -24,7 +24,7 @@ export default function MultilingualContent({ header, form }: Props) {
           <h1 id="language-title">Driving lessons.<br /><em>In a language<br className="hidden sm:block" /> you know.</em></h1>
           <p className="language-lead">{page.intro}</p>
           <LanguageRotator />
-          <p className="language-availability">Subject to instructor availability. <a href="#language-enquiry" data-language-cta="another-language">Another language? Tell us what you need.</a></p>
+          <p className="language-availability">{languageAvailabilityNotice} <a href="#language-enquiry" data-language-cta="another-language">Another language? Tell us what you need.</a></p>
           <div className="language-car-note">
             <img src={car.src} srcSet={car.srcSet} sizes="(min-width: 1024px) 300px, (min-width: 640px) 260px, 48vw" width={car.width} height={car.height} loading="eager" decoding="async" alt={car.alt} />
             <div><span className="language-note-kicker">Your local driving school</span><p>Your questions.<br />Your next chapter.</p><a href="tel:+12505423673" data-language-cta="photo-call"><Phone />250-542-3673</a></div>
@@ -61,7 +61,7 @@ export default function MultilingualContent({ header, form }: Props) {
       <div className="language-faq-list">{page.faqs.map(faq => <details key={faq.question}><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div>
     </section>
 
-    <section className="language-directory language-wrap" aria-labelledby="language-directory-title"><p className="language-section-kicker">A page for your language</p><h2 id="language-directory-title">Explore lesson options.</h2><nav aria-label="Lesson languages">{lessonLanguages.map(language => <a key={language.slug} href={language.path}>{language.name}<span lang={language.code} dir={language.code === "ur" ? "rtl" : undefined}>{language.native}</span></a>)}</nav><p>Each page has language-specific enquiry guidance and relevant study resources. <a href="/pricing/">Explore lesson prices and conditions</a> before requesting your quote.</p></section>
+    <section className="language-directory language-wrap" aria-labelledby="language-directory-title"><p className="language-section-kicker">A page for your language</p><h2 id="language-directory-title">Instructor languages and translated information.</h2><nav aria-label="Language information pages">{lessonLanguages.map(language => <a key={language.slug} href={language.path}>{language.name} — {language.instructorSpoken ? "Instructor-spoken" : "Translated information"}<span lang={language.code} dir={language.code === "ur" ? "rtl" : undefined}>{language.native}</span></a>)}</nav><p>Translated pages do not mean we have instructors who speak those languages. <a href="/pricing/">Explore lesson prices and conditions</a> before requesting your quote.</p></section>
     <section className="language-closing" aria-labelledby="language-closing-title"><div className="language-wrap"><div><p className="language-eyebrow">Eight lesson languages. Your next step.</p><h2 id="language-closing-title">Your language.<br /><em>Let’s talk about your lessons.</em></h2><p>Other language requests are welcome. We’ll confirm what’s available before you book.</p></div><div className="language-closing-actions"><a href="#language-enquiry" className="language-button" data-language-cta="closing-enquire">Enquire about lessons <Arrow /></a><a href="tel:+12505423673" data-language-cta="closing-call"><Phone /> Call 250-542-3673</a></div></div></section>
   </div>;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { lessonLanguages as languages } from "@/data/lessonLanguages";
+import { instructorLanguages as languages } from "@/data/lessonLanguages";
 
 export default function LanguageRotator() {
   const root = useRef<HTMLDivElement>(null);
