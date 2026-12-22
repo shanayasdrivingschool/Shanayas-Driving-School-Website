@@ -46,3 +46,13 @@ describe("gift voucher pricing", () => {
     expect(isGiftCode("SAVE20")).toBe(false);
   });
 });
+
+it("matches custom packages only to their exact lessons and rejects extra selections", () => {
+  const pkg = { ...gift, kind: "package" as const, package_id: "custom-lessons", package_title: "Birthday bundle", lesson_count: 3, location_id: "langford", duration_minutes: 60 };
+  const item = { itemType: "course", productId: "make-your-own-class", quantity: 3, locationId: "langford", lessonDurationMinutes: 60 };
+  expect(giftMatchesItems(pkg, [item])).toBe(true);
+  for (const change of [{ quantity: 2 }, { quantity: 4 }, { lessonDurationMinutes: 90 }, { locationId: "victoria" }, { productId: "parking-course" }, { addOnLessonCount: 1 }]) {
+    expect(giftMatchesItems(pkg, [{ ...item, ...change }])).toBe(false);
+  }
+  expect(giftMatchesItems(pkg, [item, item])).toBe(false);
+});

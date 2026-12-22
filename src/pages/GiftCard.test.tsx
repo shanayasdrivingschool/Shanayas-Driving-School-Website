@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import GiftCard from "./GiftCard";
 import { giftRequest } from "@/lib/giftVoucherService";
 
@@ -63,4 +63,20 @@ describe("gift voucher page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Book this package" }));
     expect(window.sessionStorage.getItem("checkout-gift-code")).toBe(gift.code);
   });
+});
+
+function CheckoutLocation() { const l = useLocation(); return <output aria-label="Destination">{l.pathname}{l.search}</output>; }
+it("shows a custom lesson bundle and opens its exact checkout selection", async () => {
+  vi.mocked(giftRequest).mockResolvedValue({ gift: { ...gift, kind: "package", package_id: "custom-lessons", package_title: "Birthday bundle", lesson_count: 3, duration_minutes: 60, location_id: "langford" }, reservations: [] });
+  window.sessionStorage.setItem("gift-view-code", gift.code);
+  render(<MemoryRouter><GiftCard /><CheckoutLocation /></MemoryRouter>);
+  expect(await screen.findByText("Birthday bundle")).toBeInTheDocument();
+  expect(screen.getByText("3 lessons")).toBeInTheDocument();
+  expect(screen.getByText("60-minute lessons")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Book this package" }));
+  const destination = screen.getByLabelText("Destination").textContent || "";
+  const url = new URL(destination, "https://example.com");
+  expect(url.pathname).toBe("/checkout");
+  expect(Object.fromEntries(url.searchParams)).toEqual({ course: "make-your-own-class", location: "langford", quantity: "3", duration: "60" });
+  expect(destination).not.toContain(gift.code);
 });

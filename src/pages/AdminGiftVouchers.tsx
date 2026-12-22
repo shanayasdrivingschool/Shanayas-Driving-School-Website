@@ -20,6 +20,8 @@ export default function AdminGiftVouchers() {
   const [kind, setKind] = useState<"credit" | "package">("credit");
   const [amount, setAmount] = useState("100");
   const [packageId, setPackageId] = useState("fresh-start");
+  const [customTitle, setCustomTitle] = useState("");
+  const [lessonCount, setLessonCount] = useState("1");
   const [location, setLocation] = useState("langford");
   const [duration, setDuration] = useState<60 | 90>(90);
   const [recipient, setRecipient] = useState("");
@@ -30,7 +32,8 @@ export default function AdminGiftVouchers() {
   const [search, setSearch] = useState("");
   const [issued, setIssued] = useState<GiftVoucher | null>(null);
   const [qrGift, setQrGift] = useState<GiftVoucher | null>(null);
-  const selection = buildCartItems([{ itemType: "package", productId: packageId, locationId: location, quantity: 1,
+  const isCustomPackage = packageId === "custom-lessons";
+  const selection = buildCartItems([{ itemType: isCustomPackage ? "course" : "package", productId: isCustomPackage ? "make-your-own-class" : packageId, locationId: location, quantity: isCustomPackage ? Number(lessonCount) || 1 : 1,
     customization: { lessonDurationMinutes: duration } }]);
   const packageTotal = getCartPricingSummary(selection).total;
 
@@ -40,11 +43,15 @@ export default function AdminGiftVouchers() {
     if (kind === "credit" && (!Number.isFinite(cents) || cents < 1 || cents > 100000000)) {
       toast.error("Enter a credit amount between $0.01 and $1,000,000 CAD."); return;
     }
+    if (kind === "package" && isCustomPackage && (!customTitle.trim() || !Number.isInteger(Number(lessonCount)) || Number(lessonCount) < 1 || Number(lessonCount) > 20)) {
+      toast.error("Enter a package name and a whole lesson count from 1 to 20."); return;
+    }
     setBusy(true);
     try {
       const gift = await issueGiftVoucher({ kind, amount_cents: kind === "credit" ? cents : Math.round(packageTotal * 100),
         package_id: kind === "package" ? packageId : null,
-        package_title: kind === "package" ? packageCatalog.find((p) => p.id === packageId)?.title : null,
+        package_title: kind === "package" ? (isCustomPackage ? customTitle.trim() : packageCatalog.find((p) => p.id === packageId)?.title) : null,
+        lesson_count: kind === "package" && isCustomPackage ? Number(lessonCount) : null,
         location_id: kind === "package" ? location : null, duration_minutes: kind === "package" ? duration : null,
         recipient_name: recipient.trim(), sender_name: sender.trim(), message: message.trim(), details: details.trim() });
       setIssued(gift); setRecipient(""); setSender(""); setMessage(""); setDetails("");
@@ -70,7 +77,11 @@ export default function AdminGiftVouchers() {
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-medium">Gift type<select className={fieldClass} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}><option value="credit">Credit amount (CAD)</option><option value="package">Driving package</option></select></label>
         {kind === "credit" ? <label className="text-sm font-medium">Credit amount (CAD)<Input className={fieldClass} type="number" min="0.01" max="1000000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} /></label> : <>
-          <label className="text-sm font-medium">Package<select className={fieldClass} value={packageId} onChange={(e) => setPackageId(e.target.value)}>{packageCatalog.filter((p) => p.id !== "checkout-demo").map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}</select></label>
+          <label className="text-sm font-medium">Package<select className={fieldClass} value={packageId} onChange={(e) => setPackageId(e.target.value)}>{packageCatalog.filter((p) => p.id !== "checkout-demo").map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}<option value="custom-lessons">Custom package / lessons</option></select></label>
+          {isCustomPackage && <>
+            <label className="text-sm font-medium">Custom package name<Input className={fieldClass} required maxLength={160} placeholder="e.g. Birthday lesson bundle" value={customTitle} onChange={(e) => setCustomTitle(e.target.value)} /></label>
+            <label className="text-sm font-medium">Lesson count<Input className={fieldClass} type="number" min={1} max={20} step={1} required value={lessonCount} onChange={(e) => setLessonCount(e.target.value)} /></label>
+          </>}
           <label className="text-sm font-medium">Location<select className={fieldClass} value={location} onChange={(e) => setLocation(e.target.value)}>{serviceLocations.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
           <label className="text-sm font-medium">Lesson duration<select className={fieldClass} value={duration} onChange={(e) => setDuration(Number(e.target.value) as 60 | 90)}><option value={90}>90 minutes</option><option value={60}>60 minutes</option></select></label>
         </>}
@@ -79,7 +90,7 @@ export default function AdminGiftVouchers() {
         <label className="text-sm font-medium sm:col-span-2">Gift message (optional)<Textarea className="mt-2" rows={3} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} /></label>
         <label className="text-sm font-medium sm:col-span-2">Included services and arrangements{kind === "credit" ? " (optional)" : ""}<Textarea className="mt-2" rows={3} maxLength={4000} required={kind === "package"} placeholder="Describe the confirmed inclusions the recipient should see." value={details} onChange={(e) => setDetails(e.target.value)} /></label>
       </div>
-      <p className="mt-4 text-sm leading-6 text-slate-600">{kind === "credit" ? "Unused credit remains available for future bookings. Credit is applied after checkout tax." : `Covers one package booking with ${duration}-minute lessons at the selected location, including checkout tax. Current catalogue total: ${giftMoney(Math.round(packageTotal * 100))} CAD. Confirm the package inclusions before issuing.`} Issuing creates usable value immediately; it does not collect payment. These fields are visible to anyone with the gift code.</p>
+      <p className="mt-4 text-sm leading-6 text-slate-600">{kind === "credit" ? "Unused credit remains available for future bookings. Credit is applied after checkout tax." : `Covers ${isCustomPackage ? `${lessonCount} lessons in one package booking` : "one package booking"} with ${duration}-minute lessons at the selected location, including checkout tax. Current catalogue total: ${giftMoney(Math.round(packageTotal * 100))} CAD. Confirm the package inclusions before issuing.`} Issuing creates usable value immediately; it does not collect payment. These fields are visible to anyone with the gift code.</p>
       <Button className="mt-5 min-h-11" disabled={busy}>{busy ? "Saving…" : "Issue gift voucher"}</Button>
     </form>
     {issued && <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
@@ -100,7 +111,7 @@ export default function AdminGiftVouchers() {
       <h2 className="text-lg font-semibold">Issued vouchers</h2>
       <label className="mt-4 block text-sm" htmlFor="gift-search">Search vouchers</label><Input id="gift-search" className="my-2 max-w-lg" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Code, recipient, sender or package" />
       {query.isLoading ? <p className="py-6">Loading vouchers…</p> : query.isError ? <p role="alert" className="py-6 text-red-700">Unable to load gift vouchers. Check that the gift voucher migration is installed.</p> : gifts.length === 0 ? <p className="py-6 text-slate-500">No matching gift vouchers.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[660px] text-left text-sm"><thead><tr className="border-b text-slate-500">{["Gift", "Recipient", "Remaining", "Status", "Actions"].map((title) => <th className="py-4 pr-4 font-medium" key={title}>{title}</th>)}</tr></thead><tbody>{gifts.map((gift) => <tr className="border-b" key={gift.id}>
-        <td className="py-4 pr-4"><p className="font-medium">{gift.kind === "credit" ? `${giftMoney(gift.original_cents)} CAD credit` : gift.package_title}</p><p className="mt-1 max-w-64 break-all font-mono text-xs text-slate-500">{gift.code}</p></td>
+        <td className="py-4 pr-4"><p className="font-medium">{gift.kind === "credit" ? `${giftMoney(gift.original_cents)} CAD credit` : gift.package_title}</p>{gift.lesson_count && <p className="mt-1 text-slate-600">{gift.lesson_count} lessons × {gift.duration_minutes} minutes</p>}<p className="mt-1 max-w-64 break-all font-mono text-xs text-slate-500">{gift.code}</p></td>
         <td className="pr-4">{gift.recipient_name || "—"}</td><td className="pr-4">{gift.kind === "credit" ? `${giftMoney(gift.balance_cents)} CAD` : gift.balance_cents > 0 ? "1 package" : "Redeemed"}</td>
         <td className="pr-4">{!gift.is_active ? "Inactive" : gift.balance_cents === 0 ? "Redeemed" : "Active"}</td>
         <td className="py-3"><div className="flex flex-col items-start"><button className="min-h-11 text-blue-800 underline" onClick={() => void copy(gift)}>Copy gift link</button><button className="inline-flex min-h-11 items-center gap-2 text-blue-800 underline" onClick={() => setQrGift(gift)} aria-label={`View QR code for ${gift.code}`}><QrCode size={16} aria-hidden="true" />QR code</button><a className="inline-flex min-h-11 items-center text-blue-800 underline" href={giftLink(gift.code)} target="_blank" rel="noreferrer">View details / reserved credit</a><button className="min-h-11 text-slate-600 underline" disabled={busy} onClick={() => void toggle(gift)}>{gift.is_active ? "Deactivate" : "Activate"}</button></div></td>

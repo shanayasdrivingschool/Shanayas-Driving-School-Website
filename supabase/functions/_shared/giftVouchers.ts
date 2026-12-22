@@ -10,6 +10,7 @@ export type GiftVoucher = {
   package_title: string | null;
   location_id: string | null;
   duration_minutes: number | null;
+  lesson_count?: number | null;
   details: string;
   recipient_name: string;
   sender_name: string;
@@ -24,9 +25,15 @@ export const isGiftCode = (value: string) => giftCode(value).startsWith("GIFT-")
 export function giftMatchesItems(gift: GiftVoucher, items: Array<{
   itemType: string; productId: string; locationId: string; quantity: number;
   lessonDurationMinutes?: number;
+  addOnLessonCount?: number;
 }>) {
   if (gift.kind === "credit") return true;
   const item = items[0];
+  if (gift.package_id === "custom-lessons") {
+    return items.length === 1 && item.itemType === "course" && item.productId === "make-your-own-class" &&
+      item.locationId === gift.location_id && item.quantity === gift.lesson_count &&
+      item.lessonDurationMinutes === gift.duration_minutes && !item.addOnLessonCount;
+  }
   return items.length === 1 && item.itemType === "package" && item.productId === gift.package_id &&
     item.locationId === gift.location_id && item.quantity === 1 && item.lessonDurationMinutes === gift.duration_minutes;
 }

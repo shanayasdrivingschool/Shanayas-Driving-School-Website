@@ -58,3 +58,16 @@ describe("admin gift voucher QR codes", () => {
     expect(screen.queryByRole("img", { name: "QR code for gift voucher" })).not.toBeInTheDocument();
   });
 });
+
+it("issues a named custom package with the exact lesson count and duration", async () => {
+  setup();
+  fireEvent.change(screen.getByLabelText("Gift type"), { target: { value: "package" } });
+  fireEvent.change(screen.getByLabelText("Package"), { target: { value: "custom-lessons" } });
+  fireEvent.change(screen.getByLabelText("Custom package name"), { target: { value: "Birthday bundle" } });
+  fireEvent.change(screen.getByLabelText("Lesson count"), { target: { value: "3" } });
+  fireEvent.change(screen.getByLabelText("Lesson duration"), { target: { value: "60" } });
+  fireEvent.change(screen.getByLabelText("Included services and arrangements"), { target: { value: "Three lessons, scheduling by arrangement." } });
+  fireEvent.click(screen.getByRole("button", { name: "Issue gift voucher" }));
+  await screen.findByRole("img", { name: "QR code for gift voucher" });
+  expect(issueGiftVoucher).toHaveBeenCalledWith(expect.objectContaining({ kind: "package", package_id: "custom-lessons", package_title: "Birthday bundle", lesson_count: 3, duration_minutes: 60, amount_cents: 28035 }));
+});

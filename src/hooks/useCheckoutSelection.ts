@@ -78,7 +78,7 @@ export const useCheckoutSelection = () => {
           : undefined;
       const courseCustomization =
         courseId === CUSTOM_CLASS_COURSE_ID
-          ? customClassCustomization
+          ? (customClassCustomization ?? sanitizeCartEntryCustomization({ lessonDurationMinutes }))
           : sanitizeCartEntryCustomization({ lessonDurationMinutes, addOnLessonCount });
 
       return buildCartItems([

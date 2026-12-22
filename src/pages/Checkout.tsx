@@ -1484,7 +1484,7 @@ const Checkout = () => {
                       {summaryValues.appliedCoupons.length > 0 ? (
                         <p className="mt-2 text-xs font-semibold text-[#1d52a1]">
                           {summaryValues.appliedCoupons.map((coupon) => `${coupon.label} (${coupon.code})`).join(", ")} -{" "}
-                          {appliedCoupon?.giftVoucher ? (appliedCoupon.giftVoucher.kind === "package" ? "Gift package" : `${giftMoney(appliedCoupon.giftVoucher.balance_cents)} CAD balance`) : `${summaryValues.couponDiscountPercent}% off`}
+                          {appliedCoupon?.giftVoucher ? (appliedCoupon.giftVoucher.kind === "package" ? `${appliedCoupon.giftVoucher.package_title || "Gift package"}${appliedCoupon.giftVoucher.lesson_count ? ` · ${appliedCoupon.giftVoucher.lesson_count} × ${appliedCoupon.giftVoucher.duration_minutes}-minute lessons` : ""}` : `${giftMoney(appliedCoupon.giftVoucher.balance_cents)} CAD balance`) : `${summaryValues.couponDiscountPercent}% off`}
                           {appliedCoupon?.giftVoucher && <button type="button" className="ml-2 min-h-11 underline" onClick={() => {
                             window.sessionStorage.setItem("gift-view-code", appliedCoupon.code);
                             window.location.assign("/giftcard");

@@ -49,6 +49,9 @@ export default function GiftCard() {
     if (!gift) return;
     window.sessionStorage.setItem("checkout-gift-code", gift.code);
     const params = new URLSearchParams({ package: gift.package_id || "", location: gift.location_id || "", duration: String(gift.duration_minutes || 90) });
+    if (gift.package_id === "custom-lessons") {
+      params.delete("package"); params.set("course", "make-your-own-class"); params.set("quantity", String(gift.lesson_count));
+    }
     navigate(gift.kind === "package" ? `/checkout?${params}` : "/packages");
   }
 
@@ -78,6 +81,7 @@ export default function GiftCard() {
                   <div><dt>Remaining balance</dt><dd>{giftMoney(gift.balance_cents)} CAD</dd></div>
                 </> : <>
                   <div><dt>Location</dt><dd>{serviceLocationsById[gift.location_id || ""]?.name || gift.location_id}</dd></div>
+                  {gift.lesson_count && <div><dt>Lesson count</dt><dd>{gift.lesson_count} lessons</dd></div>}
                   <div><dt>Lesson selection</dt><dd>{gift.duration_minutes}-minute lessons</dd></div>
                   <div><dt>Package use</dt><dd>One package booking</dd></div>
                 </>}

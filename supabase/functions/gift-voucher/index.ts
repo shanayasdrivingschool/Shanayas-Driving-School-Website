@@ -24,7 +24,7 @@ Deno.serve(async (request) => {
     const code = typeof body.code === "string" ? giftCode(body.code) : "";
     if (!/^GIFT-[A-F0-9]{32}$/.test(code)) return reply(404, { error: "gift_not_found" });
     const { data: gift, error } = await admin.from("gift_vouchers")
-      .select("id, code, kind, original_cents, balance_cents, package_id, package_title, location_id, duration_minutes, details, recipient_name, sender_name, message, is_active, created_at")
+      .select("id, code, kind, original_cents, balance_cents, package_id, package_title, location_id, duration_minutes, lesson_count, details, recipient_name, sender_name, message, is_active, created_at")
       .eq("code", code).maybeSingle();
     if (error) return reply(503, { error: "gift_service_unavailable" });
     if (!gift) return reply(404, { error: "gift_not_found" });
