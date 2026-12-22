@@ -1,6 +1,6 @@
 # Gift vouchers — implementation and verification
 
-Inspected: **December 23, 2026**. Publication state: **implemented locally**. No deployment, live voucher issuance, customer message or live payment was performed.
+Inspected: **December 23, 2026**. Current publication state: **live confirmed**. Database migration, both Edge Functions and the frontend are deployed; see the final rollout record below. Earlier sections retain historical local checks and deployment attempts. No redeemable production test voucher, customer message or real payment was created.
 
 ## Scope and behaviour
 
@@ -81,3 +81,16 @@ Owner corrected the Supabase login. The production migration and ledger regressi
 Deployed functions: `gift-voucher` version 1 and `create-payment-intent` version 24, both ACTIVE. Live negative lookup returns `404 gift_not_found`, correct CORS and `Cache-Control: no-store`; invalid payment input returns `400 invalid_billing_details`; anonymous table enumeration returns 401. No redeemable test voucher, customer payment or message was created. Four existing cart-pricing tests also passed. Frontend publication is the next step; this backend check alone does not establish live UI verification.
 
 Rollback: use `python3 tmp/gift-release-20261223/rollback.py` to revert the guarded frontend deployment after publication, then verify restored assets. If a backend rollback is required, first review active gift reservations, then redeploy `create-payment-intent` from the saved `backend-before` directory using `supabase functions deploy create-payment-intent --remote=czygbsdelictijcmkucx --no-verify-jwt --use-api --yes --workdir tmp/gift-release-20261223/backend-before`. Preserve gift tables, balances and reservation history. The frontend rollback helper refuses to run over an intervening release.
+
+
+## Publication — live confirmed, December 23, 2026
+
+Source release: `13ada94cc1fd6f2b8b5dedb42ccd06535eec863d`. Website deployment: `89fb9752f2dd5f3f9e0b45db63fc6d2b4f10c341`. Migration: `20261223010000_gift_vouchers`. Edge Functions: `gift-voucher` v1 and `create-payment-intent` v24. Both are ACTIVE.
+
+All 311 changed/new live files returned HTTP 200 and matched the isolated build byte-for-byte, including JavaScript MIME checks. The first verification ran during hosting propagation and found mismatches; the final complete pass found zero. Historical assets were retained, with no deletions. Unrelated workspace changes were excluded.
+
+Confirmed routes: https://www.shanayasdrivingschool.com/giftcard/ (correct gift title and noindex), https://www.shanayasdrivingschool.com/admin/gift-vouchers (application shell), and https://www.shanayasdrivingschool.com/checkout (application shell). The gift endpoint, payment input validation, allowed-origin headers and anonymous table denial were checked live. Actual migration plus ledger assertions passed in a rollback-only transaction against the production schema before the migration was committed. Public voucher lookup was tested with a nonexistent synthetic code; no production gift was issued.
+
+Evidence: `tmp/gift-release-20261223/live-assets.json`, `live-routes.json`, `backend-smoke.json`, `migration-rehearsal.json`, `migration-applied.json`, `functions-after.json`, `release.json` and retained logs. Frontend rollback helper and original payment-function source remain in this directory.
+
+Verification limits: the computer-use browser host still reports unavailable, so live authenticated admin interaction, mobile/desktop visual inspection and a physical phone scan were not performed. Local component tests cover issuance/QR display and downloads; independent rasterised QR decoding passed. No real Stripe transaction or production end-to-end voucher redemption was performed. Page-quality visual review remains outstanding; publication is confirmed separately from those checks.
