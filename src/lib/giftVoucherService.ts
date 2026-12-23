@@ -28,8 +28,8 @@ export async function giftRequest(action: "lookup" | "confirm" | "cancel", code:
         headers: { "Content-Type": "application/json", apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}` },
         body: JSON.stringify({ action, code }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(giftErrorMessage(action, data?.error || ""));
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.gift || !Array.isArray(data.reservations)) throw new Error(giftErrorMessage(action, data?.error || ""));
       return data as GiftResponse;
     } catch (error) {
       if (controller.signal.aborted) throw new Error("Checking your voucher timed out. Please try again.");

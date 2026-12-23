@@ -41,3 +41,8 @@ it("ends a stalled lookup with a retry message instead of spinning indefinitely"
   await assertion;
   expect(vi.getTimerCount()).toBe(0);
 });
+
+it("shows a retry message when a gateway returns HTML instead of voucher JSON", async () => {
+  vi.mocked(fetch).mockResolvedValue(new Response("<html>Bad gateway</html>", { status: 502 }));
+  await expect(giftRequest("lookup", "code")).rejects.toThrow("couldn’t check your gift voucher");
+});
