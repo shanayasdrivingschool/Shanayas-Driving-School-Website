@@ -22,7 +22,8 @@ export async function giftRequest(action: "lookup" | "confirm" | "cancel", code:
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch(`${supabaseUrl}/functions/v1/gift-voucher`, {
+      // Keep the database-heavy lookup beside this project’s ca-central-1 database.
+      const response = await fetch(`${supabaseUrl}/functions/v1/gift-voucher?forceFunctionRegion=ca-central-1`, {
         method: "POST", cache: "no-store", credentials: "omit", signal: controller.signal,
         headers: { "Content-Type": "application/json", apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}` },
         body: JSON.stringify({ action, code }),

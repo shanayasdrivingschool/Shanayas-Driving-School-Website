@@ -13,7 +13,7 @@ it("looks up immediately even if the shared authenticated client is blocked", as
   const result = await Promise.race([giftRequest("lookup", payload.gift.code), new Promise(resolve => setTimeout(() => resolve("blocked by session"), 100))]);
   expect(result).toEqual(payload);
   expect(invoke).not.toHaveBeenCalled();
-  expect(fetch).toHaveBeenCalledWith("https://project.supabase.co/functions/v1/gift-voucher", expect.objectContaining({ method: "POST", cache: "no-store", credentials: "omit", body: JSON.stringify({ action: "lookup", code: payload.gift.code }) }));
+  expect(fetch).toHaveBeenCalledWith("https://project.supabase.co/functions/v1/gift-voucher?forceFunctionRegion=ca-central-1", expect.objectContaining({ method: "POST", cache: "no-store", credentials: "omit", body: JSON.stringify({ action: "lookup", code: payload.gift.code }) }));
 });
 it("keeps lookup errors understandable and never caches a balance", async () => {
   vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ error: "gift_not_found" }), { status: 404 }))
