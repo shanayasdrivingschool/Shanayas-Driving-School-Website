@@ -17,3 +17,15 @@ Focused functional correction for visitors requesting a consultation, following 
 | Selection sent with the enquiry | Popup handlers, `src/lib/leadService.ts`, mocked submission tests | December 27, 2026 | No real enquiry submitted; live downstream delivery not tested. |
 
 Initial local verification: all 50 relevant tests pass. Publication state: implemented locally pending isolated build and live verification below. Recheck when course choices or enquiry handling change.
+
+## Release verification and publication
+
+Publication state: **live confirmed**, December 27, 2026. Source commit `30487132c6ed4de7e6babb50b3443254d8f1d713`; deployment commit `ec0b602c1db523a745ebc2647316b2e640458b50`. The isolated release retains previously published changes and excludes unfinished workspace edits.
+
+- All 50 relevant tests passed against the exact release, including no submission/CAPTCHA on Next, course validation, selected course in the payload, context and attribution, retries, duplicate prevention, and Back/reopen persistence.
+- Targeted lint and whitespace checks passed. The full build generated 140 static routes with 34 blog posts; 1,584 built module/preload references passed. Existing chunk-size and Browserslist warnings remain.
+- All 303 published files returned HTTP 200 and matched the release bytes. Existing pages changed only in their application-asset references; historical assets were retained.
+- Local and live browser checks passed on all 11 affected base URLs at 320px and 1440px. Checks explicitly entered the popup, completed the three fields, clicked Next, verified all five course options and no Notes field, exercised validation and Back, closed/reopened the popup, and checked retained details/selection, button bounds, overflow and runtime errors. Normal-motion close/reopen passed as well.
+- Mobile screenshots of both popup implementations and a live desktop Step 2 screenshot were visually inspected. No real enquiry was submitted. Mocked payload checks do not establish live CRM/email delivery.
+
+Limited-edit quality: **Ready**. Intent satisfaction: **Ready** — the callback popups now implement the requested flow. No full-page editorial review or new subject review is claimed. Evidence: `tmp/callback-flow-20261227/release.json`, `live-assets.json`, `live-browser.log`.
