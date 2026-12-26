@@ -18,9 +18,9 @@ const renderPage = (pageId: "road-test" | "beginner" = "road-test") => render(
 );
 const openForm = () => fireEvent.click(screen.getAllByRole("button", { name: "Request a Callback" })[0]);
 const fillForm = () => {
-  fireEvent.focus(screen.getByLabelText(/Full name/));
-  fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: "Test Learner" } });
-  fireEvent.change(screen.getByLabelText(/Phone number/), { target: { value: "2505550123" } });
+  fireEvent.focus(within(screen.getByRole("dialog")).getByLabelText(/Full name/));
+  fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Full name/), { target: { value: "Test Learner" } });
+  fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Phone number/), { target: { value: "2505550123" } });
   fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Email address/), { target: { value: "learner@example.com" } });
   fireEvent.change(screen.getByLabelText(/Notes/), { target: { value: "My test is next month." } });
 };
@@ -87,11 +87,11 @@ describe("paid landing callbacks", () => {
     renderPage();
     openForm();
     const events = (name: string) => window.dataLayer.filter((event: { event?: string }) => event.event === name);
-    fireEvent.focus(screen.getByLabelText(/Full name/));
+    fireEvent.focus(within(screen.getByRole("dialog")).getByLabelText(/Full name/));
     expect(events("callback_open")).toHaveLength(1);
     expect(events("form_start")).toHaveLength(0);
-    fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: "Learner" } });
-    fireEvent.change(screen.getByLabelText(/Phone number/), { target: { value: "2505550123" } });
+    fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Full name/), { target: { value: "Learner" } });
+    fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Phone number/), { target: { value: "2505550123" } });
     expect(events("form_start")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     openForm();
@@ -151,7 +151,7 @@ describe("paid landing callbacks", () => {
     fillForm();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     openForm();
-    expect(screen.getByLabelText(/Full name/)).toHaveValue("Test Learner");
+    expect(within(screen.getByRole("dialog")).getByLabelText(/Full name/)).toHaveValue("Test Learner");
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("We could not send your request");
@@ -169,7 +169,7 @@ describe("paid landing callbacks", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     renderPage();
     openForm();
-    fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: "   " } });
+    fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Full name/), { target: { value: "   " } });
     fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Please enter your full name");
     expect(submitFreeTrialLead).not.toHaveBeenCalled();

@@ -19,47 +19,72 @@ beforeEach(() => {
 const setup = () => render(<MemoryRouter initialEntries={["/driving-lessons-colwood?utm_source=test"]}><ContactForm /><Link to="/driving-lessons-saanich">Change page</Link></MemoryRouter>);
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const fillValid = () => {
-  fill("Name", " Alex Example ");
-  fill("Email address", "alex@example.com"); fill("Message (optional)", " Lessons in Colwood, please. ");
+  fill("Full name", " Alex Example ");
+  fill("Email address", "alex@example.com"); fill("Phone number", "250-555-0123");
 };
+const next = () => { fireEvent.click(screen.getByRole("button", { name: "Next" })); };
+const choose = (name = "Road Test Package") => fireEvent.click(screen.getByRole("radio", { name, exact: true }));
 const submit = () => fireEvent.submit(screen.getByRole("form", { name: "Contact our team" }));
 
 describe("shared contact form", () => {
-  it("accepts a name and email without requiring phone or message", async () => {
-    setup(); fill("Name", "Alex"); fill("Email address", "alex@example.com"); submit();
-    await screen.findByRole("status");
-    expect(mocks.invoke.mock.calls[0][1].body).toEqual(expect.objectContaining({ full_name: "Alex", phone: undefined, payload: expect.objectContaining({ message: "" }) }));
+  it("requires all three contact fields before showing the six course choices", () => {
+    setup();
+    expect(screen.getAllByRole("textbox")).toHaveLength(3);
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+    fill("Full name", "Alex"); fill("Email address", "alex@example.com"); next();
+    expect(screen.getByLabelText("Phone number")).toHaveAttribute("aria-invalid", "true");
+    fill("Phone number", "250-555-0123"); next();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Which course do you want to enrol in?" })).toBeInTheDocument();
+    expect(screen.getAllByRole("radio").map(input => input.getAttribute("value"))).toEqual([
+      "Road Test Package", "Fresh Start", "The beginner package", "Skill Builder or Final Lap Package", "Single Lesson or Refresher", "Just researching for now",
+    ]);
+    expect(screen.getAllByRole("radio")[0]).toHaveFocus();
+    expect(mocks.captcha).not.toHaveBeenCalled();
+    expect(mocks.invoke).not.toHaveBeenCalled();
+    submit();
+    expect(screen.getByRole("alert")).toHaveTextContent("Choose a course");
+    expect(mocks.invoke).not.toHaveBeenCalled();
+  });
+
+  it("preserves contact details and the selected course when moving back and forward", () => {
+    setup(); fillValid(); next(); choose("Fresh Start");
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByLabelText("Full name")).toHaveValue(" Alex Example ");
+    expect(screen.getByLabelText("Email address")).toHaveValue("alex@example.com");
+    expect(screen.getByLabelText("Phone number")).toHaveValue("250-555-0123");
+    next(); expect(screen.getByRole("radio", { name: "Fresh Start" })).toBeChecked();
   });
 
   it("validates before captcha, focuses a linked summary and explains each invalid field", () => {
     setup();
-    fill("Name", "   "); fill("Phone (optional)", "123");
+    fill("Full name", "   "); fill("Phone number", "123");
     submit();
     expect(screen.getByRole("alert")).toHaveFocus();
-    expect(screen.getByLabelText("Name")).toHaveAttribute("aria-invalid", "true");
-    fireEvent.click(screen.getByRole("link", { name: "Enter a valid phone number, or leave this blank." }));
-    expect(screen.getByLabelText("Phone (optional)")).toHaveFocus();
+    expect(screen.getByLabelText("Full name")).toHaveAttribute("aria-invalid", "true");
+    fireEvent.click(screen.getByRole("link", { name: "Enter a phone number with 10–15 digits." }));
+    expect(screen.getByLabelText("Phone number")).toHaveFocus();
     expect(mocks.captcha).not.toHaveBeenCalled();
     expect(mocks.invoke).not.toHaveBeenCalled();
   });
 
-  it("stores the originating page, captcha and trimmed details, allowing an omitted phone", async () => {
-    setup(); fillValid(); submit();
+  it("stores the originating page, captcha, contact details and selected course", async () => {
+    setup(); fillValid(); next(); choose(); submit();
     await waitFor(() => expect(screen.getByRole("status")).toHaveFocus());
     expect(screen.getByRole("status")).toHaveTextContent("does not confirm a lesson booking");
     expect(mocks.invoke).toHaveBeenCalledWith("submit-lead", { body: expect.objectContaining({
-      lead_type: "contact", full_name: "Alex Example", email: "alex@example.com", phone: undefined,
+      lead_type: "contact", full_name: "Alex Example", email: "alex@example.com", phone: "250-555-0123",
       source_page: "/driving-lessons-colwood", captcha_provider: "turnstile", captcha_token: "test-token",
-      payload: expect.objectContaining({ message: "Lessons in Colwood, please.", client_lead_id: expect.any(String) }),
+      payload: expect.objectContaining({ message: "Free consultation requested. Course interest: Road Test Package.", client_lead_id: expect.any(String) }),
     }) });
     expect(mocks.stored).toHaveBeenCalledTimes(1);
   });
 
   it("keeps values on failure and retries with the same lead identity", async () => {
     mocks.invoke.mockResolvedValueOnce({ error: new Error("offline") });
-    setup(); fillValid(); fill("Phone (optional)", "250-555-0123"); submit();
+    setup(); fillValid(); next(); choose("Just researching for now"); submit();
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("could not be sent"));
-    expect(screen.getByLabelText("Name")).toHaveValue(" Alex Example ");
+    expect(screen.getByRole("radio", { name: "Just researching for now" })).toBeChecked();
     expect(mocks.stored).not.toHaveBeenCalled();
     const first = mocks.invoke.mock.calls[0][1].body;
     submit();
@@ -67,21 +92,22 @@ describe("shared contact form", () => {
     const retry = mocks.invoke.mock.calls[1][1].body;
     expect(retry.payload.client_lead_id).toBe(first.payload.client_lead_id);
     expect(retry.phone).toBe("250-555-0123");
+    expect(retry.payload.message).toContain("Just researching for now");
     expect(mocks.stored).toHaveBeenCalledTimes(1);
   });
 
   it("prevents repeat submissions while verification is pending and clears success on navigation", async () => {
     let finish!: (value: object) => void;
     mocks.captcha.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
-    setup(); fillValid(); submit(); submit();
+    setup(); fillValid(); next(); choose(); submit(); submit();
     expect(mocks.captcha).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Sending…" })).toBeDisabled();
     finish({});
     await screen.findByRole("status");
     expect(mocks.invoke).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("link", { name: "Change page" }));
-    expect(screen.getByLabelText("Name")).toHaveValue("");
-    fillValid(); submit();
+    expect(screen.getByLabelText("Full name")).toHaveValue("");
+    fillValid(); next(); choose(); submit();
     await screen.findByRole("status");
     expect(mocks.invoke.mock.calls[1][1].body.source_page).toBe("/driving-lessons-saanich");
   });
