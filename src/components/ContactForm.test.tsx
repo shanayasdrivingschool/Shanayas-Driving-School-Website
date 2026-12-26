@@ -27,7 +27,7 @@ const choose = (name = "Road Test Package") => fireEvent.click(screen.getByRole(
 const submit = () => fireEvent.submit(screen.getByRole("form", { name: "Contact our team" }));
 
 describe("shared contact form", () => {
-  it("requires all three contact fields before showing the six course choices", () => {
+  it("requires all three contact fields before showing the five course choices", () => {
     setup();
     expect(screen.getAllByRole("textbox")).toHaveLength(3);
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
@@ -37,7 +37,7 @@ describe("shared contact form", () => {
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Which course do you want to enrol in?" })).toBeInTheDocument();
     expect(screen.getAllByRole("radio").map(input => input.getAttribute("value"))).toEqual([
-      "Road Test Package", "Fresh Start", "The beginner package", "Skill Builder or Final Lap Package", "Single Lesson or Refresher", "Just researching for now",
+      "Mock Road Test", "Road Test Package", "Beginners Driving Package", "Single Lesson or Refresher", "Just Searching Now",
     ]);
     expect(screen.getAllByRole("radio")[0]).toHaveFocus();
     expect(mocks.captcha).not.toHaveBeenCalled();
@@ -48,12 +48,12 @@ describe("shared contact form", () => {
   });
 
   it("preserves contact details and the selected course when moving back and forward", () => {
-    setup(); fillValid(); next(); choose("Fresh Start");
+    setup(); fillValid(); next(); choose("Beginners Driving Package");
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     expect(screen.getByLabelText("Full name")).toHaveValue(" Alex Example ");
     expect(screen.getByLabelText("Email address")).toHaveValue("alex@example.com");
     expect(screen.getByLabelText("Phone number")).toHaveValue("250-555-0123");
-    next(); expect(screen.getByRole("radio", { name: "Fresh Start" })).toBeChecked();
+    next(); expect(screen.getByRole("radio", { name: "Beginners Driving Package" })).toBeChecked();
   });
 
   it("validates before captcha, focuses a linked summary and explains each invalid field", () => {
@@ -82,9 +82,9 @@ describe("shared contact form", () => {
 
   it("keeps values on failure and retries with the same lead identity", async () => {
     mocks.invoke.mockResolvedValueOnce({ error: new Error("offline") });
-    setup(); fillValid(); next(); choose("Just researching for now"); submit();
+    setup(); fillValid(); next(); choose("Just Searching Now"); submit();
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("could not be sent"));
-    expect(screen.getByRole("radio", { name: "Just researching for now" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Just Searching Now" })).toBeChecked();
     expect(mocks.stored).not.toHaveBeenCalled();
     const first = mocks.invoke.mock.calls[0][1].body;
     submit();
@@ -92,7 +92,7 @@ describe("shared contact form", () => {
     const retry = mocks.invoke.mock.calls[1][1].body;
     expect(retry.payload.client_lead_id).toBe(first.payload.client_lead_id);
     expect(retry.phone).toBe("250-555-0123");
-    expect(retry.payload.message).toContain("Just researching for now");
+    expect(retry.payload.message).toContain("Just Searching Now");
     expect(mocks.stored).toHaveBeenCalledTimes(1);
   });
 

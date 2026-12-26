@@ -40,3 +40,8 @@ An isolated release used the committed source plus this form, its tests, the cal
 All 302 changed deployment files returned HTTP 200 and matched the release byte for byte; JavaScript MIME checks passed. Live browser checks passed on the homepage, Contact and Victoria advertising landing page at 390px and 1440px: both steps, three required contact fields, six course choices, the final button, preserved values through Back/Next, privacy links and no horizontal overflow or JavaScript page errors. No real lead, email or booking was submitted. Live backend delivery and search indexing were not tested.
 
 Evidence: `tmp/consultation-publish-20261226/release.json`, `live-assets.json`, `live-browser.log`. These checks supersede the earlier local-only publication state above.
+
+
+## Course choice correction — December 26, 2026
+
+The owner replaced the six choices with five: Mock Road Test, Road Test Package, Beginners Driving Package, Single Lesson or Refresher, and Just Searching Now. This supersedes the original list above. Checked against the owner's instructions in this conversation on December 26, 2026. No prices, inclusions or guarantees added. The contact fields, two-step flow and final button remain the same. Publication of this correction: implemented locally pending the release checks below.

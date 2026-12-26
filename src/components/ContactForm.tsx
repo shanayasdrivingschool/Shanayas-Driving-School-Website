@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } 
 import { Link, useLocation } from "react-router-dom";
 import { getCaptchaVerification } from "@/lib/captcha";
 
-const courseOptions = ["Road Test Package", "Fresh Start", "The beginner package", "Skill Builder or Final Lap Package", "Single Lesson or Refresher", "Just researching for now"];
+const courseOptions = ["Mock Road Test", "Road Test Package", "Beginners Driving Package", "Single Lesson or Refresher", "Just Searching Now"];
 const initialValues = { fullName: "", email: "", phone: "", course: "" };
 type Field = keyof typeof initialValues;
 type Errors = Partial<Record<Field, string>>;
@@ -41,7 +41,7 @@ function ContactFormFields({ sourcePage, stacked }: { sourcePage: string; stacke
     if (!values.fullName.trim()) next.fullName = "Enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Enter a valid email address.";
     if (!/^\+?[\d\s().-]+$/.test(values.phone.trim()) || !/^\d{10,15}$/.test(values.phone.replace(/\D/g, ""))) next.phone = "Enter a phone number with 10–15 digits.";
-    if (step === 2 && !courseOptions.includes(values.course)) next.course = "Choose a course or select Just researching for now.";
+    if (step === 2 && !courseOptions.includes(values.course)) next.course = "Choose a course or select Just Searching Now.";
     setErrors(next);
     setFailure("");
     if (Object.keys(next).length) return;
