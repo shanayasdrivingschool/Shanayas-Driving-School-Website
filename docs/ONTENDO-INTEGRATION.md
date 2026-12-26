@@ -1,7 +1,8 @@
 # Ontendo lead delivery
 
-Implemented locally on 2026-12-26. No production migration, deployment, secret
-configuration, scheduled job, or real Ontendo test lead was performed.
+**Live confirmed on 2026-12-26.** The production migration, both Edge Functions,
+worker credentials, one-minute schedule, and frontend are deployed and verified.
+No real Ontendo test lead was sent. See the production rollout record below.
 
 ## Existing flow and scope
 
@@ -81,7 +82,10 @@ connect its actual consent state before enabling Ontendo attribution, and implem
 the requested maximum 90-day consent-gated click retention and revocation handling.
 Live tag-manager settings were not inspected.
 
-## Activation
+## Activation reference
+
+These steps were completed for production on 2026-12-26. Do not reapply the
+already-recorded migration to the same database.
 
 1. Apply `supabase/migrations/20261226010000_ontendo_leads.sql` to the project's
    Supabase database after the existing lead/coupon schema. Use the SQL editor for
@@ -148,9 +152,9 @@ failing tests: missing `IntersectionObserver` in carousel tests, multilingual CM
 revision expectations, and an author-registry expectation. These failures are
 outside the Ontendo integration. The frontend TypeScript
 check reports existing errors in unrelated tests, `blogHtml`, `Index`, and several
-content pages; it does not pass project-wide. Production API acceptance, live
-Supabase secrets/schema, scheduler execution, and actual email delivery require
-deployment/configuration and were not tested.
+content pages; it does not pass project-wide. These describe the initial local
+checks. Production verification is recorded below; actual Ontendo lead acceptance
+and real email delivery were not exercised with synthetic submissions.
 
 ## Changed files
 
@@ -167,3 +171,62 @@ deployment/configuration and were not tested.
 - `supabase/tests/ontendo.test.ts`
 - `supabase/tests/ontendo.sql`
 - `docs/ONTENDO-INTEGRATION.md`
+
+## Production rollout — December 26, 2026
+
+Publication state: **live confirmed**. The owner authorized “Done, make it live”
+and corrected the CLI login when the initial account lacked project access.
+
+- Supabase project: `czygbsdelictijcmkucx` (Shanaya's Driving School Project).
+- Migration `20261226010000_ontendo_leads` rehearsed against production in a fully
+  rolled-back transaction, then applied and recorded atomically. No unrelated
+  migration or historical backfill ran.
+- `submit-lead` version **29** and `ontendo-worker` version **2** are ACTIVE.
+- `ONTENDO_API_KEY` was confirmed present by name only. The worker secret was
+  generated and stored directly in Edge Function secrets and Vault; no secret
+  value was written to source, local files, the transcript, or diagnostic logs.
+- Cron job **2**, `ontendo-worker`, is active with schedule `* * * * *`. Its first
+  observed automatic execution succeeded at `2026-12-26T18:29:00Z`, with HTTP 200
+  and `{"processed":0,"sent":0}`. The empty-queue manual smoke also returned 200.
+- Live probes passed: worker anonymous POST 401, worker GET 405, filled honeypot
+  200 without saving/sending, invalid submission 400, and anonymous queue access
+  401. The queue remained empty during these checks. No valid synthetic lead,
+  customer email, or Ontendo API test request was made.
+- The isolated release passed 25 server tests, 46 focused frontend/Meta tests,
+  production build/static generation (140 routes), and 1,583 isolated-build
+  module/preload references. Mirrored trees passed 39,809 references, including
+  retained historical assets.
+- All **305** changed/new published files returned HTTP 200 and matched the
+  tested build byte-for-byte, with JavaScript MIME checks. Unrelated local edits
+  and historical assets were preserved.
+
+Source release: `0cbc8244e727bf01accea39433de0d88cd3057a6`.
+Website release (`public_html`): `7008485aad95fba38b3571fb1c5d20d281f3fed5`.
+Live site: https://www.shanayasdrivingschool.com/
+
+Generated standalone-form files were also updated and included in this release:
+`public/christmas/index.html`,
+`public/christmas/form-assets/lead-form-DXvH-Hpq.js`, and
+`public/christmas/form-assets/leadService-cBFIUO4Z.js`.
+
+Evidence and retained rollback artifacts: `tmp/ontendo-release-20261226/`.
+The installed CLI 3.8.0 rejects older local configuration keys, so backend rollout
+used the minimal compatible config in `backend-release/supabase/config.toml`.
+The downloaded prior live handler is retained in `backend-before/`; it predates
+its repository's Meta tracking sanitization block. No separate Meta migration or
+worker activation was performed as part of this rollout.
+
+To pause external delivery without losing submissions:
+`select cron.unschedule('ontendo-worker');`
+
+For a backend rollback, deploy the retained prior handler:
+
+```sh
+supabase functions deploy submit-lead --remote=czygbsdelictijcmkucx --no-verify-jwt --use-api --yes --workdir tmp/ontendo-release-20261226/backend-before
+```
+
+Preserve the additive queue and its saved records. For the frontend, the guarded
+`python3 tmp/ontendo-release-20261226/rollback.py` refuses to overwrite an
+intervening release. Actual Ontendo API-key acceptance and successful CRM creation
+remain untested until an authorized real submission is delivered or the owner
+explicitly approves a synthetic CRM test lead.
