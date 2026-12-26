@@ -8,12 +8,17 @@ vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion }));
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: vi.fn(async () => ({})) }));
 vi.mock("@/components/SiteHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/SiteFooter", () => ({ default: () => <footer /> }));
-afterEach(cleanup);
-beforeEach(() => { vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+beforeEach(() => {
+  vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined);
+  const observer = class { observe() {} unobserve() {} disconnect() {} };
+  vi.stubGlobal("IntersectionObserver", observer);
+  vi.stubGlobal("ResizeObserver", observer);
+});
 it("sends the assessment callback to Admin with the dedicated offer and source instead of the free trial", async () => {
   render(<MemoryRouter><RoadTestAssessment /></MemoryRouter>);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Road Test AssessmentOnly $99 + GST");
-  fireEvent.click(screen.getAllByRole("button", { name: /Request a Callback/ })[0]);
+  fireEvent.click(screen.getAllByRole("button", { name: /Book My Free Consultation/ })[0]);
   const dialog = within(screen.getByRole("dialog"));
   expect(dialog.getByText(/about the 90-minute, \$99 \+ GST road-test assessment/)).toBeInTheDocument();
   fireEvent.submit(dialog.getByRole("form"));

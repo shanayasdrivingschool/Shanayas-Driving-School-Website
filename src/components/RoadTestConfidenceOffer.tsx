@@ -31,7 +31,7 @@ export function RoadTestConfidencePackages({ onPrimaryCta }: Props) {
                 ].map((text) => <li key={text} className="flex items-start gap-2"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#1d52a1]" /><span>{text}</span></li>)}
               </ul>
               <p className="mt-5 rounded-lg bg-slate-50 p-3 text-sm leading-relaxed text-slate-700">{item.testCar} <strong>ICBC testing fees are separate.</strong></p>
-              <div className="mt-auto pt-6"><button type="button" aria-label={`Request a Callback about ${item.name}`} onClick={(event) => onPrimaryCta(`product-${item.id}`, event.currentTarget, item.name)} className={`${button} w-full`}>Request a Callback <ArrowRight aria-hidden="true" className="h-4 w-4" /></button><p className="mt-2 text-center text-xs text-slate-600">Ask about this package. No payment to enquire.</p></div>
+              <div className="mt-auto pt-6"><button type="button" aria-label={`Book My Free Consultation about ${item.name}`} onClick={(event) => onPrimaryCta(`product-${item.id}`, event.currentTarget, item.name)} className={`${button} w-full`}>Book My Free Consultation <ArrowRight aria-hidden="true" className="h-4 w-4" /></button><p className="mt-2 text-center text-xs text-slate-600">Ask about this package. No payment to enquire.</p></div>
             </article>
           ))}
         </div>

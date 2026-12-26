@@ -123,7 +123,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Find the Right Driving Lesson Plan",
       formDescription: "Request a callback to discuss your experience, lesson options and availability.",
       defaultGoal: "general",
@@ -170,7 +170,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Find Lessons in Your Area",
       formDescription: "Request a callback to check your pickup area, lesson options and availability.",
       defaultGoal: "general",
@@ -217,7 +217,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Ask About Lesson Prices",
       formDescription: "Request a callback to compare lesson lengths, inclusions and the price for your area.",
       defaultGoal: "general",
@@ -264,7 +264,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Need Help Before Your Road Test?",
       formDescription: "Request a callback to discuss your test date, check availability, and find the right preparation for you.",
       defaultGoal: "road-test",
@@ -316,7 +316,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Ready for Your First Driving Lessons?",
       formDescription: "Request a callback to discuss your experience, ask questions and plan your first lessons.",
       defaultGoal: "beginner",
@@ -364,7 +364,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Let’s Talk About Your Driving Goals",
       formDescription: "Request a callback to discuss what feels difficult and the support you would like from your lessons.",
       defaultGoal: "refresher",
@@ -411,7 +411,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/landing/driving-lessons-saanich.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Find Your Class 5 or 7 Lesson Plan",
       formDescription: "Request a callback to discuss your licence stage, driving experience and training options.",
       defaultGoal: "general",
@@ -456,7 +456,7 @@ export const paidLandingPages: PaidLandingPageConfig[] = [
       imageAsset: "/vehicles/school-car-side-960-ee435c8aac.webp",
     },
     conversion: {
-      primaryCta: "Request a Callback",
+      primaryCta: "Book My Free Consultation",
       formHeading: "Find Your Road Test Confidence Package",
       formDescription: "Tell us how to reach you. We’ll help compare the two packages, check availability and explain the programme terms. No payment is taken here.",
       defaultGoal: "road-test",

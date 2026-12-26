@@ -29,7 +29,7 @@ export default function FreeTrial() {
         minHeightClassName="min-h-[540px] md:min-h-[620px]"
         contentClassName="trial-hero-content"
         titleClassName="trial-hero-title text-white"
-        actions={<><button ref={callbackTrigger} type="button" onClick={() => setCallbackOpen(true)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5B13A] px-7 py-3 font-bold text-[#0f172a] hover:bg-[#ffc65e]">Request a Callback <ArrowRight size={18} aria-hidden="true" /></button><a href="tel:+12505423673" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 px-7 py-3 font-bold text-white hover:bg-white/10"><Phone size={18} aria-hidden="true" />Call 250-542-3673</a></>}
+        actions={<><button ref={callbackTrigger} type="button" onClick={() => setCallbackOpen(true)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F5B13A] px-7 py-3 font-bold text-[#0f172a] hover:bg-[#ffc65e]">Book My Free Consultation <ArrowRight size={18} aria-hidden="true" /></button><a href="tel:+12505423673" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 px-7 py-3 font-bold text-white hover:bg-white/10"><Phone size={18} aria-hidden="true" />Call 250-542-3673</a></>}
       />
       <FreeTrialCallback triggerRef={callbackTrigger} open={callbackOpen} onOpenChange={setCallbackOpen} />
       <section aria-label="Your free trial at a glance" className="trial-facts-section">

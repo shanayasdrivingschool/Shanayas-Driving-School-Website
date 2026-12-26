@@ -1921,7 +1921,7 @@ const renderPageHtml = (template, page, content) => {
       ] : []),
       `<h2>${escapeHtml(paidLanding.conversion.formHeading)}</h2>`,
       para(paidLanding.conversion.formDescription),
-      `<p><a href="tel:+12505423673">Call (250) 542-3673</a>. Enable JavaScript and select Request a Callback to open the enquiry form.</p>`,
+      `<p><a href="tel:+12505423673">Call (250) 542-3673</a>. Enable JavaScript and select Book My Free Consultation to open the enquiry form.</p>`,
       `<h2>Frequently Asked Questions</h2>`,
       ...paidLanding.faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3>${para(faq.answer)}`),
     ].join("\n"));

@@ -171,7 +171,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
         <textarea id={`${config.id}-notes`} name="notes" rows={3} maxLength={2000} placeholder={variant?.notesPlaceholder ?? "Anything you’d like us to know"} value={notes} onChange={(e) => setNotes(e.target.value)} className={`${fieldClassName} resize-y py-3`} />
       </div>
       <button type="submit" disabled={isSubmitting} className={`${primaryButton} w-full`}>
-        {isSubmitting ? "Sending request…" : "Request a Callback"}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+        {isSubmitting ? "Sending request…" : "Book My Free Consultation"}<ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
       <p className="text-center text-sm text-slate-600">No payment required to enquire.</p>
       {submitError && <p ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800 focus:outline-none focus:ring-2 focus:ring-red-300">{submitError}</p>}
@@ -193,7 +193,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
           requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
         }}
       >
-        <DialogTitle className="pr-8 text-2xl font-black leading-tight">{isSubmitted ? "Callback request received" : "Request a Callback"}</DialogTitle>
+        <DialogTitle className="pr-8 text-2xl font-black leading-tight">{isSubmitted ? "Callback request received" : "Book My Free Consultation"}</DialogTitle>
         <DialogDescription className={isSubmitted ? "sr-only" : "text-sm leading-relaxed text-slate-600"}>
           {isSubmitted ? "Your callback request was submitted successfully." : config.conversion.formDescription}
         </DialogDescription>
@@ -336,7 +336,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
       <header className="border-b border-white/15 bg-[#0B1A33] text-white">
         <div className="mx-auto flex min-h-[72px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link to="/" className="max-w-[12rem] text-base font-black leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:max-w-none">Shanaya’s Driving School</Link>
-          <div className="flex items-center gap-3"><CallLink tracking={tracking} location="header" short className="border border-white/30" /><button type="button" onClick={(event) => onPrimaryCta("header", event.currentTarget)} className={`${primaryButton} hidden md:inline-flex`}>Request a Callback</button></div>
+          <div className="flex items-center gap-3"><CallLink tracking={tracking} location="header" short className="border border-white/30" /><button type="button" onClick={(event) => onPrimaryCta("header", event.currentTarget)} className={`${primaryButton} hidden md:inline-flex`}>Book My Free Consultation</button></div>
         </div>
       </header>
       <main>
@@ -351,7 +351,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
                 <p className="mt-1 text-xs leading-relaxed text-white/75">Standard-area rates + GST. Courses, packages and eligible discounts may differ.</p>
               </div>}
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                <button type="button" onClick={(event) => onPrimaryCta("hero", event.currentTarget)} className={primaryButton}>Request a Callback <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+                <button type="button" onClick={(event) => onPrimaryCta("hero", event.currentTarget)} className={primaryButton}>Book My Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
                 <CallLink tracking={tracking} location="hero" className="border border-white/40 hover:bg-white/10" />
               </div>
               {!config.supportProgramme && <p className="mt-3 text-sm text-white/80">Free callback. No payment required to enquire.</p>}
@@ -386,7 +386,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
       </footer>
       <CallbackDialog key={viewKey} variant={variant} config={config} tracking={tracking} open={callbackOpen} onOpenChange={setCallbackOpen} triggerRef={callbackTriggerRef} selectedPackage={selectedPackage} />
       <div data-testid="mobile-callback-bar" className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-[#0B1A33] px-4 pt-3 lg:hidden ${callbackOpen ? "hidden" : ""}`} style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
-        <div className="mx-auto grid max-w-xl grid-cols-[1fr_auto] gap-2"><button type="button" onClick={(event) => onPrimaryCta("mobile-sticky", event.currentTarget)} className={primaryButton}>Request Callback</button><CallLink tracking={tracking} location="mobile-sticky" short className="border border-white/40 text-white" /></div>
+        <div className="mx-auto grid max-w-xl grid-cols-[1fr_auto] gap-2"><button type="button" onClick={(event) => onPrimaryCta("mobile-sticky", event.currentTarget)} className={primaryButton}>Book My Free Consultation</button><CallLink tracking={tracking} location="mobile-sticky" short className="border border-white/40 text-white" /></div>
       </div>
     </div>
   );

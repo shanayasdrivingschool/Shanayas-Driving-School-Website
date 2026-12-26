@@ -16,7 +16,7 @@ const renderPage = (pageId: "road-test" | "beginner" = "road-test") => render(
     <PaidLandingPage pageId={pageId} />
   </MemoryRouter>,
 );
-const openForm = () => fireEvent.click(screen.getAllByRole("button", { name: "Request a Callback" })[0]);
+const openForm = () => fireEvent.click(screen.getAllByRole("button", { name: "Book My Free Consultation" })[0]);
 const fillForm = () => {
   fireEvent.focus(within(screen.getByRole("dialog")).getByLabelText(/Full name/));
   fireEvent.change(within(screen.getByRole("dialog")).getByLabelText(/Full name/), { target: { value: "Test Learner" } });
@@ -60,7 +60,7 @@ describe("paid landing callbacks", () => {
     expect(screen.getByRole("heading", { name: config.pricingHeading })).toBeInTheDocument();
     expect(view.container.querySelectorAll("#pricing-heading")).toHaveLength(1);
     openForm();
-    const dialog = screen.getByRole("dialog", { name: "Request a Callback" });
+    const dialog = screen.getByRole("dialog", { name: "Book My Free Consultation" });
     expect(dialog.querySelectorAll("input[required]")).toHaveLength(3);
     expect(within(dialog).getByLabelText(/Notes/)).not.toBeRequired();
     expect(screen.queryByLabelText(/Preferred callback time/)).not.toBeInTheDocument();
@@ -69,7 +69,7 @@ describe("paid landing callbacks", () => {
   it("carries the selected confidence package into the callback and stored enquiry", async () => {
     render(<MemoryRouter initialEntries={["/lp/road-test-confidence"]}><PaidLandingPage pageId="road-test-confidence" /></MemoryRouter>);
     expect(document.querySelector("#confidence-packages")).toHaveTextContent("$1,999");
-    fireEvent.click(screen.getByRole("button", { name: "Request a Callback about Road Test Confidence Plus" }));
+    fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation about Road Test Confidence Plus" }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("Package interest: Road Test Confidence Plus")).toBeInTheDocument();
     fillForm();
@@ -232,7 +232,7 @@ describe("playbook variant enquiries", () => {
   it("preserves variant, chosen lesson, contact details and ad attribution through submission", async () => {
     const variant = paidLandingVariants.find((v) => v.id === "specific-skills")!;
     render(<MemoryRouter initialEntries={[getPaidLandingVariantUrl(variant)]}><PaidLandingPage pageId={variant.pageId} /></MemoryRouter>);
-    fireEvent.click(screen.getByRole("button", { name: "Request a callback about Lane changes and merging" }));
+    fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation about Lane changes and merging" }));
     expect(screen.getByText("Lesson interest: Lane changes and merging")).toBeInTheDocument();
     fillForm();
     fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));

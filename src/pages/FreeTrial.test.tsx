@@ -9,8 +9,13 @@ vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion }));
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: mocks.captcha }));
 vi.mock("@/components/SiteHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/SiteFooter", () => ({ default: () => <footer /> }));
-afterEach(cleanup);
-beforeEach(() => { vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+beforeEach(() => {
+  vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined);
+  const observer = class { observe() {} unobserve() {} disconnect() {} };
+  vi.stubGlobal("IntersectionObserver", observer);
+  vi.stubGlobal("ResizeObserver", observer);
+});
 const start = () => render(<MemoryRouter><FreeTrial /></MemoryRouter>);
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label, { exact: true }), { target: { value } });
 const next = () => fireEvent.submit(screen.getByRole("form", { name: "Request a free trial lesson" }));
@@ -31,7 +36,7 @@ describe("free trial request", () => {
     fireEvent.click(screen.getByText("Add a note for your instructor (optional)"));
     fill("Anything your instructor should know? Optional", "Returning to driving");
     fireEvent.click(screen.getByRole("checkbox")); next();
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Your time is not reserved yet"));
+    await waitFor(() => expect(within(screen.getByRole("region", { name: "Tell us what works for you" })).getByRole("status")).toHaveTextContent("Your time is not reserved yet"));
     expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({fullName:"Test Learner",phone:"+1 (250) 555-0123",email:"learner@example.com",pickupAddress:"123 Example Street",serviceArea:"Langford",preferredDate:"2030-01-10",preferredTime:trialTimeOptions[0],sourcePage:"/free-trial/",intent:"free_assessment_drive",marketingConsent:false,note:expect.stringContaining("Returning to driving")}));
     expect(mocks.conversion).toHaveBeenCalledTimes(1);
     expect(mocks.conversion.mock.calls[0][0]).not.toHaveProperty("email");
@@ -73,7 +78,7 @@ describe("free trial request", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Your details are still here"));
     expect(screen.getByText("123 Example Street, Langford")).toBeInTheDocument();expect(mocks.conversion).not.toHaveBeenCalled();
     const id=mocks.submit.mock.calls[0][0].leadId;next();
-    await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+    await waitFor(() => expect(within(screen.getByRole("region", { name: "Tell us what works for you" })).getByRole("status")).toBeInTheDocument());
     expect(mocks.submit.mock.calls[1][0].leadId).toBe(id);expect(mocks.conversion).toHaveBeenCalledTimes(1);
   });
   it("locks navigation and prevents duplicate requests while saving", async () => {
@@ -82,7 +87,7 @@ describe("free trial request", () => {
     expect(screen.getByRole("button",{name:"Sending your request…"})).toBeDisabled();
     expect(screen.getByRole("button",{name:"Back"})).toBeDisabled();
     expect(screen.getByRole("button",{name:/Your details/})).toBeDisabled();
-    resolve();await waitFor(()=>expect(screen.getByRole("status")).toBeInTheDocument());
+    resolve();await waitFor(()=>expect(within(screen.getByRole("region", { name: "Tell us what works for you" })).getByRole("status")).toBeInTheDocument());
   });
   it("lets readers browse attributed five-star excerpts without changing form details", () => {
     start();fill("Full name","Test Learner");
@@ -99,7 +104,7 @@ describe("free trial request", () => {
 describe("free trial hero callback", () => {
   it("opens a short callback form, validates inline, preserves details on close and sends a callback lead", async () => {
     start();
-    fireEvent.click(screen.getByRole("button", { name: "Request a Callback" }));
+    fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation" }));
     let dialog = within(screen.getByRole("dialog"));
     expect(dialog.queryByLabelText("Preferred pickup address")).not.toBeInTheDocument();
     fireEvent.submit(dialog.getByRole("form"));
@@ -109,7 +114,7 @@ describe("free trial hero callback", () => {
       fireEvent.change(dialog.getByLabelText(label), { target: { value } });
     }
     fireEvent.click(dialog.getByRole("button", { name: "Close" }));
-    fireEvent.click(screen.getByRole("button", { name: "Request a Callback" }));
+    fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation" }));
     dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByLabelText("Full name")).toHaveValue("Test Callback");
     mocks.submit.mockRejectedValueOnce(new Error("offline"));

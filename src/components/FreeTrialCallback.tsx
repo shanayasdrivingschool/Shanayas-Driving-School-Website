@@ -68,7 +68,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
   };
   return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent className="free-trial-page trial-callback-dialog" onCloseAutoFocus={event => { event.preventDefault(); triggerRef.current?.focus(); }} onOpenAutoFocus={event => { if (sent) { event.preventDefault(); resultRef.current?.focus(); } }}>
-      <DialogTitle className="pr-6 text-2xl font-black text-[#1d52a1]">{sent ? "Callback request received" : "Request a Callback"}</DialogTitle>
+      <DialogTitle className="pr-6 text-2xl font-black text-[#1d52a1]">{sent ? "Callback request received" : "Book My Free Consultation"}</DialogTitle>
       <DialogDescription>{sent ? "Thank you for contacting Shanaya’s Driving School." : context.description}</DialogDescription>
       {sent ? <p ref={resultRef} tabIndex={-1} role="status" className="text-sm leading-relaxed">Our team will call you to discuss availability and arrange the next step. No lesson time has been reserved.</p> :
       <form aria-label="Request a callback" noValidate onSubmit={submit} aria-busy={busy}>
@@ -82,7 +82,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
           </div>)}
         </fieldset>
         {error && <p ref={resultRef} tabIndex={-1} role="alert" className="trial-error">{error}</p>}
-        <button type="submit" disabled={busy} className="trial-submit">{busy ? "Sending your request…" : "Request a Callback"}</button>
+        <button type="submit" disabled={busy} className="trial-submit">{busy ? "Sending your request…" : "Book My Free Consultation"}</button>
         <p className="mt-4 text-xs leading-relaxed text-slate-600">By submitting, you ask us to contact you about this enquiry. No payment details needed. <Link to="/policies/privacy-policy" className="text-[#1d52a1] underline">Privacy policy</Link>.</p>
       </form>}
     </DialogContent>
