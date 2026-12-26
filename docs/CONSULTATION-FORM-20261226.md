@@ -30,3 +30,13 @@ Inspected `SEO Blogs Data/CONTENT_RULES.md`, `COMPANY_KNOWLEDGE.md`, the shared 
 Limited-edit intent satisfaction: **Ready** — requested two-step flow verified. Limited-edit quality: **Ready** — validation, data handling and responsive rendering checked. Whole-page quality was not re-audited.
 
 Publication state: **implemented locally**, December 26, 2026. No live publication is claimed. Recheck when course choices, consultation terms or lead handling change.
+
+## Publication — December 26, 2026
+
+Publication state: **live confirmed** at https://www.shanayasdrivingschool.com/ . Source commit `4f64b257c44088a7532840f64d57e81837540dcf`; deployment commit `05b93b8315fd4b1e80638441cd187db87d7c98ba`.
+
+An isolated release used the committed source plus this form, its tests, the callback test query adjustments and these notes. Other unfinished workspace edits were excluded. The exact release passed 41 tests, a full production build (140 static routes, 34 pre-rendered posts), and 1,583 built module/preload reference checks. Generated HTML differed from the prior deployment only in app asset references. Historical assets were retained; no files were removed.
+
+All 302 changed deployment files returned HTTP 200 and matched the release byte for byte; JavaScript MIME checks passed. Live browser checks passed on the homepage, Contact and Victoria advertising landing page at 390px and 1440px: both steps, three required contact fields, six course choices, the final button, preserved values through Back/Next, privacy links and no horizontal overflow or JavaScript page errors. No real lead, email or booking was submitted. Live backend delivery and search indexing were not tested.
+
+Evidence: `tmp/consultation-publish-20261226/release.json`, `live-assets.json`, `live-browser.log`. These checks supersede the earlier local-only publication state above.
