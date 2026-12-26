@@ -422,3 +422,7 @@ verify_jwt = false
 
 [functions.meta-conversions-worker]
 verify_jwt = false
+
+# Authenticated by the private worker secret inside the handler.
+[functions.ontendo-worker]
+verify_jwt = false

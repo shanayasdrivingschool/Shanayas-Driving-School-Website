@@ -114,6 +114,7 @@ const buildTrainingGoalsValue = (formData: FormData) => {
 };
 
 const Apply = () => {
+  const [leadId] = useState(() => crypto.randomUUID());
   const navigate = useNavigate();
   const location = useLocation();
   const isThankYouRoute = location.pathname.replace(/\/+$/, "") === "/thank-you";
@@ -269,6 +270,7 @@ const Apply = () => {
     try {
       const captcha = await getCaptchaVerification("student_assessment_submit");
       await submitStudentAssessmentLead({
+        leadId,
         fullName: formData.fullName,
         phone: formData.phone,
         email: formData.email,

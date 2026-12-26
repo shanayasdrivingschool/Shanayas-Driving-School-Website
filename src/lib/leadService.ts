@@ -86,6 +86,7 @@ type FreeTrialLeadInput = {
 };
 
 type StudentAssessmentLeadInput = {
+  leadId?: string;
   fullName: string;
   phone: string;
   email: string;
@@ -107,6 +108,7 @@ type StudentAssessmentLeadInput = {
 };
 
 type EmployeeLeadInput = {
+  leadId?: string;
   applicationID: string;
   fullName: string;
   email: string;
@@ -252,25 +254,6 @@ const insertLead = async (lead: LeadInsert) => {
   if (lead.lead_type !== "employee_application") trackStoredMetaLead(payload);
 };
 
-const insertLeadDirect = async (lead: LeadInsert) => {
-  const client = ensureSupabase();
-  const payload = lead.lead_type === "employee_application" ? lead.payload ?? {} : prepareMetaLeadPayload(lead.payload);
-  const { error } = await client.from("leads").insert({
-    lead_type: lead.lead_type,
-    full_name: lead.full_name,
-    email: lead.email,
-    phone: lead.phone,
-    source_page: lead.source_page,
-    status: lead.status ?? "new",
-    payload,
-  });
-
-  if (error) {
-    throw error;
-  }
-  if (lead.lead_type !== "employee_application") trackStoredMetaLead(payload);
-};
-
 const statusMap: Record<string, EmployeeApplicationStatus> = {
   new: "Pending Review",
   pending: "Pending Review",
@@ -407,6 +390,7 @@ export const submitStudentAssessmentLead = async (input: StudentAssessmentLeadIn
     phone: normalizeSingle(input.phone),
     source_page: "/apply",
     payload: {
+      client_lead_id: input.leadId,
       preferred_contact_methods: preferredContactMethods,
       preferred_contact_methods_state: toCheckboxState(
         preferredContactMethods,
@@ -524,6 +508,7 @@ export const submitEmployeeLead = async (input: EmployeeLeadInput) => {
     source_page: "/careers/apply",
     status: "pending_review",
     payload: {
+      client_lead_id: input.leadId,
       application_id: applicationID,
       position_id: positionId,
       position_title: positionTitle,
@@ -635,20 +620,7 @@ export const submitCustomPackageLead = async (input: CustomPackageLeadInput) => 
     captcha_action: input.captchaAction,
   };
 
-  try {
-    await insertLead(lead);
-  } catch (error) {
-    if (appliedCouponCodes.length === 0) {
-      try {
-        await insertLeadDirect(lead);
-        return;
-      } catch {
-        throw error;
-      }
-    }
-
-    throw error;
-  }
+  await insertLead(lead);
 };
 
 export const fetchEmployeeApplications = async (): Promise<EmployeeApplicationRecord[]> => {

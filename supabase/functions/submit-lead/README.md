@@ -1,5 +1,9 @@
 # submit-lead Edge Function
 
+Ontendo integration: follow [the deployment and retry guide](../../../docs/ONTENDO-INTEGRATION.md).
+The Ontendo migration must be applied before deploying this version of the function.
+It saves the lead and CRM queue entry atomically; `ontendo-worker` delivers them.
+
 This function receives lead submissions from the frontend and writes to `public.leads` using the service role key.
 
 ## Deploy

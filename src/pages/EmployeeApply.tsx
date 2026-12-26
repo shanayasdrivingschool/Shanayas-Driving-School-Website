@@ -115,6 +115,8 @@ const licenseStep = { key: "license", label: "License Details", icon: Car };
    COMPONENT
    ═══════════════════════════════════════════════════════════ */
 const EmployeeApply = () => {
+  const [leadId] = useState(() => crypto.randomUUID());
+  const [applicationId] = useState(generateAppId);
   const [searchParams] = useSearchParams();
   const [form, setForm] = useState<FormData>(() => {
     const preselect = searchParams.get("position") ?? "";
@@ -233,11 +235,12 @@ const EmployeeApply = () => {
     setSubmitError("");
     setIsSubmitting(true);
 
-    const appId = generateAppId();
+    const appId = applicationId;
 
     try {
       const captcha = await getCaptchaVerification("employee_application_submit");
       await submitEmployeeLead({
+        leadId,
         applicationID: appId,
         fullName: form.fullName,
         email: form.email,

@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { buildOntendoLead } from "../_shared/ontendo.ts";
 import { sanitizeWebsiteTracking } from "../_shared/metaConversions.ts";
 import { buildCorsHeaders, readAllowedOrigins } from "../_shared/cors.ts";
 
@@ -54,7 +55,7 @@ const RECAPTCHA_SECRET_KEY = (Deno.env.get("RECAPTCHA_SECRET_KEY") ?? "").trim()
 const RECAPTCHA_MIN_SCORE = Number(Deno.env.get("RECAPTCHA_MIN_SCORE") ?? "0.5");
 const RATE_LIMIT_WINDOW_SECONDS = Math.max(1, Number(Deno.env.get("RATE_LIMIT_WINDOW_SECONDS") ?? "60"));
 const RATE_LIMIT_MAX_REQUESTS = Math.max(1, Number(Deno.env.get("RATE_LIMIT_MAX_REQUESTS") ?? "8"));
-const SUBMIT_LEAD_FUNCTION = "submit_lead_record";
+const SUBMIT_LEAD_FUNCTION = "submit_lead_with_ontendo";
 
 const configuredOrigins = readAllowedOrigins();
 
@@ -358,19 +359,15 @@ const notifyNewLead = async (lead: LeadInsert) => {
     });
 
     if (!response.ok) {
-      /* `from` is logged because the most common rejection is a sender whose domain
-         is not verified in Resend, and the message alone does not name it. */
       console.error("lead notification rejected", {
         status: response.status,
-        from,
-        body: (await response.text()).slice(0, 300),
       });
     } else {
-      console.log("lead notification sent", { to, from });
+      console.log("lead notification sent", { status: response.status });
     }
-  } catch (notifyError) {
+  } catch {
     console.error("lead notification failed", {
-      message: notifyError instanceof Error ? notifyError.message : String(notifyError),
+      status: "network_error",
     });
   }
 };
@@ -404,6 +401,10 @@ Deno.serve(async (request) => {
   let lead: LeadInsert;
   try {
     const body = await request.json();
+    // A filled honeypot is acknowledged without saving, emailing, or queuing.
+    if (body && typeof body === "object" && typeof body.website === "string" && body.website.trim()) {
+      return jsonResponse(200, { ok: true }, corsHeaders);
+    }
     lead = asLeadInsert(body);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "invalid_request";
@@ -440,7 +441,6 @@ Deno.serve(async (request) => {
     } else {
       console.error("submit-lead rate-limit check failed", {
         code: rateError.code,
-        message: rateError.message,
       });
       return jsonResponse(500, { error: "rate_limit_check_failed" }, corsHeaders);
     }
@@ -476,14 +476,14 @@ Deno.serve(async (request) => {
   }
 
   // Replace any client-supplied network identity; never trust it from the JSON payload.
-  // The database trigger queues the saved lead, including the RPC and fallback paths.
+  // Existing Meta tracking continues alongside the Ontendo queue.
   if (lead.lead_type !== "employee_application") {
     lead.payload.meta_tracking = sanitizeWebsiteTracking(
       lead.payload.meta_tracking, request.headers.get("user-agent") ?? "", clientIp,
     );
   }
 
-  const { error } = await admin.rpc(SUBMIT_LEAD_FUNCTION, {
+  const { data: saved, error } = await admin.rpc(SUBMIT_LEAD_FUNCTION, {
     p_lead_type: lead.lead_type,
     p_full_name: lead.full_name,
     p_email: lead.email,
@@ -491,36 +491,11 @@ Deno.serve(async (request) => {
     p_source_page: lead.source_page,
     p_status: lead.status,
     p_payload: lead.payload,
+    p_ontendo_body: buildOntendoLead(lead),
   });
 
   if (error) {
     const message = error.message.toLowerCase();
-    const isMissingSubmitFunction =
-      error.code === "42883" ||
-      (message.includes("function") && message.includes("does not exist"));
-
-    if (isMissingSubmitFunction) {
-      const { error: fallbackInsertError } = await admin.from("leads").insert({
-        lead_type: lead.lead_type,
-        full_name: lead.full_name,
-        email: lead.email,
-        phone: lead.phone,
-        source_page: lead.source_page,
-        status: lead.status,
-        payload: lead.payload,
-      });
-
-      if (!fallbackInsertError) {
-        await notifyNewLead(lead);
-        return jsonResponse(200, { ok: true }, corsHeaders);
-      }
-
-      console.error("submit-lead fallback insert failed", {
-        code: fallbackInsertError.code,
-        message: fallbackInsertError.message,
-      });
-      return jsonResponse(500, { error: "insert_failed" }, corsHeaders);
-    }
 
     if (
       [
@@ -535,11 +510,11 @@ Deno.serve(async (request) => {
       return jsonResponse(400, { error: message }, corsHeaders);
     }
 
-    console.error("submit-lead insert failed", { code: error.code, message: error.message });
+    console.error("submit-lead insert failed", { code: error.code });
     return jsonResponse(500, { error: "insert_failed" }, corsHeaders);
   }
 
-  await notifyNewLead(lead);
+  if (!saved?.duplicate) await notifyNewLead(lead);
   return jsonResponse(200, { ok: true }, corsHeaders);
 });
 
