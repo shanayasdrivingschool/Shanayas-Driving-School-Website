@@ -1,3 +1,5 @@
+import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
+import { consultationCourses } from "@/data/consultationCourses";
 import LocationContact from "@/components/LocationContact";
 import ContactSection from "@/components/ContactSection";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
@@ -85,7 +87,9 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [notes, setNotes] = useState("");
+  const [course, setCourse] = useState("");
+  const [step, setStep] = useState(1);
+  const courseRef = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -96,22 +100,25 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
   const errorRef = useRef<HTMLParagraphElement>(null);
   const attribution = useMemo(() => readAttribution(config.id), [config.id]);
 
+  useEffect(() => { if (open && step === 2) courseRef.current?.focus(); }, [step, open]);
   useEffect(() => { if (isSubmitted) successRef.current?.focus(); }, [isSubmitted]);
   useEffect(() => { if (submitError) errorRef.current?.focus(); }, [submitError]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submissionLock.current || isSubmitted) return;
-    if (!fullName.trim() || phone.replace(/\D/g, "").length < 10) {
-      setSubmitError("Please enter your full name and a phone number with at least 10 digits.");
+    if (!fullName.trim() || !/^\+?[\d\s().-]+$/.test(phone.trim()) || !/^\d{10,15}$/.test(phone.replace(/\D/g, ""))) {
+      setSubmitError("Please enter your full name and a phone number with 10–15 digits.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setSubmitError("Please enter a valid email address.");
       return;
     }
-    submissionLock.current = true;
     setSubmitError("");
+    if (step === 1) { setStep(2); return; }
+    if (!consultationCourses.includes(course)) { setSubmitError("Choose a course or select Just Searching Now."); return; }
+    submissionLock.current = true;
     setIsSubmitting(true);
     try {
       const captcha = await getCaptchaVerification("paid_landing_lead_submit");
@@ -120,11 +127,11 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
       await submitFreeTrialLead({
         fullName, phone, email,
         // Preserve the existing CRM request type and event triggers. The note is
-        // surfaced in admin and lead emails, including the optional notes.
+        // surfaced in admin and lead emails with the chosen course.
         intent: "lesson_plan_request",
         sourcePage: tracking.sourcePage,
-        goal: config.conversion.defaultGoal,
-        note: ["Free callback requested.", config.supportProgramme ? "Programme: Road Test Confidence." : null, variant ? `Landing variant: ${variant.id} (${variant.adGroup}).` : null, selectedPackage ? `${variant ? "Lesson interest" : "Package interest"}: ${selectedPackage}.` : null, notes.trim() ? `Notes: ${notes.trim()}` : null].filter(Boolean).join(" "),
+        goal: course,
+        note: ["Free callback requested.", config.supportProgramme ? "Programme: Road Test Confidence." : null, variant ? `Landing variant: ${variant.id} (${variant.adGroup}).` : null, selectedPackage ? `${variant ? "Lesson interest" : "Package interest"}: ${selectedPackage}.` : null, `Course interest: ${course}.`].filter(Boolean).join(" "),
         marketingConsent: false,
         consentTimestamp: new Date().toISOString(),
         leadId: leadIdRef.current,
@@ -151,28 +158,30 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
       <CallLink tracking={tracking} location="success" className="mt-4 border border-[#1d52a1] text-[#1d52a1]" />
     </div>
   ) : (
-    <form aria-label="Request a callback" onSubmit={handleSubmit} onChangeCapture={() => {
+    <form aria-label="Request a callback" noValidate onSubmit={handleSubmit} onChangeCapture={() => {
       if (!formStartedRef.current) { formStartedRef.current = true; pushLandingFormStart(tracking); }
     }} className="space-y-4" aria-busy={isSubmitting}>
-      <div>
-        <label htmlFor={`${config.id}-name`} className="text-sm font-bold">Full name <span className="font-normal text-slate-500">(required)</span></label>
-        <input id={`${config.id}-name`} name="fullName" type="text" autoComplete="name" required maxLength={150} value={fullName} onChange={(e) => setFullName(e.target.value)} className={fieldClassName} />
+      <p className="text-sm font-semibold text-slate-600" aria-live="polite">Step {step} of 2</p>
+      {step === 1 ? <>
+        <div>
+          <label htmlFor={`${config.id}-name`} className="text-sm font-bold">Full name <span className="font-normal text-slate-500">(required)</span></label>
+          <input id={`${config.id}-name`} name="fullName" type="text" autoComplete="name" required maxLength={150} value={fullName} onChange={(e) => setFullName(e.target.value)} className={fieldClassName} />
+        </div>
+        <div>
+          <label htmlFor={`${config.id}-email`} className="text-sm font-bold">Email address <span className="font-normal text-slate-500">(required)</span></label>
+          <input id={`${config.id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} className={fieldClassName} />
+        </div>
+        <div>
+          <label htmlFor={`${config.id}-phone`} className="text-sm font-bold">Phone number <span className="font-normal text-slate-500">(required)</span></label>
+          <input id={`${config.id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} className={fieldClassName} />
+        </div>
+      </> : <ConsultationCourseChoices value={course} onChange={value => { setCourse(value); setSubmitError(""); }} disabled={isSubmitting} firstInputRef={courseRef} invalid={Boolean(submitError) && !course} />}
+      <div className="flex items-center gap-3">
+        {step === 2 && <button type="button" disabled={isSubmitting} onClick={() => { setStep(1); setSubmitError(""); requestAnimationFrame(() => document.getElementById(`${config.id}-name`)?.focus()); }} className="min-h-12 rounded-full px-4 text-sm font-bold text-[#1d52a1] underline underline-offset-4 disabled:opacity-60">Back</button>}
+        <button type="submit" disabled={isSubmitting} className={`${primaryButton} flex-1`}>
+          {isSubmitting ? "Sending request…" : step === 1 ? "Next" : "Book My Free Consultation"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </button>
       </div>
-      <div>
-        <label htmlFor={`${config.id}-phone`} className="text-sm font-bold">Phone number <span className="font-normal text-slate-500">(required)</span></label>
-        <input id={`${config.id}-phone`} name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} className={fieldClassName} />
-      </div>
-      <div>
-        <label htmlFor={`${config.id}-email`} className="text-sm font-bold">Email address <span className="font-normal text-slate-500">(required)</span></label>
-        <input id={`${config.id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} className={fieldClassName} />
-      </div>
-      <div>
-        <label htmlFor={`${config.id}-notes`} className="text-sm font-bold">Notes <span className="font-normal text-slate-500">(optional)</span></label>
-        <textarea id={`${config.id}-notes`} name="notes" rows={3} maxLength={2000} placeholder={variant?.notesPlaceholder ?? "Anything you’d like us to know"} value={notes} onChange={(e) => setNotes(e.target.value)} className={`${fieldClassName} resize-y py-3`} />
-      </div>
-      <button type="submit" disabled={isSubmitting} className={`${primaryButton} w-full`}>
-        {isSubmitting ? "Sending request…" : "Book My Free Consultation"}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </button>
       <p className="text-center text-sm text-slate-600">No payment required to enquire.</p>
       {submitError && <p ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800 focus:outline-none focus:ring-2 focus:ring-red-300">{submitError}</p>}
       <p className="text-xs leading-relaxed text-slate-500">By submitting, you ask Shanaya’s Driving School to contact you about this enquiry. <Link to="/policies/privacy-policy" className="text-[#1d52a1] underline underline-offset-2">Privacy policy</Link>.</p>
@@ -187,6 +196,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
         className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-5 text-slate-950 sm:p-7 [&>button:last-child]:right-2 [&>button:last-child]:top-2 [&>button:last-child]:flex [&>button:last-child]:h-11 [&>button:last-child]:w-11 [&>button:last-child]:items-center [&>button:last-child]:justify-center"
         onOpenAutoFocus={(event) => {
           if (isSubmitted) { event.preventDefault(); successRef.current?.focus(); }
+          else if (step === 2) { event.preventDefault(); courseRef.current?.focus(); }
         }}
         onCloseAutoFocus={(event) => {
           event.preventDefault();

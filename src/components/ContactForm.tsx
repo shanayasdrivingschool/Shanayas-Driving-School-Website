@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } 
 import { Link, useLocation } from "react-router-dom";
 import { getCaptchaVerification } from "@/lib/captcha";
 
-const courseOptions = ["Mock Road Test", "Road Test Package", "Beginners Driving Package", "Single Lesson or Refresher", "Just Searching Now"];
+import { consultationCourses as courseOptions } from "@/data/consultationCourses";
 const initialValues = { fullName: "", email: "", phone: "", course: "" };
 type Field = keyof typeof initialValues;
 type Errors = Partial<Record<Field, string>>;

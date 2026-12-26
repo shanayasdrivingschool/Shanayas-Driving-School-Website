@@ -25,8 +25,14 @@ it("sends the assessment callback to Admin with the dedicated offer and source i
   expect(dialog.getAllByRole("alert")).toHaveLength(3);
   expect(mocks.submit).not.toHaveBeenCalled();
   for (const [label,value] of [["Full name","Test Assessment"],["Phone number","2505550123"],["Email address","test@example.com"]]) fireEvent.change(dialog.getByLabelText(label),{target:{value}});
+  fireEvent.click(dialog.getByRole("button", { name: "Next", exact: true }));
+  expect(mocks.submit).not.toHaveBeenCalled();
+  expect(dialog.queryByRole("textbox")).not.toBeInTheDocument();
+  expect(dialog.getAllByRole("radio")).toHaveLength(5);
+  fireEvent.click(dialog.getByRole("radio", { name: "Mock Road Test", exact: true }));
   fireEvent.submit(dialog.getByRole("form"));
   await waitFor(() => expect(dialog.getByRole("status")).toHaveTextContent("No lesson time has been reserved"));
-  expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({intent:"lesson_plan_request",sourcePage:"/lp/road-test-assessment/",goal:"$99 road-test assessment — 90 minutes + GST",note:expect.stringContaining("$99 CAD + GST, 90-minute"),marketingConsent:false,attribution:expect.objectContaining({landingPageId:"road-test-assessment"})}));
+  expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({intent:"lesson_plan_request",sourcePage:"/lp/road-test-assessment/",goal:"Mock Road Test",note:expect.stringContaining("$99 CAD + GST, 90-minute"),marketingConsent:false,attribution:expect.objectContaining({landingPageId:"road-test-assessment"})}));
+  expect(mocks.submit.mock.calls[0][0].note).toContain("Course interest: Mock Road Test.");
   expect(mocks.conversion).toHaveBeenCalledWith(expect.objectContaining({sourcePage:"/lp/road-test-assessment/",landingPageId:"road-test-assessment"}));
 });

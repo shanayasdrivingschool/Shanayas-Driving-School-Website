@@ -102,7 +102,7 @@ describe("free trial request", () => {
 
 
 describe("free trial hero callback", () => {
-  it("opens a short callback form, validates inline, preserves details on close and sends a callback lead", async () => {
+  it("uses two callback steps, preserves details and course choice, and sends the selected course", async () => {
     start();
     fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation" }));
     let dialog = within(screen.getByRole("dialog"));
@@ -117,6 +117,23 @@ describe("free trial hero callback", () => {
     fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation" }));
     dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByLabelText("Full name")).toHaveValue("Test Callback");
+    expect(dialog.getAllByRole("textbox").map(input => input.getAttribute("name"))).toEqual(["fullName", "email", "phone"]);
+    fireEvent.click(dialog.getByRole("button", { name: "Next", exact: true }));
+    expect(mocks.captcha).not.toHaveBeenCalled();
+    expect(mocks.submit).not.toHaveBeenCalled();
+    expect(dialog.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(dialog.getAllByRole("radio")).toHaveLength(5);
+    fireEvent.submit(dialog.getByRole("form"));
+    expect(dialog.getByRole("alert")).toHaveTextContent("Choose a course");
+    expect(mocks.submit).not.toHaveBeenCalled();
+    fireEvent.click(dialog.getByRole("radio", { name: "Single Lesson or Refresher", exact: true }));
+    fireEvent.click(dialog.getByRole("button", { name: "Back", exact: true }));
+    expect(dialog.getByLabelText("Full name")).toHaveValue("Test Callback");
+    fireEvent.click(dialog.getByRole("button", { name: "Next", exact: true }));
+    fireEvent.click(dialog.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation" }));
+    dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByRole("radio", { name: "Single Lesson or Refresher", exact: true })).toBeChecked();
     mocks.submit.mockRejectedValueOnce(new Error("offline"));
     fireEvent.submit(dialog.getByRole("form"));
     await waitFor(() => expect(dialog.getByRole("alert")).toHaveTextContent("couldn’t be sent"));
@@ -124,7 +141,7 @@ describe("free trial hero callback", () => {
     expect(mocks.conversion).not.toHaveBeenCalled();
     fireEvent.submit(dialog.getByRole("form"));
     await waitFor(() => expect(dialog.getByRole("status")).toHaveTextContent("No lesson time has been reserved"));
-    expect(mocks.submit).toHaveBeenLastCalledWith(expect.objectContaining({ fullName: "Test Callback", intent: "lesson_plan_request", sourcePage: "/free-trial/", goal: "Free trial callback", marketingConsent: false, leadId: id }));
+    expect(mocks.submit).toHaveBeenLastCalledWith(expect.objectContaining({ fullName: "Test Callback", intent: "lesson_plan_request", sourcePage: "/free-trial/", goal: "Single Lesson or Refresher", note: expect.stringContaining("Course interest: Single Lesson or Refresher."), marketingConsent: false, leadId: id }));
     expect(mocks.submit.mock.calls[1][0]).not.toHaveProperty("pickupAddress");
     expect(mocks.conversion).toHaveBeenCalledTimes(1);
   });
