@@ -1,6 +1,6 @@
 # Ontendo lead delivery
 
-**Live confirmed on 2026-12-26.** The production migration, both Edge Functions,
+**Live confirmed on 2026-12-26; timestamp/answer update verified on 2026-12-27.** The production migration, both Edge Functions,
 worker credentials, one-minute schedule, and frontend are deployed and verified.
 No real Ontendo test lead was sent. See the production rollout record below.
 
@@ -330,3 +330,13 @@ Files changed for this update:
 - `public/christmas/form-assets/leadService-DDPy1N9m.js`
 - `public/christmas/form-assets/lead-form-C59YhVYm.js`
 - Generated website files under `public_html/`.
+
+
+Final December 27 verification: 68 corrections accepted with the original CRM
+IDs; zero missing-key skips; two returned different IDs and remain blocked for
+review. There are no pending corrections. See
+[the correction report](ONTENDO-CORRECTION-20261227.md) for the affected identifiers
+and remaining checks. All 305 updated website files matched the live build;
+`submit-lead` version 30 and `ontendo-worker` version 3 are ACTIVE.
+Source release: `e6b4231b183e6c3ecff021c7ff526d92c6f7175d`.
+Website release: `d4ea1a606760fafca82c5d7bc0e2c9081f23153d`.
