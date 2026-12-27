@@ -32,6 +32,7 @@ describe("language support enquiry", () => {
     expect(screen.getByLabelText(page.form.name)).toHaveFocus();
     expect(mocks.captcha).not.toHaveBeenCalled();
     fill(page.form.name, page.native + " Learner");
+    fill(`${page.form.area} ${page.form.optional}`, "Victoria");
     fill(page.form.phone, page.locale === "ur" ? "۲۵۰-۵۵۵-۰۱۲۳" : "250-555-0123");
     mocks.invoke.mockResolvedValueOnce({ error: new Error("temporary failure") });
     fireEvent.submit(form);
@@ -43,6 +44,7 @@ describe("language support enquiry", () => {
     expect(mocks.invoke.mock.calls[1][1].body.source_page).toBe(page.path);
     expect(mocks.invoke.mock.calls[1][1].body.phone).toBe("250-555-0123");
     expect(mocks.invoke.mock.calls[1][1].body.payload.goal).toBe(`Language support: ${page.native}`);
+    expect(mocks.invoke.mock.calls[1][1].body.payload.ontendo_answers).toEqual([{ question: `${page.form.area} ${page.form.optional}`, answer: "Victoria" }]);
     expect(mocks.conversion).toHaveBeenCalledTimes(1);
   });
   it("prefills a language page without counting a form start and retains its source when the learner edits the language", async () => {

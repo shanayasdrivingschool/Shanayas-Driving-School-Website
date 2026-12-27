@@ -1,15 +1,18 @@
+import { buildOntendoAnswers } from "./ontendoAnswers.ts";
+
 type Lead = {
   full_name: string | null;
   email: string | null;
   phone: string | null;
   lead_type: string;
+  source_page?: string;
   payload: Record<string, unknown>;
 };
 
 const text = (value: unknown, limit: number): string =>
   typeof value === "string" ? value.trim().slice(0, limit) : "";
 
-/** Send only CRM contact fields; application documents and private answers stay in Supabase. */
+/** Existing CRM fields plus the saved replies to visitor-facing questions. */
 export const buildOntendoLead = (lead: Lead): Record<string, unknown> => {
   const payload = lead.payload;
   const body: Record<string, unknown> = { full_name: text(lead.full_name, 120) };
@@ -31,6 +34,7 @@ export const buildOntendoLead = (lead: Lead): Record<string, unknown> => {
   if (company) body.company = company;
   if (brief) body.brief = brief;
   if (service) body.service = service;
+  body.answers = buildOntendoAnswers(lead, body);
   // No ad-measurement banner exists in this project. Contact/marketing consent
   // is not ad consent: omit consent and all click IDs, including Meta cookies.
   // CAD is not accepted by Ontendo, so do not map the school's price to value.

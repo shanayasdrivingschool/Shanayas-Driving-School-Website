@@ -72,7 +72,7 @@ const load = (name: string, db: unknown, overrides = {}, fetcher = vi.fn(async (
     },
     Deno: { env: { get: (key: string) => settings[key] }, serve: (fn: Handler) => { handler = fn; } },
     fetch: fetcher, Request, Response, URL, URLSearchParams, TextEncoder, Uint8Array,
-    crypto: webcrypto, AbortSignal, console: log,
+    crypto: webcrypto, AbortSignal, setTimeout, console: log,
   });
   if (!handler) throw new Error("Handler not registered");
   return { handler, log, fetcher };
@@ -127,6 +127,37 @@ describe("Ontendo delivery against an HTTP stand-in", () => {
     expect(db.updates[0]).toMatchObject({ status: "sent", ontendo_id: "crm-1", claim_token: null, locked_until: null });
   });
 
+  it("corrects an existing lead with the same key, timestamp, original fields and CRM ID", async () => {
+    await sendOntendoLead(row.lead_id, body, env.ONTENDO_API_KEY, 1, localFetch);
+    const corrected = { ...body, submitted_at: "2026-03-30T04:55:04.162402Z", answers: [{ question: "Preferred start", answer: "Within 7 days" }] };
+    const first = await sendOntendoLead(row.lead_id, corrected, env.ONTENDO_API_KEY, 2, localFetch);
+    const retry = await sendOntendoLead(row.lead_id, corrected, env.ONTENDO_API_KEY, 3, localFetch);
+    expect(first.ontendo_id).toBe("crm-1");
+    expect(retry).toEqual(first);
+    expect(saved.size).toBe(1);
+    expect(received[1].key).toBe(received[0].key);
+    expect(received[1].body).toEqual(corrected);
+    expect(received[2].body).toEqual(corrected);
+  });
+
+  it("stops the batch after 429 and shares the cooldown with other invocations", async () => {
+    responseStatus = 429;
+    const db = workerDb();
+    db.rpc.mockResolvedValueOnce({ data: [row, { ...row, lead_id: "second" }], error: null });
+    await load("ontendo-worker", db).handler(workerRequest());
+    expect(received).toHaveLength(1);
+    expect(db.updates[1]).toMatchObject({ status: "pending", last_status: "rate_limit_deferred", next_attempt_at: db.updates[0].next_attempt_at });
+    expect(db.rpc).toHaveBeenLastCalledWith("finish_ontendo_batch", { p_claim_token: "lease", p_retry_at: db.updates[0].next_attempt_at });
+  });
+
+  it("blocks a correction if Ontendo returns a different ID", async () => {
+    const db = workerDb();
+    db.rpc.mockResolvedValueOnce({ data: [{ ...row, ontendo_id: "original-crm-id" }], error: null });
+    await load("ontendo-worker", db).handler(workerRequest());
+    expect(db.updates[0]).toMatchObject({ status: "blocked", last_status: "crm_id_mismatch" });
+    expect(db.updates[0]).not.toHaveProperty("ontendo_id");
+  });
+
   it("times out at ten seconds and retains the lead for retry", async () => {
     stall = true;
     const timeout = vi.spyOn(AbortSignal, "timeout");
@@ -150,10 +181,10 @@ describe("Ontendo delivery against an HTTP stand-in", () => {
 describe("mapping", () => {
   it("bounds optional fields, normalizes phone, and omits ad data without a banner", () => {
     const mapped = buildOntendoLead({ full_name: " Test ", email: " test@example.test ", phone: "(250) 555-0123", lead_type: "contact", payload: { organisation: "School", message: "x".repeat(6000), marketing_consent: false, consent: true, attribution: { gclid: "click" }, meta_tracking: { fbc: "cookie" }, price: 500 } });
-    expect(mapped).toEqual({ full_name: "Test", email: "test@example.test", phone: "+12505550123", company: "School", brief: "x".repeat(5000), service: "contact" });
+    expect(mapped).toEqual({ full_name: "Test", email: "test@example.test", phone: "+12505550123", company: "School", brief: "x".repeat(5000), service: "contact", answers: [] });
   });
   it("keeps unparseable optional contact fields out of the API request", () => {
-    expect(buildOntendoLead({ full_name: "Test", email: "bad", phone: "call me", lead_type: "employee_application", payload: { position_title: "Instructor", cover_letter: "Application", license_number: "private", date_of_birth: "private" } })).toEqual({ full_name: "Test", service: "Instructor", brief: "Application" });
+    expect(buildOntendoLead({ full_name: "Test", email: "bad", phone: "call me", lead_type: "employee_application", payload: { position_title: "Instructor", cover_letter: "Application", license_number: "private", date_of_birth: "private" } })).toEqual({ full_name: "Test", service: "Instructor", brief: "Application", answers: [{ question: "Date of Birth", answer: "private" }, { question: "Position", answer: "Instructor" }] });
   });
 });
 
@@ -172,7 +203,7 @@ describe("submission handler", () => {
     const { handler, fetcher } = load("submit-lead", db);
     expect((await handler(leadRequest())).status).toBe(200);
     expect((await handler(leadRequest())).status).toBe(200);
-    expect(db.rpc.mock.calls[1]).toEqual(["submit_lead_with_ontendo", expect.objectContaining({ p_ontendo_body: { ...body, brief: "Hello", service: "contact" } })]);
+    expect(db.rpc.mock.calls[1]).toEqual(["submit_lead_with_ontendo", expect.objectContaining({ p_ontendo_body: { ...body, brief: "Hello", service: "contact", answers: [] } })]);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0][0]).toBe("https://api.resend.com/emails");
   });

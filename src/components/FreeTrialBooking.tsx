@@ -129,6 +129,7 @@ export default function FreeTrialBooking() {
         intent: "free_assessment_drive", sourcePage: offer.path,
         goal: "Free 30–60 minute trial lesson", serviceArea: values.city,
         startTiming: `${values.date}; ${values.time}; Victoria, BC time`,
+        ontendoAnswers: [{ question: "Contact me to arrange my free trial. I understand the team must confirm the time, pickup and duration.", answer: values.consent ? "Yes" : "No" }],
         pickupAddress: values.address, preferredDate: values.date, preferredTime: values.time,
         note: `Free trial request (30–60 minutes; final time and duration to be confirmed). Pickup: ${values.address.trim()}, ${values.city.trim()}. Preferred: ${values.date}, ${values.time} (Victoria, BC time).${values.notes.trim() ? ` Instructor notes: ${values.notes.trim()}` : ""}`,
         marketingConsent: false, consentTimestamp: new Date().toISOString(), leadId: leadId.current,

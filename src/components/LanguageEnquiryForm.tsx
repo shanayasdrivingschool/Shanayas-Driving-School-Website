@@ -81,6 +81,7 @@ export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, la
         intent: "lesson_plan_request", sourcePage: context.sourcePage,
         goal: `Language support: ${values.language.trim()}`,
         note: `Preferred language: ${values.language.trim()}. Learning preferences: ${values.message.trim() || "Not specified"}.`,
+        ontendoAnswers: [{ question: `${copy.area} ${copy.optional}`, answer: values.area.trim() }],
         serviceArea: values.area, marketingConsent: false, consentTimestamp: new Date().toISOString(),
         leadId: leadId.current, attribution: { landingPageId: context.landingPageId },
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,

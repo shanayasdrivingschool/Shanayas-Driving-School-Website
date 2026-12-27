@@ -58,6 +58,7 @@ export type PaidLeadAttribution = {
 };
 
 type FreeTrialLeadInput = {
+  ontendoAnswers?: Array<{ question: string; answer: string }>;
   fullName: string;
   phone: string;
   /* Optional on the landing page form, so it may arrive empty. */
@@ -343,6 +344,7 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
     source_page: input.sourcePage,
     payload: {
       request_type: input.intent,
+      ...(input.ontendoAnswers ? { ontendo_answers: input.ontendoAnswers } : {}),
       ...(input.pickupAddress ? { pickup_address: normalizeSingle(input.pickupAddress), preferred_date: normalizeSingle(input.preferredDate ?? ""), preferred_time: normalizeSingle(input.preferredTime ?? ""), time_zone: "America/Vancouver" } : {}),
       email_provided: Boolean(email),
       note: note || undefined,

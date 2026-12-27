@@ -14,7 +14,9 @@ All enquiry/application calls through `src/lib/leadService.ts` are covered: cont
 branch booking, language, partnerships, free-trial/callback and paid offers,
 standalone Christmas offers, student assessments, employee applications, and the
 custom-package submission helper. Checkout payments, account registration, manual
-CRM records, Meta lead-ad imports, and historical leads are not backfilled.
+CRM records and Meta lead-ad imports are outside the automatic form path.
+Historical leads were not backfilled at initial activation; the owner subsequently
+authorized the one-time import recorded below.
 
 Existing validation, CAPTCHA, server rate limits, lead storage, coupon validation,
 Meta conversion tracking, and Resend notifications remain. There was already spam
@@ -45,13 +47,15 @@ the employee's displayed application ID is also retained. A newly opened form is
 a new submission. The same saved record is always used for worker retries.
 
 `ontendo-worker` claims up to five records per minute using database locks,
-two-minute leases, and claim tokens. Requests run in parallel with individual
-10-second timeouts. No request redirects are followed. Delivery outcomes:
+two-minute leases, and claim tokens. One batch runs at a time across all
+invocations. Requests run sequentially, 250 ms apart, with individual 10-second
+timeouts. A shared gate leaves at least one second between batches. No request redirects are followed. Delivery outcomes:
 
 - 201 with an ID: record success and the CRM ID.
 - 400, 401, 405 and other non-retryable responses: retain as `blocked`; no unchanged
   automatic retry. Correct the data/configuration before manually requeuing.
 - 429: retain as `pending`, respecting `Retry-After` seconds (also accepts dates).
+  Defer the remaining batch and pause the whole API key through the shared gate.
 - 5xx, timeout, network failure or malformed success: retain as `pending`, with
   exponential backoff starting at one minute and capped at one hour.
 - Worker interruption or failed result write: lease expires and the same saved ID
@@ -63,14 +67,20 @@ There is no automatic historical backfill or automatic deletion of failed leads.
 
 ## Field mapping and consent
 
-Only CRM contact fields are copied: name, optional email/phone, organisation,
+CRM contact fields are copied: name, optional email/phone, organisation,
 message/note/training goals/cover letter, and service/request/position. Existing
 first/last-name joining remains in `leadService`. Text is bounded to Ontendo's
 limits; original full submissions remain in `leads`. Canadian ten-digit phone
 numbers receive `+1`; unparseable optional numbers and invalid optional emails are
-omitted from the CRM request. No application documents, licence numbers, birth
-dates, or other structured application details are copied. A missing name is held
-for correction. No value/currency is sent because Ontendo's supplied contract does
+omitted from the CRM request. Following the owner’s December 27 API update,
+`answers` also includes other saved visitor-facing questions in form order,
+including application replies and document filenames (not the files themselves).
+Names/email/phone/company/message fields already represented in the request,
+unanswered questions, hidden conditional fields and technical tracking metadata
+are excluded. Multiple choices use their visible labels, joined with ", ".
+The mapper enforces 50 questions, 300 characters per question, 2,000 per answer
+and the total 64 KB JSON limit; original full submissions remain in Supabase.
+A missing name is held for correction. No value/currency is sent because Ontendo's supplied contract does
 not accept CAD; prices are not converted or relabelled.
 
 No ad-measurement cookie/consent banner was found in the project source. Therefore
@@ -129,8 +139,9 @@ from public.ontendo_lead_queue group by status, last_status;
 `body` is the delivery snapshot; editing only `leads` does not change it. For a
 blocked record, inspect/correct that snapshot privately, or fix the API key, then
 set `status='pending', next_attempt_at=now(), locked_until=null, claim_token=null`
-for that specific `lead_id`. Keep the same `lead_id`. Do not reset sent records or
-bulk retry unchanged 400s. Queue rows cascade-delete with their parent lead.
+for that specific `lead_id`. Keep the same `lead_id`. Only requeue a sent record
+for an explicitly authorized correction using Ontendo’s same-key update contract;
+never generate a new key or bulk retry unchanged 400s. Queue rows cascade-delete with their parent lead.
 
 ## Verification
 
@@ -227,6 +238,95 @@ supabase functions deploy submit-lead --remote=czygbsdelictijcmkucx --no-verify-
 
 Preserve the additive queue and its saved records. For the frontend, the guarded
 `python3 tmp/ontendo-release-20261226/rollback.py` refuses to overwrite an
-intervening release. Actual Ontendo API-key acceptance and successful CRM creation
-remain untested until an authorized real submission is delivered or the owner
-explicitly approves a synthetic CRM test lead.
+intervening release. At initial deployment, actual Ontendo API-key acceptance and
+CRM creation remained untested. The subsequent authorized backfill below now
+confirms successful real deliveries; no synthetic CRM test lead was created.
+
+## Authorized historical backfill — December 26, 2026
+
+The owner requested “Send all leads as well”. Inventory contained **70** saved
+leads: 14 contact enquiries and 56 student-assessment requests. None was already
+queued or delivered; none lacked a name or used an obvious reserved test-email
+domain. All 70 were mapped with the deployed `buildOntendoLead` helper and added
+to the private queue with `ON CONFLICT (lead_id) DO NOTHING`. Original leads and
+notification emails were untouched. Temporary contact-bearing SQL was private and
+deleted immediately after execution; retained evidence contains aggregate results.
+
+The existing worker and controlled additional batches delivered **70 distinct
+Ontendo leads**, each confirmed by HTTP 201 and a CRM ID. The same saved submission
+ID was used for every attempt. Final check: **0 unqueued, 0 pending/processing,
+0 blocked**. First acceptance: 2026-12-26 18:35:09.076+00. Final acceptance: 2026-12-26 18:39:50.293+00.
+
+One record was initially refused with HTTP 400. Its optional phone field was
+removed from the delivery snapshot, and the changed payload was accepted using
+the same submission ID. The original phone remains in `public.leads`. No unchanged
+400 was retried. All other deliveries succeeded without a correction. The original
+one-minute schedule remains active for future form submissions.
+
+Evidence and repeat-safe operation scripts: `tmp/ontendo-backfill-20261226/`.
+
+
+## Submission time and answers — December 27, 2026
+
+The owner supplied the updated API contract and authorized correcting the 70
+existing imports with their original keys. Ontendo accepts `submitted_at` and
+`answers` on POST; repeated keys can move the time earlier and fill empty answers,
+without changing stage, owner or notes.
+
+`20261227010000_ontendo_submission_details.sql` stamps queue inserts with the
+saved `leads.created_at`, formatted as UTC ISO 8601 with microseconds. Browser
+timestamps and delivery/import times are never used. The stored queue body is
+reused unchanged on retries. `ontendoAnswers.ts` maps saved form questions using
+current application labels and historical landing-form labels from Git history.
+Language forms capture their displayed translated area label; the free-trial
+form captures its contact-permission checkbox. Both are saved in the existing
+payload and included by the server. Empty answer lists are sent as `[]`.
+
+No other original CRM fields are rebuilt during correction. The correction uses
+the original queue body, `lead_id` key and stored `ontendo_id`. A guarded database
+transaction adds only the two fields and requeues those exact records. The worker
+blocks an ID mismatch rather than recording a new CRM ID as a successful update.
+The existing newer HTTP-400 record is outside the 70-record correction and is
+retained unchanged for review. No synthetic lead or notification email is sent.
+
+Validation: 33 server tests passed, including the localhost HTTP stand-in tests
+for corrections, duplicate keys, 400/429/503, ten-second timeout, honeypot, shared
+429 pause and ID mismatch detection. Forty focused frontend tests passed. The
+server TypeScript check passed. `supabase/tests/ontendoDetails.sql` passed in a
+rolled-back production rehearsal, testing authoritative timestamps, immutable
+retry bodies, exclusive batches, cooldown, lease recovery and access controls.
+The isolated frontend production build generated 140 routes and passed 1,584
+module/preload reference checks.
+
+`ONTENDO_API_KEY` remains in Supabase Dashboard → Edge Functions → Secrets.
+No new key, package, ad-consent behaviour or client-side API call was added.
+
+Release evidence, correction counts and original-key/CRM-ID verification are in
+`tmp/ontendo-timestamps-20261227/`. Evidence files contain aggregate counts and
+record identifiers, not contact details or API secrets. Correction SQL containing
+payloads is kept in a private temporary file and deleted after execution.
+
+Rollback: pause the worker cron, deploy the prior functions from
+`tmp/ontendo-timestamps-20261227/backend-before`, and apply the retained
+`rollback.sql` to restore the previous claim function. Keep all saved leads and
+queue bodies. Restart the existing cron only after verifying the restored worker.
+Previously accepted CRM corrections are retained.
+
+Files changed for this update:
+
+- `src/lib/leadService.ts`
+- `src/components/LanguageEnquiryForm.tsx`
+- `src/components/LanguageEnquiryForm.test.tsx`
+- `src/components/FreeTrialBooking.tsx`
+- `supabase/functions/_shared/ontendo.ts`
+- `supabase/functions/_shared/ontendoAnswers.ts`
+- `supabase/functions/ontendo-worker/index.ts`
+- `supabase/migrations/20261227010000_ontendo_submission_details.sql`
+- `supabase/tests/ontendo.test.ts`
+- `supabase/tests/ontendoAnswers.test.ts`
+- `supabase/tests/ontendoDetails.sql`
+- `docs/ONTENDO-INTEGRATION.md`
+- `public/christmas/index.html`
+- `public/christmas/form-assets/leadService-DDPy1N9m.js`
+- `public/christmas/form-assets/lead-form-C59YhVYm.js`
+- Generated website files under `public_html/`.
