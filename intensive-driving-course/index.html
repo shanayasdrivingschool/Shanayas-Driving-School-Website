@@ -13,6 +13,10 @@
       (function (w, d) {
         var isPrivate = function () { return /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(w.location.pathname); };
         if (isPrivate()) return;
+        // Backend-confirmed lead tracking owns all sales forms in this release.
+        // Compatibility bridge for GTM tag 18; remove after its migration is published.
+        w.sdsLeadTrackingVersion = 2;
+        w.__shanayaLeadListener = true;
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
         var pending = [], started = false, idle, frame, timer, paintObserver;
@@ -106,7 +110,7 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-MLHj_4P3.js"></script>
+    <script type="module" crossorigin src="/assets/index-pUgeuj0R.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CT3O9S4w.css">
       <link rel="alternate" hreflang="en-ca" href="https://www.shanayasdrivingschool.com/intensive-driving-course/" />
       <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/intensive-driving-course/" />
