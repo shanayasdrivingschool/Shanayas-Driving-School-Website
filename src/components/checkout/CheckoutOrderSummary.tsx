@@ -57,6 +57,7 @@ const SummaryItem = ({
         <div className="min-w-0">
           <h3 className="text-base font-black leading-tight text-slate-900 sm:text-lg">{item.title}</h3>
           <p className="mt-1 text-sm text-slate-500">{item.locationName}</p>
+          <p className="mt-1 text-sm text-slate-500">{item.sessionDetail}</p>
 
           {allowItemEditing && !isUsingDirectSelection ? (
             <div className="mt-4 flex flex-wrap items-center gap-3">

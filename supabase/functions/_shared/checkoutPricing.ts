@@ -149,7 +149,11 @@ const extraTitleById: Record<string, string> = {
 const roundMoney = (value: number) => Number(value.toFixed(2));
 const toCents = (value: number) => Math.round(value * 100);
 
-const getPricingTier = (locationId: string): PricingTier => pricingTierByLocationId[locationId] ?? "standard";
+const getPricingTier = (locationId: string): PricingTier => {
+  const tier = Object.prototype.hasOwnProperty.call(pricingTierByLocationId, locationId) ? pricingTierByLocationId[locationId] : undefined;
+  if (!tier) throw new Error("location_quote_required");
+  return tier;
+};
 
 const getCourseBasePrice = (
   pricing: {

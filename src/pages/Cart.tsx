@@ -253,6 +253,7 @@ const Cart = () => {
                                       {item.title}
                                     </Link>
                                     <p className="mt-1 text-xs leading-tight text-slate-500">{item.locationName}</p>
+                                    <p className="mt-1 text-xs leading-tight text-slate-600">{item.sessionDetail}</p>
                                     <p className="mt-0.5 text-xs leading-tight text-slate-500">
                                       {item.secondaryMetricLabel}: {item.secondaryMetricValue}
                                     </p>

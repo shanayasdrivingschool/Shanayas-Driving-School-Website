@@ -1,3 +1,4 @@
+import { isRoadTestService } from "@/lib/roadTestBooking";
 import { useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useCart } from "@/components/cart/CartProvider";
@@ -38,7 +39,7 @@ export const useCheckoutSelection = () => {
   const packageId = searchParams.get("package")?.trim() ?? "";
   const courseId = searchParams.get("course")?.trim() ?? "";
   const invoiceToken = searchParams.get("invoice")?.trim() ?? "";
-  const locationId = searchParams.get("location")?.trim() ?? officeLocation.id;
+  const locationId = searchParams.get("location")?.trim() ?? (isRoadTestService(courseId) ? "" : officeLocation.id);
   const quantity = parseSelectionQuantity(searchParams.get("quantity"));
   const lessonDurationMinutes = parseLessonDuration(searchParams.get("duration"));
   const addOnLessonCount = parseAddOnLessonCount(searchParams.get("lessons"));
@@ -94,7 +95,7 @@ export const useCheckoutSelection = () => {
     [addOnLessonCount, courseId, invoiceToken, lessonDurationMinutes, locationId, packageId, quantity],
   );
 
-  const isUsingDirectSelection = directSelectionItems.length > 0;
+  const isUsingDirectSelection = Boolean(courseId || packageId) && !invoiceToken;
   const activeItems = isUsingDirectSelection ? directSelectionItems : cartItems;
   const activePrimaryItem = activeItems[0];
   const heroImage = activePrimaryItem?.image ?? packageCatalog[0]?.image;

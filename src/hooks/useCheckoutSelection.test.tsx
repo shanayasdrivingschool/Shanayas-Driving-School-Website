@@ -12,3 +12,16 @@ it("preserves the requested custom lesson count and 60-minute duration without a
   expect(result.current.activeItems[0]).toMatchObject({ quantity: 3, customization: { lessonDurationMinutes: 60 } });
   expect(result.current.total).toBe(280.35);
 });
+
+it.each(["", "saanich", "unknown"])("blocks direct road-test checkout without an approved location: %s", location => {
+  const wrapper = ({ children }: { children: ReactNode }) => <MemoryRouter initialEntries={[`/checkout?course=mock-test-evaluation&location=${location}&duration=90`]}>{children}</MemoryRouter>;
+  const { result } = renderHook(useCheckoutSelection, { wrapper });
+  expect(result.current.activeItems).toHaveLength(0);
+  expect(result.current.total).toBe(0);
+});
+it.each([[60, 120, 126], [90, 99, 103.95]])("keeps mock %i-minute price and tax in checkout", (duration, price, total) => {
+  const wrapper = ({ children }: { children: ReactNode }) => <MemoryRouter initialEntries={[`/checkout?course=mock-test-evaluation&location=victoria&duration=${duration}`]}>{children}</MemoryRouter>;
+  const { result } = renderHook(useCheckoutSelection, { wrapper });
+  expect(result.current.activeItems[0]).toMatchObject({price, sessionDetail:`1 x ${duration} min class`});
+  expect(result.current.total).toBe(total);
+});

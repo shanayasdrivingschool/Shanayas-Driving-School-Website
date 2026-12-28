@@ -77,3 +77,10 @@ export const serviceLocationsById = Object.fromEntries(serviceLocations.map((loc
 
 export const officeLocation = serviceLocations.find((location) => location.id === "langford") ?? serviceLocations[0];
 export const publicServiceLocations = serviceLocations.filter((location) => location.id !== officeLocation.id);
+
+// Saanich pickup is listed in the branch coverage, but no checkout pricing tier
+// has been approved. Keep it distinct from priced locations; never alias Langford.
+export const roadTestLocationOptions: Pick<ServiceLocation, "id" | "name">[] = [
+  ...serviceLocations.map(({ id, name }) => ({ id, name })),
+  { id: "saanich", name: "Saanich" },
+];

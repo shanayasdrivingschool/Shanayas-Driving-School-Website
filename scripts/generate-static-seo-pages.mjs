@@ -1907,7 +1907,16 @@ const renderPageHtml = (template, page, content) => {
     html = replaceFallback(html, page, () => [
       `<h1>${escapeHtml(paidLanding.hero.h1)}</h1>`,
       para(paidLanding.hero.subhead),
-      ...(paidLanding.hero.priceHighlights ? [para(paidLanding.hero.priceHighlights.map((rate) => `${rate.detail}: ${rate.label}`).join(" · ")), para("Standard-area rates + GST. Courses, packages and eligible discounts may differ.")] : []),
+      ...(paidLanding.id === "road-test" ? [
+        `<h2>Road-test car and warm-up</h2>`,
+        para("Includes one hour of preparation and use of the school car for your ICBC road test."),
+        `<p><a href="/courses/lesson-road-test-prep-course/">Check car availability or view course details</a></p>`,
+        `<h2>Mock road test</h2>`,
+        para("Practise under test conditions and get instructor feedback. Choose a 60-minute or 90-minute mock evaluation."),
+        `<p><a href="/courses/mock-test-evaluation/">Request a mock test or view course details</a></p>`,
+        `<p><a href="/courses/road-test-prep-course/">Just need a preparation lesson?</a></p>`,
+        para("Select your area for a quote. Saanich enquiries require price and pickup confirmation. No payment to enquire; availability is confirmed before booking. You book your ICBC test separately; no pass is guaranteed."),
+      ] : paidLanding.hero.priceHighlights ? [para(paidLanding.hero.priceHighlights.map((rate) => `${rate.detail}: ${rate.label}`).join(" · ")), para("Standard-area rates + GST. Courses, packages and eligible discounts may differ.")] : []),
       para("Free callback. No payment required to enquire."),
       ...(paidLanding.supportProgramme ? [
         `<h2>${escapeHtml(paidLanding.pricingHeading)}</h2>`,

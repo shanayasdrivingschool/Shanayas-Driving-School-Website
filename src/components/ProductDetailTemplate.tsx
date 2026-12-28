@@ -44,11 +44,13 @@ type ProductDetailTemplateProps = {
   outlineSections: ProductOutlineSection[];
   outcomes: string[];
   stats: ProductDetailStat[];
-  locationOptions: ServiceLocation[];
+  locationOptions: Pick<ServiceLocation, "id" | "name">[];
   selectedLocationId: string;
   onLocationChange: (value: string) => void;
-  pricing: ProductLocationPricing;
-  selectedLocation: ServiceLocation;
+  pricing: ProductLocationPricing | null;
+  priceUnavailableMessage?: string;
+  enquiryAction?: ReactNode;
+  selectedLocation: Pick<ServiceLocation, "id" | "name">;
   lessonDurationSelector?: ReactNode;
   itemsSectionEyebrow: string;
   itemsSectionTitle: string;
@@ -82,6 +84,8 @@ const ProductDetailTemplate = ({
   selectedLocationId,
   onLocationChange,
   pricing,
+  priceUnavailableMessage,
+  enquiryAction,
   selectedLocation,
   lessonDurationSelector,
   itemsSectionEyebrow,
@@ -364,7 +368,7 @@ const ProductDetailTemplate = ({
 
               {lessonDurationSelector ? <div className="mt-5">{lessonDurationSelector}</div> : null}
 
-              <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-5">
+              {pricing ? <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-5">
                 <span className="rounded-full bg-[#1d52a1]/10 px-3 py-1 text-xs font-black uppercase tracking-[0.18em] text-[#1d52a1]">
                   {pricing.badge}
                 </span>
@@ -398,10 +402,11 @@ const ProductDetailTemplate = ({
                     <p className="text-sm leading-relaxed text-slate-600">{pricing.schedule}</p>
                   </div>
                 ) : null}
-              </div>
+              </div> : <p role="status" className="mt-6 rounded-2xl bg-blue-50 p-5 text-sm leading-relaxed text-slate-700">{priceUnavailableMessage ?? "Select your area to see your quote."}</p>}
 
               {purchaseConfigurator ? <div className="mt-6">{purchaseConfigurator}</div> : null}
 
+              {enquiryAction && <div className="mt-5">{enquiryAction}</div>}
               <div className="mt-6 responsive-cta-row">
                 {primaryCta.onClick ? (
                   <button type="button" onClick={primaryCta.onClick} className={siteCtaPrimaryClassName}>

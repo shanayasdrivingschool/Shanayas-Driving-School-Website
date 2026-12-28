@@ -1,6 +1,9 @@
+import RoadTestEnquiry from "@/components/RoadTestEnquiry";
+import { useRoadTestSelection } from "@/hooks/useRoadTestSelection";
+import { formatCad, isRoadTestService, roadTestQuote, roadTestServices, type RoadTestServiceId } from "@/lib/roadTestBooking";
 import EraCourseContent, { EraCourseActions } from "@/components/EraCourseContent";
 import { eraCourseContent } from "@/data/eraCourseContent";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/components/cart/CartProvider";
@@ -23,7 +26,7 @@ import { packageCatalog } from "@/data/packageCatalog";
 import type { LessonDurationMinutes } from "@/data/productTypes";
 import { usePublicCourses } from "@/hooks/usePublicCourses";
 import { useToast } from "@/hooks/use-toast";
-import { officeLocation, serviceLocations, serviceLocationsById } from "@/data/serviceLocations";
+import { officeLocation, serviceLocations, serviceLocationsById, roadTestLocationOptions } from "@/data/serviceLocations";
 import { clearCheckoutPaymentSession } from "@/lib/checkoutPaymentSession";
 import { sanitizeCartEntryCustomization } from "@/lib/cart";
 import { buildCustomClassCustomization, writeCustomClassPlan } from "@/lib/customClassPlan";
@@ -52,6 +55,12 @@ const CourseProductPage = () => {
   const [selectedAddOnLessonCount, setSelectedAddOnLessonCount] = useState(0);
   const [learningObjective, setLearningObjective] = useState("");
 
+  const roadSelection = useRoadTestSelection(slug ?? "");
+  const isRoadCourse = isRoadTestService(slug ?? "");
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [enquiryService, setEnquiryService] = useState<RoadTestServiceId | "">(isRoadTestService(slug ?? "") ? slug as RoadTestServiceId : "");
+  useEffect(() => { if (slug && isRoadTestService(slug)) setEnquiryService(slug); }, [slug]);
+
   if (!course) {
     return <NotFound />;
   }
@@ -60,20 +69,23 @@ const CourseProductPage = () => {
   const canSelectLessonDuration = isCourseLessonDurationSelectable(course);
   const canAddLessons = isCourseAddOnLessonSelectable(course);
   const maxAddOnLessonCount = getCourseMaxAddOnLessonCount(course);
-  const addOnLessonCount = canAddLessons ? selectedAddOnLessonCount : 0;
+  const addOnLessonCount = canAddLessons ? (isRoadCourse ? roadSelection.addOnLessonCount : selectedAddOnLessonCount) : 0;
   const addOnLessonPrice = getCourseAddOnLessonPrice(course);
   const addOnLessonTotal = getCourseAddOnLessonTotal(course, addOnLessonCount);
   const addOnLessonSummary = formatCourseAddOnLessonSummary(course, addOnLessonCount);
   const selectedLessonDuration = canSelectLessonDuration
-    ? selectedLessonDurationOverride ?? getDefaultCourseLessonDuration(course)
+    ? (isRoadCourse ? roadSelection.duration : selectedLessonDurationOverride) ?? getDefaultCourseLessonDuration(course)
     : undefined;
   const pricingMap = createCourseLocationPricing(course, selectedLessonDuration, addOnLessonCount);
   const basePricingMap = createCourseLocationPricing(course, selectedLessonDuration);
-  const selectedLocation = serviceLocationsById[selectedLocationId] ?? officeLocation;
-  const pricing = pricingMap[selectedLocation.pricingTier];
-  const basePricing = basePricingMap[selectedLocation.pricingTier];
+  const locationId = isRoadCourse ? roadSelection.locationId : selectedLocationId;
+  const knownLocation = Object.prototype.hasOwnProperty.call(serviceLocationsById, locationId) ? serviceLocationsById[locationId] : undefined;
+  const selectedLocation = knownLocation ?? { id: locationId, name: locationId === "saanich" ? "Saanich" : "Select your area" };
+  const quote = isRoadTestService(course.id) ? roadTestQuote(course.id, locationId, selectedLessonDuration, addOnLessonCount) : null;
+  const pricing = knownLocation ? (quote ? { ...pricingMap[knownLocation.pricingTier], amount: quote.subtotal, label: `${formatCad(quote.subtotal)} + GST`, note: `GST: ${formatCad(quote.estimatedTaxes)}. Total including GST: ${formatCad(quote.total)}. Availability and pickup arrangements are confirmed before booking.` } : pricingMap[knownLocation.pricingTier]) : null;
+  const basePricing = knownLocation ? basePricingMap[knownLocation.pricingTier] : null;
   const outlineSections = courseModulesById[course.id] ?? [];
-  const totalCustomClassEstimate = pricing.amount * selectedClassCount;
+  const totalCustomClassEstimate = (pricing?.amount ?? 0) * selectedClassCount;
   const customClassCustomization = isCustomClassCourse
     ? buildCustomClassCustomization(learningObjective, selectedLessonDuration)
     : undefined;
@@ -87,7 +99,7 @@ const CourseProductPage = () => {
     .join(" + ");
 
   const updateAddOnLessonCount = (nextCount: number) => {
-    setSelectedAddOnLessonCount(
+    (isRoadCourse ? roadSelection.setAddOnLessonCount : setSelectedAddOnLessonCount)(
       Math.min(maxAddOnLessonCount, Math.max(0, Number.isFinite(nextCount) ? Math.floor(nextCount) : 0)),
     );
   };
@@ -116,6 +128,7 @@ const CourseProductPage = () => {
   };
 
   const handleAddToCart = () => {
+    if (!knownLocation) { setEnquiryOpen(true); return; }
     clearCheckoutPaymentSession();
     rememberCustomClassPlan();
     addCourse({
@@ -134,6 +147,7 @@ const CourseProductPage = () => {
     });
   };
   const handleBuyNow = () => {
+    if (!knownLocation) { setEnquiryOpen(true); return; }
     clearCheckoutPaymentSession();
     rememberCustomClassPlan();
     const searchParams = new URLSearchParams({
@@ -198,17 +212,18 @@ const CourseProductPage = () => {
   const isEraCourse = course.id === "seniors-driving-course";
 
   return (
+    <>
     <ProductDetailTemplate
       eyebrow="Course detail"
       title={isEraCourse ? eraCourseContent.title : course.title}
       description={isEraCourse ? eraCourseContent.summary : course.description}
       backgroundImage={isEraCourse ? eraCourseContent.heroImage : course.image}
       overviewTitle={isEraCourse ? "Your ERA preparation plan" : undefined}
-      heroActions={isEraCourse ? <EraCourseActions /> : undefined}
+      heroActions={isEraCourse ? <EraCourseActions /> : isRoadCourse ? <button type="button" onClick={() => setEnquiryOpen(true)} className="min-h-12 rounded-full bg-[#C91F24] px-6 py-3 font-bold text-white">{roadTestServices.find(s => s.id === course.id)?.action}</button> : undefined}
       beforeRelatedContent={isEraCourse ? <EraCourseContent /> : undefined}
       heroImagePosition="center 38%"
       sectionLabel="Course"
-      detailLabel={course.detail}
+      detailLabel={isRoadCourse ? lessonDurationLabel : course.detail}
       levelLabel={isEraCourse ? "ERA preparation" : course.level}
       formatLabel={course.deliveryFormat}
       highlights={course.highlights}
@@ -218,10 +233,12 @@ const CourseProductPage = () => {
         { label: "Course level", value: course.level },
         { label: canAddLessons ? "Package includes" : "Lesson duration", value: lessonDurationLabel },
       ]}
-      locationOptions={serviceLocations}
+      locationOptions={isRoadCourse ? roadTestLocationOptions : serviceLocations}
       selectedLocationId={selectedLocation.id}
-      onLocationChange={setSelectedLocationId}
+      onLocationChange={isRoadCourse ? roadSelection.setLocationId : setSelectedLocationId}
       pricing={pricing}
+      priceUnavailableMessage={locationId === "saanich" ? "Request a Saanich quote. We’ll confirm the price, pickup arrangements and availability before you book." : "Select your area to see your quote. You can also enquire without paying."}
+      enquiryAction={isRoadCourse && knownLocation ? <button type="button" onClick={() => setEnquiryOpen(true)} className="min-h-12 font-bold text-[#1d52a1] underline underline-offset-4">{roadTestServices.find(s => s.id === course.id)?.action} — no payment to enquire</button> : undefined}
       selectedLocation={selectedLocation}
       lessonDurationSelector={
         canSelectLessonDuration ? (
@@ -237,7 +254,7 @@ const CourseProductPage = () => {
                     type="button"
                     role="radio"
                     aria-checked={isSelected}
-                    onClick={() => setSelectedLessonDurationOverride(duration)}
+                    onClick={() => isRoadCourse ? roadSelection.setDuration(duration) : setSelectedLessonDurationOverride(duration)}
                     className={`rounded-2xl border px-4 py-3 text-sm font-black transition-colors ${
                       isSelected
                         ? "border-[#1d52a1] bg-[#1d52a1]/10 text-[#1d52a1]"
@@ -245,6 +262,7 @@ const CourseProductPage = () => {
                     }`}
                   >
                     {duration}-minute class
+                    {isRoadTestService(course.id) && roadTestQuote(course.id, locationId, duration) && <span className="mt-1 block text-xs">{formatCad(roadTestQuote(course.id, locationId, duration)!.subtotal)} + GST</span>}
                   </button>
                 );
               })}
@@ -314,7 +332,7 @@ const CourseProductPage = () => {
               </label>
             </div>
           </section>
-        ) : canAddLessons ? (
+        ) : canAddLessons && pricing && basePricing ? (
           <section className="rounded-3xl border border-slate-200 bg-white p-5">
             <h3 className="text-xl font-black text-slate-900">Add practice lessons</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -380,7 +398,7 @@ const CourseProductPage = () => {
       }
       itemsSectionEyebrow="Pair"
       itemsSectionTitle="Courses that pair well with this one"
-      itemsSectionDescription={isEraCourse ? "Explore related lessons with your instructor if your preparation plan would benefit from extra practice." : "Use the same detail-page pattern to move between related course pages and build a cleaner lesson sequence."}
+      itemsSectionDescription={isEraCourse ? "Explore related lessons with your instructor if your preparation plan would benefit from extra practice." : "Explore related lessons and choose the support that fits your goals."}
       items={relatedCourses.map((item) => ({
         id: item.id,
         title: item.title,
@@ -391,14 +409,16 @@ const CourseProductPage = () => {
       browseSectionTitle="Packages that include this course"
       browseItems={browsePackages}
       primaryCta={{
-        label: "Buy now",
+        label: isRoadCourse && !knownLocation ? "Request availability and quote" : "Buy now",
         onClick: handleBuyNow,
       }}
       secondaryCta={{
         label: "Add to cart",
-        onClick: handleAddToCart,
+        onClick: !isRoadCourse || knownLocation ? handleAddToCart : undefined,
       }}
     />
+    {isRoadCourse && <RoadTestEnquiry sourcePage={`/courses/${course.id}/`} landingPageId="road-test" formLocation="popup" service={enquiryService} onServiceChange={setEnquiryService} locationId={locationId} open={enquiryOpen} onOpenChange={setEnquiryOpen} />}
+    </>
   );
 };
 

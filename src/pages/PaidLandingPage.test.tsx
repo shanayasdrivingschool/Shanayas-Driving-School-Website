@@ -13,7 +13,7 @@ vi.mock("@/lib/supabaseClient", () => ({ supabase: { functions: { invoke: backen
 vi.mock("@/lib/leadService", async importOriginal => { const real = await importOriginal<typeof import("@/lib/leadService")>(); return { ...real, submitFreeTrialLead: vi.fn(real.submitFreeTrialLead) }; });
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: vi.fn() }));
 
-const renderPage = (pageId: "road-test" | "beginner" = "road-test") => render(
+const renderPage = (pageId: "road-test" | "beginner" = "beginner") => render(
   <MemoryRouter initialEntries={[paidLandingPages.find((page) => page.id === pageId)!.path]}>
     <PaidLandingPage pageId={pageId} />
   </MemoryRouter>,
@@ -28,8 +28,8 @@ const fillContacts = () => {
 const fillForm = (course = "Road Test Package") => {
   fillContacts();
   const dialog = within(screen.getByRole("dialog"));
-  fireEvent.click(dialog.getByRole("button", { name: "Next", exact: true }));
-  fireEvent.click(dialog.getByRole("radio", { name: course, exact: true }));
+  fireEvent.click(dialog.getByRole("button", { name: "Next" }));
+  fireEvent.click(dialog.getByRole("radio", { name: course }));
 };
 const conversions = () => window.dataLayer.filter((event: { event?: string }) => event.event === "lead_submit");
 
@@ -56,6 +56,13 @@ describe("paid landing callbacks", () => {
     const view = render(<MemoryRouter initialEntries={[config.path]}><PaidLandingPage pageId={config.id} /></MemoryRouter>);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(config.hero.h1);
+    if (config.id === "road-test") {
+      expect(screen.getByRole("region", { name: "Choose road-test support" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Check car availability" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Request a mock test" })).toBeInTheDocument();
+      expect(conversions()).toHaveLength(0);
+      return; // Road-test contact choices and submission cases have dedicated integration coverage.
+    }
     expect(view.container.querySelectorAll("main > section")).toHaveLength(8);
     expect(view.container.querySelector("footer")).toBeTruthy();
     expect(view.container.querySelectorAll("#learner-review-slides figure")).toHaveLength(featuredGoogleReviews.length);
@@ -76,7 +83,7 @@ describe("paid landing callbacks", () => {
     expect(within(dialog).getAllByRole("textbox").map(input => input.getAttribute("name"))).toEqual(["fullName", "email", "phone"]);
     expect(within(dialog).queryByRole("radio")).not.toBeInTheDocument();
     fillContacts();
-    fireEvent.click(within(dialog).getByRole("button", { name: "Next", exact: true }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "Next" }));
     expect(within(dialog).getAllByRole("radio").map(input => input.getAttribute("value"))).toEqual(["Mock Road Test", "Road Test Package", "Beginners Driving Package", "Single Lesson or Refresher", "Just Searching Now"]);
     expect(within(dialog).getAllByRole("radio")[0]).toHaveFocus();
     expect(within(dialog).queryByRole("textbox")).not.toBeInTheDocument();
@@ -119,7 +126,7 @@ describe("paid landing callbacks", () => {
     expect(conversions()).toHaveLength(0);
   });
 
-  it.each(paidLandingPages.filter((page) => !page.supportProgramme))("links $id course cards to their booking pages without opening a callback", (config) => {
+  it.each(paidLandingPages.filter((page) => !page.supportProgramme && page.id !== "road-test"))("links $id course cards to their booking pages without opening a callback", (config) => {
     render(<MemoryRouter initialEntries={[config.path]}><PaidLandingPage pageId={config.id} /></MemoryRouter>);
     const links = screen.getAllByRole("link", { name: "Book Your Course Now" });
     expect(links).toHaveLength(config.products.length);
@@ -147,7 +154,7 @@ describe("paid landing callbacks", () => {
       fullName: "Test Learner", phone: "2505550123", email: "learner@example.com", goal: "Road Test Package", intent: "lesson_plan_request",
       note: "Free callback requested. Course interest: Road Test Package.",
       marketingConsent: false,
-      attribution: expect.objectContaining({ gclid: "test-click", utmCampaign: "test-campaign", adGroup: "road-test", landingPageId: "road-test" }),
+      attribution: expect.objectContaining({ gclid: "test-click", utmCampaign: "test-campaign", adGroup: "road-test", landingPageId: "beginner" }),
     }));
     await act(async () => resolveLead({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } }));
     expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("You’ll receive a call shortly");
@@ -171,15 +178,15 @@ describe("paid landing callbacks", () => {
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     openForm();
     const reopened = within(screen.getByRole("dialog"));
-    expect(reopened.getByRole("radio", { name: "Road Test Package", exact: true })).toBeChecked();
-    fireEvent.click(reopened.getByRole("button", { name: "Back", exact: true }));
+    expect(reopened.getByRole("radio", { name: "Road Test Package" })).toBeChecked();
+    fireEvent.click(reopened.getByRole("button", { name: "Back" }));
     expect(reopened.getByLabelText(/Full name/)).toHaveValue("Test Learner");
     expect(reopened.getByLabelText(/Email address/)).toHaveValue("learner@example.com");
-    fireEvent.click(reopened.getByRole("button", { name: "Next", exact: true }));
+    fireEvent.click(reopened.getByRole("button", { name: "Next" }));
     fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("We could not send your request");
     expect(conversions()).toHaveLength(0);
-    expect(within(screen.getByRole("dialog")).getByRole("radio", { name: "Road Test Package", exact: true })).toBeChecked();
+    expect(within(screen.getByRole("dialog")).getByRole("radio", { name: "Road Test Package" })).toBeChecked();
     const firstId = vi.mocked(submitFreeTrialLead).mock.calls[0][0].leadId;
     fireEvent.submit(screen.getByRole("form", { name: "Request a callback" }));
     await within(screen.getByRole("dialog")).findByRole("status");
@@ -203,7 +210,7 @@ describe("paid landing callbacks", () => {
     submit(); expect(dialog.getByRole("alert")).toHaveTextContent("Choose a course");
     expect(getCaptchaVerification).not.toHaveBeenCalled();
     expect(submitFreeTrialLead).not.toHaveBeenCalled();
-    fireEvent.click(dialog.getByRole("radio", { name: "Mock Road Test", exact: true }));
+    fireEvent.click(dialog.getByRole("radio", { name: "Mock Road Test" }));
     vi.mocked(getCaptchaVerification).mockRejectedValueOnce(new Error("captcha unavailable"));
     submit();
     await waitFor(() => expect(dialog.getByRole("alert")).toHaveTextContent("We could not send"));
@@ -221,16 +228,15 @@ describe("paid landing callbacks", () => {
   });
 
   it("shows the correct road-test options and tracks calls separately", () => {
-    const { container } = renderPage();
-    const cards = [...container.querySelectorAll("article")];
-    expect(cards).toHaveLength(3);
-    expect(within(cards[0]).getByText("$133.50")).toBeInTheDocument();
-    expect(within(cards[1]).getByText("$120")).toBeInTheDocument();
-    expect(within(cards[1]).getByText(/\$99 CAD.*90 minutes/)).toBeInTheDocument();
-    expect(within(cards[2]).getByText("$250")).toBeInTheDocument();
-    expect(within(cards[2]).getByText(/Optional 60-minute practice lessons: \$89/)).toBeInTheDocument();
+    renderPage("road-test");
+    fireEvent.change(screen.getByLabelText("Your lesson or pickup area"), { target: { value: "victoria" } });
+    const choices = within(screen.getByRole("region", { name: "Choose road-test support" }));
+    expect(choices.getByText("CA$250 + GST")).toBeInTheDocument();
+    expect(choices.getByText("60 minutes: CA$120 + GST")).toBeInTheDocument();
+    expect(choices.getByText("90 minutes: CA$99 + GST")).toBeInTheDocument();
+    expect(choices.getByText("90 minutes: CA$133.50 + GST")).toBeInTheDocument();
     const callLink = screen.getAllByRole("link", { name: /Call \(250\)/ })[0];
-    callLink.addEventListener("click", (event) => event.preventDefault());
+    callLink.addEventListener("click", event => event.preventDefault());
     fireEvent.click(callLink);
     expect(window.dataLayer.filter((event: { event?: string }) => event.event === "click_to_call")).toHaveLength(1);
     expect(conversions()).toHaveLength(0);
@@ -242,8 +248,15 @@ describe("playbook variant enquiries", () => {
   it.each(paidLandingVariants)("renders the $id audience with the compact lead form", (variant) => {
     const view = render(<MemoryRouter initialEntries={[getPaidLandingVariantUrl(variant)]}><PaidLandingPage pageId={variant.pageId} /></MemoryRouter>);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(variant.heading);
-    expect(screen.getByRole("heading", { name: variant.choicesHeading })).toBeInTheDocument();
+    if (variant.pageId !== "road-test") expect(screen.getByRole("heading", { name: variant.choicesHeading })).toBeInTheDocument();
     expect(screen.getByRole("form", { name: "Contact our team" })).toBeInTheDocument();
+    if (variant.pageId === "road-test") {
+      expect(screen.getByRole("region", { name: "Choose road-test support" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Check car availability" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Request a mock test" })).toBeInTheDocument();
+      expect(conversions()).toHaveLength(0);
+      return; // Road-test contact choices and submission cases have dedicated integration coverage.
+    }
     expect(view.container.querySelectorAll("main > section")).toHaveLength(8);
     expect(screen.queryByRole("form", { name: "Request a callback" })).not.toBeInTheDocument();
     expect(view.container.querySelectorAll("main > section")[1]).toHaveAttribute("aria-labelledby", "pricing-heading");
@@ -274,11 +287,40 @@ describe("playbook variant enquiries", () => {
 describe("conversion coverage for every paid landing page", () => {
   it.each(paidLandingPages)("$path: embedded and popup use confirmed IDs with independent new enquiries", async config => {
     render(<MemoryRouter initialEntries={[config.path]}><PaidLandingPage pageId={config.id} /></MemoryRouter>);
+    if (config.id === "road-test") {
+      const embedded = within(screen.getByRole("form", { name: "Contact our team" }));
+      fireEvent.change(embedded.getByLabelText("Requested service"), { target: { value: "mock-test-evaluation" } });
+      fireEvent.change(embedded.getByLabelText("Full name"), { target: { value: "Tracking QA" } });
+      fireEvent.change(embedded.getByLabelText("Phone number (required)"), { target: { value: "2505550123" } });
+      fireEvent.click(embedded.getByRole("button", { name: "Next" }));
+      expect(conversions()).toHaveLength(0);
+      const form = screen.getByRole("form", { name: "Contact our team" });
+      fireEvent.submit(form); fireEvent.submit(form);
+      await waitFor(() => expect(conversions()).toHaveLength(1));
+      expect(backend.invoke).toHaveBeenCalledTimes(1);
+      expect(conversions()[0]).toMatchObject({ form_location: "embedded", landing_page_id: config.id });
+      backend.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000002" } });
+      fireEvent.click(screen.getByRole("button", { name: "Check car availability" }));
+      const popup = within(screen.getByRole("dialog"));
+      fireEvent.change(popup.getByLabelText("Full name"), { target: { value: "Tracking QA" } });
+      fireEvent.click(popup.getByRole("radio", { name: "Email" }));
+      fireEvent.change(popup.getByLabelText("Email address (required)"), { target: { value: "qa@example.com" } });
+      fireEvent.click(popup.getByRole("button", { name: "Next" }));
+      expect(conversions()).toHaveLength(1);
+      fireEvent.submit(popup.getByRole("form")); fireEvent.submit(popup.getByRole("form"));
+      await waitFor(() => expect(conversions()).toHaveLength(2));
+      expect(backend.invoke).toHaveBeenCalledTimes(2);
+      expect(conversions()[1]).toMatchObject({ form_location: "popup", landing_page_id: config.id });
+      fireEvent.click(screen.getByRole("button", { name: "Close" }));
+      fireEvent.click(screen.getByRole("button", { name: "Check car availability" }));
+      expect(conversions()).toHaveLength(2);
+      return;
+    }
     const embedded = within(screen.getByRole("form", { name: "Contact our team" }));
     for (const [label, value] of [["Full name", "Tracking QA"], ["Email address", "qa@example.com"], ["Phone number", "2505550123"]]) fireEvent.change(embedded.getByLabelText(label), { target: { value } });
     fireEvent.click(embedded.getByRole("button", { name: "Next" }));
     expect(conversions()).toHaveLength(0);
-    fireEvent.click(embedded.getByRole("radio", { name: "Just Searching Now", exact: true }));
+    fireEvent.click(embedded.getByRole("radio", { name: "Just Searching Now" }));
     const form = screen.getByRole("form", { name: "Contact our team" });
     fireEvent.submit(form); fireEvent.submit(form);
     await waitFor(() => expect(conversions()).toHaveLength(1));

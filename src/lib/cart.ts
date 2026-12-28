@@ -1,3 +1,4 @@
+import { isRoadTestService } from "@/lib/roadTestBooking";
 import type { CourseCatalogItem } from "@/data/courseCatalog";
 import { courseCatalogById } from "@/data/courseCatalog";
 import { optionalExtrasById } from "@/data/optionalExtras";
@@ -238,7 +239,8 @@ const getLessonSummaryWithDuration = (
 };
 
 export const buildCartItem = (entry: CartEntry): CartItem | null => {
-  const location = serviceLocationsById[entry.locationId] ?? officeLocation;
+  const location = Object.prototype.hasOwnProperty.call(serviceLocationsById, entry.locationId) ? serviceLocationsById[entry.locationId] : undefined;
+  if (!location) return null;
   const quantity =
     Number.isFinite(entry.quantity) && entry.quantity > 0 ? Math.max(1, Math.floor(entry.quantity)) : 1;
 
@@ -379,13 +381,13 @@ export const buildCartItem = (entry: CartEntry): CartItem | null => {
     price,
     quantity,
     sessionCount: lessonSummary.totalSessions + addOnLessonCount,
-    sessionDetail: [course.detail || lessonSummary.durationLabel, addOnLessonSummary].filter(Boolean).join(" + "),
+    sessionDetail: [lessonDurationMinutes ? lessonSummary.durationLabel : course.detail || lessonSummary.durationLabel, addOnLessonSummary].filter(Boolean).join(" + "),
     secondaryMetricLabel: "Course format",
     secondaryMetricValue: course.deliveryFormat,
     secondaryMetricDetail: course.level,
     levelLabel: course.level,
     deliveryFormat: course.deliveryFormat,
-    editHref: `/courses/${course.id}`,
+    editHref: isRoadTestService(course.id) ? `/courses/${course.id}?${new URLSearchParams({ location: location.id, ...(lessonDurationMinutes ? { duration: String(lessonDurationMinutes) } : {}), ...(addOnLessonCount ? { lessons: String(addOnLessonCount) } : {}) })}` : `/courses/${course.id}`,
     customization,
   };
 };
@@ -413,7 +415,7 @@ export const sanitizeCartEntries = (value: unknown): CartEntry[] => {
         : typeof entry.packageId === "string"
           ? entry.packageId.trim()
           : "";
-    const locationId = typeof entry.locationId === "string" ? entry.locationId.trim() : officeLocation.id;
+    const locationId = typeof entry.locationId === "string" ? entry.locationId.trim() : isRoadTestService(productId) ? "" : officeLocation.id;
     const customization = sanitizeCartEntryCustomization(entry.customization);
     const quantity =
       typeof entry.quantity === "number" && Number.isFinite(entry.quantity)
@@ -431,7 +433,8 @@ export const sanitizeCartEntries = (value: unknown): CartEntry[] => {
       return;
     }
 
-    const normalizedLocationId = serviceLocationsById[locationId] ? locationId : officeLocation.id;
+    if (!Object.prototype.hasOwnProperty.call(serviceLocationsById, locationId)) return;
+    const normalizedLocationId = locationId;
     const key = getCartItemKey(itemType, productId, normalizedLocationId);
     const existingEntry = mergedEntries.get(key);
 

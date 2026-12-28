@@ -2,6 +2,10 @@ import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
 import { consultationCourses } from "@/data/consultationCourses";
 import LocationContact from "@/components/LocationContact";
 import ContactSection from "@/components/ContactSection";
+import RoadTestChoices from "@/components/RoadTestChoices";
+import RoadTestEnquiry from "@/components/RoadTestEnquiry";
+import { useRoadTestSelection } from "@/hooks/useRoadTestSelection";
+import type { RoadTestServiceId } from "@/lib/roadTestBooking";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, MapPin, MessageCircle, Phone, Star } from "lucide-react";
@@ -20,11 +24,10 @@ import { paidLandingOffers } from "@/data/paidLandingOffers";
 import { googleReviewsUrl, rating, ratingCheckedOn, reviewCount } from "@/data/beginnerCourseLanding";
 import { getCaptchaVerification } from "@/lib/captcha";
 import { pushCallbackOpen, pushClickToCall, pushLandingCtaClick, pushLandingFormStart, pushLandingView } from "@/lib/analytics";
-import type { PaidLeadAttribution } from "@/lib/leadService";
+import { readPaidLandingAttribution as readAttribution } from "@/lib/paidLandingAttribution";
 
 const PHONE_DISPLAY = "(250) 542-3673";
 const PHONE_HREF = "tel:+12505423673";
-const ATTRIBUTION_KEY = "shanayas_paid_landing_attribution";
 const primaryButton = "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#C91F24] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#ad191e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-300 disabled:cursor-not-allowed disabled:opacity-60";
 const textLink = "inline-flex min-h-[44px] items-center gap-2 font-bold text-[#1d52a1] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200";
 const fieldClassName = "mt-1.5 min-h-[48px] w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 focus:border-[#1d52a1] focus:outline-none focus:ring-2 focus:ring-blue-200";
@@ -34,40 +37,6 @@ type CtaHandler = (location: string, trigger: HTMLElement, packageName?: string)
 const createLeadId = () => typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
   ? crypto.randomUUID() : `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
-const cleanAttributionValue = (value: string | null) => value?.trim().slice(0, 300) || undefined;
-
-const readAttribution = (landingPageId: string): PaidLeadAttribution => {
-  if (typeof window === "undefined") return { landingPageId };
-
-  let saved: PaidLeadAttribution = {};
-  try {
-    saved = JSON.parse(window.sessionStorage.getItem(ATTRIBUTION_KEY) ?? "{}") as PaidLeadAttribution;
-  } catch {
-    saved = {};
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const next: PaidLeadAttribution = {
-    ...saved,
-    landingPageId,
-    campaign: cleanAttributionValue(params.get("campaign")) ?? saved.campaign,
-    adGroup: cleanAttributionValue(params.get("adgroup")) ?? saved.adGroup,
-    gclid: cleanAttributionValue(params.get("gclid")) ?? saved.gclid,
-    utmSource: cleanAttributionValue(params.get("utm_source")) ?? saved.utmSource,
-    utmMedium: cleanAttributionValue(params.get("utm_medium")) ?? saved.utmMedium,
-    utmCampaign: cleanAttributionValue(params.get("utm_campaign")) ?? saved.utmCampaign,
-    utmContent: cleanAttributionValue(params.get("utm_content")) ?? saved.utmContent,
-    utmTerm: cleanAttributionValue(params.get("utm_term")) ?? saved.utmTerm,
-  };
-
-  try {
-    window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(next));
-  } catch {
-    // The lead can still be submitted when storage is disabled.
-  }
-
-  return next;
-};
 
 const CallLink = ({ tracking, location, className = "", short = false }: { tracking: TrackingContext; location: string; className?: string; short?: boolean }) => (
   <a href={PHONE_HREF} onClick={() => pushClickToCall(tracking, location)} className={`inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-sm font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 ${className}`}>
@@ -323,6 +292,8 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
   const viewedPathRef = useRef("");
   const [callbackOpen, setCallbackOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string>();
+  const [roadService, setRoadService] = useState<RoadTestServiceId | "">("");
+  const roadSelection = useRoadTestSelection("road-test-landing");
   const tracking = useMemo<TrackingContext>(() => ({ landingVariant: variant?.id, landingPageId: config.id, sourcePage: location.pathname, contentGroup: config.analytics.contentGroup, funnel: config.analytics.funnel }), [config, location.pathname, variant]);
 
   useEffect(() => {
@@ -355,11 +326,12 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
               <p className="text-sm font-semibold text-blue-200">{config.hero.eyebrow}</p>
               <h1 id="landing-heading" className="mt-3 max-w-2xl text-[2rem] font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.25rem]" style={{ textWrap: "balance" }}>{config.hero.h1}</h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{config.hero.subhead}</p>
-              {config.hero.priceHighlights && <div className="mt-4" aria-label="Standard lesson rates">
+              {config.id === "road-test" && <RoadTestChoices locationId={roadSelection.locationId} onLocationChange={roadSelection.setLocationId} onChoose={(service, trigger) => { setRoadService(service); onPrimaryCta("road-test-choice", trigger); }} />}
+              {config.id !== "road-test" && config.hero.priceHighlights && <div className="mt-4" aria-label="Standard lesson rates">
                 <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">{config.hero.priceHighlights.map((rate) => <p key={rate.detail}>{rate.detail}: {rate.label}</p>)}</div>
                 <p className="mt-1 text-xs leading-relaxed text-white/75">Standard-area rates + GST. Courses, packages and eligible discounts may differ.</p>
               </div>}
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+              <div className={`${config.id === "road-test" ? "hidden" : "flex"} mt-5 flex-col gap-2 sm:flex-row`}>
                 <button type="button" onClick={(event) => onPrimaryCta("hero", event.currentTarget)} className={primaryButton}>Book My Free Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
                 <CallLink tracking={tracking} location="hero" className="border border-white/40 hover:bg-white/10" />
               </div>
@@ -379,13 +351,13 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
           </div>
         </section>
         {config.supportProgramme && <RoadTestConfidencePackages onPrimaryCta={onPrimaryCta} />}
-        {variant ? <VariantLessonChoices variant={variant} onChoose={(title, trigger) => onPrimaryCta("lesson-choice", trigger, title)} /> : !config.supportProgramme && <PackageCards config={config} tracking={tracking} />}
+        {config.id !== "road-test" && (variant ? <VariantLessonChoices variant={variant} onChoose={(title, trigger) => onPrimaryCta("lesson-choice", trigger, title)} /> : !config.supportProgramme && <PackageCards config={config} tracking={tracking} />)}
         <PaidLandingReviews reviews={reviews} prioritised />
         <InstructorAndVehicle />
         {config.supportProgramme ? <RoadTestConfidenceStages /> : <HowItWorks config={config} variant={variant} />}
         <FAQAndAreas config={config} />
         <LandingMediaGallery />
-        <ContactSection landingPageId={tracking.landingPageId} landingVariant={tracking.landingVariant} />
+        {config.id === "road-test" ? <section id="contact-enquiry" className="border-y border-slate-200 bg-slate-50 px-4 py-8"><div className="mx-auto max-w-xl"><h2 className="mb-4 text-2xl font-bold">Ask about road-test availability</h2><RoadTestEnquiry formLocation="embedded" sourcePage={location.pathname} service={roadService} onServiceChange={setRoadService} locationId={roadSelection.locationId} /></div></section> : <ContactSection landingPageId={tracking.landingPageId} landingVariant={tracking.landingVariant} />}
       </main>
       <footer className="border-t border-white/15 bg-[#0B1A33] py-8 text-white">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 sm:px-6 lg:flex-row">
@@ -393,7 +365,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
           <nav aria-label="Landing page policies" className="flex flex-wrap content-start gap-x-5 text-sm text-white/80">{[{ label: "Privacy Policy", path: "privacy-policy" }, { label: "Terms and Conditions", path: "terms-and-conditions" }, { label: "Cancellation Policy", path: "cancellation-and-rescheduling" }].map(({ label, path }) => <Link key={path} to={`/policies/${path}`} className="inline-flex min-h-[44px] items-center underline underline-offset-4">{label}</Link>)}<Link to="/contact" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Contact</Link></nav>
         </div>
       </footer>
-      <CallbackDialog key={viewKey} variant={variant} config={config} tracking={tracking} open={callbackOpen} onOpenChange={setCallbackOpen} triggerRef={callbackTriggerRef} selectedPackage={selectedPackage} />
+      {config.id === "road-test" ? <RoadTestEnquiry formLocation="popup" sourcePage={location.pathname} service={roadService} onServiceChange={setRoadService} locationId={roadSelection.locationId} open={callbackOpen} onOpenChange={setCallbackOpen} triggerRef={callbackTriggerRef} /> : <CallbackDialog key={viewKey} variant={variant} config={config} tracking={tracking} open={callbackOpen} onOpenChange={setCallbackOpen} triggerRef={callbackTriggerRef} selectedPackage={selectedPackage} />}
       <div data-testid="mobile-callback-bar" className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/20 bg-[#0B1A33] px-4 pt-3 lg:hidden ${callbackOpen ? "hidden" : ""}`} style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
         <div className="mx-auto grid max-w-xl grid-cols-[1fr_auto] gap-2"><button type="button" onClick={(event) => onPrimaryCta("mobile-sticky", event.currentTarget)} className={primaryButton}>Book My Free Consultation</button><CallLink tracking={tracking} location="mobile-sticky" short className="border border-white/40 text-white" /></div>
       </div>
