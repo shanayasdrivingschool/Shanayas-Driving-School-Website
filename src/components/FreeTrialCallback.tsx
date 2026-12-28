@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type RefObject, type FormEvent } from "rea
 import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { getCaptchaVerification } from "@/lib/captcha";
-import { pushLeadConversion } from "@/lib/analytics";
 
 const fields = [
   { key: "fullName", label: "Full name", type: "text", autoComplete: "name", max: 150 },
@@ -62,14 +61,13 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
       const params = new URLSearchParams(window.location.search);
       const param = (key: string) => params.get(key)?.trim().slice(0, 300) || undefined;
       await submitFreeTrialLead({
-        ...values, intent: "lesson_plan_request", sourcePage: context.sourcePage, goal: course,
+        ...values, formLocation: "popup", intent: "lesson_plan_request", sourcePage: context.sourcePage, goal: course,
         note: `${context.note} Course interest: ${course}.`,
         marketingConsent: false, consentTimestamp: new Date().toISOString(), leadId: leadId.current,
         attribution: { landingPageId: context.landingPageId, gclid: param("gclid"), utmSource: param("utm_source"), utmMedium: param("utm_medium"), utmCampaign: param("utm_campaign"), utmContent: param("utm_content"), utmTerm: param("utm_term"), campaign: param("campaign"), adGroup: param("adgroup") },
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
       setSent(true);
-      pushLeadConversion({ intent: "lesson_plan_request", sourcePage: context.sourcePage, emailProvided: true, leadId: leadId.current, landingPageId: context.landingPageId });
     } catch {
       lock.current = false;
       setError("Your request couldn’t be sent. Please try again or call 250-542-3673.");

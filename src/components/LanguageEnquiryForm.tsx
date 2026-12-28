@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import { englishLanguageFormCopy, type LanguageFormCopy } from "@/data/languageFormCopy";
 import { multilingualPage } from "@/data/multilingualPage";
-import { pushLandingFormStart, pushLeadConversion } from "@/lib/analytics";
+import { pushLandingFormStart } from "@/lib/analytics";
 
 const initial = { fullName: "", phone: "", email: "", language: "", area: "", message: "" };
 type Field = keyof typeof initial;
@@ -87,7 +87,6 @@ export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, la
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
       setSent(true);
-      pushLeadConversion({ intent: "lesson_plan_request", sourcePage: context.sourcePage, emailProvided: Boolean(values.email.trim()), leadId: leadId.current, landingPageId: context.landingPageId });
     } catch {
       locked.current = false;
       setFailure(copy.failure);

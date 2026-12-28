@@ -321,6 +321,7 @@ const notifyNewLead = async (lead: LeadInsert) => {
   }
 
   const from = Deno.env.get("LEAD_NOTIFY_FROM") ?? "onboarding@resend.dev";
+  const recipients = to.split(",").map((address) => address.trim()).filter(Boolean);
 
   /* Contact details lead so the phone number survives a lock-screen preview,
      which truncates at roughly 100 characters. The free-text note is pulled
@@ -352,18 +353,24 @@ const notifyNewLead = async (lead: LeadInsert) => {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
-        to: to.split(",").map((address) => address.trim()).filter(Boolean),
+        to: recipients,
         subject: `New lead: ${lead.full_name ?? "unnamed"} - ${lead.source_page}`,
         text: lines,
       }),
     });
 
+    const receipt = await response.json().catch(() => ({}));
+    // Only configured school recipients and provider receipt IDs; no lead details or keys.
     if (!response.ok) {
       console.error("lead notification rejected", {
-        status: response.status,
+        status: response.status, recipients, from,
+        provider_error: typeof receipt.name === "string" ? receipt.name : "unknown",
       });
     } else {
-      console.log("lead notification sent", { status: response.status });
+      console.log("lead notification accepted", {
+        status: response.status, recipients, from,
+        provider_message_id: typeof receipt.id === "string" ? receipt.id : null,
+      });
     }
   } catch {
     console.error("lead notification failed", {
@@ -515,7 +522,7 @@ Deno.serve(async (request) => {
   }
 
   if (!saved?.duplicate) await notifyNewLead(lead);
-  return jsonResponse(200, { ok: true }, corsHeaders);
+  return jsonResponse(200, { ok: true, lead_id: saved.id, duplicate: Boolean(saved.duplicate) }, corsHeaders);
 });
 
 

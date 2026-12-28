@@ -11,6 +11,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const lock = useRef(false);
+  const leadId = useRef(crypto.randomUUID());
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (lock.current) return;
@@ -26,7 +27,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
       await submitFreeTrialLead({
         fullName: String(values.get("name")).trim(), phone,
         email: String(values.get("email")).trim(),
-        intent: "lesson_booking",
+        intent: "lesson_booking", leadId: leadId.current,
         sourcePage: branch.path,
         serviceArea: branch.city,
         goal: String(values.get("goal")),

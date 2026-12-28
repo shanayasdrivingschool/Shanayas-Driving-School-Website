@@ -8,7 +8,9 @@ import { paidLandingPages } from "@/data/paidLandingPages";
 import { submitFreeTrialLead } from "@/lib/leadService";
 import { getCaptchaVerification } from "@/lib/captcha";
 
-vi.mock("@/lib/leadService", () => ({ submitFreeTrialLead: vi.fn() }));
+const backend = vi.hoisted(() => ({ invoke: vi.fn() }));
+vi.mock("@/lib/supabaseClient", () => ({ supabase: { functions: { invoke: backend.invoke } } }));
+vi.mock("@/lib/leadService", async importOriginal => { const real = await importOriginal<typeof import("@/lib/leadService")>(); return { ...real, submitFreeTrialLead: vi.fn(real.submitFreeTrialLead) }; });
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: vi.fn() }));
 
 const renderPage = (pageId: "road-test" | "beginner" = "road-test") => render(
@@ -31,7 +33,7 @@ const fillForm = (course = "Road Test Package") => {
 };
 const conversions = () => window.dataLayer.filter((event: { event?: string }) => event.event === "lead_submit");
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.resetAllMocks();
   // jsdom has no layout observers; carousel gestures are checked in a real browser.
   const observer = class { observe() {} unobserve() {} disconnect() {} };
@@ -39,9 +41,12 @@ beforeEach(() => {
   vi.stubGlobal("ResizeObserver", observer);
   window.sessionStorage.clear();
   window.dataLayer = [];
+  delete window.sdsConfirmedLeadEvents;
   window.history.replaceState({}, "", "/?gclid=test-click&utm_campaign=test-campaign&adgroup=road-test");
   vi.mocked(getCaptchaVerification).mockResolvedValue({ provider: null, token: null, action: null });
-  vi.mocked(submitFreeTrialLead).mockResolvedValue(undefined);
+  const real = await vi.importActual<typeof import("@/lib/leadService")>("@/lib/leadService");
+  vi.mocked(submitFreeTrialLead).mockImplementation(real.submitFreeTrialLead);
+  backend.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });
   Element.prototype.scrollIntoView = vi.fn();
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -128,8 +133,8 @@ describe("paid landing callbacks", () => {
   });
 
   it("stores email, selected course and attribution, and counts only a stored lead", async () => {
-    let resolveLead!: () => void;
-    vi.mocked(submitFreeTrialLead).mockReturnValue(new Promise<void>((resolve) => { resolveLead = resolve; }));
+    let resolveLead!: (response: unknown) => void;
+    backend.invoke.mockReturnValue(new Promise((resolve) => { resolveLead = resolve; }));
     renderPage();
     openForm();
     fillForm();
@@ -144,7 +149,7 @@ describe("paid landing callbacks", () => {
       marketingConsent: false,
       attribution: expect.objectContaining({ gclid: "test-click", utmCampaign: "test-campaign", adGroup: "road-test", landingPageId: "road-test" }),
     }));
-    await act(async () => resolveLead());
+    await act(async () => resolveLead({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } }));
     expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("You’ll receive a call shortly");
     expect(conversions()).toHaveLength(1);
     expect(window.dataLayer.filter((event: { event?: string }) => event.event === "form_start")).toHaveLength(1);
@@ -262,5 +267,33 @@ describe("playbook variant enquiries", () => {
     expect(conversions()).toHaveLength(1);
     expect(conversions()[0]).toMatchObject({ landing_variant: "specific-skills", landing_page_id: "icbc" });
     expect(window.dataLayer.find((event: { event?: string }) => event.event === "form_start")).toMatchObject({ landing_variant: "specific-skills" });
+  });
+});
+
+
+describe("conversion coverage for every paid landing page", () => {
+  it.each(paidLandingPages)("$path: embedded and popup use confirmed IDs with independent new enquiries", async config => {
+    render(<MemoryRouter initialEntries={[config.path]}><PaidLandingPage pageId={config.id} /></MemoryRouter>);
+    const embedded = within(screen.getByRole("form", { name: "Contact our team" }));
+    for (const [label, value] of [["Full name", "Tracking QA"], ["Email address", "qa@example.com"], ["Phone number", "2505550123"]]) fireEvent.change(embedded.getByLabelText(label), { target: { value } });
+    fireEvent.click(embedded.getByRole("button", { name: "Next" }));
+    expect(conversions()).toHaveLength(0);
+    fireEvent.click(embedded.getByRole("radio", { name: "Just Searching Now", exact: true }));
+    const form = screen.getByRole("form", { name: "Contact our team" });
+    fireEvent.submit(form); fireEvent.submit(form);
+    await waitFor(() => expect(conversions()).toHaveLength(1));
+    expect(backend.invoke).toHaveBeenCalledTimes(1);
+    expect(conversions()[0]).toMatchObject({ form_location: "embedded", landing_page_id: config.id, lead_id: "00000000-0000-4000-8000-000000000001" });
+    backend.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000002" } });
+    openForm(); fillForm("Just Searching Now");
+    expect(conversions()).toHaveLength(1);
+    const popup = screen.getByRole("form", { name: "Request a callback" });
+    fireEvent.submit(popup); fireEvent.submit(popup);
+    await within(screen.getByRole("dialog")).findByRole("status");
+    expect(backend.invoke).toHaveBeenCalledTimes(2);
+    expect(conversions()).toHaveLength(2);
+    expect(conversions()[1]).toMatchObject({ form_location: "popup", landing_page_id: config.id, lead_id: "00000000-0000-4000-8000-000000000002" });
+    fireEvent.click(screen.getByRole("button", { name: "Close" })); openForm();
+    expect(conversions()).toHaveLength(2);
   });
 });

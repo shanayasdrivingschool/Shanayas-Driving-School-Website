@@ -1,4 +1,4 @@
-import { pushLandingFormStart, pushLeadConversion } from "@/lib/analytics";
+import { pushLandingFormStart } from "@/lib/analytics";
 
 const form = document.querySelector<HTMLFormElement>("#christmas-lead-form");
 const context = { landingPageId: "christmas", sourcePage: "/christmas", contentGroup: "christmas", funnel: "lesson_plan_request" };
@@ -104,7 +104,6 @@ if (form) {
       panel.querySelector<HTMLElement>("[data-enquiry-intro]")!.hidden = true;
       success.hidden = false;
       success.focus();
-      pushLeadConversion({ intent: "lesson_plan_request", sourcePage: "/christmas", emailProvided: true, leadId, landingPageId: "christmas" });
     } catch {
       // Do not clear entered details or count an unsuccessful request as a lead.
       failure.textContent = "Your enquiry couldn’t be sent. Your details are still here — please try again, or call 250-542-3673.";

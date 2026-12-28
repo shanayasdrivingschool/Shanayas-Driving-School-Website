@@ -12,7 +12,7 @@ vi.mock("@/lib/metaLeadTracking", async original => ({ ...await original<typeof 
 afterEach(cleanup);
 beforeEach(() => {
   vi.clearAllMocks(); sessionStorage.clear();
-  mocks.invoke.mockResolvedValue({ error: null });
+  mocks.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });
   mocks.captcha.mockResolvedValue({ provider: "turnstile", token: "test-token", action: "language_support_enquiry" });
 });
 const fill = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
@@ -104,12 +104,12 @@ describe("language support enquiry", () => {
     expect(JSON.stringify(mocks.conversion.mock.calls)).not.toContain("علي");
   });
   it("blocks concurrent submissions and waits for storage before counting a conversion", async () => {
-    let resolve!: (value: { error: null }) => void;
+    let resolve!: (value: { error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } }) => void;
     mocks.invoke.mockReturnValue(new Promise(done => { resolve = done; }));
     setup("Punjabi"); submit(); submit();
     await waitFor(() => expect(mocks.invoke).toHaveBeenCalledTimes(1));
     expect(mocks.conversion).not.toHaveBeenCalled(); expect(screen.getByRole("button", { name: /Sending/ })).toBeDisabled();
-    resolve({ error: null }); await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
+    resolve({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } }); await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());
     expect(mocks.conversion).toHaveBeenCalledTimes(1);
   });
   it("preserves inputs and lead identity for retry after failure", async () => {

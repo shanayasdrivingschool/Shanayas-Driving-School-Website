@@ -17,7 +17,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   frames = []; idle = undefined;
   window.history.replaceState({}, "", "/?utm_source=test&gclid=test-id");
-  delete window.sdsMarketing; delete window.dataLayer;
+  delete window.sdsMarketing; delete window.dataLayer; delete window.sdsConfirmedLeadEvents; window.sessionStorage.clear();
   vi.stubGlobal("requestAnimationFrame", vi.fn((fn) => { frames.push(fn); return frames.length; }));
   vi.stubGlobal("cancelAnimationFrame", vi.fn());
   vi.stubGlobal("requestIdleCallback", vi.fn((fn) => { idle = fn; return 1; }));
@@ -31,13 +31,13 @@ afterEach(() => {
   scripts().forEach(e => e.remove());
   vi.unstubAllEnvs(); delete window.gtag; delete window.fbq; delete window._fbq;
   vi.clearAllTimers(); vi.useRealTimers(); vi.unstubAllGlobals();
-  delete window.sdsMarketing; delete window.dataLayer;
+  delete window.sdsMarketing; delete window.dataLayer; delete window.sdsConfirmedLeadEvents; window.sessionStorage.clear();
 });
 
 describe("marketing loading timing", () => {
   it("queues real conversion events unchanged before loading, then loads once after paint/idle", () => {
     start();
-    pushLeadConversion({ intent: "lesson_booking", sourcePage: "/", emailProvided: true, leadId: "stable-lead-id" });
+    pushLeadConversion({ intent: "lesson_booking", sourcePage: "/", emailProvided: true, leadId: "00000000-0000-4000-8000-000000000001", leadType: "contact", formLocation: "embedded" });
     const queued = JSON.stringify(window.dataLayer);
     expect(scripts()).toHaveLength(0);
     expect(window.dataLayer?.map(e => (e as {event: string}).event)).toEqual(["gtm.js", "lead_submit"]);

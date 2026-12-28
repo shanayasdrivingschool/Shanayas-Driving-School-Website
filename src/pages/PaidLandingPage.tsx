@@ -19,7 +19,7 @@ import { branchLocations } from "@/data/branchLocations";
 import { paidLandingOffers } from "@/data/paidLandingOffers";
 import { googleReviewsUrl, rating, ratingCheckedOn, reviewCount } from "@/data/beginnerCourseLanding";
 import { getCaptchaVerification } from "@/lib/captcha";
-import { pushCallbackOpen, pushClickToCall, pushLandingCtaClick, pushLandingFormStart, pushLandingView, pushLeadConversion } from "@/lib/analytics";
+import { pushCallbackOpen, pushClickToCall, pushLandingCtaClick, pushLandingFormStart, pushLandingView } from "@/lib/analytics";
 import type { PaidLeadAttribution } from "@/lib/leadService";
 
 const PHONE_DISPLAY = "(250) 542-3673";
@@ -125,7 +125,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
       // Keep the CRM client off the initial landing-page download.
       const { submitFreeTrialLead } = await import("@/lib/leadService");
       await submitFreeTrialLead({
-        fullName, phone, email,
+        fullName, phone, email, formLocation: "popup", landingVariant: variant?.id,
         // Preserve the existing CRM request type and event triggers. The note is
         // surfaced in admin and lead emails with the chosen course.
         intent: "lesson_plan_request",
@@ -141,7 +141,6 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
         captchaAction: captcha.action ?? undefined,
       });
       setIsSubmitted(true);
-      pushLeadConversion({ intent: "lesson_plan_request", sourcePage: tracking.sourcePage, emailProvided: true, leadId: leadIdRef.current, landingPageId: config.id, landingVariant: variant?.id });
     } catch (error) {
       console.error("Paid landing callback request failed:", error);
       setSubmitError(`We could not send your request. Please try again or call ${PHONE_DISPLAY}.`);
@@ -386,7 +385,7 @@ const PaidLandingPage = ({ pageId }: { pageId: PaidLandingPageId }) => {
         {config.supportProgramme ? <RoadTestConfidenceStages /> : <HowItWorks config={config} variant={variant} />}
         <FAQAndAreas config={config} />
         <LandingMediaGallery />
-        <ContactSection />
+        <ContactSection landingPageId={tracking.landingPageId} landingVariant={tracking.landingVariant} />
       </main>
       <footer className="border-t border-white/15 bg-[#0B1A33] py-8 text-white">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 sm:px-6 lg:flex-row">

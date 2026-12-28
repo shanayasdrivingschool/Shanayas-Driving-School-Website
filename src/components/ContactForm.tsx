@@ -13,7 +13,9 @@ const fields: { name: Field; label: string; autoComplete?: string; type?: string
 ];
 const fieldClass = "mt-2 min-h-[44px] w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-[16px] font-normal text-slate-900 focus:border-[#1d52a1] focus:outline-none focus:ring-2 focus:ring-blue-200 disabled:bg-slate-50";
 
-function ContactFormFields({ sourcePage, stacked }: { sourcePage: string; stacked: boolean }) {
+type ContactTracking = { landingPageId?: string; landingVariant?: string };
+
+function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant }: { sourcePage: string; stacked: boolean } & ContactTracking) {
   const id = useId();
   const [values, setValues] = useState(initialValues);
   const [step, setStep] = useState(1);
@@ -56,7 +58,7 @@ function ContactFormFields({ sourcePage, stacked }: { sourcePage: string; stacke
         fullName: values.fullName.trim(),
         email: values.email.trim(), phone: values.phone.trim(),
         message: `Free consultation requested. Course interest: ${values.course}.`,
-        sourcePage, leadId: leadId.current,
+        sourcePage, leadId: leadId.current, landingPageId, landingVariant,
         captchaProvider: captcha.provider ?? undefined,
         captchaToken: captcha.token ?? undefined,
         captchaAction: captcha.action ?? undefined,
@@ -127,7 +129,7 @@ function ContactFormFields({ sourcePage, stacked }: { sourcePage: string; stacke
   );
 }
 
-export default function ContactForm({ stacked = false }: { stacked?: boolean }) {
+export default function ContactForm({ stacked = false, ...tracking }: { stacked?: boolean } & ContactTracking) {
   const { pathname } = useLocation();
-  return <ContactFormFields key={pathname} sourcePage={pathname} stacked={stacked} />;
+  return <ContactFormFields key={pathname} sourcePage={pathname} stacked={stacked} {...tracking} />;
 }

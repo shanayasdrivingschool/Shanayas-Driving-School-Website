@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, CheckCircle2, Phone } from "lucide-react";
 import { freeTrialPage as offer, trialTimeOptions, victoriaToday } from "@/data/freeTrialPage";
 import { getCaptchaVerification } from "@/lib/captcha";
-import { pushLeadConversion } from "@/lib/analytics";
 import type { PaidLeadAttribution } from "@/lib/leadService";
 
 const initialValues = { fullName: "", phone: "", email: "", address: "", city: "", date: "", time: "", notes: "", consent: false };
@@ -137,7 +136,6 @@ export default function FreeTrialBooking() {
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
       setSent(true);
-      pushLeadConversion({ intent: "free_assessment_drive", sourcePage: offer.path, emailProvided: true, leadId: leadId.current, landingPageId: "free-trial" });
     } catch {
       lock.current = false;
       setError("Your request couldn’t be sent. Your details are still here — please try again or call 250-542-3673.");

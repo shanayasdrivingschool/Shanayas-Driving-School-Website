@@ -13,7 +13,9 @@ afterEach(cleanup);
 beforeEach(() => {
   vi.clearAllMocks();
   sessionStorage.clear();
-  mocks.invoke.mockResolvedValue({ error: null });
+  delete window.sdsConfirmedLeadEvents;
+  window.dataLayer = [];
+  mocks.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });
   mocks.captcha.mockResolvedValue({ provider: "turnstile", token: "test-token", action: "contact_form_submit" });
 });
 const setup = () => render(<MemoryRouter initialEntries={["/driving-lessons-colwood?utm_source=test"]}><ContactForm /><Link to="/driving-lessons-saanich">Change page</Link></MemoryRouter>);

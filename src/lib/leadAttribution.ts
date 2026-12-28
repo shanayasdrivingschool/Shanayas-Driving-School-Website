@@ -1,5 +1,5 @@
 const STORAGE_KEY = "shanayas_lead_attribution";
-const TRACKING_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"] as const;
+const TRACKING_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "gbraid", "wbraid"] as const;
 
 const asRecord = (value: unknown): Record<string, unknown> =>
   value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
@@ -52,7 +52,7 @@ export const getLeadSource = (lead: { sourcePage: string; payload: unknown }): s
   // Explicit source takes priority over an older click ID.
   if (source) return source;
   if (clean(attribution.fbclid || payload.fbclid) || clean(payload.meta_lead_id) || lead.sourcePage === "/meta-lead-ad") return "Meta";
-  if (clean(attribution.gclid || payload.gclid)) return "Google";
+  if (clean(attribution.gclid || payload.gclid || attribution.gbraid || payload.gbraid || attribution.wbraid || payload.wbraid)) return "Google";
   if (lead.sourcePage === "/admin/manual") return "Manual";
   // Neither a website URL nor a Pixel browser cookie establishes acquisition source.
   return "Unknown";

@@ -3,15 +3,19 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { MemoryRouter } from "react-router-dom";
 import FreeTrial from "./FreeTrial";
 import { trialTimeOptions } from "@/data/freeTrialPage";
-const mocks = vi.hoisted(() => ({ submit: vi.fn(), conversion: vi.fn(), captcha: vi.fn(async () => ({})) }));
-vi.mock("@/lib/leadService", () => ({ submitFreeTrialLead: mocks.submit }));
+const mocks = vi.hoisted(() => ({ invoke: vi.fn(), submit: vi.fn(), conversion: vi.fn(), captcha: vi.fn(async () => ({})) }));
+vi.mock("@/lib/leadService", async importOriginal => ({ ...await importOriginal<typeof import("@/lib/leadService")>(), submitFreeTrialLead: mocks.submit }));
+vi.mock("@/lib/supabaseClient", () => ({ supabase: { functions: { invoke: mocks.invoke } } }));
 vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion }));
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: mocks.captcha }));
 vi.mock("@/components/SiteHeader", () => ({ default: () => <header /> }));
 vi.mock("@/components/SiteFooter", () => ({ default: () => <footer /> }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
-beforeEach(() => {
-  vi.clearAllMocks(); mocks.submit.mockResolvedValue(undefined);
+beforeEach(async () => {
+  vi.clearAllMocks();
+  const real = await vi.importActual<typeof import("@/lib/leadService")>("@/lib/leadService");
+  mocks.submit.mockImplementation(real.submitFreeTrialLead);
+  mocks.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });
   const observer = class { observe() {} unobserve() {} disconnect() {} };
   vi.stubGlobal("IntersectionObserver", observer);
   vi.stubGlobal("ResizeObserver", observer);

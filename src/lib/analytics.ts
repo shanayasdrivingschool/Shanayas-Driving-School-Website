@@ -22,12 +22,20 @@ export type LeadConversion = {
   sourcePage: string;
   /** Email is optional on these forms; useful for scoring lead quality. */
   emailProvided: boolean;
-  /** Stable client-generated ID sent with the stored lead for reconciliation. */
-  leadId?: string;
+  /** Database ID returned by submit-lead after the transaction commits. */
+  leadId: string;
+  leadType: string;
+  formLocation: "embedded" | "popup";
   /** Paid landing page configuration ID, when the lead came from that funnel. */
   landingPageId?: string;
   landingVariant?: string;
 };
+
+const LEAD_RECEIPTS_KEY = "shanayas_confirmed_lead_events_v2";
+const confirmedId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+declare global {
+  interface Window { sdsConfirmedLeadEvents?: Set<string>; }
+}
 
 type LandingEventContext = {
   landingVariant?: string;
@@ -117,15 +125,38 @@ export const pushLeadConversion = ({
   sourcePage,
   emailProvided,
   leadId,
+  leadType,
+  formLocation,
   landingPageId,
   landingVariant,
 }: LeadConversion) => {
-  pushDataLayerEvent(LEAD_SUBMIT_EVENT, {
-    lead_intent: intent,
-    lead_source_page: sourcePage,
-    lead_email_provided: emailProvided,
-    lead_id: leadId,
-    landing_page_id: landingPageId,
-    ...(landingPageId ? { landing_variant: landingVariant ?? "control" } : {}),
-  });
+  if (typeof window === "undefined" || !confirmedId.test(leadId)) return false;
+  // Shared across bundles, with reload protection for this browser tab. No PII.
+  const seen = window.sdsConfirmedLeadEvents ??= new Set<string>();
+  try {
+    const saved: unknown = JSON.parse(window.sessionStorage.getItem(LEAD_RECEIPTS_KEY) ?? "[]");
+    if (Array.isArray(saved)) for (const id of saved) if (typeof id === "string" && confirmedId.test(id)) seen.add(id);
+  } catch { /* Restricted storage must not break a stored enquiry. */ }
+  if (seen.has(leadId)) return false;
+  seen.add(leadId);
+  try {
+    pushDataLayerEvent(LEAD_SUBMIT_EVENT, {
+      lead_intent: intent,
+      lead_source_page: sourcePage.split(/[?#]/, 1)[0],
+      lead_email_provided: emailProvided,
+      lead_id: leadId,
+      transaction_id: leadId,
+      lead_type: leadType,
+      form_location: formLocation,
+      tracking_source: "backend_confirmed",
+      tracking_version: 2,
+      landing_page_id: landingPageId ?? (sourcePage.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, "").replace(/\//g, "_") || "home"),
+      ...(landingPageId ? { landing_variant: landingVariant ?? "control" } : {}),
+    });
+  } catch {
+    // Analytics failure must never offer a retry for an already stored lead.
+    return false;
+  }
+  try { window.sessionStorage.setItem(LEAD_RECEIPTS_KEY, JSON.stringify([...seen])); } catch { /* Memory guard still applies. */ }
+  return true;
 };

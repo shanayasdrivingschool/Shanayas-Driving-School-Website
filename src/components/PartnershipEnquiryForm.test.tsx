@@ -7,7 +7,7 @@ vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: mocks.captcha }));
 vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion, pushLandingFormStart: mocks.start }));
 vi.mock("@/lib/metaLeadTracking", async importOriginal => ({ ...await importOriginal<typeof import("@/lib/metaLeadTracking")>(), trackStoredMetaLead: mocks.stored }));
 afterEach(cleanup);
-beforeEach(() => { vi.clearAllMocks();sessionStorage.clear();mocks.invoke.mockResolvedValue({ error: null });mocks.captcha.mockResolvedValue({provider:"turnstile",token:"test-token",action:"partnership_enquiry"}); });
+beforeEach(() => { vi.clearAllMocks();sessionStorage.clear();mocks.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });mocks.captcha.mockResolvedValue({provider:"turnstile",token:"test-token",action:"partnership_enquiry"}); });
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), {target:{value}});
 const submit = () => fireEvent.submit(screen.getByRole("form", {name:"Partnership enquiry"}));
 const setup = () => {
@@ -27,9 +27,9 @@ describe("partnership enquiry", () => {
   expect(JSON.stringify(mocks.conversion.mock.calls)).not.toContain("alex@example.com");
  });
  it("accepts blank optional fields and blocks concurrent submissions until storage confirms", async () => {
-  let resolve!: (value: {error:null})=>void;mocks.invoke.mockReturnValue(new Promise(r=>{resolve=r;}));setup();submit();submit();
+  let resolve!: (value: {error:null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" }})=>void;mocks.invoke.mockReturnValue(new Promise(r=>{resolve=r;}));setup();submit();submit();
   await waitFor(()=>expect(mocks.invoke).toHaveBeenCalledTimes(1));expect(mocks.conversion).not.toHaveBeenCalled();expect(screen.getByRole("button",{name:/Sending/})).toBeDisabled();
-  resolve({error:null});await waitFor(()=>expect(screen.getByRole("status")).toBeInTheDocument());expect(mocks.conversion).toHaveBeenCalledTimes(1);
+  resolve({error:null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" }});await waitFor(()=>expect(screen.getByRole("status")).toBeInTheDocument());expect(mocks.conversion).toHaveBeenCalledTimes(1);
  });
  it("retains values after a server failure and reuses its tracking identity on retry", async () => {
   mocks.invoke.mockResolvedValueOnce({error:new Error("temporary error")});setup();submit();

@@ -1,6 +1,7 @@
 import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import { prepareMetaLeadPayload, trackStoredMetaLead } from "@/lib/metaLeadTracking";
+import { pushLeadConversion } from "@/lib/analytics";
 
 type LeadType = "contact" | "student_assessment" | "employee_application" | "custom_package_request";
 type CaptchaProvider = "turnstile" | "recaptcha";
@@ -19,6 +20,8 @@ export type EmployeeApplicationRecord = {
 };
 
 type LeadInsert = {
+  form_location?: "embedded" | "popup";
+  landing_variant?: string;
   lead_type: LeadType;
   full_name?: string;
   email?: string;
@@ -32,6 +35,8 @@ type LeadInsert = {
 };
 
 type ContactLeadInput = {
+  landingPageId?: string;
+  landingVariant?: string;
   fullName?: string;
   firstName?: string;
   lastName?: string;
@@ -50,6 +55,8 @@ export type PaidLeadAttribution = {
   campaign?: string;
   adGroup?: string;
   gclid?: string;
+  gbraid?: string;
+  wbraid?: string;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -58,6 +65,8 @@ export type PaidLeadAttribution = {
 };
 
 type FreeTrialLeadInput = {
+  formLocation?: "embedded" | "popup";
+  landingVariant?: string;
   ontendoAnswers?: Array<{ question: string; answer: string }>;
   fullName: string;
   phone: string;
@@ -246,13 +255,31 @@ const insertLead = async (lead: LeadInsert) => {
   const client = ensureSupabase();
 
   const payload = lead.lead_type === "employee_application" ? lead.payload ?? {} : prepareMetaLeadPayload(lead.payload);
-  const { error: functionError, response } = await client.functions.invoke(LEAD_SUBMIT_FUNCTION, {
-    body: { ...lead, payload },
+  const { form_location, landing_variant, ...record } = lead;
+  const { data, error: functionError, response } = await client.functions.invoke(LEAD_SUBMIT_FUNCTION, {
+    body: { ...record, payload },
   });
   if (functionError) {
     throw new Error(await getFunctionErrorMessage(functionError, response));
   }
-  if (lead.lead_type !== "employee_application") trackStoredMetaLead(payload);
+  if (data?.ok !== true) throw new Error("lead_submit_unconfirmed");
+  // The honeypot intentionally returns ok without an ID. Never count it.
+  // Old cached clients remain compatible; deploy the backend response first.
+  if (data?.ok === true && typeof data.lead_id === "string" && lead.lead_type !== "employee_application") {
+    trackStoredMetaLead(payload);
+    const attribution = payload.attribution as Record<string, unknown> | undefined;
+    pushLeadConversion({
+      leadId: data.lead_id,
+      leadType: lead.lead_type,
+      intent: typeof payload.request_type === "string" ? payload.request_type : lead.lead_type,
+      sourcePage: lead.source_page,
+      emailProvided: Boolean(lead.email?.trim()),
+      formLocation: form_location ?? "embedded",
+      landingPageId: typeof attribution?.landing_page_id === "string" ? attribution.landing_page_id : lead.source_page.replace(/^\/lp\//, "").replace(/^\/+|\/+$/g, "") || "home",
+      landingVariant: landing_variant,
+    });
+  }
+  return data;
 };
 
 const statusMap: Record<string, EmployeeApplicationStatus> = {
@@ -311,6 +338,7 @@ export const submitContactLead = async (input: ContactLeadInput) => {
   const fullName = input.fullName?.trim() || `${input.firstName ?? ""} ${input.lastName ?? ""}`.trim();
   await insertLead({
     lead_type: "contact",
+    landing_variant: input.landingVariant,
     full_name: fullName,
     email: input.email,
     phone: input.phone?.trim() || undefined,
@@ -319,6 +347,7 @@ export const submitContactLead = async (input: ContactLeadInput) => {
       first_name: input.firstName,
       last_name: input.lastName,
       message: input.message,
+      ...(input.landingPageId ? { attribution: { landing_page_id: input.landingPageId } } : {}),
       ...(input.leadId ? { client_lead_id: input.leadId } : {}),
     },
     captcha_provider: input.captchaProvider,
@@ -338,6 +367,8 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
 
   await insertLead({
     lead_type: "student_assessment",
+    form_location: input.formLocation,
+    landing_variant: input.landingVariant,
     full_name: normalizeSingle(input.fullName),
     phone: normalizeSingle(input.phone),
     email: email || undefined,
@@ -362,6 +393,8 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
             campaign: normalizeSingle(input.attribution.campaign ?? "") || undefined,
             ad_group: normalizeSingle(input.attribution.adGroup ?? "") || undefined,
             gclid: normalizeSingle(input.attribution.gclid ?? "") || undefined,
+            gbraid: normalizeSingle(input.attribution.gbraid ?? "") || undefined,
+            wbraid: normalizeSingle(input.attribution.wbraid ?? "") || undefined,
             utm_source: normalizeSingle(input.attribution.utmSource ?? "") || undefined,
             utm_medium: normalizeSingle(input.attribution.utmMedium ?? "") || undefined,
             utm_campaign: normalizeSingle(input.attribution.utmCampaign ?? "") || undefined,

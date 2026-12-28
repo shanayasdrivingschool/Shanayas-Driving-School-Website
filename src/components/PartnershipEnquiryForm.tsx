@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { partnershipOrganisationTypes, partnershipInterests } from "@/data/partnershipsPage";
 import { getCaptchaVerification } from "@/lib/captcha";
-import { pushLandingFormStart, pushLeadConversion } from "@/lib/analytics";
+import { pushLandingFormStart } from "@/lib/analytics";
 
 const initial = { organisation: "", organisationType: "", interest: "", fullName: "", email: "", phone: "", message: "", consent: false };
 type Values = typeof initial;
@@ -57,7 +57,6 @@ export default function PartnershipEnquiryForm() {
       const { submitPartnershipLead } = await import("@/lib/leadService");
       await submitPartnershipLead({ ...values, consentTimestamp: new Date().toISOString(), leadId: leadId.current, captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined });
       setSent(true);
-      pushLeadConversion({ intent: "partnership_enquiry", sourcePage: "/partnerships", emailProvided: true, leadId: leadId.current, landingPageId: "partnerships" });
     } catch {
       lock.current = false;
       setFailure("Your enquiry couldn’t be sent. Your details are still here — please try again, or call 250-542-3673.");

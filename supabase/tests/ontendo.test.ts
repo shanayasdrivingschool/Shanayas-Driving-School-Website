@@ -201,8 +201,12 @@ describe("submission handler", () => {
   it("saves and queues after existing checks, preserves email, and skips duplicate email", async () => {
     const db = { rpc: vi.fn().mockResolvedValueOnce({ data: [{ allowed: true }], error: null }).mockResolvedValueOnce({ data: { id: row.lead_id, duplicate: false }, error: null }).mockResolvedValueOnce({ data: [{ allowed: true }], error: null }).mockResolvedValueOnce({ data: { id: row.lead_id, duplicate: true }, error: null }) };
     const { handler, fetcher } = load("submit-lead", db);
-    expect((await handler(leadRequest())).status).toBe(200);
-    expect((await handler(leadRequest())).status).toBe(200);
+    const first = await handler(leadRequest());
+    expect(first.status).toBe(200);
+    expect(await first.json()).toEqual({ ok: true, lead_id: row.lead_id, duplicate: false });
+    const duplicate = await handler(leadRequest());
+    expect(duplicate.status).toBe(200);
+    expect(await duplicate.json()).toEqual({ ok: true, lead_id: row.lead_id, duplicate: true });
     expect(db.rpc.mock.calls[1]).toEqual(["submit_lead_with_ontendo", expect.objectContaining({ p_ontendo_body: { ...body, brief: "Hello", service: "contact", answers: [] } })]);
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(fetcher.mock.calls[0][0]).toBe("https://api.resend.com/emails");

@@ -21,6 +21,7 @@ export const prepareMetaLeadPayload = (payload: Record<string, unknown> = {}): R
   const clickTime = typeof attribution.fbclid_time === "string" && /^\d{13}$/.test(attribution.fbclid_time) ? attribution.fbclid_time : "";
   return {
     ...next,
+    client_lead_id: clientId,
     meta_tracking: {
       event_id: `lead:${clientId}`,
       ...(previous.sharing_allowed === false ? { sharing_allowed: false } : {}),
