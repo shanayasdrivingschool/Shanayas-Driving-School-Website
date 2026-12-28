@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-28",
+  "source_commit": "03920c65d595f8677569addf14c34ccd18ddbdc9",
+  "deployment_commit": "8079d1fdfbd34e98eca87f552d32d5157b8f44d1",
+  "gtm_version": 17,
+  "supabase_submit_lead_version": 31,
+  "live_files_checked": 306,
+  "live_file_failures": [],
+  "synthetic_test_enquiries": [
+    {
+      "attempts": 1,
+      "created_at": "2026-12-28 11:30:24.556154+00",
+      "id": "36a6ba8e-ad3e-4807-9ad2-80a7e737745a",
+      "ontendo_id": "5dbd5f41-7536-4e10-9c7f-571f7b4563c9",
+      "source_page": "/lp/icbc-road-test-preparation/",
+      "status": "sent",
+      "lead_records": 1,
+      "google_verification": [
+        "desktop",
+        "embedded",
+        "Tag Assistant: one event, one Ads tag, one GA4 tag and one GA4 generate_lead hit"
+      ]
+    },
+    {
+      "attempts": 1,
+      "created_at": "2026-12-28 11:40:20.142611+00",
+      "id": "63dd4a3e-bd37-4c65-ad46-517bb9bf0c4b",
+      "ontendo_id": "aee43622-5cf8-4461-a82f-44fab7c3a5fd",
+      "source_page": "/lp/driving-lessons-victoria/",
+      "status": "sent",
+      "lead_records": 1,
+      "google_verification": [
+        "mobile emulation 440x956",
+        "popup",
+        "One dataLayer event; Google delivery not verified in disconnected preview session"
+      ]
+    },
+    {
+      "attempts": 1,
+      "created_at": "2026-12-28 11:47:00.331985+00",
+      "id": "6034de50-0f30-4f3f-9b8a-f84fcd4797a8",
+      "ontendo_id": "6080057e-dd87-413a-a037-6d58b625199a",
+      "source_page": "/lp/driving-lessons-victoria/",
+      "status": "sent",
+      "lead_records": 1,
+      "google_verification": [
+        "mobile emulation 440x956",
+        "popup",
+        "One dataLayer event; Google delivery not verified in disconnected preview session"
+      ]
+    },
+    {
+      "attempts": 1,
+      "created_at": "2026-12-28 11:53:15.053175+00",
+      "id": "a77be917-1230-4c1e-8811-cd8a05e621e7",
+      "ontendo_id": "f39233d5-3410-4d3e-bb7c-90120d50afcf",
+      "source_page": "/lp/driving-lessons-victoria/",
+      "status": "sent",
+      "lead_records": 1,
+      "google_verification": [
+        "mobile emulation 440x956",
+        "popup",
+        "One event, one Ads conversion request with confirmed transaction ID, one GA4 generate_lead request"
+      ]
+    },
+    {
+      "attempts": 1,
+      "created_at": "2026-12-28 11:55:10.454337+00",
+      "id": "2e177f79-7c42-42c4-8332-0ac86ab32fef",
+      "ontendo_id": "785f33c0-4dff-43f8-881e-1d049e8f37f5",
+      "source_page": "/lp/driving-school-near-me/",
+      "status": "sent",
+      "lead_records": 1,
+      "google_verification": [
+        "mobile emulation 440x956",
+        "embedded",
+        "One event, one Ads conversion request with confirmed transaction ID, one GA4 generate_lead request"
+      ]
+    },
+    {
+      "attempts": 1,
+      "created_at": "2026-12-28 11:56:37.205992+00",
+      "id": "1183cb2d-5f41-4d4a-8ecf-41d043dce8a8",
+      "ontendo_id": "bc550a9f-d72f-4659-9932-1e24fc6f86a4",
+      "source_page": "/lp/driving-lesson-prices/",
+      "status": "sent",
+      "lead_records": 1,
+      "google_verification": [
+        "desktop",
+        "popup",
+        "One event, one Ads conversion request with confirmed transaction ID, one GA4 generate_lead request; reopening success retains counts of one"
+      ]
+    }
+  ]
+}
