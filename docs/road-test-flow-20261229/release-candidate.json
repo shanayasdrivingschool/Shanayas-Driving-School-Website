@@ -1,0 +1,37 @@
+{
+  "candidate": "road-test-flow-20261229-fcc0aad77fad",
+  "productionDeployed": true,
+  "sourceBase": "fe789fa80affce90b06fd4ae07cd10c0aa39760f",
+  "deploymentBase": "8079d1fdfbd34e98eca87f552d32d5157b8f44d1",
+  "checkoutFunctionVersionBefore": 26,
+  "sourceFiles": {
+    "src/components/ProductDetailTemplate.tsx": "ff2b6825fdedb0cc7a6f2df0f5ca8eba68faa7b85d5b794ad49deb971f858571",
+    "src/components/checkout/CheckoutOrderSummary.tsx": "b52abc9aa333fbeeb8ec5ffed9f0192ec792d9701cd1b96abe62b9a493d554d3",
+    "src/data/serviceLocations.ts": "27a8aafdb3f86ce8e29e8ccd3d2a77348f31ed40dc7b5f0a5b35c5585705c7f9",
+    "src/hooks/useCheckoutSelection.ts": "a656ead423b4e91308650ed682eff45d0c3beaec8aa776b8328456a85315fc4e",
+    "src/lib/cart.ts": "506b47943e1ddcde4d0a19f87ffd0efce5239b60feadfcfeaa81b3c80b0dd9cb",
+    "src/lib/leadService.ts": "a772778ec4026ea9c3ed967d5b5911de998aebf4b892b108e60f361aeeecaa29",
+    "src/pages/CourseProductPage.tsx": "d3c3d366ac65cbde97295eb130c8e5f0305af3a462e77c32e01fc9c8307559a8",
+    "src/pages/PaidLandingPage.test.tsx": "29ceb242d99f9afb2803aee8b5c9a026936d76ff0118947fd46d21720cdf53a0",
+    "src/pages/PaidLandingPage.tsx": "05cd42f236ec12942f013332c7fe17a13897f5752c54b7e2ff36d11a3305d06b",
+    "supabase/functions/_shared/checkoutPricing.ts": "7ae95dab624e78be32f90c283094e8424d89925ea2ff2a13f4d88545816f8af3",
+    "src/components/RoadTestChoices.tsx": "a52d194be5c1af461be9977fa317f45740ae4e2a6271dce6872b1251849a2e32",
+    "src/components/RoadTestEnquiry.tsx": "3c02d1ca24765f408b9a7910915e0a544743eae83bc0f07eb527262f274c5cd1",
+    "src/hooks/useRoadTestSelection.ts": "2e7c556b7efe3ef54daf3bf957422c6bead7c3bf27deeab2a09d28ee7c575301",
+    "src/lib/roadTestBooking.test.ts": "6fddca37a3f14434c4851e0396ab84bc67bea0aecb8b5bddeed598e39cc38311",
+    "src/lib/roadTestBooking.ts": "77e73db5e6607dff792662cbf9c05fb1fd98878dfa37432b0cb13f58690444f2",
+    "src/lib/paidLandingAttribution.ts": "768028b5fa5d95454c032e5a8d8fc5a87a7a8f31a23531397283c999a13bd66d",
+    "src/pages/RoadTestFlow.test.tsx": "fd99a208dd192e23cb6b892378082a596b7a20378bab4acff7131e1b51c2b99e",
+    "src/hooks/useCheckoutSelection.test.tsx": "d7148c926c9876b7792be0569e9abd2f7b661ed96dcff75ba755a00208e58d49",
+    "src/pages/Cart.tsx": "fd47d0348bd7464e7c4df6d54ba68300c91691607a2904db488b9fc8e1eb98e7",
+    "scripts/generate-static-seo-pages.mjs": "c6c437963151449465eb0c1a147e78057d59b8a9a9ccd6c673b6f22f790885b5"
+  },
+  "buildFiles": 307,
+  "htmlContentChanges": [
+    "lp/icbc-road-test-preparation/index.html"
+  ],
+  "sourceCommit": "27282abd5b738172a0a6333a8d2700c2da39a9d8",
+  "deploymentCommit": "0169dd981020e941ff8ce99135bd6a553753271b",
+  "checkoutFunctionVersion": 27,
+  "liveVerifiedAt": "2026-12-28T19:53:00.692738+00:00"
+}

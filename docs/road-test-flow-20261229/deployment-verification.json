@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-28T19:53:00.692738+00:00",
+  "url": "https://www.shanayasdrivingschool.com/lp/icbc-road-test-preparation/",
+  "sourceCommit": "27282abd5b738172a0a6333a8d2700c2da39a9d8",
+  "deploymentCommit": "0169dd981020e941ff8ce99135bd6a553753271b",
+  "checkoutFunctionVersion": 27,
+  "checkoutFunctionStatus": "ACTIVE",
+  "verifyJwt": false,
+  "deployedFunctionSourceMatches": true,
+  "publishedFilesChecked": 307,
+  "publishedFileFailures": 0,
+  "liveBrowserChecks": {
+    "serviceChoices": true,
+    "victoriaPrices": true,
+    "mock90SummaryAnd103_95Total": true,
+    "saanichQuoteOnly": true,
+    "saanichBuyAndCartAbsent": true
+  },
+  "productionTestSubmissions": 0,
+  "productionTestOrders": 0,
+  "genuineGoogleAdsAttributionVerified": false
+}
