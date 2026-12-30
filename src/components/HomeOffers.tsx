@@ -52,7 +52,7 @@ const offers = [
   {
     id: "heroes",
     title: "Heroes discount",
-    href: "/contact",
+    href: "/driving-lesson-discounts-victoria/",
     highlight: "Fire & police",
     image: "heroes",
     imageWidth: 1448,

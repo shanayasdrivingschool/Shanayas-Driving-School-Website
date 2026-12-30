@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://www.shanayasdrivingschool.com/faq/</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -519,4 +519,22 @@
   <url><loc>https://www.shanayasdrivingschool.com/multilingual-driving-lessons/korean/ko/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.shanayasdrivingschool.com/multilingual-driving-lessons/farsi/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.shanayasdrivingschool.com/multilingual-driving-lessons/farsi/fa/</loc><lastmod>2026-12-23</lastmod></url>
+  <url>
+    <loc>https://www.shanayasdrivingschool.com/driving-lesson-discounts-victoria/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.shanayasdrivingschool.com/driving-lesson-progress-victoria/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.shanayasdrivingschool.com/road-test-readiness-victoria/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

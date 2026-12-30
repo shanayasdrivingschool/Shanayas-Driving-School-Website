@@ -6,8 +6,6 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
-  FAQ_EXPANDED_REVIEWED,
-  FAQ_LAST_REVIEWED,
   faqCategories,
   faqPageSeo,
   faqRelatedLinks,
@@ -366,14 +364,7 @@ const Faq = () => {
               {/* The citations live inside the answers now, so only the review
                   basis needs stating here. */}
               <p className="mt-12 max-w-[68ch] text-sm leading-relaxed text-slate-400">
-                We&apos;re an independent driving school licensed under the Motor Vehicle Act. We&apos;re not
-                ICBC, and we can&apos;t issue licences or decide who&apos;s eligible. ICBC&apos;s licensing
-                rules here were checked against the official pages they link to on {FAQ_LAST_REVIEWED}. The
-                answers added since, covering booking, waits, instructors, insurance, medical fitness and other
-                licence classes, were checked on {FAQ_EXPANDED_REVIEWED}, along with every fee amount, which we
-                confirmed against B.C.&apos;s Motor Vehicle Fees Regulation rather than somebody&apos;s summary.
-                Prices, service areas, vehicles and pickup come from our current catalogue. Think
-                we&apos;ve got something wrong?{" "}
+                {faqPageSeo.maintenanceNote} Think we&apos;ve got something wrong?{" "}
                 <a
                   href="mailto:book@drivingschoolbc.ca"
                   className="text-slate-500 underline underline-offset-2 transition-colors duration-200 hover:text-[#1d52a1]"

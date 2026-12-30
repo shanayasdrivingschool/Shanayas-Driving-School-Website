@@ -1493,7 +1493,7 @@ const buildFaqBody = (faq) => {
 
   parts.push(
     para(
-      `Prepared by Shanaya's Driving School, an independent driving school licensed under the Motor Vehicle Act. ICBC rules and fees were checked against the linked official pages on ${faq.lastReviewed}; school prices, service areas and vehicle options were checked against this site's current catalogue.`,
+      faq.seo.maintenanceNote,
     ),
   );
 

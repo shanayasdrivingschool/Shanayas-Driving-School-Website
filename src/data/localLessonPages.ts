@@ -1,3 +1,4 @@
+import { learnerConcernLinks } from "./learnerSupportPages";
 import type { SeoLandingPage } from "./seoLandingPages";
 
 const office = "124-2770 Leigh Rd, Langford, BC V9B 4G1";
@@ -241,6 +242,8 @@ export const localLessonPages: SeoLandingPage[] = [
     ],
     relatedLinksTitle: "Useful next steps",
     relatedLinks: [
+      ...learnerConcernLinks.filter((link) => link.href !== "/nervous-driver-lessons-victoria/"),
+      { label: "Driving lesson FAQs", href: "/faq/", description: "Search answers about lessons, offers and road-test preparation." },
       { label: "Request a free trial", href: "/free-trial/", description: "Share your preferred time and pickup address; the team confirms the arrangements." },
       { label: "Mock Test Evaluation", href: "/courses/mock-test-evaluation", description: "Explore test-style practice and confirm the session coverage before booking." },
       { label: "Pickup and drop-off policy", href: "/policies/student-service-and-road-test-policy", description: "Check the two-address limit and how to request a change." },

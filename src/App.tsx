@@ -146,6 +146,9 @@ const App = () => (
                 <Route path="/lp/icbc-driving-lessons" element={<PaidLandingPage pageId="icbc" />} />
                 <Route path="/lp/road-test-confidence" element={<PaidLandingPage pageId="road-test-confidence" />} />
                 <Route path="/nervous-driver-lessons-victoria" element={<SeoLandingPage pageId="nervous-driver-lessons-victoria" />} />
+                <Route path="/driving-lesson-discounts-victoria" element={<SeoLandingPage pageId="driving-lesson-discounts-victoria" />} />
+                <Route path="/driving-lesson-progress-victoria" element={<SeoLandingPage pageId="driving-lesson-progress-victoria" />} />
+                <Route path="/road-test-readiness-victoria" element={<SeoLandingPage pageId="road-test-readiness-victoria" />} />
                 <Route path="/road-test-prep" element={<SeoLandingPage pageId="road-test-prep" />} />
                 <Route path="/road-test-prep-victoria" element={<SeoLandingPage pageId="road-test-prep-victoria" />} />
                 <Route path="/mock-road-test-victoria" element={<SeoLandingPage pageId="mock-road-test-victoria" />} />

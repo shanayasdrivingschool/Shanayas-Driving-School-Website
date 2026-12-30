@@ -1,7 +1,12 @@
+import { learnerSupportPages } from "./learnerSupportPages";
 import { localLessonPages } from "./localLessonPages";
 import { serviceAreaPages } from "./serviceAreaPages";
 
 export type SeoLandingPageId =
+  | "driving-lesson-discounts-victoria"
+  | "driving-lesson-progress-victoria"
+  | "road-test-readiness-victoria"
+
   | "driving-lessons"
   | "driving-lessons-sidney"
   | "driving-lessons-metchosin"
@@ -102,6 +107,7 @@ export type SeoLandingPage = {
 };
 
 export const seoLandingPages: SeoLandingPage[] = [
+  ...learnerSupportPages,
   ...serviceAreaPages,
   ...localLessonPages.filter(page => page.id !== "driving-lessons-langford"),
   {

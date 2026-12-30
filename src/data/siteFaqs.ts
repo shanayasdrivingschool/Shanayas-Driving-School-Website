@@ -1,3 +1,5 @@
+import { learnerConcernLinks } from "./learnerSupportPages";
+
 /* The /faq hub. Answers are plain strings with inline `[label](href)` links so
    the same source renders three ways without a second copy of the text:
    React (Link / anchor), the static crawler HTML (real <a href>), and FAQPage
@@ -16,6 +18,7 @@
    fee amount, on FAQ_EXPANDED_REVIEWED. */
 
 export type FaqCategoryId =
+  | "lesson-help"
   | "knowledge-test"
   | "road-test"
   | "licence-rules"
@@ -46,22 +49,22 @@ export const FAQ_LAST_REVIEWED = "July 21, 2026";
 export const FAQ_EXPANDED_REVIEWED = "July 31, 2026";
 
 export const faqPageSeo = {
-  title: "BC Knowledge Test, Road Test & Lesson FAQ",
-  description:
-    "Search verified answers about B.C. Class 7 knowledge and road tests, L and N restrictions, GLP changes, instructors, insurance, lesson prices and booking.",
+  title: "Driving Lesson FAQ | Victoria, BC | Shanaya's",
+  description: "Answers about free trials, driving lesson discounts, progress and road-test readiness in Victoria, plus booking and B.C. licensing questions with source links.",
   image: "/landing/faq.webp",
-  eyebrow: "B.C. driving FAQ",
-  h1: "B.C. knowledge test, road test and lesson answers",
-  heroDescription:
-    "Search for what you need, or browse by topic. Every ICBC rule links to the official page it came from, and anything about the school links to our current catalogue.",
+  eyebrow: "Driving lesson questions",
+  h1: "Driving lesson FAQs for Victoria, BC",
+  heroDescription: "Nervous about starting, comparing costs, feeling stuck or preparing for a test? Find a clear answer and the next step, then browse the wider B.C. driving questions.",
   intro: [
-    "There are two kinds of answer on this page, and we keep them apart. Some come from ICBC and RoadSafetyBC, who run the tests and decide who gets a licence. The rest come from our own catalogue. A driving school can't issue a licence, pick your test route or promise you a pass, so we don't pretend otherwise.",
-    "Every rule and figure here was checked against the official page it links to. Requirements and fees do change, so open the link before you rely on an amount or a deadline.",
-    "School prices are catalogue amounts before GST. Course, instructor, vehicle and service-area availability all depend on the date you want. Our lesson cancellation terms are published in full, and turn on how much notice you give: 24 hours or more, inside 24 hours, or inside an hour.",
+    "Shanaya's Driving School answers questions about our lessons, free trials, seasonal offers and assessment options in Victoria and Langford. Start with Lesson help for the four common concerns, or search the full FAQ.",
+    "Licensing answers link to ICBC or the relevant official authority. Check those pages for current requirements and fees. A school can help with preparation, but cannot issue your licence or promise a road-test pass.",
+    "School prices are in Canadian dollars before the stated taxes. Confirm the offer, eligibility, appointment arrangements and complete price before paying. Read the linked service and cancellation terms for your booking.",
   ],
+  maintenanceNote: `Prepared by Shanaya's Driving School. Lesson-help answers updated December 30, 2026 using owner-confirmed service information and the linked school terms. The original licensing answers carry historical checks from ${FAQ_LAST_REVIEWED}; expanded answers were checked on ${FAQ_EXPANDED_REVIEWED}. This update is not a fresh review of every licensing rule or fee. Use the linked official pages for current requirements and confirm your booking terms with the team.`,
 };
 
 export const faqCategories: FaqCategory[] = [
+  { id: "lesson-help", label: "Lesson help", description: "Free trials, offers, progress and readiness: start with the question on your mind." },
   {
     id: "knowledge-test",
     label: "Knowledge test",
@@ -100,6 +103,49 @@ export const faqCategories: FaqCategory[] = [
 ];
 
 export const siteFaqs: SiteFaq[] = [
+  {
+    id: "nervous-free-trial",
+    category: "lesson-help",
+    question: "I'm nervous about driving. Can I try a free lesson?",
+    answer: "Yes. Request Shanaya's [free 30–60 minute trial](/free-trial/) and tell us what concerns you. The team confirms availability, duration, time and pickup arrangements; submitting the form does not reserve an appointment automatically. Our [nervous-driver lesson page](/nervous-driver-lessons-victoria/) explains how to get started.",
+    keywords: ["anxious", "scared", "confidence", "free trial", "nervous", "first lesson"],
+  },
+  {
+    id: "seasonal-lesson-discounts",
+    category: "lesson-help",
+    question: "Driving lessons feel expensive. Are there discounts or promotions?",
+    answer: "We run promotions throughout the year, including Christmas and New Year offers. Ask which promotion applies to your chosen lesson or package and confirm the discount, dates, tax and final total before payment. See our [driving lesson discounts guide](/driving-lesson-discounts-victoria/) and [Promotions & Discounts Policy](/policies/promotions-and-discounts/) for eligibility and combination rules.",
+    keywords: ["expensive", "affordable", "cost", "coupon", "discount", "promo", "Christmas", "New Year"],
+  },
+  {
+    id: "heroes-driving-discount",
+    category: "lesson-help",
+    question: "Do police officers and firefighters get a driving lesson discount?",
+    answer: "Police officers and firefighters can ask about Shanaya's Heroes discount. The team confirms the eligible service, discount amount and any verification required before booking. Explain whether you pay personally or through your employer: sponsored or reimbursed training uses standard rates under the general promotion policy. [Read the offer questions to confirm](/driving-lesson-discounts-victoria/).",
+    keywords: ["Heroes", "police", "firefighter", "first responder", "employer", "discount"],
+  },
+  {
+    id: "not-improving-driving-lessons",
+    category: "lesson-help",
+    question: "What if I don't feel I'm improving in my driving lessons?",
+    answer: "Ask your instructor to explain the specific issue, the change you are practising and the next lesson's goal. We use clear feedback and guided practice, with more challenging tasks when your skills and conditions allow. You can ask questions or request a break. Use our [progress discussion worksheet](/driving-lesson-progress-victoria/) to keep track of what changed and what still needs attention; it is a personal discussion aid, not a promised school report.",
+    keywords: ["stuck", "progress", "not improving", "feedback", "repeat", "nervous", "learning"],
+  },
+  {
+    id: "am-i-road-test-ready",
+    category: "lesson-help",
+    question: "How will I know if I am ready for my road test?",
+    answer: "Your instructor will discuss readiness in your final preparation lessons, including whether more practice is recommended and why. You can also book a separate assessment. Our [road-test readiness guide](/road-test-readiness-victoria/) compares a focused verbal result, a fuller assessment with advice and test-style practice. A school assessment is not an official ICBC decision or a pass guarantee.",
+    keywords: ["ready", "readiness", "final lessons", "before test", "assessment", "mock"],
+  },
+  {
+    id: "mock-test-format-differences",
+    category: "lesson-help",
+    question: "What is the difference between the $49.99 Mock Test and the $99 assessment?",
+    answer: "The [$49.99 Mock Test](/policies/49-99-road-test-readiness-assessment/) is a 30-minute focused check plus applicable taxes, with a verbal readiness result. It excludes detailed coaching, a written report, pickup and a full-length simulation. The [$99 Road-Test Assessment](/lp/road-test-assessment/) is 90 minutes plus GST and includes readiness feedback, driving issues, improvement advice, a session report and instructor discussion in the school car. Confirm availability and meeting arrangements before booking.",
+    keywords: ["49.99", "99", "mock", "report", "assessment", "simulation", "feedback"],
+  },
+
   /* ─────────────  Knowledge test  ───────────── */
   {
     id: "knowledge-test-format",
@@ -296,7 +342,7 @@ export const siteFaqs: SiteFaq[] = [
     category: "lessons",
     question: "Is a mock road test or pre-test lesson worth it?",
     answer:
-      "It depends on what you still can't do reliably. A [Mock Test Evaluation](/courses/mock-test-evaluation) is a single 60-minute simulation with feedback and an improvement plan, and a [mock road test in Victoria](/mock-road-test-victoria) rehearses under test-like conditions. It's worth it if nobody but a family supervisor has ever assessed you, or if you've already failed once and don't know why. It's worth much less if you already know your weak spot and simply need more hours behind the wheel. Two limits worth stating plainly: a mock test is private instruction, not an official ICBC test or an official score, and since [ICBC doesn't release its routes](#road-test-skills-assessed), no school can rehearse the exact route you'll drive.",
+      "A mock test can help when you want an assessment of your current driving or a test-style rehearsal. If you already know what needs work, discuss a targeted lesson instead. The formats differ: a short readiness check does not provide the same feedback as a fuller assessment. [Compare the readiness options](/road-test-readiness-victoria/) before booking. School assessments are independent of ICBC and do not guarantee a pass.",
     keywords: ["mock test", "practice test", "worth it", "pre-test", "simulation", "dry run", "before my test"],
   },
   {
@@ -434,6 +480,7 @@ export type FaqRelatedLink = {
 };
 
 export const faqRelatedLinks: FaqRelatedLink[] = [
+  ...learnerConcernLinks.map((link) => ({ ...link, description: link.description ?? "" })),
   {
     label: "Class 7 knowledge-test guide",
     href: "/knowledge-test-guide",
