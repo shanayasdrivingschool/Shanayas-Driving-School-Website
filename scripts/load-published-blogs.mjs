@@ -1,3 +1,4 @@
+import { sanitizeBlogDocument } from "../src/lib/blogMarkup.js";
 const asString = (value, fallback = "") => typeof value === "string" ? value : fallback;
 const asStringArray = (value) => Array.isArray(value) ? value.map(String) : [];
 
@@ -14,43 +15,10 @@ const safeHref = (block) => {
   return /^https:\/\//i.test(url) ? url : "#";
 };
 
-const allowedTags = new Set([
-  "a", "blockquote", "br", "caption", "code", "div", "em", "h1", "h2", "h3", "h4", "h5", "h6",
-  "hr", "li", "ol", "p", "pre", "span", "strong", "sub", "sup", "table", "tbody", "td", "th", "thead", "tr", "ul",
-]);
-const allowedAttributes = {
-  a: new Set(["href", "target", "rel"]),
-  th: new Set(["scope", "colspan", "rowspan"]),
-  td: new Set(["colspan", "rowspan"]),
-};
-
 export const sanitizePublishedHtml = (value) => {
   const dom = new JSDOM(`<div id="published-root">${asString(value)}</div>`);
   const root = dom.window.document.querySelector("#published-root");
-  if (!root) return "";
-  for (const element of [...root.querySelectorAll("*")]) {
-    const tag = element.tagName.toLowerCase();
-    if (!allowedTags.has(tag)) {
-      element.replaceWith(...element.childNodes);
-      continue;
-    }
-    const allowed = allowedAttributes[tag] ?? new Set();
-    for (const attribute of [...element.attributes]) {
-      if (!allowed.has(attribute.name.toLowerCase())) element.removeAttribute(attribute.name);
-    }
-    if (tag === "a") {
-      const href = element.getAttribute("href") ?? "";
-      if (!(href.startsWith("/") || href.startsWith("#") || /^(https?:|mailto:|tel:)/i.test(href))) {
-        element.removeAttribute("href");
-      }
-      if (element.getAttribute("target") === "_blank") element.setAttribute("rel", "noopener noreferrer");
-      else {
-        element.removeAttribute("target");
-        element.removeAttribute("rel");
-      }
-    }
-  }
-  return root.innerHTML;
+  return root ? sanitizeBlogDocument(root) : "";
 };
 
 export const blocksToHtml = (blocks) => blocks.map((block) => {

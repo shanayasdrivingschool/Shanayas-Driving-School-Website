@@ -53,3 +53,26 @@ describe("sanitizeBlogHtml", () => {
     expect(html).toContain('rel="noopener noreferrer"');
   });
 });
+
+describe("CMS imported article formatting", () => {
+  it("preserves responsive images, captions, language and accessible table scrolling", () => {
+    const html = sanitizeBlogHtml('<figure class="my-7"><img src="/blog/cover.webp" srcset="/blog/small.webp 480w, /blog/cover.webp 1440w" sizes="100vw" alt="School car" width="1440" height="960"><figcaption>School car photograph</figcaption></figure><h2 id="words">Words</h2><table><thead><tr><th scope="col">Translation</th></tr></thead><tbody><tr><td lang="ur" dir="rtl">اردو</td></tr></tbody></table>');
+    expect(html).toContain('srcset="/blog/small.webp 480w, /blog/cover.webp 1440w"');
+    expect(html).toContain('width="1440" height="960"');
+    expect(html).toContain('<figcaption>School car photograph</figcaption>');
+    expect(html).toContain('overflow-x-auto');
+    expect(html).toContain('role="region" tabindex="0"');
+    expect(html).toContain('scope="col"');
+    expect(html).toContain('lang="ur" dir="rtl"');
+    expect(html).toContain('id="words"');
+    expect(sanitizeBlogHtml(html)).toBe(html);
+  });
+
+  it("rejects unsafe images and executable attributes without dropping safe text", () => {
+    const html = sanitizeBlogHtml('<img src="javascript:alert(1)"><img src="//evil.example/a"><img src="/\\evil.example/a"><img src="data:image/svg+xml,bad"><img src="/good.webp" srcset="javascript:alert(1) 2x" onerror="alert(1)" style="display:none"><iframe src="/evil">hidden</iframe><p>Keep me</p>');
+    expect((html.match(/<img/g) || []).length).toBe(1);
+    expect(html).toContain('src="/good.webp"');
+    for (const unsafe of ['javascript:', 'onerror', 'srcset', 'style=', '<iframe', 'hidden']) expect(html).not.toContain(unsafe);
+    expect(html).toContain('Keep me');
+  });
+});

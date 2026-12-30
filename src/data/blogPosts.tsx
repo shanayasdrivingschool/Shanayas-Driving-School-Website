@@ -36,6 +36,7 @@ export type BlogPostData = {
   canonicalPath?: string;
   description: string;
   heroImage: string;
+  heroImageInContent?: boolean;
   heroImageAlt?: string;
   heroImageSrcSet?: string;
   heroImageWidth?: number;

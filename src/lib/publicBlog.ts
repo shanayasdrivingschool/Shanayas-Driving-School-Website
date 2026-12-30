@@ -47,6 +47,7 @@ export const mapPublicBlogRow = (row: PublicBlogRow): BlogPostData | null => {
     canonicalPath: stringValue(snapshot.canonicalPath) || `/blog/${slug}/`,
     description: stringValue(snapshot.metaDescription, stringValue(snapshot.excerpt)),
     heroImage: stringValue(snapshot.coverImageUrl),
+    heroImageInContent: Boolean(snapshot.coverImageUrl) && rawHtml.includes(`src="${stringValue(snapshot.coverImageUrl)}"`),
     author: "Shanaya's Driving School",
     authorName: stringValue(snapshot.authorName, "Shanaya's Driving School"),
     reviewerName: stringValue(snapshot.reviewerName) || undefined,
