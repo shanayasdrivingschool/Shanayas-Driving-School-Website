@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "bbd6e4226895d57beefb7b78b90b5717b763430c",
+  "deploymentCommit": "0189310996928b66b8cd6b18d6c09fde9380a16f",
+  "previousSource": "c24263fa61cbd451714c7365435bcb300c9a05f3",
+  "previousDeployment": "8bc57f67e5c83d3de0bfeb01d1bc7e1a38147ed2",
+  "buildFiles": 641,
+  "removedFiles": [],
+  "pushed": false,
+  "liveVerified": false,
+  "publicationState": "implemented locally",
+  "approvalReview": "rejected production push pending explicit approval for this new release",
+  "previewOrigin": "http://127.0.0.1:4283"
+}

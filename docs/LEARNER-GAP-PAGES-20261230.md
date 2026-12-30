@@ -56,3 +56,10 @@ Focused FAQ and nervous-page edits: **Ready** for the edited answers/links and c
 The user previously requested going live and this extends that authorized website work. Isolated source baseline: `c24263fa61cbd451714c7365435bcb300c9a05f3`. Production rollback reference: `8bc57f67e5c83d3de0bfeb01d1bc7e1a38147ed2`. Preserve unrelated workspace changes and existing production files, including old hashed assets for cached pages. Push source and production together, then verify exact live content and browser behaviour.
 
 Rollback, if needed: create a new production commit using the previous production tree and the current production commit as its parent, then push normally to `public_html`. Do not force-push or discard concurrent changes. Verify live pages and assets after rollback. No paid visibility tracker, outreach or indexing submission is part of this release.
+
+
+## Publication checkpoint
+
+The atomic push was rejected by automatic approval review before execution. The review interpreted the latest user message as authorization to create pages but not explicit authorization to publish this new release. No source or production branch was pushed. Publication remains **implemented locally**. User approval was requested for the concrete verified release; no bypass attempted.
+
+Prepared source/build: `bbd6e4226895d57beefb7b78b90b5717b763430c`. Prepared production: `0189310996928b66b8cd6b18d6c09fde9380a16f`. The production tree updates 641 current build files and removes no existing files. `.htaccess` and `robots.txt` are byte-identical to the production baseline. Local preview: http://127.0.0.1:4283/faq/ . Recheck current branch tips before an approved push; preserve concurrent work. Release details: `docs/learner-gap-pages-20261230/release.json`.
