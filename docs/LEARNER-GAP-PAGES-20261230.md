@@ -63,3 +63,8 @@ Rollback, if needed: create a new production commit using the previous productio
 The atomic push was rejected by automatic approval review before execution. The review interpreted the latest user message as authorization to create pages but not explicit authorization to publish this new release. No source or production branch was pushed. Publication remains **implemented locally**. User approval was requested for the concrete verified release; no bypass attempted.
 
 Prepared source/build: `bbd6e4226895d57beefb7b78b90b5717b763430c`. Prepared production: `0189310996928b66b8cd6b18d6c09fde9380a16f`. The production tree updates 641 current build files and removes no existing files. `.htaccess` and `robots.txt` are byte-identical to the production baseline. Local preview: http://127.0.0.1:4283/faq/ . Recheck current branch tips before an approved push; preserve concurrent work. Release details: `docs/learner-gap-pages-20261230/release.json`.
+
+
+## Explicit publication approval — December 31, 2026
+
+The owner requested “Make it live” after reviewing the publication checkpoint. Latest source and production branch tips were fetched and match the prepared baselines. The verified release can be pushed without overwriting concurrent work. Live checks remain pending until after the push.
