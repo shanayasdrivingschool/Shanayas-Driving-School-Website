@@ -1,0 +1,202 @@
+{
+  "road-awareness.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/road-awareness-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 36968
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/road-awareness-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 92730
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/road-awareness-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 232854
+    }
+  },
+  "lesson-planning.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/lesson-planning-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 23688
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/lesson-planning-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 58850
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/lesson-planning-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 176902
+    }
+  },
+  "electric-car.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/electric-car-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 31680
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/electric-car-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 71774
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/electric-car-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 166216
+    }
+  },
+  "parent-practice.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/parent-practice-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 26018
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/parent-practice-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 54904
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/parent-practice-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 123916
+    }
+  },
+  "urban-cycling.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/urban-cycling-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 46912
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/urban-cycling-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 117098
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/urban-cycling-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 293530
+    }
+  },
+  "gift-lessons.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/gift-lessons-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 24956
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/gift-lessons-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 61592
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/gift-lessons-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 161940
+    }
+  },
+  "school-car-side.webp": {
+    "480": {
+      "path": "/blog/content-pack-20261230/school-car-side-480.webp",
+      "width": 480,
+      "height": 360,
+      "bytes": 42774
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/school-car-side-800.webp",
+      "width": 800,
+      "height": 600,
+      "bytes": 104210
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/school-car-side-1440.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 211672
+    }
+  },
+  "winter-driving.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/winter-driving-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 38720
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/winter-driving-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 97346
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/winter-driving-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 260498
+    }
+  },
+  "school-street.png": {
+    "480": {
+      "path": "/blog/content-pack-20261230/school-street-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 44098
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/school-street-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 113100
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/school-street-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 294678
+    }
+  },
+  "school-car-front.webp": {
+    "480": {
+      "path": "/blog/content-pack-20261230/school-car-front-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 30158
+    },
+    "800": {
+      "path": "/blog/content-pack-20261230/school-car-front-800.webp",
+      "width": 800,
+      "height": 450,
+      "bytes": 82152
+    },
+    "1440": {
+      "path": "/blog/content-pack-20261230/school-car-front-1440.webp",
+      "width": 1280,
+      "height": 720,
+      "bytes": 185552
+    }
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "checkedAt": "2026-12-30T17:47:28.384Z",
+  "static": [
+    {
+      "slug": "how-to-book-icbc-road-test-victoria",
+      "table": true,
+      "image": true,
+      "metadata": true,
+      "schema": true
+    },
+    {
+      "slug": "weekday-driving-lessons-victoria",
+      "table": true,
+      "image": true,
+      "metadata": true,
+      "schema": true
+    },
+    {
+      "slug": "community-driving-lesson-partnerships",
+      "table": true,
+      "image": true,
+      "metadata": true,
+      "schema": true
+    },
+    {
+      "slug": "glp-classroom-online-course-options-bc",
+      "table": true,
+      "image": true,
+      "metadata": true,
+      "schema": true
+    },
+    {
+      "slug": "becoming-driving-instructor-bc",
+      "table": true,
+      "image": true,
+      "metadata": true,
+      "schema": true
+    },
+    {
+      "slug": "senior-refresher-driving-options-victoria",
+      "table": true,
+      "image": true,
+      "metadata": true,
+      "schema": true
+    }
+  ],
+  "browser": [
+    {
+      "slug": "how-to-book-icbc-road-test-victoria",
+      "width": 390,
+      "h1": 1,
+      "title": "How to Book an ICBC Road Test from Victoria or Langford",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/how-to-book-icbc-road-test-victoria/",
+      "scrollWidth": 390,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Road-test booking checklist",
+          "focusable": true,
+          "clientWidth": 325,
+          "scrollWidth": 563,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#road-test-booking-checklist",
+        "#1-confirm-which-appointment-applies-to-you",
+        "#2-open-the-official-icbc-booking-page",
+        "#3-record-the-confirmation-immediately",
+        "#4-arrange-the-vehicle-separately",
+        "#5-build-a-preparation-plan-around-skills",
+        "#6-review-changes-before-the-deadline"
+      ]
+    },
+    {
+      "slug": "weekday-driving-lessons-victoria",
+      "width": 390,
+      "h1": 1,
+      "title": "Planning Weekday Driving Lessons Around Work and School",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/weekday-driving-lessons-victoria/",
+      "scrollWidth": 390,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Weekday lesson-planning checklist",
+          "focusable": true,
+          "clientWidth": 325,
+          "scrollWidth": 563,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#weekday-lesson-planning-checklist",
+        "#make-a-workable-weekly-plan",
+        "#match-the-driving-environment-to-the-goal",
+        "#compare-the-full-cost",
+        "#leave-room-between-lessons",
+        "#protect-the-time-you-book"
+      ]
+    },
+    {
+      "slug": "community-driving-lesson-partnerships",
+      "width": 390,
+      "h1": 1,
+      "title": "Planning a Driving-Lesson Partnership for Your Organisation",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/community-driving-lesson-partnerships/",
+      "scrollWidth": 390,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "What to include in a partnership enquiry",
+          "focusable": true,
+          "clientWidth": 325,
+          "scrollWidth": 563,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#what-to-include-in-a-partnership-enquiry",
+        "#define-the-need-before-choosing-a-package",
+        "#prepare-a-one-page-brief",
+        "#separate-information-sharing-from-booking",
+        "#agree-on-responsibilities",
+        "#understand-the-separate-referral-programme",
+        "#start-the-conversation"
+      ]
+    },
+    {
+      "slug": "glp-classroom-online-course-options-bc",
+      "width": 390,
+      "h1": 1,
+      "title": "Choosing a B.C. GLP Course: Classroom, Online Theory and In-Car Lessons",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/glp-classroom-online-course-options-bc/",
+      "scrollWidth": 390,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Comparing course and lesson options",
+          "focusable": true,
+          "clientWidth": 325,
+          "scrollWidth": 563,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#comparing-course-and-lesson-options",
+        "#check-the-approved-course-first",
+        "#compare-how-the-theory-is-delivered",
+        "#compare-the-whole-calendar",
+        "#ask-who-delivers-each-part",
+        "#choose-ordinary-lessons-for-a-specific-goal"
+      ]
+    },
+    {
+      "slug": "becoming-driving-instructor-bc",
+      "width": 390,
+      "h1": 1,
+      "title": "How to Become a Driving Instructor in B.C.",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/becoming-driving-instructor-bc/",
+      "scrollWidth": 390,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Passenger-vehicle instructor career steps",
+          "focusable": true,
+          "clientWidth": 325,
+          "scrollWidth": 563,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#passenger-vehicle-instructor-career-steps",
+        "#start-with-icbc-eligibility",
+        "#choose-a-training-facility-carefully",
+        "#practise-explaining-one-small-skill",
+        "#understand-the-working-arrangement",
+        "#explore-the-next-step"
+      ]
+    },
+    {
+      "slug": "senior-refresher-driving-options-victoria",
+      "width": 390,
+      "h1": 1,
+      "title": "Choosing Refresher Driving Support as a Senior Driver",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/senior-refresher-driving-options-victoria/",
+      "scrollWidth": 390,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Refresher lessons and ERA support compared",
+          "focusable": true,
+          "clientWidth": 325,
+          "scrollWidth": 563,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#refresher-lessons-and-era-support-compared",
+        "#everyday-practice-and-an-era-serve-different-purposes",
+        "#describe-what-you-want-to-practise",
+        "#ask-what-the-first-lesson-will-establish",
+        "#keep-the-driver-involved",
+        "#check-price-and-eligibility-without-assumptions"
+      ]
+    },
+    {
+      "slug": "how-to-book-icbc-road-test-victoria",
+      "width": 1440,
+      "h1": 1,
+      "title": "How to Book an ICBC Road Test from Victoria or Langford",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/how-to-book-icbc-road-test-victoria/",
+      "scrollWidth": 1440,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Road-test booking checklist",
+          "focusable": true,
+          "clientWidth": 635,
+          "scrollWidth": 635,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#road-test-booking-checklist",
+        "#1-confirm-which-appointment-applies-to-you",
+        "#2-open-the-official-icbc-booking-page",
+        "#3-record-the-confirmation-immediately",
+        "#4-arrange-the-vehicle-separately",
+        "#5-build-a-preparation-plan-around-skills",
+        "#6-review-changes-before-the-deadline"
+      ]
+    },
+    {
+      "slug": "weekday-driving-lessons-victoria",
+      "width": 1440,
+      "h1": 1,
+      "title": "Planning Weekday Driving Lessons Around Work and School",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/weekday-driving-lessons-victoria/",
+      "scrollWidth": 1440,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Weekday lesson-planning checklist",
+          "focusable": true,
+          "clientWidth": 635,
+          "scrollWidth": 635,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#weekday-lesson-planning-checklist",
+        "#make-a-workable-weekly-plan",
+        "#match-the-driving-environment-to-the-goal",
+        "#compare-the-full-cost",
+        "#leave-room-between-lessons",
+        "#protect-the-time-you-book"
+      ]
+    },
+    {
+      "slug": "community-driving-lesson-partnerships",
+      "width": 1440,
+      "h1": 1,
+      "title": "Planning a Driving-Lesson Partnership for Your Organisation",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/community-driving-lesson-partnerships/",
+      "scrollWidth": 1440,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "What to include in a partnership enquiry",
+          "focusable": true,
+          "clientWidth": 635,
+          "scrollWidth": 635,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#what-to-include-in-a-partnership-enquiry",
+        "#define-the-need-before-choosing-a-package",
+        "#prepare-a-one-page-brief",
+        "#separate-information-sharing-from-booking",
+        "#agree-on-responsibilities",
+        "#understand-the-separate-referral-programme",
+        "#start-the-conversation"
+      ]
+    },
+    {
+      "slug": "glp-classroom-online-course-options-bc",
+      "width": 1440,
+      "h1": 1,
+      "title": "Choosing a B.C. GLP Course: Classroom, Online Theory and In-Car Lessons",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/glp-classroom-online-course-options-bc/",
+      "scrollWidth": 1440,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Comparing course and lesson options",
+          "focusable": true,
+          "clientWidth": 635,
+          "scrollWidth": 635,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#comparing-course-and-lesson-options",
+        "#check-the-approved-course-first",
+        "#compare-how-the-theory-is-delivered",
+        "#compare-the-whole-calendar",
+        "#ask-who-delivers-each-part",
+        "#choose-ordinary-lessons-for-a-specific-goal"
+      ]
+    },
+    {
+      "slug": "becoming-driving-instructor-bc",
+      "width": 1440,
+      "h1": 1,
+      "title": "How to Become a Driving Instructor in B.C.",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/becoming-driving-instructor-bc/",
+      "scrollWidth": 1440,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Passenger-vehicle instructor career steps",
+          "focusable": true,
+          "clientWidth": 635,
+          "scrollWidth": 635,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#passenger-vehicle-instructor-career-steps",
+        "#start-with-icbc-eligibility",
+        "#choose-a-training-facility-carefully",
+        "#practise-explaining-one-small-skill",
+        "#understand-the-working-arrangement",
+        "#explore-the-next-step"
+      ]
+    },
+    {
+      "slug": "senior-refresher-driving-options-victoria",
+      "width": 1440,
+      "h1": 1,
+      "title": "Choosing Refresher Driving Support as a Senior Driver",
+      "canonical": "https://www.shanayasdrivingschool.com/blog/senior-refresher-driving-options-victoria/",
+      "scrollWidth": 1440,
+      "imageCount": 1,
+      "table": [
+        {
+          "columns": 3,
+          "label": "Refresher lessons and ERA support compared",
+          "focusable": true,
+          "clientWidth": 635,
+          "scrollWidth": 635,
+          "overflow": "auto"
+        }
+      ],
+      "toc": [
+        "#refresher-lessons-and-era-support-compared",
+        "#everyday-practice-and-an-era-serve-different-purposes",
+        "#describe-what-you-want-to-practise",
+        "#ask-what-the-first-lesson-will-establish",
+        "#keep-the-driver-involved",
+        "#check-price-and-eligibility-without-assumptions"
+      ]
+    }
+  ],
+  "errors": []
+}

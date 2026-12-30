@@ -1,3 +1,4 @@
+import { withContentPackArticles } from "./contentPackBlogPosts";
 import { withMultilingualArticles } from "./multilingualBlogPosts";
 import type { ReactNode } from "react";
 import { icbcReflectorsPost } from "./icbcReflectorsPost";
@@ -2702,6 +2703,6 @@ export const blogPosts: BlogPostData[] = [
 
 /* Retained above as redirect-source copy while links and historical references
    are consolidated into the surviving checklist article. */
-export const activeBlogPosts = withMultilingualArticles(blogPosts.filter(
+export const activeBlogPosts = withContentPackArticles(withMultilingualArticles(blogPosts.filter(
   (post) => post.slug !== "how-to-pass-driving-test-victoria-bc",
-));
+)));
