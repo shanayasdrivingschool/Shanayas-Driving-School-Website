@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-31",
+  "origin": "https://www.shanayasdrivingschool.com",
+  "staticResults": [
+    {
+      "route": "/driving-lesson-discounts-victoria/",
+      "canonical": "https://www.shanayasdrivingschool.com/driving-lesson-discounts-victoria/",
+      "faqCount": 4,
+      "allAnswersInStaticHtml": true
+    },
+    {
+      "route": "/driving-lesson-progress-victoria/",
+      "canonical": "https://www.shanayasdrivingschool.com/driving-lesson-progress-victoria/",
+      "faqCount": 4,
+      "allAnswersInStaticHtml": true
+    },
+    {
+      "route": "/road-test-readiness-victoria/",
+      "canonical": "https://www.shanayasdrivingschool.com/road-test-readiness-victoria/",
+      "faqCount": 4,
+      "allAnswersInStaticHtml": true
+    },
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "canonical": "https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/",
+      "faqCount": 10,
+      "allAnswersInStaticHtml": true
+    },
+    {
+      "route": "/faq/",
+      "canonical": "https://www.shanayasdrivingschool.com/faq/",
+      "faqCount": 45,
+      "allAnswersInStaticHtml": true
+    }
+  ],
+  "results": [
+    {
+      "route": "/driving-lesson-discounts-victoria/",
+      "width": 320,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/driving-lesson-progress-victoria/",
+      "width": 320,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/road-test-readiness-victoria/",
+      "width": 320,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "width": 320,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/faq/",
+      "width": 320,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/driving-lesson-discounts-victoria/",
+      "width": 390,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/driving-lesson-progress-victoria/",
+      "width": 390,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/road-test-readiness-victoria/",
+      "width": 390,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "width": 390,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/faq/",
+      "width": 390,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/driving-lesson-discounts-victoria/",
+      "width": 1440,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/driving-lesson-progress-victoria/",
+      "width": 1440,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/road-test-readiness-victoria/",
+      "width": 1440,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "width": 1440,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    },
+    {
+      "route": "/faq/",
+      "width": 1440,
+      "noOverflow": true,
+      "runtimeErrors": [],
+      "metadataMatches": true,
+      "interactionPassed": true
+    }
+  ],
+  "linkRoutes": [
+    "/contact/",
+    "/free-trial/",
+    "/pricing/",
+    "/policies/promotions-and-discounts/",
+    "/policies/49-99-road-test-readiness-assessment/",
+    "/courses/mock-test-evaluation/",
+    "/lp/road-test-assessment/",
+    "/road-test-prep/",
+    "/blog/driving-lessons-cost-victoria-bc-2026/",
+    "/blog/how-many-driving-lessons-before-victoria-driving-test/"
+  ],
+  "faqSearchAndDeepLink": true,
+  "formsSubmitted": false
+}

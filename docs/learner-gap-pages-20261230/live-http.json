@@ -1,0 +1,173 @@
+{
+  "checkedOn": "2026-12-31",
+  "results": [
+    {
+      "path": "/driving-lesson-discounts-victoria/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "2675aafdada4e402cb4e69f52172248d474e0806699e5ceebb9fb0d96dee3d18",
+      "receivedSha256": "2675aafdada4e402cb4e69f52172248d474e0806699e5ceebb9fb0d96dee3d18",
+      "error": ""
+    },
+    {
+      "path": "/driving-lesson-progress-victoria/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "47f671fc06fdd74a3daabc8d3b487f4d398350dacc8d6cc4794e7439a3c58dcc",
+      "receivedSha256": "47f671fc06fdd74a3daabc8d3b487f4d398350dacc8d6cc4794e7439a3c58dcc",
+      "error": ""
+    },
+    {
+      "path": "/road-test-readiness-victoria/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "f7fc763ba602bbf5e6a3b01b4e7e5b90b05e69a421b1e359c3baf2af35ef8174",
+      "receivedSha256": "f7fc763ba602bbf5e6a3b01b4e7e5b90b05e69a421b1e359c3baf2af35ef8174",
+      "error": ""
+    },
+    {
+      "path": "/nervous-driver-lessons-victoria/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "58ac00274648e7c8a2ea582c9bf219d72dd709f2198103a818879cadd839c9ab",
+      "receivedSha256": "58ac00274648e7c8a2ea582c9bf219d72dd709f2198103a818879cadd839c9ab",
+      "error": ""
+    },
+    {
+      "path": "/faq/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "dfe608243f98285534a1ec44d35d380c427462b1f99da70eb439335ecc24c7d7",
+      "receivedSha256": "dfe608243f98285534a1ec44d35d380c427462b1f99da70eb439335ecc24c7d7",
+      "error": ""
+    },
+    {
+      "path": "/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "39a11b5d3ffdfd56a2262bc8272a9a7626753d93e2c9bdb2d1f4f9000a76df86",
+      "receivedSha256": "39a11b5d3ffdfd56a2262bc8272a9a7626753d93e2c9bdb2d1f4f9000a76df86",
+      "error": ""
+    },
+    {
+      "path": "/sitemap.xml",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "8ee9c38c138fe366900cd42ef601392c55e3c3be5c336b6e1a9886c865568517",
+      "receivedSha256": "8ee9c38c138fe366900cd42ef601392c55e3c3be5c336b6e1a9886c865568517",
+      "error": ""
+    },
+    {
+      "path": "/robots.txt",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "2066770f13101bb6ea5a4a1ec2257516e5196c2fda4d9f97aed3d065c47da459",
+      "receivedSha256": "2066770f13101bb6ea5a4a1ec2257516e5196c2fda4d9f97aed3d065c47da459",
+      "error": ""
+    },
+    {
+      "path": "/free-trial/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "d61fc0a5d2b13e3bd15ad26ef503dff295738bd549a7719421e2cd29530a52f7",
+      "receivedSha256": "d61fc0a5d2b13e3bd15ad26ef503dff295738bd549a7719421e2cd29530a52f7",
+      "error": ""
+    },
+    {
+      "path": "/lp/road-test-assessment/",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "88cb5e2c25ed67753b7e2933f7b9a46613b4a7bd798e5342548f147ef0544459",
+      "receivedSha256": "88cb5e2c25ed67753b7e2933f7b9a46613b4a7bd798e5342548f147ef0544459",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-BJwAEAX-.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "1baf2cf044d56ad68aacbb4db3597280b0f1efeb65219f23ed1f37fe0550cfdd",
+      "receivedSha256": "1baf2cf044d56ad68aacbb4db3597280b0f1efeb65219f23ed1f37fe0550cfdd",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-37PdQUm-.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "393dd885974bc6dfec3b1c8a895496e7141243a2f0672edd880a4d734a8d757a",
+      "receivedSha256": "393dd885974bc6dfec3b1c8a895496e7141243a2f0672edd880a4d734a8d757a",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-uhiAG5Oa.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "18f1c61feb05957e3825158f69736154ac9f97add4ca960a46ee1c032dfbe9ce",
+      "receivedSha256": "18f1c61feb05957e3825158f69736154ac9f97add4ca960a46ee1c032dfbe9ce",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-BmpKEZD0.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "bc7e3342608dee7c1b6fcb33cc17647028ce53f26dd2b2d2684996043d2c00fd",
+      "receivedSha256": "bc7e3342608dee7c1b6fcb33cc17647028ce53f26dd2b2d2684996043d2c00fd",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-6o8y9MPI.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "e145ceda9c41abb4006d323b2d7024a5d84e8812367e646e4301b287713269e0",
+      "receivedSha256": "e145ceda9c41abb4006d323b2d7024a5d84e8812367e646e4301b287713269e0",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-yO8fimdz.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "468d48cd42c45331e247ab88a90535106469577c3c4d404a1d545d55a258c3f0",
+      "receivedSha256": "468d48cd42c45331e247ab88a90535106469577c3c4d404a1d545d55a258c3f0",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-i3F2ySmY.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "a4b801bb2ddcbb3dc9615c7101eb05de8d0ffeaa386125013b041dc856756a19",
+      "receivedSha256": "a4b801bb2ddcbb3dc9615c7101eb05de8d0ffeaa386125013b041dc856756a19",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-D6yHI5wE.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "251887bb2dd9560a0d6a159fd02e91160b309e175ecfda67ea66221b6665d8a2",
+      "receivedSha256": "251887bb2dd9560a0d6a159fd02e91160b309e175ecfda67ea66221b6665d8a2",
+      "error": ""
+    },
+    {
+      "path": "/assets/index-DOfjJLCC.css",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "abc2fd39a6123f3ed151ea062d71f6f18d1985b24a35c11f73ee56d09632915a",
+      "receivedSha256": "abc2fd39a6123f3ed151ea062d71f6f18d1985b24a35c11f73ee56d09632915a",
+      "error": ""
+    },
+    {
+      "path": "/assets/Faq-4ndDwttS.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "01c8bb497fd963fd5893567a7fd4dfa72b32387bfc3a992f412a39b5d84a3d7d",
+      "receivedSha256": "01c8bb497fd963fd5893567a7fd4dfa72b32387bfc3a992f412a39b5d84a3d7d",
+      "error": ""
+    },
+    {
+      "path": "/assets/SeoLandingPage-ChbqjjhR.js",
+      "curlExit": 0,
+      "matchesRelease": true,
+      "expectedSha256": "40f9bfbc5a14e3c28595669811f4576239d91f0ecb018091941826da6802ff79",
+      "receivedSha256": "40f9bfbc5a14e3c28595669811f4576239d91f0ecb018091941826da6802ff79",
+      "error": ""
+    }
+  ]
+}

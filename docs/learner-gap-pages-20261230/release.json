@@ -1,13 +1,17 @@
 {
-  "sourceCommit": "bbd6e4226895d57beefb7b78b90b5717b763430c",
+  "sourceCommit": "9a1bb86c9c02b6b8a1655628dfcbcb7b2aacf8ed",
   "deploymentCommit": "0189310996928b66b8cd6b18d6c09fde9380a16f",
   "previousSource": "c24263fa61cbd451714c7365435bcb300c9a05f3",
   "previousDeployment": "8bc57f67e5c83d3de0bfeb01d1bc7e1a38147ed2",
   "buildFiles": 641,
   "removedFiles": [],
-  "pushed": false,
-  "liveVerified": false,
-  "publicationState": "implemented locally",
+  "pushed": true,
+  "liveVerified": true,
+  "publicationState": "live confirmed",
   "approvalReview": "Owner explicitly approved publication December 31, 2026: Make it live",
-  "previewOrigin": "http://127.0.0.1:4283"
+  "previewOrigin": null,
+  "sourceBuildCommit": "bbd6e4226895d57beefb7b78b90b5717b763430c",
+  "liveHttpVerified": true,
+  "publishedOn": "2026-12-31",
+  "liveBrowserVerified": true
 }

@@ -1,5 +1,7 @@
 # Learner gap pages and FAQ hub
 
+Current publication state: **live confirmed**, December 31, 2026. The approval checkpoint below is historical and was resolved by the owner’s explicit publication request.
+
 Brief recorded December 30, 2026, before drafting. Responsible organization: Shanaya's Driving School. This extends the owner's four corrected pain points, not the superseded instructor-suitability angle in the sentiment report.
 
 ## Page briefs
@@ -68,3 +70,20 @@ Prepared source/build: `bbd6e4226895d57beefb7b78b90b5717b763430c`. Prepared prod
 ## Explicit publication approval — December 31, 2026
 
 The owner requested “Make it live” after reviewing the publication checkpoint. Latest source and production branch tips were fetched and match the prepared baselines. The verified release can be pushed without overwriting concurrent work. Live checks remain pending until after the push.
+
+
+## Live release verification — December 31, 2026
+
+Source release: `9a1bb86c9c02b6b8a1655628dfcbcb7b2aacf8ed`. Production: `0189310996928b66b8cd6b18d6c09fde9380a16f`. Both branches pushed atomically after explicit owner approval. No existing production files removed. Original workspace changes preserved.
+
+Live URLs:
+
+- https://www.shanayasdrivingschool.com/driving-lesson-discounts-victoria/
+- https://www.shanayasdrivingschool.com/driving-lesson-progress-victoria/
+- https://www.shanayasdrivingschool.com/road-test-readiness-victoria/
+- https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/
+- https://www.shanayasdrivingschool.com/faq/
+
+All 21 inspected live HTML, sitemap, robots, JavaScript and CSS files match the approved build byte-for-byte using secure HTTP retrieval. Live browser checks passed on all five pages at 320, 390 and 1440px: 15 combinations, no horizontal overflow or runtime errors, expected metadata and working interactions. FAQ searches, topic filtering, the direct progress-answer link, ten linked destinations and the homepage Heroes link passed. The live 390px FAQ screenshot was visually inspected. No forms or payments were submitted; external analytics requests were blocked. The temporary preview server was stopped.
+
+Evidence: `docs/learner-gap-pages-20261230/live-http.json`, `live-qa.json` and `release.json`. The prior test-suite failures and scoped editorial limitations remain as recorded above. Successful publication does not establish indexing, rankings or AI citations. No indexing submission or paid visibility tracker was performed.
