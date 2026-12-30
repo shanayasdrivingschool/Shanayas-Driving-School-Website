@@ -55,5 +55,20 @@ All current inspections below occurred **December 30, 2026**. Source publication
 - Browser checks: all six pages at **390px and 1440px**; one H1, loaded image, functional heading navigation, no horizontal page overflow, labelled keyboard-scrollable tables, matching metadata, no JavaScript exceptions. Blog search finds all six; the existing referral-terms client route renders correctly. Screenshots retained; mobile booking and desktop GLP layouts visually inspected.
 - Relevant links: **29 HTTP 200 responses** (20 internal and nine external), with page headings checked. Referral terms are a client-rendered route and were separately checked in the browser. No booking form, lead, payment or email was submitted.
 - Release comparison: **322 changed/new public files** (146 HTML, 163 JavaScript/CSS assets, 12 image variants and sitemap). No existing content files or old hashed assets will be removed. No pending SEO Studio, login, health-policy or other unrelated working-tree changes enter this release.
-- Publication state: **implemented locally**, pending live deployment verification. Readiness does not establish deployment, indexing or ranking.
+- Publication state: **live confirmed**, December 30, 2026. Source `a59031347f2341b9b1902a4e36ced9682a5ad770`; deployment `a06e049d42f1759a303cdea5e4c4494c0d9c3c5b`. All **322** changed/new public paths were checked: 321 served the exact tested bytes and the existing Langford legacy path redirected to the verified current Langford page. Two temporary HTTP 403 responses cleared on ordinary rechecks. No unresolved deployment failure.
+- Live mobile-browser checks confirmed all six article headings, images, tables, canonicals and absence of page overflow; blog search found every article. The referral-terms page rendered correctly. No JavaScript errors or form submissions. Evidence is in `checks/live-verification.json` and `checks/live-browser.json`.
+- Live publication does not establish search indexing or ranking. No instructor review is claimed.
 - The excluded twelve practical articles remain **draft only / Draft awaiting evidence/review**, in the original archive. The owner explicitly instructed that they not be added. They require qualified instructor review and final factual/rendering checks before any future publication.
+
+## Published URLs
+
+- [How to Book an ICBC Road Test from Victoria or Langford](https://www.shanayasdrivingschool.com/blog/how-to-book-icbc-road-test-victoria/)
+- [Planning Weekday Driving Lessons Around Work and School](https://www.shanayasdrivingschool.com/blog/weekday-driving-lessons-victoria/)
+- [Planning a Driving-Lesson Partnership for Your Organisation](https://www.shanayasdrivingschool.com/blog/community-driving-lesson-partnerships/)
+- [Choosing a B.C. GLP Course: Classroom, Online Theory and In-Car Lessons](https://www.shanayasdrivingschool.com/blog/glp-classroom-online-course-options-bc/)
+- [How to Become a Driving Instructor in B.C.](https://www.shanayasdrivingschool.com/blog/becoming-driving-instructor-bc/)
+- [Choosing Refresher Driving Support as a Senior Driver](https://www.shanayasdrivingschool.com/blog/senior-refresher-driving-options-victoria/)
+
+## Rollback
+
+The previous deployment was `0169dd981020e941ff8ce99135bd6a553753271b`. Restore only the 322 files in this release manifest, removing the six new article route files and their new images only if intentionally rolling back; preserve older assets and unrelated later changes. Revert the source integration in a forward commit rather than resetting shared history. No database, policy, credential or form-processing change was made.

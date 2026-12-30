@@ -1,0 +1,1951 @@
+{
+  "checkedAt": "2026-12-30T17:52:08.730Z",
+  "sourceCommit": "a59031347f2341b9b1902a4e36ced9682a5ad770",
+  "deploymentCommit": "a06e049d42f1759a303cdea5e4c4494c0d9c3c5b",
+  "previousSource": "7d0a3f427ec8e99a16051e7040167b5a329954a4",
+  "previousDeployment": "0169dd981020e941ff8ce99135bd6a553753271b",
+  "filesPublished": 322,
+  "articlesPublished": 6,
+  "excludedPracticalArticles": 12,
+  "pushed": true,
+  "checked": 322,
+  "failures": [],
+  "results": [
+    {
+      "path": "contact/index.html",
+      "url": "https://www.shanayasdrivingschool.com/contact/",
+      "status": 200,
+      "matches": true,
+      "finalUrl": "https://www.shanayasdrivingschool.com/contact/"
+    },
+    {
+      "path": "index.html",
+      "url": "https://www.shanayasdrivingschool.com/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-duncan/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-duncan/",
+      "status": 200,
+      "matches": true,
+      "finalUrl": "https://www.shanayasdrivingschool.com/driving-lessons-duncan/"
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://www.shanayasdrivingschool.com/sitemap.xml",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-salt-spring/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-salt-spring/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "apply/index.html",
+      "url": "https://www.shanayasdrivingschool.com/apply/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "knowledge-test-practice/index.html",
+      "url": "https://www.shanayasdrivingschool.com/knowledge-test-practice/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "knowledge-test-guide/index.html",
+      "url": "https://www.shanayasdrivingschool.com/knowledge-test-guide/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "mock-road-test-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/mock-road-test-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-oak-bay/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-oak-bay/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-sooke/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-sooke/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-view-royal/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-view-royal/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "icbc-approved-driving-school/index.html",
+      "url": "https://www.shanayasdrivingschool.com/icbc-approved-driving-school/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "payment-plan-options/index.html",
+      "url": "https://www.shanayasdrivingschool.com/payment-plan-options/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "about/index.html",
+      "url": "https://www.shanayasdrivingschool.com/about/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-esquimalt/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-esquimalt/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "intensive-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/intensive-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "faq/index.html",
+      "url": "https://www.shanayasdrivingschool.com/faq/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "road-test-prep/index.html",
+      "url": "https://www.shanayasdrivingschool.com/road-test-prep/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "road-test-vehicle/index.html",
+      "url": "https://www.shanayasdrivingschool.com/road-test-vehicle/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-metchosin/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-metchosin/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "road-test-prep-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/road-test-prep-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "partnerships/index.html",
+      "url": "https://www.shanayasdrivingschool.com/partnerships/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "packages/index.html",
+      "url": "https://www.shanayasdrivingschool.com/packages/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "nervous-driver-lessons-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-langford/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-langford/",
+      "status": 200,
+      "matches": true,
+      "finalUrl": "https://www.shanayasdrivingschool.com/locations/langford/",
+      "expectedRedirect": true
+    },
+    {
+      "path": "assets/PackageProductPage-DvE4m_AS.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/PackageProductPage-DvE4m_AS.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "giftcard/index.html",
+      "url": "https://www.shanayasdrivingschool.com/giftcard/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "bc-graduated-licensing-program/index.html",
+      "url": "https://www.shanayasdrivingschool.com/bc-graduated-licensing-program/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-sidney/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-sidney/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminOrders-BZMhXxKE.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminOrders-BZMhXxKE.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/external-link-CHJM172_.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/external-link-CHJM172_.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/useQuery-DvWUvmDN.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/useQuery-DvWUvmDN.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-saanich/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-saanich/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-lessons-colwood/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-colwood/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Cart-Dst5IG70.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Cart-Dst5IG70.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminInvoices-CmrqB-7g.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminInvoices-CmrqB-7g.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/circle-alert-DTlSxHfX.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/circle-alert-DTlSxHfX.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AffiliateLogin-xhprU3n2.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AffiliateLogin-xhprU3n2.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-DF65XImq.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-DF65XImq.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/ExtraProductPage-Vf4dzRW6.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/ExtraProductPage-Vf4dzRW6.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Blog-BwjDMHBm.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Blog-BwjDMHBm.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Unauthorized-CyJE51b1.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Unauthorized-CyJE51b1.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/triangle-alert-DD1fz62F.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/triangle-alert-DD1fz62F.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/LanguageEnquiryForm-C4ceXttQ.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/LanguageEnquiryForm-C4ceXttQ.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/popover-Di2Cj31G.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/popover-Di2Cj31G.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/PageNameSection-CSiPerVq.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/PageNameSection-CSiPerVq.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/useAdminSession-Buzbzerm.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/useAdminSession-Buzbzerm.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/eye-DHEae88Q.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/eye-DHEae88Q.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/policyIcons-B6WskipX.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/policyIcons-B6WskipX.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminLogin-BIQvaB0E.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminLogin-BIQvaB0E.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/customClassPlan-BFiDTfqV.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/customClassPlan-BFiDTfqV.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-J_LwK-R3.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-J_LwK-R3.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AffiliateSignup-9r-Rj5BY.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AffiliateSignup-9r-Rj5BY.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/NativeLanguageLessons-tBajrKqM.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/NativeLanguageLessons-tBajrKqM.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/checkbox-DZxmrwc8.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/checkbox-DZxmrwc8.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/circle-x-C0iCjciu.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/circle-x-C0iCjciu.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/copy-CHu8Iggf.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/copy-CHu8Iggf.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/wallet-BaRv5psu.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/wallet-BaRv5psu.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/CheckoutPayment-Bvimwb74.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/CheckoutPayment-Bvimwb74.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/BadRequest-C2XDPvCm.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/BadRequest-C2XDPvCm.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminLeads-CNUvWhwD.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminLeads-CNUvWhwD.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Search-DJqlcqts.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Search-DJqlcqts.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/map-pin-C3rzs_Zr.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/map-pin-C3rzs_Zr.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/BlogSeoManager-qXj1F4ln.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/BlogSeoManager-qXj1F4ln.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-DhTC-2Uc.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-DhTC-2Uc.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/LanguageLessonFacts-DB1_0hCT.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/LanguageLessonFacts-DB1_0hCT.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/arrow-left-B-boNQzw.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/arrow-left-B-boNQzw.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/alert-dialog-DvLTJUm3.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/alert-dialog-DvLTJUm3.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/chevron-left-CJxB7BF1.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/chevron-left-CJxB7BF1.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/BlogPost-ZwppDlXR.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/BlogPost-ZwppDlXR.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/LanguageDrivingLessons-B-5BVBXf.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/LanguageDrivingLessons-B-5BVBXf.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Partnerships-CEeq-DQy.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Partnerships-CEeq-DQy.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/PaidLandingPage-VcC93eyw.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/PaidLandingPage-VcC93eyw.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/RoadTestAssessment-Cbev9Pz-.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/RoadTestAssessment-Cbev9Pz-.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/clock-3-CQ2JVPk1.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/clock-3-CQ2JVPk1.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/siteSearch-C_0cG2it.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/siteSearch-C_0cG2it.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-DnU_gKMW.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-DnU_gKMW.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminStatusBadge-B8ux-iod.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminStatusBadge-B8ux-iod.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/credit-card-_6cj-FV6.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/credit-card-_6cj-FV6.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/EmployeeApply-CqtYfle8.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/EmployeeApply-CqtYfle8.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/switch-DY7-4PK3.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/switch-DY7-4PK3.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/KnowledgeTestGuide-nM5h9Tvy.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/KnowledgeTestGuide-nM5h9Tvy.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Index-BuPjq_yz.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Index-BuPjq_yz.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Policies-BG7sShK-.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Policies-BG7sShK-.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/table-C2MfeNiP.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/table-C2MfeNiP.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/briefcase-DN_9pcyM.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/briefcase-DN_9pcyM.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminReferrals-D0geDNST.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminReferrals-D0geDNST.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Forbidden-DqDEfF0F.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Forbidden-DqDEfF0F.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/graduation-cap-CWBqyR4w.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/graduation-cap-CWBqyR4w.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/MultilingualDrivingLessons-BVrOM-HU.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/MultilingualDrivingLessons-BVrOM-HU.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminCommissions-yiQ_8m3-.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminCommissions-yiQ_8m3-.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminAffiliates-CpdUCjrv.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminAffiliates-CpdUCjrv.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-DRVtPv6h.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-DRVtPv6h.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/SeoBlogs-9t0Xe3jf.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/SeoBlogs-9t0Xe3jf.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/NotFound-DZxzxlJ9.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/NotFound-DZxzxlJ9.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-UGQFNpWB.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-UGQFNpWB.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/clock-ClG2tG9o.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/clock-ClG2tG9o.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/ReferralTerms-tOR35szw.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/ReferralTerms-tOR35szw.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/CheckoutSecurePayment-Bvimwb74.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/CheckoutSecurePayment-Bvimwb74.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/search-check-Co7uRp4r.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/search-check-Co7uRp4r.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/KnowledgeTestPractice-2JrUlday.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/KnowledgeTestPractice-2JrUlday.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/publicBlog-C5DJmxRy.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/publicBlog-C5DJmxRy.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/useSeoSession-BJDArnhW.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/useSeoSession-BJDArnhW.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Apply-CCrW6wLZ.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Apply-CCrW6wLZ.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminRouteGuard-BM5-Chk1.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminRouteGuard-BM5-Chk1.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/button-DJFDtKSl.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/button-DJFDtKSl.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/arrow-right-PGMxm8dK.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/arrow-right-PGMxm8dK.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Contact-DgeQ7KTs.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Contact-DgeQ7KTs.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminJsonDialog-DnJ1m4eW.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminJsonDialog-DnJ1m4eW.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/circle-check-CBmfH5wC.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/circle-check-CBmfH5wC.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/adminCrudApi-LAgPQmLr.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/adminCrudApi-LAgPQmLr.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminGiftVouchers-CL34nACy.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminGiftVouchers-CL34nACy.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/CourseProductPage-BbkbcGmc.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/CourseProductPage-BbkbcGmc.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Faq-D1sJYuQP.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Faq-D1sJYuQP.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/dialog-Bqr6D93F.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/dialog-Bqr6D93F.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/usePublicCourses-BgszFBlT.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/usePublicCourses-BgszFBlT.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/upload-l_4kHEBP.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/upload-l_4kHEBP.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Checkout-Ct_9_VCj.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Checkout-Ct_9_VCj.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Packages-DCLu6c5W.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Packages-DCLu6c5W.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/shield-check-DcSsvPqt.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/shield-check-DcSsvPqt.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/calendar-clock-CuZqmaWT.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/calendar-clock-CuZqmaWT.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/car-Dsui2kAl.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/car-Dsui2kAl.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/BeginnerDrivingLessons-Dm908D_N.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/BeginnerDrivingLessons-Dm908D_N.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/blogPosts-xajA8vsg.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/blogPosts-xajA8vsg.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/arrow-up-right-MlIfGolx.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/arrow-up-right-MlIfGolx.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/users-DcpmaAIK.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/users-DcpmaAIK.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/VehicleGallery-C-FoB2fK.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/VehicleGallery-C-FoB2fK.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AffiliateDashboard-YFL7JqaG.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AffiliateDashboard-YFL7JqaG.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminCoupons-BUPr9P2M.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminCoupons-BUPr9P2M.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/trash-2-C_t3XWHs.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/trash-2-C_t3XWHs.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/rotate-ccw-CWdeemkR.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/rotate-ccw-CWdeemkR.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/chevron-up-D8KiGGiF.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/chevron-up-D8KiGGiF.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/PolicyDetail-DKt1oo_2.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/PolicyDetail-DKt1oo_2.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/SiteCtaSection-DtwnkUCP.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/SiteCtaSection-DtwnkUCP.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/chevron-right-CfEBUqeH.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/chevron-right-CfEBUqeH.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AuthorBioCard-CDUoY9r3.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AuthorBioCard-CDUoY9r3.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/plus-Cl20Ot7h.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/plus-Cl20Ot7h.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/adminQueries-B3DgjNDo.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/adminQueries-B3DgjNDo.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/list-checks-DJNHvFf5.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/list-checks-DJNHvFf5.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminKnowledgeTestQuestions-FQuSaKxp.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminKnowledgeTestQuestions-FQuSaKxp.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/download-hqddzy1R.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/download-hqddzy1R.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-O-KmdFp_.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-O-KmdFp_.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/ConsultationCourseChoices-BPDH-y8t.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/ConsultationCourseChoices-BPDH-y8t.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/index-CebxCvQn.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/index-CebxCvQn.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/minus-29NKSeZo.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/minus-29NKSeZo.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/PaymentPlanOptions-CveECLqT.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/PaymentPlanOptions-CveECLqT.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/About-qA6IBHIv.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/About-qA6IBHIv.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/SafetyStandardsSection-5ygfhJU9.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/SafetyStandardsSection-5ygfhJU9.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/CheckoutSuccess-Dy70ObRH.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/CheckoutSuccess-Dy70ObRH.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AnimatedSection-Co_CSZaf.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AnimatedSection-Co_CSZaf.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/accordion-DPpmnZIJ.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/accordion-DPpmnZIJ.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/PickupPolicyReminder-5Ie1q0vO.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/PickupPolicyReminder-5Ie1q0vO.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/SeoLandingPage-CcVOezdS.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/SeoLandingPage-CcVOezdS.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/book-open-D5eNR5FF.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/book-open-D5eNR5FF.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AffiliateStatusBadge-BMJHDQTA.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AffiliateStatusBadge-BMJHDQTA.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminPayouts-B4j_nc3z.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminPayouts-B4j_nc3z.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/FreeTrial-Djk4T1ZL.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/FreeTrial-Djk4T1ZL.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/phone-D0yU9FYf.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/phone-D0yU9FYf.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admin-zTmiJNOC.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/admin-zTmiJNOC.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminMetricCard-CDCLMKBo.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminMetricCard-CDCLMKBo.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminCourses-B9IFvCb5.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminCourses-B9IFvCb5.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/leadService-B8gY_1Gy.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/leadService-B8gY_1Gy.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/CustomPackagePromoCard-BMh_Z_jm.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/CustomPackagePromoCard-BMh_Z_jm.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/GiftCard-BJjqjIDl.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/GiftCard-BJjqjIDl.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Courses-CkbReFu-.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Courses-CkbReFu-.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/ProductDetailTemplate-CALhqOCl.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/ProductDetailTemplate-CALhqOCl.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/BranchLandingPage-DufUV1aG.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/BranchLandingPage-DufUV1aG.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/gift-DCS6s-ms.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/gift-DCS6s-ms.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminDashboard-Bm3N3Is3.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminDashboard-Bm3N3Is3.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminPortalShell-68ATyCp9.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminPortalShell-68ATyCp9.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/ReferralRedirect-Ds67h_HZ.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/ReferralRedirect-Ds67h_HZ.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/courseService-4DvFyfJK.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/courseService-4DvFyfJK.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/textarea-DatHx-Yn.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/textarea-DatHx-Yn.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/HiringDashboard-Dc4lmfoT.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/HiringDashboard-Dc4lmfoT.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/multilingualPage-D0Q5GHEh.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/multilingualPage-D0Q5GHEh.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/file-text-BeQ7L62W.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/file-text-BeQ7L62W.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/user-DIE57-dp.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/user-DIE57-dp.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/progress-D92P15fg.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/progress-D92P15fg.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/SeoLogin-DN2nGLd7.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/SeoLogin-DN2nGLd7.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/refresh-cw-D5m9RmqU.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/refresh-cw-D5m9RmqU.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AuthorProfile-DktiUlAX.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AuthorProfile-DktiUlAX.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/affiliateApi-DZ1CZ2Ja.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/affiliateApi-DZ1CZ2Ja.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/FreeTrial-B8khJdk9.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/FreeTrial-B8khJdk9.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/styles-RV2lzBm1.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/styles-RV2lzBm1.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/useRoadTestSelection-B0fj9CsF.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/useRoadTestSelection-B0fj9CsF.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/SeoRouteGuard-CZcxzPdd.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/SeoRouteGuard-CZcxzPdd.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/user-plus-CYyR7tCl.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/user-plus-CYyR7tCl.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/log-out-BQnJ8a9D.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/log-out-BQnJ8a9D.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/check-CPSRk_Ex.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/check-CPSRk_Ex.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/AdminRateLimits-BzFpR1kV.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/AdminRateLimits-BzFpR1kV.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/branchLocations-IDjDVV0V.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/branchLocations-IDjDVV0V.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/Careers-Ch1sV3oe.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/Careers-Ch1sV3oe.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driving-instructor-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driving-instructor-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/CourseQuiz-DJdyfAuc.js",
+      "url": "https://www.shanayasdrivingschool.com/assets/CourseQuiz-DJdyfAuc.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "extras/car-rental/index.html",
+      "url": "https://www.shanayasdrivingschool.com/extras/car-rental/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "free-trial/index.html",
+      "url": "https://www.shanayasdrivingschool.com/free-trial/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/punjabi/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/hindi/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/mandarin/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/korean/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/korean/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/urdu/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "pricing/index.html",
+      "url": "https://www.shanayasdrivingschool.com/pricing/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "driver-education-training/index.html",
+      "url": "https://www.shanayasdrivingschool.com/driver-education-training/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "beginner-driving-lessons-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/beginner-driving-lessons-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/english/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/english/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/arabic/ar/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/arabic/ar/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/tagalog/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/farsi/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/farsi/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/spanish/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/spanish/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/french/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/french/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/arabic/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/arabic/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/spanish/es/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/spanish/es/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/cantonese/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/cantonese/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/farsi/fa/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/farsi/fa/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/korean/ko/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/korean/ko/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "packages/fresh-start/index.html",
+      "url": "https://www.shanayasdrivingschool.com/packages/fresh-start/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/mandarin/zh-hans/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/mandarin/zh-hans/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/french/fr/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/french/fr/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/punjabi/pa/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/punjabi/pa/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/hindi/hi/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/hindi/hi/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/tagalog/tl/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/tagalog/tl/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/urdu/ur/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/urdu/ur/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "packages/skill-builder/index.html",
+      "url": "https://www.shanayasdrivingschool.com/packages/skill-builder/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "multilingual-driving-lessons/cantonese/zh-hant/index.html",
+      "url": "https://www.shanayasdrivingschool.com/multilingual-driving-lessons/cantonese/zh-hant/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/confidence-booster-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/confidence-booster-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/refresher-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/refresher-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "packages/final-lap/index.html",
+      "url": "https://www.shanayasdrivingschool.com/packages/final-lap/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/defensive-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/defensive-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/lesson-road-test-prep-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/lesson-road-test-prep-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/parking-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/parking-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/winter-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/winter-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/knowledge-test-prep-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/knowledge-test-prep-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "locations/victoria-james-bay/index.html",
+      "url": "https://www.shanayasdrivingschool.com/locations/victoria-james-bay/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "locations/langford/index.html",
+      "url": "https://www.shanayasdrivingschool.com/locations/langford/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/new-to-canada/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/new-to-canada/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/beginner-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/beginner-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/make-your-own-class/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/make-your-own-class/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/road-test-prep-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/road-test-prep-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/newcomers-guide-bc/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/newcomers-guide-bc/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/seniors-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/seniors-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/advanced-driving-course/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/advanced-driving-course/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "courses/mock-test-evaluation/index.html",
+      "url": "https://www.shanayasdrivingschool.com/courses/mock-test-evaluation/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/driving-lessons-james-bay-getting-started/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/driving-lessons-james-bay-getting-started/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/how-many-driving-lessons-before-victoria-driving-test/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/how-many-driving-lessons-before-victoria-driving-test/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/helping-parent-era-preparation-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/helping-parent-era-preparation-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/project-red-ribbon-sober-driving-pledge-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/project-red-ribbon-sober-driving-pledge-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/senior-refresher-driving-options-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/senior-refresher-driving-options-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/icbc-road-test-tips-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/icbc-road-test-tips-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/how-to-book-icbc-road-test-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/how-to-book-icbc-road-test-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/community-driving-lesson-partnerships/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/community-driving-lesson-partnerships/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/defensive-driving/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/defensive-driving/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/multilingual-driving-lessons-shanayas-questions/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/multilingual-driving-lessons-shanayas-questions/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/enhanced-road-assessment-victoria-preparation/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/enhanced-road-assessment-victoria-preparation/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/mckenzie-avenue-highway-collisions-safety-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/mckenzie-avenue-highway-collisions-safety-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/choosing-driving-school-first-time-victoria-langford/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/choosing-driving-school-first-time-victoria-langford/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/parents-teen-drivers-victoria-bc-guide/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/parents-teen-drivers-victoria-bc-guide/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/free-icbc-reflectors-victoria-schools/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/free-icbc-reflectors-victoria-schools/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/era-assessments-packages-victoria-langford/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/era-assessments-packages-victoria-langford/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/learning-to-drive-as-an-adult-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/learning-to-drive-as-an-adult-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/glp-classroom-online-course-options-bc/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/glp-classroom-online-course-options-bc/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/learning-to-drive-victoria-english-second-language/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/learning-to-drive-victoria-english-second-language/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/victoria-transit-strike-november-27-2026/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/victoria-transit-strike-november-27-2026/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/knowledge-test-practice-langford-step-by-step/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-step-by-step/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/bc-glp-changes-2026/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/bc-glp-changes-2026/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/school-car-side-480.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/school-car-side-480.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/parent-practice-480.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/parent-practice-480.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/driving-lesson-languages-vs-icbc-test-languages/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/driving-lesson-languages-vs-icbc-test-languages/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/school-car-front-480.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/school-car-front-480.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/six-mile-exit-pileup-lessons-student-drivers/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/six-mile-exit-pileup-lessons-student-drivers/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/pass-road-test/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/pass-road-test/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/lesson-planning-480.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/lesson-planning-480.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/parent-practice-800.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/parent-practice-800.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/school-car-side-800.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/school-car-side-800.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/school-car-side-1440.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/school-car-side-1440.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/lesson-planning-800.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/lesson-planning-800.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/driving-vocabulary-punjabi-hindi-urdu/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/driving-vocabulary-punjabi-hindi-urdu/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/late-night-crash-langford-night-driving-safety/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/late-night-crash-langford-night-driving-safety/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/icbc-road-test-victoria-mckenzie-office/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/icbc-road-test-victoria-mckenzie-office/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/school-car-front-800.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/school-car-front-800.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/returning-to-driving-victoria-refresher-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/returning-to-driving-victoria-refresher-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/weekday-driving-lessons-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/weekday-driving-lessons-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/school-car-front-1440.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/school-car-front-1440.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/parent-practice-1440.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/parent-practice-1440.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/content-pack-20261230/lesson-planning-1440.webp",
+      "url": "https://www.shanayasdrivingschool.com/blog/content-pack-20261230/lesson-planning-1440.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/knowledge-test-practice-victoria-what-to-study/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-what-to-study/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/driving-lessons-cost-victoria-bc-2026/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/driving-lessons-cost-victoria-bc-2026/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/knowledge-test-practice-langford-confidence/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-confidence/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/becoming-driving-instructor-bc/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/becoming-driving-instructor-bc/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/fog-malahat-island-highway-driving-checklist/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/fog-malahat-island-highway-driving-checklist/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/knowledge-test-practice-langford-road-signs/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-langford-road-signs/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/knowledge-test-practice-victoria-common-questions/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/knowledge-test-practice-victoria-common-questions/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/privacy-policy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/privacy-policy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/lets-get-visible-greater-victoria-driver-pedestrian-checklist/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/lets-get-visible-greater-victoria-driver-pedestrian-checklist/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "blog/greater-victoria-roadwork-route-alerts-november-2026/index.html",
+      "url": "https://www.shanayasdrivingschool.com/blog/greater-victoria-roadwork-route-alerts-november-2026/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/installment-policy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/installment-policy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/student-service-and-road-test-policy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/student-service-and-road-test-policy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/promotions-and-discounts/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/promotions-and-discounts/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/cancellation-and-rescheduling/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/cancellation-and-rescheduling/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/student-safety-policy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/student-safety-policy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/99-road-test-car-rental/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/99-road-test-car-rental/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/health-and-illness-policy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/health-and-illness-policy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/terms-and-conditions/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/terms-and-conditions/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/in-vehicle-passenger-policy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/in-vehicle-passenger-policy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "policies/49-99-road-test-readiness-assessment/index.html",
+      "url": "https://www.shanayasdrivingschool.com/policies/49-99-road-test-readiness-assessment/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/icbc-driving-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/icbc-driving-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/driving-lesson-prices/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/driving-lesson-prices/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "authors/alden/index.html",
+      "url": "https://www.shanayasdrivingschool.com/authors/alden/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/driving-lessons-victoria/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/driving-lessons-victoria/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/beginner-driving-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/beginner-driving-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/nervous-driver-lessons/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/nervous-driver-lessons/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/road-test-assessment/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/road-test-assessment/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/road-test-confidence/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/road-test-confidence/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/icbc-road-test-preparation/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/icbc-road-test-preparation/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "lp/driving-school-near-me/index.html",
+      "url": "https://www.shanayasdrivingschool.com/lp/driving-school-near-me/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "authors/azy/index.html",
+      "url": "https://www.shanayasdrivingschool.com/authors/azy/",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "authors/joyce/index.html",
+      "url": "https://www.shanayasdrivingschool.com/authors/joyce/",
+      "status": 200,
+      "matches": true
+    }
+  ]
+}

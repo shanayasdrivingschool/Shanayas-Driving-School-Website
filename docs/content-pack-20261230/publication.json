@@ -23,7 +23,10 @@
     13
   ],
   "instructorReview": null,
-  "publicationState": "implemented locally",
+  "publicationState": "live confirmed",
   "pageQuality": "Ready",
-  "intentSatisfaction": "Ready"
+  "intentSatisfaction": "Ready",
+  "confirmedAt": "2026-12-30T17:52:47.036Z",
+  "sourceCommit": "a59031347f2341b9b1902a4e36ced9682a5ad770",
+  "deploymentCommit": "a06e049d42f1759a303cdea5e4c4494c0d9c3c5b"
 }
