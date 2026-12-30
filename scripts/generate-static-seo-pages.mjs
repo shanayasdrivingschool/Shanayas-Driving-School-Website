@@ -1322,7 +1322,7 @@ const buildLandingBody = (landing) => {
   if (landing.booking) {
     parts.push(`<section><h2>${escapeHtml(landing.booking.title)}</h2>`, para(landing.booking.body));
     parts.push(`<h3>Details to discuss before booking</h3>`, list(landing.booking.checklist));
-    parts.push(`<p><a href="${siteOrigin}/apply/">Enquire about a lesson</a> · <a href="${siteOrigin}/payment-plan-options/">View payment plans</a> · <a href="${siteOrigin}/policies/">Read our policies</a> · <a href="${siteOrigin}/contact/">Contact us</a></p>`);
+    parts.push(`<p><a href="${escapeHtml(landing.booking.ctaHref ?? `${siteOrigin}/apply/`)}">${escapeHtml(landing.booking.ctaLabel ?? "Enquire about a lesson")}</a> · <a href="${siteOrigin}/payment-plan-options/">View payment plans</a> · <a href="${siteOrigin}/policies/">Read our policies</a> · <a href="${siteOrigin}/contact/">Contact us</a></p>`);
     if (landing.bookingSource) {
       parts.push(`<p>Before choosing lessons, see <a href="${escapeHtml(landing.bookingSource.href)}">${escapeHtml(landing.bookingSource.label)}</a>.</p>`);
     }

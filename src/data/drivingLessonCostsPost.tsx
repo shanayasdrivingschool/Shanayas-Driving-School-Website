@@ -6,15 +6,19 @@ import type { BlogPostData } from "./blogPosts";
 const costFaqs = [
   {
     question: "How much are driving lessons in Victoria, BC in 2026?",
-    answer: "Shanaya’s standard rate is $89 CAD per hour before GST. We are currently running a 30% promotion on eligible lessons. If it applies to your booking, a one-hour lesson works out to $62.30 before GST. Call 250-542-3673 to confirm eligible lessons, available dates and the final price.",
+    answer: "Shanaya’s standard rate is $89 CAD per hour before GST. We run promotions throughout the year. When a 30% discount applies to your booking, a one-hour lesson works out to $62.30 before GST. Call 250-542-3673 to confirm the current offer, eligible lessons, available dates and final price.",
   },
   {
-    question: "Do you offer monthly or festival discounts?",
-    answer: "Yes. We run monthly and festival promotions. Past offers included up to 50% off throughout April 2026 and a later 40% promotion. Our current promotion is 30% off eligible lessons. Past offers have ended; call 250-542-3673 to check the offer available for your booking and whether it can be combined with anything else.",
+    question: "Do you offer Christmas, New Year and other seasonal discounts?",
+    answer: "Yes. Shanaya's runs promotions and discounts throughout the year, including Christmas and New Year offers. The discount, eligible services and booking dates depend on the promotion. Contact us for the offer available for your booking and confirm whether discounts can be combined before paying.",
+  },
+  {
+    question: "Do police officers and firefighters get a discount?",
+    answer: "Yes. We offer Heroes discounts for police officers and firefighters. Contact the school to confirm eligibility, the discount amount, any evidence required and the lessons or packages covered. Do not assume this discount combines with another promotion.",
   },
   {
     question: "Can I try a lesson before committing?",
-    answer: "We have offered free trial lessons so learners can experience our teaching approach before choosing paid instruction. Call 250-542-3673 to ask whether a trial is currently available, who qualifies and what it includes. Trial availability and any follow-on discount should be confirmed before booking.",
+    answer: "Yes. Request a free trial driving lesson through our free-trial page. Trials last 30–60 minutes depending on the instructor, circumstances and availability. Our team confirms your appointment, duration and pickup arrangements after you submit the request. This gives nervous learners a first step before choosing paid lessons.",
   },
   {
     question: "What makes professional driving lessons worth the cost?",
@@ -34,12 +38,12 @@ export const drivingLessonCostsPost: BlogPostData = {
   title: "How Much Do Driving Lessons Cost in Victoria, BC in 2026?",
   seoTitle: "Driving Lesson Costs in Victoria, BC (2026)",
   description:
-    "Explore supportive driving lessons in Victoria, BC, current savings, student experiences and practical ways to get more value from every lesson in 2026.",
+    "Explore driving lesson costs in Victoria, free trials, Christmas and New Year promotions, and Heroes discounts for police officers and firefighters. Terms apply.",
   heroImage: "/landing/pricing.webp",
   author: "Shanaya's Driving School",
   date: "September 6, 2026",
   datePublished: "2026-09-05",
-  dateModified: "2026-09-06",
+  dateModified: "2026-12-30",
   readTime: "7 min read",
   category: "Lesson Costs",
   faqs: costFaqs,
@@ -51,16 +55,44 @@ export const drivingLessonCostsPost: BlogPostData = {
   content: (
     <>
       <p>
-        Picture the first drive you can make on your own schedule: getting to work without arranging
-        a ride, helping your family when they need you or simply feeling calm on a busy Victoria road.
-        That freedom starts before the road test. It begins when each lesson turns uncertainty into a
-        skill you understand and can use again.
+        Shanaya&apos;s standard 60-minute driving lesson in Victoria is <strong>$89 CAD before GST</strong>.
+        The amount you pay depends on the service, any eligible promotion and additional arrangements.
+        Check the <Link to="/pricing">lesson pricing</Link> and ask for your full total before paying.
+        Road-test-day vehicle use is a separate service unless your chosen package includes it.
       </p>
       <p>
-        Whether you are taking the wheel for the first time, returning after a long break or preparing
-        for your test, the real question is not simply what an hour costs. It is what you can take from
-        that hour. This guide will help you recognise worthwhile instruction, plan a realistic budget
-        and find available savings without choosing lessons on price alone.
+        We run promotions throughout the year, including Christmas and New Year offers, and provide
+        Heroes discounts for police officers and firefighters. Ask which discount applies to your
+        booking. If you feel nervous about getting started, <Link to="/free-trial/">request a free trial lesson</Link>.
+      </p>
+      <p>
+        To compare driving lessons fairly, check what each price covers: appointment length,
+        actual practice-driving time, instruction and feedback, pickup, taxes and cancellation terms.
+        This guide explains Shanaya&apos;s listed prices and offers, with questions you can use when
+        comparing schools. It is not an independent survey of Victoria&apos;s driving-school prices.
+      </p>
+
+      <h2>What should you compare before paying?</h2>
+      <div className="overflow-x-auto rounded-xl border border-slate-200" role="region" aria-label="Driving lesson comparison checklist" tabIndex={0}>
+        <table className="!min-w-0 table-fixed">
+          <caption>Ask each school for these details for the service you are considering.</caption>
+          <thead><tr><th scope="col" className="w-[32%]">Compare</th><th scope="col">What to confirm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lesson time</th><td>Appointment duration, actual practice-driving time and time for explanations or feedback.</td></tr>
+            <tr><th scope="row">Progress</th><td>How lesson goals are agreed, how feedback is given and why further lessons are recommended.</td></tr>
+            <tr><th scope="row">Pickup</th><td>Your approved meeting point, availability and any additional charge.</td></tr>
+            <tr><th scope="row">Test-day vehicle</th><td>Whether it is included, any required lesson purchase, preparation time and other conditions.</td></tr>
+            <tr><th scope="row">Changes</th><td>Notice deadlines, cancellation charges, credits and the calculation for withdrawing from a package.</td></tr>
+            <tr><th scope="row">Total price</th><td>The CAD subtotal, applicable taxes and all required purchases for your booking.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Keep the written quote and booking terms so you can refer to what was agreed. For Shanaya&apos;s,
+        read the <Link to="/policies/student-service-and-road-test-policy">service and pickup policy</Link>{" "}
+        alongside the <Link to="/policies/cancellation-and-rescheduling">cancellation and refund terms</Link>.
+        Our <Link to="/nervous-driver-lessons-victoria">nervous-driver lesson page</Link>{" "}
+        explains how to start with a free trial and build skills through guided practice.
       </p>
 
       <h2>Start with the progress you want to feel</h2>
@@ -88,7 +120,7 @@ export const drivingLessonCostsPost: BlogPostData = {
         rather than a promise that every learner will progress at the same pace.
       </p>
 
-      <h2>Monthly discounts, festival offers and free trials</h2>
+      <h2>Christmas, New Year and year-round promotions</h2>
       <p>
         Once you know what kind of support will move you forward, it becomes easier to plan what to
         spend. Our standard 60-minute lesson is <strong>$89 CAD before GST</strong>. That hour is built
@@ -97,16 +129,23 @@ export const drivingLessonCostsPost: BlogPostData = {
       </p>
       <p>
         Affordability matters when lessons need to fit around school, rent or family expenses, so we
-        run promotions through the year. In <strong>April 2026, we offered up to 50% off for the full
-        month</strong>. A later promotion offered 40% off. Those are past offers; our current promotion
-        is 30% off eligible lessons. If it applies to your booking, a one-hour lesson is $62.30 before
-        GST, saving $26.70.
+        run promotions through the year, including Christmas and New Year offers. Ask about the
+        promotion available for your chosen lesson or package. For example, when a 30% discount
+        applies to a standard one-hour lesson, the price is $62.30 CAD before GST, saving $26.70.
+        This calculation does not establish which promotion applies to your booking.
       </p>
+      <h3>Heroes discounts for police officers and firefighters</h3>
       <p>
-        We have also introduced free trials so learners can experience the teaching before choosing
-        paid lessons. If you are unsure whether the instructor’s approach will suit you, ask about
-        trying a session. It is a practical way to discuss your goals and find out how comfortable
-        you feel asking questions.
+        Police officers and firefighters can ask about our Heroes discount. Contact the school to
+        confirm the amount, eligibility, any evidence required and the lessons or packages covered.
+        We will also explain whether it can be combined with another offer.
+      </p>
+      <h3>Nervous about starting? Request a free trial</h3>
+      <p>
+        A free trial gives you a first step into learning with Shanaya&apos;s. Trials last 30–60 minutes,
+        depending on the instructor, circumstances and availability. <Link to="/free-trial/">Send a free-trial request</Link>{" "}
+        with your pickup address and preferred time. Our team confirms the appointment, duration
+        and meeting arrangements before you attend.
       </p>
       <p>
         Call <a href={callHref}>250-542-3673</a> for available discounts and trial options. We will
@@ -135,7 +174,7 @@ export const drivingLessonCostsPost: BlogPostData = {
       </p>
       <div className="overflow-x-auto rounded-xl border border-slate-200" role="region" aria-label="Standard and eligible discounted lesson budgets" tabIndex={0}>
         <table>
-          <caption>Illustrations using the current 30% promotion if applicable to every hour booked; not package quotes.</caption>
+          <caption>Illustrative budgets if a 30% discount applies to every hour booked; not package quotes or confirmation of an active offer.</caption>
           <thead><tr><th scope="col">Instruction time</th><th scope="col">Standard subtotal</th><th scope="col">With 30% off</th></tr></thead>
           <tbody>
             <tr><th scope="row">1 hour</th><td>$89</td><td>$62.30</td></tr>
@@ -174,6 +213,12 @@ export const drivingLessonCostsPost: BlogPostData = {
 
       <h2>Get more value from every appointment</h2>
       <p>
+        If you feel stuck, we will explain what went wrong and guide you through practice focused on
+        that issue. As your skills develop, your instructor will encourage more challenging tasks
+        when the conditions and your driving make it safe. Your learning matters: the aim is to help
+        you understand and perform the task, with opportunities to ask questions and take a break.
+      </p>
+      <p>
         Tell your instructor what feels difficult, ask questions while an explanation is fresh and
         leave knowing your next practice priority. When legal supervised practice is available,
         use it to build on the feedback from your lesson. ICBC’s free
@@ -208,23 +253,38 @@ export const drivingLessonCostsPost: BlogPostData = {
         ))}
       </div>
 
-      <h2>Find a lesson plan that feels right for you</h2>
+      <h2>Check your road-test readiness</h2>
+      <p>
+        During your final preparation lessons, your instructor will discuss whether your driving
+        is ready for the test and explain what still needs practice. You can also book a{" "}
+        <Link to="/courses/mock-test-evaluation">Mock Test Evaluation</Link> for test-style practice
+        and feedback. Confirm its duration and coverage before booking. The separate{" "}
+        <Link to="/policies/49-99-road-test-readiness-assessment">$49.99 Mock Test</Link> is a focused
+        readiness check with a verbal result, rather than a full-length simulation; detailed issue
+        analysis is available through the <Link to="/lp/road-test-assessment/">Road-Test Assessment</Link>.
+        These are independent school services and do not guarantee an ICBC pass.
+      </p>
+
+      <h2>Start with a free trial or ask about offers</h2>
       <p>
         You do not need to arrive with every lesson planned. Tell us where you are starting, what
         you want to feel more confident doing and the budget you have in mind. We can talk through
-        suitable lessons, the current 30% promotion and whether a free trial is available.
+        suitable lessons, current seasonal or Heroes discounts and a free-trial request.
       </p>
       <aside aria-label="Ask about lessons and discounts" className="my-6 rounded-xl border border-blue-200 bg-blue-50 p-6">
         <p className="text-xl font-bold text-slate-900">Your next step can be a simple conversation.</p>
         <p>Call for today’s offers and trial availability, or send a booking enquiry with your preferred dates.</p>
         <div className="flex flex-wrap gap-3">
           <a href={callHref} className={callButtonClass}>Call 250-542-3673</a>
+          <Link to="/free-trial/" className={callButtonClass}>Request a free trial</Link>
           <Link to="/apply" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-blue-700 px-5 py-3 text-center !no-underline hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">Enquire about lessons and offers</Link>
         </div>
       </aside>
       <p className="text-sm text-slate-500">
-        Prices and promotion information checked September 6, 2026. Offers can change; confirm
-        eligibility, dates and the final amount before payment. Review excerpts reflect individual experiences.
+        Standard-rate evidence was recorded September 6, 2026. Year-round promotions, seasonal
+        offers and police/firefighter discounts were confirmed by the school on December 30, 2026.
+        Confirm the current discount, eligibility, dates and final amount before payment.
+        Review excerpts reflect individual experiences.
       </p>
     </>
   ),

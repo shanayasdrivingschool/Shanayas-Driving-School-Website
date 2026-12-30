@@ -19,7 +19,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
     return <NotFound />;
   }
 
-  const primaryHref = page.id === "pricing" ? "/packages" : "/apply";
+  const primaryHref = page.booking?.ctaHref ?? (page.id === "pricing" ? "/packages" : "/apply");
   const secondaryHref = page.id === "pricing" ? "/contact" : "/courses";
   const primaryLabel = page.primaryCtaLabel ?? "Book a lesson";
   const secondaryLabel = page.secondaryCtaLabel ?? "View courses";
@@ -249,7 +249,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
             <div>
               <h2 className="text-3xl font-black leading-tight text-[#1d52a1] sm:text-4xl">{page.booking.title}</h2>
               <p className="mt-5 leading-relaxed text-slate-600">{page.booking.body}</p>
-              <Link to="/apply" className={`${siteCtaPrimaryClassName} mt-6`}>Enquire about a lesson</Link>
+              <Link to={page.booking.ctaHref ?? "/apply"} className={`${siteCtaPrimaryClassName} mt-6`}>{page.booking.ctaLabel ?? "Enquire about a lesson"}</Link>
             </div>
             <div>
               <h3 className="text-xl font-bold text-slate-900">Details to discuss before booking</h3>

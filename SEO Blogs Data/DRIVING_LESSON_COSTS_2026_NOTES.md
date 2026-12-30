@@ -1,5 +1,9 @@
 # Driving lesson costs article: editorial record
 
+Latest owner correction, December 30, 2026: added confirmed recurring Christmas/New Year and police/firefighter discount messaging, current free-trial request details, guided improvement and distinct mock options. Removed instructor-suitability messaging and changed numeric discount examples to conditional illustrations. See [latest verification](../docs/SEO-AEO-GEO-MESSAGING-REVISION-20261230.md). No fixed new discount amount or promotion dates supplied; no deployment.
+
+Latest focused update: December 30, 2026. The opening now answers the price question immediately, followed by an itemised comparison checklist; description and actual modification date updated. See [implementation record](../docs/SEO-AEO-GEO-IMPLEMENTATION-20261230.md). This supersedes the historical value-first layout description below. Publication remains **implemented locally** for this update. Current promotion validity was not freshly established; September checks below remain historical.
+
 - Title: How Much Do Driving Lessons Cost in Victoria, BC in 2026?
 - Route: `/blog/driving-lessons-cost-victoria-bc-2026/`
 - Reader: Victoria learners and parents comparing lesson prices and planning spending.
