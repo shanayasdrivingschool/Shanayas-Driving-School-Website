@@ -1,0 +1,37 @@
+{
+  "database": {
+    "checkedAt": "2026-12-30T18:15:35.493632+00:00",
+    "cmsArticles": 40,
+    "publicSnapshots": 40,
+    "added": 21,
+    "existingRowsUnchanged": 19,
+    "existingPublicSnapshotsUnchanged": 19,
+    "uniqueSlugs": 40,
+    "importedTextAndMetadataMatch": true
+  },
+  "release": {
+    "sourceCommit": "fa0ac7a35890186970701fc83716670a7f4fe801",
+    "deploymentCommit": "8bc57f67e5c83d3de0bfeb01d1bc7e1a38147ed2",
+    "files": 310,
+    "pushed": true
+  },
+  "deploymentChecks": {
+    "checked": 310,
+    "exactMatches": 309,
+    "intentionalRedirect": {
+      "url": "https://www.shanayasdrivingschool.com/driving-lessons-langford/",
+      "status": 301,
+      "location": "https://www.shanayasdrivingschool.com/locations/langford/",
+      "checkedAt": "2026-12-30T18:15:21.041Z"
+    }
+  },
+  "localBrowserChecks": 42,
+  "staticArticlesChecked": 40,
+  "liveBrowserChecks": {
+    "articles": 21,
+    "width": 390,
+    "errors": 0,
+    "checkedAt": "2026-12-30T18:20:40.946Z"
+  },
+  "migrationHistoryVersion": "20261230020000"
+}

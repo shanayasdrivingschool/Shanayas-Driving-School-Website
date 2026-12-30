@@ -15,4 +15,10 @@ Validation before publication:
 
 SEO: the CMS is an editorial interface backed by the same database. Storage itself is not a ranking benefit. Preserve crawlable pre-rendered article HTML, stable canonical URLs and consistent metadata. The unified database allows one complete inventory and analysis workflow.
 
-Production import and live verification are recorded separately after execution. Private database backups are intentionally excluded from source control.
+Production state: **live confirmed** on 30 December 2026. Production has 40 CMS rows and 40 public snapshots, with 21 imported and all 19 pre-existing CMS rows and public snapshots exactly unchanged in the post-import comparison. All imported HTML and metadata match the prepared data. Migration `20261230020000` is recorded as applied.
+
+Live verification: all 21 imported articles passed mobile browser checks with decoded images, accessible tables, correct canonical URLs, preserved language attributes and no JavaScript errors. Deployment verification matched 309 of 310 tested files byte-for-byte; the remaining legacy `/driving-lessons-langford/` URL correctly returns its existing 301 redirect to `/locations/langford/`.
+
+A concurrent content release was incorporated before deployment; the final release retains its lesson/offer changes. See `verification.json` for source/deployment commits and check timestamps.
+
+Private database backups are intentionally excluded from source control. This import does not run SEO analysis or invent scores; refresh the dashboard and run analysis separately.
