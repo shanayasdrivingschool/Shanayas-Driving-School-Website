@@ -1,0 +1,48 @@
+[
+  {
+    "path": "nervous-driver-lessons-victoria/",
+    "httpSuccess": true,
+    "matchesRelease": true,
+    "newOffers": true,
+    "trialLink": true,
+    "oldInstructorCopyAbsent": true
+  },
+  {
+    "path": "blog/driving-lessons-cost-victoria-bc-2026/",
+    "httpSuccess": true,
+    "matchesRelease": true,
+    "newOffers": true,
+    "trialLink": true,
+    "oldInstructorCopyAbsent": true
+  },
+  {
+    "path": "free-trial/",
+    "httpSuccess": true,
+    "matchesRelease": true
+  },
+  {
+    "path": "courses/mock-test-evaluation/",
+    "httpSuccess": true,
+    "matchesRelease": true
+  },
+  {
+    "path": "lp/road-test-assessment/",
+    "httpSuccess": true,
+    "matchesRelease": true
+  },
+  {
+    "path": "sitemap.xml",
+    "httpSuccess": true,
+    "matchesRelease": true
+  },
+  {
+    "path": "robots.txt",
+    "httpSuccess": true,
+    "matchesRelease": true
+  },
+  {
+    "path": "",
+    "httpSuccess": true,
+    "matchesRelease": true
+  }
+]

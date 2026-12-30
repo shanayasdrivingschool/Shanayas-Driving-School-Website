@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "width": 320,
+      "noOverflow": true,
+      "content": true,
+      "runtimeErrors": []
+    },
+    {
+      "route": "/blog/driving-lessons-cost-victoria-bc-2026/",
+      "width": 320,
+      "noOverflow": true,
+      "content": true,
+      "runtimeErrors": []
+    },
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "width": 390,
+      "noOverflow": true,
+      "content": true,
+      "runtimeErrors": []
+    },
+    {
+      "route": "/blog/driving-lessons-cost-victoria-bc-2026/",
+      "width": 390,
+      "noOverflow": true,
+      "content": true,
+      "runtimeErrors": []
+    },
+    {
+      "route": "/nervous-driver-lessons-victoria/",
+      "width": 1440,
+      "noOverflow": true,
+      "content": true,
+      "runtimeErrors": []
+    },
+    {
+      "route": "/blog/driving-lessons-cost-victoria-bc-2026/",
+      "width": 1440,
+      "noOverflow": true,
+      "content": true,
+      "runtimeErrors": []
+    }
+  ],
+  "links": [
+    "/pricing/",
+    "/policies/student-safety-policy/",
+    "/policies/student-service-and-road-test-policy/",
+    "/policies/cancellation-and-rescheduling/",
+    "/contact/",
+    "/free-trial/",
+    "/courses/mock-test-evaluation/",
+    "/lp/road-test-assessment/"
+  ]
+}

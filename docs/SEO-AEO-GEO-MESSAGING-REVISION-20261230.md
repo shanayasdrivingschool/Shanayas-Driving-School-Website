@@ -36,7 +36,7 @@ Scope is the revised copy and optional CTA fields, not a full website audit.
 - Eight linked destinations rendered locally, including free trial, Mock Test Evaluation and Road-Test Assessment. No form was submitted. External browser requests were blocked to avoid test analytics.
 - Six screenshots captured; the updated 320px progress section and 390px cost checklist were visually inspected. QA: `tmp/pain-point-seo-20261230/qa.json`.
 
-- Publication state: **implemented locally**, not deployed.
+- Publication state: **live confirmed**, December 30, 2026. See the live verification below.
 - Page quality: **Draft awaiting evidence/review** for remaining instructor review and exact booking-specific promotional details; no reviewer or active fixed discount invented.
 - Focused intent satisfaction: **Ready** for the requested free-trial, offers, improvement and readiness questions in the locally checked version. This does not override the full-page review limitations.
 - No paid AI check, recurring tracker, form submission, email or outreach was performed.
@@ -48,3 +48,15 @@ User explicitly requested going live. An isolated release was prepared from sour
 The release bundle/static generation and 1,606 module/preload asset references passed. Full suite: 245 passed, three failed. The same three failures reproduce without this task's source edits: one existing author-registry test and two existing multilingual CMS date-selection tests. They are not reported as passing. Targeted lint and whitespace checks passed (existing CRLF endings accounted for). Browser release checks passed at 320/390/1440px for both pages and eight linked destinations. No forms were submitted.
 
 Rollback: create a new production commit with the prior production tree (`git rev-parse a06e049d42f1759a303cdea5e4c4494c0d9c3c5b^{tree}`) and the then-current production commit as its parent, push it normally to `public_html`, then verify both public pages and loaded asset URLs. Do not force-push or discard unrelated later changes. Source and deployment pushes are made atomically. Old fingerprinted assets are retained for visitors with cached HTML.
+
+
+## Live verification — December 30, 2026
+
+Published the authorized release. Source/build commit: `9edc84d7517b4185a3d99cd29ec1b1464b448fad`. Production commit: `f04c09b03804c5eb8df16e300b8f61fc21db3c84`. Both branches were pushed atomically.
+
+- https://www.shanayasdrivingschool.com/nervous-driver-lessons-victoria/
+- https://www.shanayasdrivingschool.com/blog/driving-lessons-cost-victoria-bc-2026/
+
+Secure HTTP checks confirmed eight live files byte-for-byte against the release, including both edited pages, the home page, free trial, both assessment destinations, sitemap and robots. Live browser checks passed for both edited pages at 320, 390 and 1440 pixels with no horizontal overflow or JavaScript runtime errors. Eight linked destinations rendered successfully. The live 390px guided-practice screenshot was visually inspected. External analytics requests were blocked during browser checks; no form was submitted.
+
+Evidence: `docs/pain-point-seo-20261230/live-http.json`, `live-browser.json` and `release.json`. Existing test failures and full-page review limitations above remain separate from successful publication. Indexing, rankings and AI citations have not been established by deployment. The original working tree and unrelated pending changes were preserved.
