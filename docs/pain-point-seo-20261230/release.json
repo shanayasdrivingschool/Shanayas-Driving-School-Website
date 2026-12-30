@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "9edc84d7517b4185a3d99cd29ec1b1464b448fad",
+  "deploymentCommit": "f04c09b03804c5eb8df16e300b8f61fc21db3c84",
+  "previousSource": "d762b6a6e95a84875459fe6d27499c47ea72efcc",
+  "previousDeployment": "a06e049d42f1759a303cdea5e4c4494c0d9c3c5b",
+  "buildFiles": 637,
+  "removedFiles": [],
+  "pushed": true,
+  "liveHttpVerified": true
+}
