@@ -1,5 +1,11 @@
 # Shanaya's Driving School - AI Training Knowledge Base
 
+## Pain-point messaging — owner direction December 30, 2026
+
+Lead nervous learners to the existing free-trial request (30–60 minutes, appointment/duration/pickup confirmed by the team). Do not use instructor-unsuitability or switching as the marketing angle. The owner confirms promotions throughout the year, including Christmas/New Year offers and police/firefighter discounts. No new discount percentage, dates, stacking rules or additional eligible occupations were supplied; confirm booking-specific terms.
+
+Describe improvement through clear analysis of errors, guided practice and progressively more challenging tasks when safe for the learner's skills and conditions. Do not promise progress on a fixed timetable or imply learners must ignore a safety concern. The owner states instructors discuss readiness in the final preparation lessons and offers mock-test practice. Existing offer distinctions remain: the $49.99 check is not a full-length simulation and need not cover every manoeuvre; the separate Mock Test Evaluation and Road-Test Assessment have their own inclusions. The request does not establish a revised $49.99 service specification. Do not publish the unsupported claim that other schools care more about cars than learning. Implementation and evidence: `docs/SEO-AEO-GEO-MESSAGING-REVISION-20261230.md`.
+
 This document summarizes company data currently published or embedded in the website codebase.
 
 ## 1. Core Company Identity

@@ -84,7 +84,7 @@ export type SeoLandingPage = {
   benefits?: SeoLandingPageSection[];
   lessonStepsTitle?: string;
   lessonSteps?: SeoLandingPageSection[];
-  booking?: { title: string; body: string; checklist: string[] };
+  booking?: { title: string; body: string; checklist: string[]; ctaHref?: string; ctaLabel?: string };
   bookingSource?: SeoLandingPageSource;
   sections: SeoLandingPageSection[];
   serviceAreaTitle?: string;
