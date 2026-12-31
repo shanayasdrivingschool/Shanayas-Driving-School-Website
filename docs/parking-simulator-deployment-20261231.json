@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-31T00:02:43.036755+00:00",
+  "url": "https://www.shanayasdrivingschool.com/parking-simulator/",
+  "sourceCommit": "3d64af0",
+  "deploymentCommit": "1655cad",
+  "files": [
+    {
+      "file": "assets/favicon-D_ESSNy9.svg",
+      "url": "https://www.shanayasdrivingschool.com/parking-simulator/assets/favicon-D_ESSNy9.svg",
+      "matchesBuild": true,
+      "sha256": "033c989212d45a1b8d1597e5e884c77ce9509e4d5b167d899ec7b0e0853b0feb"
+    },
+    {
+      "file": "assets/index-CHRIRyzx.css",
+      "url": "https://www.shanayasdrivingschool.com/parking-simulator/assets/index-CHRIRyzx.css",
+      "matchesBuild": true,
+      "sha256": "9bb26e27d1bf901ad3d26899c7c4277ca698d95577f61a2dbd08448097f9a730"
+    },
+    {
+      "file": "assets/index-DmgP51v5.js",
+      "url": "https://www.shanayasdrivingschool.com/parking-simulator/assets/index-DmgP51v5.js",
+      "matchesBuild": true,
+      "sha256": "0da1b021e0b8b3937c940a92c4bf71454b13364f1be47b784147646ec10a4a45"
+    },
+    {
+      "file": "index.html",
+      "url": "https://www.shanayasdrivingschool.com/parking-simulator/index.html",
+      "matchesBuild": true,
+      "sha256": "24608701a31512359b47d0602ffb412113a39807f52f19865a6c9793fb52f542"
+    }
+  ],
+  "directoryUrlMatches": true,
+  "withoutTrailingSlashMatches": true,
+  "homepageUnchanged": true,
+  "publication": "live confirmed"
+}
