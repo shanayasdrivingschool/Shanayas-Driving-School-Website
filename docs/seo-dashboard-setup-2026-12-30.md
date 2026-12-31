@@ -1,5 +1,7 @@
 # SEO dashboard setup — 30 December 2026
 
+> Deployment update — 31 December 2026: **live confirmed** at https://www.shanayasdrivingschool.com/admin/seo. The authenticated production dashboard loaded its saved analyses and the Non-English health filter returned 11 matching pages. See `seo-live-release-20261231.json` for release verification. Earlier local-only statements below describe the pre-deployment work. Google Search Console remains deferred.
+
 ## Completed
 
 - Imported 106 code pages from the locally generated build inventory into the existing Supabase SEO registry. Together with 40 published blog snapshots, the dashboard now has 146 items.

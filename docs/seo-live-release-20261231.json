@@ -82,7 +82,7 @@
     "supabase/tests/seo_studio.sql",
     "vite.config.ts"
   ],
-  "phase": "prepared with latest live parking trainer",
+  "phase": "live confirmed",
   "preparedAt": "2026-12-31T00:05:20.928982+00:00",
   "buildFiles": 665,
   "changedDeployFiles": [
@@ -432,7 +432,136 @@
   },
   "preExistingFullSuiteFailures": 3,
   "rollbackDeployment": "1655cad8146c90517893bcbe018df341344c2e32",
-  "sitemapActivation": "pending verified edge deployment",
-  "sourceCommit": "0d53ccbb2cdb69a6e3718fb3d0c6f310a67f79a0",
-  "deploymentCommit": "757bde40a684b3e1931bb19f090b325c56c04531"
+  "sitemapActivation": "live confirmed",
+  "sourceCommit": "f09fc055945f3f4684aa65acb15851c1b88fabfd",
+  "deploymentCommit": "74e4b79feaa8f02b48576212cc7beb53cc7eb852",
+  "verifiedAt": "2026-12-31T00:14:31.229977+00:00",
+  "httpVerification": {
+    "live": true,
+    "checkedAt": "2026-12-31T00:07:19.562Z",
+    "entry": "/assets/index-SplqMMqX.js",
+    "verified": [
+      {
+        "path": "/assets/index-SplqMMqX.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 778296,
+        "sha256": "d34a1db28db9c44b966d6d5bee501293550336a8831a4c4240429b7bfee24691"
+      },
+      {
+        "path": "/assets/AdminSeo-uPKSikZB.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 34612,
+        "sha256": "492a970c0985304f6c4e742285239d3c99f9c47bd328e36db2a8c31a7e7b2536"
+      },
+      {
+        "path": "/assets/SeoBlogs-BDMuYvRI.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 90387,
+        "sha256": "47b21a8001ae645cb18af916b970dc15b6ff8e3ccd5d4e834e1652536b017158"
+      },
+      {
+        "path": "/assets/SeoPageEditor-B_ut4BgK.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 3857,
+        "sha256": "0c81c8e3bf6f0341e906a668e99cb4c1820eff2c013d9cf6eb83667e9fcbaa30"
+      },
+      {
+        "path": "/assets/SeoPanel-CULYGOsV.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 28727,
+        "sha256": "a812999fd62512417a57ff6107d70c955255a01a9609f2380802545422dde645"
+      },
+      {
+        "path": "/assets/seo.worker-4EnlhAOa.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 1432040,
+        "sha256": "5238c35eb8c30858810ac87b5675d2ab3c117c961ea347021a1778b8cf79a589"
+      },
+      {
+        "path": "/seo-inventory.json",
+        "status": 200,
+        "type": "application/json",
+        "bytes": 1054056,
+        "sha256": "748efe19ec385f780f58459936ae771ad09af92597152d15500eb9ae659ecd06"
+      },
+      {
+        "path": "/public-seo-metadata.json",
+        "status": 200,
+        "type": "application/json",
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "path": "/seo-sitemap.json",
+        "status": 200,
+        "type": "application/json",
+        "bytes": 12136,
+        "sha256": "1b9bfa09f42c08afa8d4e747cf8a769eeb9005f4a90ad7ca6ce74247f0622e5d"
+      }
+    ],
+    "routes": [
+      {
+        "route": "/admin/seo",
+        "status": 200
+      },
+      {
+        "route": "/seo/blogs",
+        "status": 200
+      },
+      {
+        "route": "/seo/login",
+        "status": 200
+      },
+      {
+        "route": "/faq/",
+        "status": 200
+      },
+      {
+        "route": "/driving-lesson-progress-victoria/",
+        "status": 200
+      },
+      {
+        "route": "/blog/pass-road-test/",
+        "status": 200
+      }
+    ]
+  },
+  "sitemapVerification": {
+    "checkedAt": "2026-12-31T00:13:51.739Z",
+    "endpoint": "https://czygbsdelictijcmkucx.supabase.co/functions/v1/blog-sitemap",
+    "status": 200,
+    "headStatus": 200,
+    "contentType": "text/plain",
+    "manifestEntries": 149,
+    "publishedBlogRows": 40,
+    "publishedMetadataRows": 0,
+    "sitemapUrls": 132,
+    "exactExpectedMatch": true,
+    "publicRedirect": 302,
+    "publicXmlStatus": 200,
+    "robotsStatus": 200
+  },
+  "browserVerification": {
+    "url": "https://www.shanayasdrivingschool.com/admin/seo",
+    "authenticated": true,
+    "savedInventoryItems": 146,
+    "currentAnalyses": 135,
+    "averageSeo": 75,
+    "averageReadability": 83,
+    "cornerstonePages": 4,
+    "nonEnglishFilterResults": 11,
+    "scope": "Dashboard data and category filter verified; no public content or SEO metadata edited during smoke check."
+  },
+  "remainingLimitations": [
+    "Google Search Console remains deferred.",
+    "Build manifest has 149 routes; existing private audit registry retains 146 items until Sync page inventory is run.",
+    "Supabase gateway returns the valid XML payload with text/plain MIME; search-console acceptance was not verified.",
+    "Three unrelated full-suite failures were reproduced on the published source baseline; full repository TypeScript check has pre-existing errors."
+  ]
 }
