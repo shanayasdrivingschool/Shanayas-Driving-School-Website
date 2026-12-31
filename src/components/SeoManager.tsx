@@ -1,3 +1,4 @@
+import { usePublishedSeoMetadata } from "@/lib/seo/usePublishedSeoMetadata";
 import { homeSeo, buildHomePageSchema } from "@/data/homeSeo";
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
@@ -118,7 +119,7 @@ type SeoArticleDetails = {
   dateModified: string;
   section: string;
   /* Reference guides are Articles; blog posts are BlogPostings. */
-  articleType?: "Article" | "BlogPosting";
+  articleType?: "Article" | "BlogPosting" | "NewsArticle" | "TechArticle";
   /* Resolved named author and reviewer. Absent while a post has no published
      author, which leaves the organization as the author exactly as before. */
   author?: Author;
@@ -133,6 +134,8 @@ type SeoBreadcrumb = {
 };
 
 type SeoDetails = {
+  pageType?: string;
+  knowledgeGraph?: Record<string, unknown>;
   htmlLang?: string;
   direction?: "ltr" | "rtl";
   ogLocale?: string;
@@ -141,10 +144,13 @@ type SeoDetails = {
   description: string;
   path: string;
   canonicalPath?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImageUrl?: string;
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
-  robots?: "index, follow" | "noindex, follow" | "noindex, nofollow";
+  robots?: "index, nofollow" | "index, follow" | "noindex, follow" | "noindex, nofollow";
   faqs?: SeoLandingPageFaq[];
   article?: SeoArticleDetails;
   breadcrumbs?: SeoBreadcrumb[];
@@ -585,6 +591,11 @@ const getSeoForPath = (rawPathname: string, blogPosts: BlogPostData[]): SeoDetai
     if (post) {
       return {
         title: post.seoTitle ?? withBrand(post.title),
+        pageType: post.pageType,
+        knowledgeGraph: post.knowledgeGraph,
+        ogTitle: post.ogTitle,
+        ogDescription: post.ogDescription,
+        ogImageUrl: post.ogImageUrl,
         description: post.description,
         image: post.heroImage,
         imageAlt: post.heroImageAlt,
@@ -682,7 +693,8 @@ const EMPTY_BLOG_POSTS: BlogPostData[] = [];
 
 const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData[] }) => {
   const location = useLocation();
-  const seo = useMemo(() => {
+  const publishedOverride = usePublishedSeoMetadata(location.pathname);
+  const originalSeo = useMemo(() => {
     const baseSeo = getSeoForPath(location.pathname, blogPosts);
     const base = paidLandingPagesByPath[location.pathname.replace(/\/$/, "")];
     if (!base) return baseSeo;
@@ -692,11 +704,25 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
     return { ...baseSeo, ...variants[variantId] };
   }, [blogPosts, location.pathname, location.search]);
 
+  const seo = useMemo(() => publishedOverride ? { ...originalSeo,
+    title: publishedOverride.seoTitle || originalSeo.title,
+    description: publishedOverride.metaDescription || originalSeo.description,
+    canonicalPath: publishedOverride.canonicalPath || originalSeo.canonicalPath,
+    robots: (publishedOverride.robots || originalSeo.robots) as SeoDetails["robots"],
+    ogTitle: publishedOverride.ogTitle, ogDescription: publishedOverride.ogDescription, ogImageUrl: publishedOverride.ogImageUrl,
+  } : originalSeo, [originalSeo, publishedOverride]);
+
   useEffect(() => {
     const canonicalUrl = toAbsoluteUrl(toCanonicalPath(seo.canonicalPath ?? seo.path));
     const imageUrl = toAbsoluteUrl(seo.image ?? DEFAULT_IMAGE_PATH);
-    const isCanonicalPage = !seo.canonicalPath || toCanonicalPath(seo.canonicalPath) === toCanonicalPath(seo.path);
+    const isCanonicalPage = !seo.canonicalPath || toAbsoluteUrl(toCanonicalPath(seo.canonicalPath)) === toAbsoluteUrl(toCanonicalPath(seo.path));
 
+    setJsonLd("seo-studio-schema", (publishedOverride || seo.pageType || seo.knowledgeGraph) ? {
+      "@context": "https://schema.org", "@graph": [
+        { "@type": publishedOverride?.pageType || seo.pageType || "WebPage", "@id": `${canonicalUrl}#webpage`, url: canonicalUrl, name: seo.title, description: seo.description },
+        ...((publishedOverride?.knowledgeGraph || seo.knowledgeGraph) ? [{ "@id": `${SITE_ORIGIN}/#seo-identity`, ...(publishedOverride?.knowledgeGraph || seo.knowledgeGraph) }] : []),
+      ],
+    } : null);
     document.title = seo.title;
     setCanonical(canonicalUrl);
     setHreflangLinks(canonicalUrl, seo.alternates);
@@ -710,9 +736,9 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
     setMetaByProperty("og:locale", seo.ogLocale ?? "en_CA");
     setMetaByProperty("og:site_name", SITE_NAME);
     setMetaByProperty("og:url", canonicalUrl);
-    setMetaByProperty("og:title", seo.title);
-    setMetaByProperty("og:description", seo.description);
-    setMetaByProperty("og:image", imageUrl);
+    setMetaByProperty("og:title", seo.ogTitle || seo.title);
+    setMetaByProperty("og:description", seo.ogDescription || seo.description);
+    setMetaByProperty("og:image", seo.ogImageUrl ? toAbsoluteUrl(seo.ogImageUrl) : imageUrl);
     setMetaByProperty("og:image:alt", seo.imageAlt ?? `${SITE_NAME} branded social preview`);
 
     if (seo.article && isCanonicalPage) {
@@ -726,9 +752,9 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
     }
 
     setMetaByName("twitter:card", "summary_large_image");
-    setMetaByName("twitter:title", seo.title);
-    setMetaByName("twitter:description", seo.description);
-    setMetaByName("twitter:image", imageUrl);
+    setMetaByName("twitter:title", seo.ogTitle || seo.title);
+    setMetaByName("twitter:description", seo.ogDescription || seo.description);
+    setMetaByName("twitter:image", seo.ogImageUrl ? toAbsoluteUrl(seo.ogImageUrl) : imageUrl);
     setMetaByName("twitter:image:alt", seo.imageAlt ?? `${SITE_NAME} branded social preview`);
 
     setJsonLd("home-page-schema", seo.path === "/" ? buildHomePageSchema() : null);
@@ -746,7 +772,7 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
         : null,
     );
     setJsonLd("breadcrumb-schema", isCanonicalPage ? buildBreadcrumbJsonLd(seo.breadcrumbs) : null);
-  }, [seo]);
+  }, [seo, publishedOverride]);
 
   return null;
 };

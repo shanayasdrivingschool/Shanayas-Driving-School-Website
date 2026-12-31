@@ -1,8 +1,10 @@
+import { isValidCanonicalOverride } from "@/lib/seoMetadata";
+
 export type BlogPostStatus = "draft" | "in_review" | "approved" | "scheduled" | "published" | "archived";
 export type BlogReadiness = "needs_revision" | "awaiting_evidence_review" | "ready";
 export type BlogPublicationState = "draft_only" | "implemented_locally" | "live_confirmed" | "publication_unverified";
-export type BlogSchemaType = "BlogPosting" | "Article";
-export type BlogRobotsDirective = "index, follow" | "noindex, follow" | "noindex, nofollow";
+export type BlogSchemaType = "BlogPosting" | "Article" | "NewsArticle" | "TechArticle";
+export type BlogRobotsDirective = "index, nofollow" | "index, follow" | "noindex, follow" | "noindex, nofollow";
 export type BlogBlockType = "paragraph" | "heading" | "bulleted_list" | "numbered_list" | "quote" | "callout" | "link" | "rich_html";
 export type BlogLinkKind = "internal" | "external";
 export type BlogSourceOrigin = "cms" | "code_import";
@@ -60,6 +62,8 @@ export type BlogPostRecord = {
   coverImageAlt: string;
   coverImageCaption: string;
   coverImageCredit: string;
+  seoOptions?: import("./seo/types").SeoOptions;
+  focusKeyword: string;
   seoTitle: string;
   metaDescription: string;
   canonicalPath: string;
@@ -154,6 +158,7 @@ export const createEmptyBlogPost = (): AdminBlogPostUpsertInput => ({
   coverImageAlt: "",
   coverImageCaption: "",
   coverImageCredit: "",
+  focusKeyword: "",
   seoTitle: "",
   metaDescription: "",
   canonicalPath: "",
@@ -262,7 +267,7 @@ export const validateBlogPost = (post: AdminBlogPostUpsertInput): BlogValidation
   if (post.metaDescription.trim().length > 160) {
     add("warning", "Meta description", "The meta description is longer than 160 characters.");
   }
-  if (post.canonicalPath && !post.canonicalPath.startsWith("/blog/") && !/^https:\/\//.test(post.canonicalPath)) {
+  if (!isValidCanonicalOverride(post.canonicalPath)) {
     add("error", "Canonical", "Use a /blog/... path or a complete HTTPS URL.");
   }
   if (post.faqSchemaEnabled) {

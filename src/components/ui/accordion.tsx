@@ -3,6 +3,7 @@ import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { isSeoCapture } from "@/lib/seo/capture";
 
 const Accordion = AccordionPrimitive.Root;
 
@@ -37,10 +38,11 @@ AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
 const AccordionContent = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, children, forceMount, ...props }, ref) => (
-  <AccordionPrimitive.Content
+>(({ className, children, forceMount, ...props }, ref) => {
+  const keepMounted = forceMount || isSeoCapture() || undefined;
+  return <AccordionPrimitive.Content
     ref={ref}
-    forceMount={forceMount}
+    forceMount={keepMounted}
     /* h-0 is applied only under forceMount, which keeps closed content mounted so
        crawlers can read it — height 0 plus overflow-hidden clips it visually while
        leaving the text rendered, which indexes better than display:none.
@@ -50,13 +52,13 @@ const AccordionContent = React.forwardRef<
        with no closing animation while opening animated correctly. */
     className={cn(
       "overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
-      forceMount && "data-[state=closed]:h-0",
+      keepMounted && "data-[state=closed]:h-0",
     )}
     {...props}
   >
     <div className={cn("pb-4 pt-0", className)}>{children}</div>
-  </AccordionPrimitive.Content>
-));
+  </AccordionPrimitive.Content>;
+});
 
 AccordionContent.displayName = AccordionPrimitive.Content.displayName;
 

@@ -33,14 +33,18 @@ export type BlogPostData = {
      suffix would truncate in search results. Must match the matching entry in
      scripts/generate-static-seo-pages.mjs. */
   seoTitle?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImageUrl?: string;
   canonicalPath?: string;
   description: string;
   heroImage: string;
-  heroImageInContent?: boolean;
   heroImageAlt?: string;
   heroImageSrcSet?: string;
   heroImageWidth?: number;
   heroImageHeight?: number;
+  heroImageCaption?: string;
+  heroImageInContent?: boolean;
   /* Organization byline, used whenever the post has no published named author. */
   author: string;
   /* Ids from src/data/authors.ts. A named person replaces the organization in the
@@ -63,8 +67,10 @@ export type BlogPostData = {
   contentHtml?: string;
   authorName?: string;
   reviewerName?: string;
-  robots?: "index, follow" | "noindex, follow" | "noindex, nofollow";
-  schemaType?: "BlogPosting" | "Article";
+  robots?: "index, nofollow" | "index, follow" | "noindex, follow" | "noindex, nofollow";
+  schemaType?: "BlogPosting" | "Article" | "NewsArticle" | "TechArticle";
+  pageType?: string;
+  knowledgeGraph?: Record<string, unknown>;
   faqSchemaEnabled?: boolean;
   breadcrumbSchemaEnabled?: boolean;
   relatedSlugs?: string[];

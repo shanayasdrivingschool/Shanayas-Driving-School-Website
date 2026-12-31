@@ -9,6 +9,12 @@ describe("public blog publications", () => {
       snapshot: {
         slug: "cms-article",
         title: "CMS article",
+        seoTitle: "Search title",
+        ogTitle: "Social title",
+        ogDescription: "Social description",
+        ogImageUrl: "/social.webp",
+        canonicalPath: "https://example.com/article/",
+        robots: "noindex, follow",
         excerpt: "A public summary.",
         category: "Knowledge Test",
         contentBlocks: [
@@ -16,14 +22,20 @@ describe("public blog publications", () => {
           { id: "h2", type: "heading", level: 2, text: "Next step" },
         ],
         coverImageUrl: "/blog/test.webp",
+        coverImageAlt: "A parked training car",
+        coverImageCaption: "Before a lesson",
+        coverImageCredit: "School photograph",
         relatedSlugs: [],
         faqs: [],
       },
     });
 
     expect(post?.slug).toBe("cms-article");
+    expect(post).toMatchObject({ seoTitle: "Search title", ogTitle: "Social title", ogDescription: "Social description", ogImageUrl: "/social.webp", canonicalPath: "https://example.com/article/", robots: "noindex, follow" });
     expect(post?.contentHtml).toContain("<h2>Next step</h2>");
     expect(post?.datePublished).toBe("2026-10-08");
+    expect(post?.heroImageAlt).toBe("A parked training car");
+    expect(post?.heroImageCaption).toBe("Before a lesson — School photograph");
   });
 
   it("lets a CMS publication replace the matching code-authored article", () => {
@@ -43,5 +55,7 @@ describe("public blog publications", () => {
 
     const merged = mergePublicBlogPosts([replacement]);
     expect(merged.find((post) => post.slug === "pass-road-test")?.title).toBe("Republished title");
+    expect(merged.find((post) => post.slug === "pass-road-test")?.heroImage).toBe("/updated.webp");
   });
+
 });

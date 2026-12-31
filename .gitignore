@@ -30,3 +30,6 @@ dist-ssr
 /tmp/landing-opt/
 
 /tmp/landing-media-tools/
+
+# Generated local SEO Studio inventory; production builds regenerate it.
+/public/seo-inventory.json

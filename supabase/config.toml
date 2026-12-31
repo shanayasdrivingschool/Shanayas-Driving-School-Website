@@ -426,3 +426,7 @@ verify_jwt = false
 # Authenticated by the private worker secret inside the handler.
 [functions.ontendo-worker]
 verify_jwt = false
+
+# Public sitemap; reads only anonymous publication data.
+[functions.blog-sitemap]
+verify_jwt = false

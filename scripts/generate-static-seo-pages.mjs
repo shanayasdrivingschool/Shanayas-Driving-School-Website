@@ -1,3 +1,5 @@
+import { buildSeoStudioArtifacts } from "./build-seo-studio-artifacts.mjs";
+import { buildSitemap } from "../supabase/functions/_shared/siteSitemap.js";
 import { renderBranchBody, renderBranchFooter, renderLocationContact } from "./render-branch-pages.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -883,17 +885,17 @@ const escapeHtml = (value) =>
 
 const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-const setTitle = (html, title) => html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+const setTitle = (html, title) => html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(title)}</title>`);
 
 const setMetaName = (html, name, content) => {
   const tag = `<meta name="${name}" content="${escapeHtml(content)}" />`;
   const pattern = new RegExp(`<meta\\s+name=["']${escapeRegExp(name)}["'][^>]*>`, "i");
 
   if (pattern.test(html)) {
-    return html.replace(pattern, tag);
+    return html.replace(pattern, () => tag);
   }
 
-  return html.replace("</head>", `    ${tag}\n  </head>`);
+  return html.replace("</head>", () => `    ${tag}\n  </head>`);
 };
 
 const setMetaProperty = (html, property, content) => {
@@ -901,10 +903,10 @@ const setMetaProperty = (html, property, content) => {
   const pattern = new RegExp(`<meta\\s+property=["']${escapeRegExp(property)}["'][^>]*>`, "i");
 
   if (pattern.test(html)) {
-    return html.replace(pattern, tag);
+    return html.replace(pattern, () => tag);
   }
 
-  return html.replace("</head>", `    ${tag}\n  </head>`);
+  return html.replace("</head>", () => `    ${tag}\n  </head>`);
 };
 
 const setCanonical = (html, href) => {
@@ -912,10 +914,10 @@ const setCanonical = (html, href) => {
   const pattern = /<link\s+rel=["']canonical["'][^>]*>/i;
 
   if (pattern.test(html)) {
-    return html.replace(pattern, tag);
+    return html.replace(pattern, () => tag);
   }
 
-  return html.replace("</head>", `    ${tag}\n  </head>`);
+  return html.replace("</head>", () => `    ${tag}\n  </head>`);
 };
 
 const setHreflang = (html, hreflang, href) => {
@@ -926,10 +928,10 @@ const setHreflang = (html, hreflang, href) => {
   );
 
   if (pattern.test(html)) {
-    return html.replace(pattern, tag);
+    return html.replace(pattern, () => tag);
   }
 
-  return html.replace("</head>", `    ${tag}\n  </head>`);
+  return html.replace("</head>", () => `    ${tag}\n  </head>`);
 };
 
 const setHreflangLinks = (html, href, alternates) => {
@@ -1055,7 +1057,7 @@ const insertJsonLd = (html, id, data) => {
     return removeJsonLd(html, id);
   }
 
-  const script = `    <script id="${id}" type="application/ld+json">${JSON.stringify(data)}</script>`;
+  const script = `    <script id="${id}" type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
   return removeJsonLd(html, id).replace("</head>", () => `${script}\n  </head>`);
 };
 
@@ -1846,17 +1848,17 @@ const renderPageHtml = (template, page, content) => {
   html = setMetaName(html, "robots", page.robots ?? "index, follow, max-image-preview:large");
   html = setMetaName(html, "author", siteName);
   html = setMetaName(html, "twitter:card", "summary_large_image");
-  html = setMetaName(html, "twitter:title", page.title);
-  html = setMetaName(html, "twitter:description", page.description);
-  html = setMetaName(html, "twitter:image", image);
+  html = setMetaName(html, "twitter:title", page.ogTitle || page.title);
+  html = setMetaName(html, "twitter:description", page.ogDescription || page.description);
+  html = setMetaName(html, "twitter:image", page.ogImageUrl ? absoluteUrl(page.ogImageUrl) : image);
   html = setMetaName(html, "twitter:image:alt", page.imageAlt ?? `${siteName} branded social preview`);
   html = setMetaProperty(html, "og:type", type);
   html = setMetaProperty(html, "og:locale", page.ogLocale ?? "en_CA");
   html = setMetaProperty(html, "og:site_name", siteName);
   html = setMetaProperty(html, "og:url", canonical);
-  html = setMetaProperty(html, "og:title", page.title);
-  html = setMetaProperty(html, "og:description", page.description);
-  html = setMetaProperty(html, "og:image", image);
+  html = setMetaProperty(html, "og:title", page.ogTitle || page.title);
+  html = setMetaProperty(html, "og:description", page.ogDescription || page.description);
+  html = setMetaProperty(html, "og:image", page.ogImageUrl ? absoluteUrl(page.ogImageUrl) : image);
   html = setMetaProperty(html, "og:image:alt", page.imageAlt ?? `${siteName} branded social preview`);
   if (page.article && isCanonicalPage) {
     html = setMetaProperty(html, "article:published_time", page.article.datePublished);
@@ -2213,6 +2215,11 @@ for (const [slug, post] of blogContent) {
 
   page.title = post.seoTitle ?? withBrand(post.title);
   page.description = post.description;
+  page.pageType = post.pageType;
+  page.knowledgeGraph = post.knowledgeGraph;
+  page.ogTitle = post.ogTitle;
+  page.ogDescription = post.ogDescription;
+  page.ogImageUrl = post.ogImageUrl;
   page.type = "article";
   page.image = post.heroImage ? absoluteUrl(post.heroImage) : defaultImage;
   page.imageAlt = post.heroImageAlt;
@@ -2327,51 +2334,15 @@ const assertMetadataInSync = () => {
 
 assertMetadataInSync();
 
-/* The base sitemap remains hand-maintained for non-blog pages. Blog entries are
-   reconciled from the published inventory so a CMS publish can add a new route,
-   update lastmod, or omit a noindex/canonicalized article during deployment. */
-const reconcilePublishedBlogSitemap = async () => {
-  const sitemapPath = path.join(distDir, "sitemap.xml");
-  let sitemap = await readFile(sitemapPath, "utf8");
-  const blogPages = new Map(
-    pages
-      .filter((page) => /^\/blog\/[^/]+\/$/.test(page.path))
-      .map((page) => [page.path, page]),
-  );
-
-  sitemap = sitemap.replace(/\s*<url>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (block, loc) => {
-    const pathname = String(loc).replace(siteOrigin, "");
-    const page = blogPages.get(pathname);
-    if (!page) return block;
-    const indexable = !String(page.robots ?? "").includes("noindex")
-      && (!page.canonicalPath || absoluteUrl(page.canonicalPath) === absoluteUrl(page.path));
-    if (!indexable) return "";
-    blogPages.delete(pathname);
-    const lastmod = page.article?.dateModified;
-    return lastmod
-      ? block.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${escapeHtml(lastmod)}</lastmod>`)
-      : block;
-  });
-
-  const additions = [...blogPages.values()].flatMap((page) => {
-    const indexable = !String(page.robots ?? "").includes("noindex")
-      && (!page.canonicalPath || absoluteUrl(page.canonicalPath) === absoluteUrl(page.path));
-    if (!indexable) return [];
-    return [
-      "  <url>",
-      `    <loc>${siteOrigin}${page.path}</loc>`,
-      `    <lastmod>${page.article?.dateModified ?? new Date().toISOString().slice(0, 10)}</lastmod>`,
-      "    <changefreq>monthly</changefreq>",
-      "    <priority>0.7</priority>",
-      "  </url>",
-    ].join("\n");
-  });
-
-  if (additions.length) sitemap = sitemap.replace(/\s*<\/urlset>\s*$/, `\n${additions.join("\n")}\n</urlset>\n`);
-  await writeFile(sitemapPath, sitemap);
-};
-
-await reconcilePublishedBlogSitemap();
+// Every generated route participates; unpublished CMS drafts never enter pages.
+const sitemapPages = pages.map((page) => ({
+  path: page.path,
+  canonicalPath: page.canonicalPath,
+  robots: page.robots,
+  lastmod: page.article?.dateModified,
+}));
+await writeFile(path.join(distDir, "sitemap.xml"), buildSitemap(sitemapPages));
+await writeFile(path.join(distDir, "seo-sitemap.json"), JSON.stringify(sitemapPages));
 
 /* Both directions still matter for every route: a missing entry hides a live
    page, and a stale entry points crawlers at a 404. */
@@ -2419,3 +2390,5 @@ for (const page of pages) {
 console.log(
   `Generated static SEO HTML for ${pages.length} routes (${blogContent.size} blog posts pre-rendered).`,
 );
+
+await buildSeoStudioArtifacts(distDir, pages);

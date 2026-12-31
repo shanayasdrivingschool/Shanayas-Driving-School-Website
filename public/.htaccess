@@ -43,6 +43,10 @@
   RewriteRule ^driving-lessons-langford/?$ /locations/langford/ [R=301,L]
   RewriteRule ^defensive-driving/?$ - [G,L]
 
+  # Runtime sitemap merges deployed routes with current published CMS snapshots.
+  # Deploy blog-sitemap and seo-sitemap.json before enabling this redirect.
+  RewriteRule ^sitemap\.xml$ https://czygbsdelictijcmkucx.supabase.co/functions/v1/blog-sitemap [R=302,L,NE]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

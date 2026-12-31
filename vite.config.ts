@@ -28,6 +28,11 @@ export default defineConfig(() => ({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // Yoast's htmlparser2 and URL helper use these Node names. Resolve real
+      // browser implementations instead of Vite's empty external modules.
+      url: "url/",
+      events: "events/",
+      buffer: "buffer/",
     },
   },
 }));

@@ -70,6 +70,8 @@ const AffiliateDashboard = lazy(() => import("./pages/AffiliateDashboard"));
 const ReferralTerms = lazy(() => import("./pages/ReferralTerms"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const SeoLogin = lazy(() => import("./pages/SeoLogin"));
+const AdminSeo = lazy(() => import("./pages/AdminSeo"));
+const SeoPageEditor = lazy(() => import("./pages/SeoPageEditor"));
 const SeoBlogs = lazy(() => import("./pages/SeoBlogs"));
 const AdminDashboard = lazy(ADMIN_ROUTE_MODULES["/admin/dashboard"]);
 const AdminInvoices = lazy(ADMIN_ROUTE_MODULES["/admin/invoices"]);
@@ -227,7 +229,9 @@ const App = () => (
                   <Route path="/admin/rate-limits" element={<AdminRateLimits />} />
                 </Route>
                 <Route element={<SeoAuthProvider><SeoRouteGuard /></SeoAuthProvider>}>
-                  <Route path="/seo/dashboard" element={<Navigate to="/seo/blogs" replace />} />
+                  <Route path="/seo/dashboard" element={<Navigate to="/admin/seo" replace />} />
+                  <Route path="/admin/seo" element={<AdminSeo />} />
+                  <Route path="/admin/seo/pages/:id/edit" element={<SeoPageEditor />} />
                   <Route path="/seo/blogs" element={<SeoBlogs />} />
                 </Route>
                 <Route path="/ref/:affiliateCode" element={<ReferralRedirect />} />

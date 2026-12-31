@@ -78,7 +78,12 @@ import {
   type BlogPostStatus,
 } from "@/lib/blogAdmin";
 import { adminQueryOptions, refreshAdminQueries } from "@/lib/adminQueries";
-import { sanitizeBlogHtml } from "@/lib/blogHtml";
+import SeoPanel from "@/components/seo/SeoPanel";
+import { renderBlogBlocksToHtml, sanitizeBlogHtml } from "@/lib/blogHtml";
+import { useSearchParams } from "react-router-dom";
+import { blogAnalysisHtml } from "@/lib/seo/model";
+import { highlightMarks } from "@/lib/seo/markers";
+import type { SeoMark } from "@/lib/seo/types";
 import { cn } from "@/lib/utils";
 
 const statusLabels: Record<BlogPostStatus, string> = {
@@ -1107,6 +1112,8 @@ const ArticlePreview = ({ post }: { post: AdminBlogPostUpsertInput }) => (
 
 const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
   const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
+  const [seoMarks, setSeoMarks] = useState<SeoMark[]>([]);
   const blogsQuery = useQuery({ queryKey: ["seo-blog-posts"], queryFn: getSeoBlogPosts, ...adminQueryOptions, enabled: !previewMode });
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | BlogPostStatus>("all");
@@ -1128,6 +1135,15 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
     return !query || [post.title, post.slug, post.category].some((value) => value.toLowerCase().includes(query));
   }), [posts, search, statusFilter]);
 
+  useEffect(() => {
+    const id = searchParams.get("edit");
+    if (!id || previewMode) return;
+    let current = true;
+    getSeoBlogPost(id).then(post => { if (current) setEditor(post.publishedSnapshot ? { ...post, status: "draft" } : post); })
+      .catch(error => { if (current) toast.error(error.message); });
+    return () => { current = false; };
+  }, [searchParams, previewMode]);
+
   const issues = useMemo(() => editor ? validateBlogPost(editor) : [], [editor]);
   const errors = issues.filter((issue) => issue.level === "error");
   const publicationErrors = useMemo(
@@ -1145,7 +1161,7 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
       const previousAutoSlug = slugifyBlogTitle(current.title);
       const shouldUpdateSlug = !current.slug || current.slug === previousAutoSlug;
       const slug = shouldUpdateSlug ? slugifyBlogTitle(value) : current.slug;
-      return { ...current, title: value, slug, canonicalPath: current.canonicalPath || (slug ? `/blog/${slug}/` : "") };
+      return { ...current, title: value, slug, canonicalPath: current.canonicalPath === `/blog/${current.slug}/` ? "" : current.canonicalPath };
     });
   };
 
@@ -1197,7 +1213,9 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
     setIsSaving(true);
     try {
       const result = await saveSeoBlogPost(candidate);
-      setEditor({ ...candidate, id: result.id });
+      setEditor(await getSeoBlogPost(result.id));
+      void queryClient.invalidateQueries({ queryKey: ["seo-documents"] });
+      void queryClient.invalidateQueries({ queryKey: ["seo-keyphrase-index"] });
       refreshAdminQueries(queryClient, ["seo-blog-posts"]);
       toast.success(nextStatus === "in_review" ? "Draft sent for review." : "Blog draft saved.");
     } catch (error) {
@@ -1240,7 +1258,7 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
         ...editor,
         id: saved.id,
         status: "published",
-        publicationState: "live_confirmed",
+        publicationState: "publication_unverified",
         publishedAt: editor.publishedAt || now,
         publishedRevisionAt: now,
         publishedSnapshot: snapshot,
@@ -1248,7 +1266,7 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
       refreshAdminQueries(queryClient, ["seo-blog-posts"]);
       void queryClient.invalidateQueries({ queryKey: ["public-blog-posts"] });
       setPublishOpen(false);
-      toast.success(wasRepublish ? "Article changes republished." : "Article published to the public blog.");
+      toast.success(wasRepublish ? "Public snapshot updated. Deploy the site to refresh crawler HTML and social previews." : "Public snapshot created. Deploy the site to generate crawler HTML and social previews.");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unable to publish the article.");
     } finally {
@@ -1315,8 +1333,8 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
             }}
           />
 
-          <div className="min-w-0">
-            {viewMode === "preview" ? <div><div className="mb-4 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-900">Private draft preview — visible only inside the protected SEO Studio. This is not the public article.</div><ArticlePreview post={editor} /></div> : (
+          <div id="seo-content-editor" tabIndex={-1} className="min-w-0">
+            {viewMode === "preview" ? <div><div className="mb-4 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-900">Private draft preview — visible only inside the protected SEO Studio. This is not the public article.</div>{seoMarks.length ? <article className="prose max-w-none rounded-xl bg-white p-6 [&_.yoast-text-mark]:bg-yellow-200 [&_mark]:bg-yellow-200" dangerouslySetInnerHTML={{ __html: highlightMarks(blogAnalysisHtml(editor), seoMarks) }} /> : <ArticlePreview post={editor} />}</div> : (
               <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.08)]">
                 <div className="px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-slate-400">
@@ -1366,13 +1384,25 @@ const SeoBlogs = ({ previewMode = false }: { previewMode?: boolean }) => {
               <div className="mt-4 max-h-52 space-y-3 overflow-y-auto">{!issues.length ? <p className="flex gap-2 text-sm text-emerald-700"><CheckCircle2 className="h-4 w-4 shrink-0" /> No automated issues found.</p> : issues.map((issue, index) => <div key={`${issue.field}-${index}`} className="flex gap-2 text-xs leading-relaxed"><AlertTriangle className={cn("mt-0.5 h-3.5 w-3.5 shrink-0", issue.level === "error" ? "text-red-600" : "text-amber-600")} /><span><strong className="text-slate-800">{issue.field}:</strong> <span className="text-slate-600">{issue.message}</span></span></div>)}</div>
             </div>
 
-            <details open className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">Post settings</summary><div className="mt-4 space-y-4"><Field label="Category"><Input value={editor.category} onChange={(event) => setValue("category", event.target.value)} className={fieldClassName} /></Field><Field label="URL slug" help={editor.publishedSnapshot ? "Locked to preserve the current article URL, backlinks and search history." : undefined}><Input value={editor.slug} disabled={Boolean(editor.publishedSnapshot)} onChange={(event) => setValue("slug", slugifyBlogTitle(event.target.value))} className={fieldClassName} /></Field><Field label="Workflow"><Select value={editor.status} onValueChange={(value) => setValue("status", value as BlogPostStatus)}><SelectTrigger className={fieldClassName}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="in_review">In review</SelectItem><SelectItem value="approved">Approved</SelectItem><SelectItem value="scheduled">Scheduled</SelectItem><SelectItem value="archived">Archived</SelectItem></SelectContent></Select></Field><Field label="Readiness"><Select value={editor.readiness} onValueChange={(value) => setValue("readiness", value as typeof editor.readiness)}><SelectTrigger className={fieldClassName}><SelectValue /></SelectTrigger><SelectContent>{Object.entries(readinessLabels).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent></Select></Field><Field label="Publication record" help="Updated automatically by the Publish action."><div className="flex h-11 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-600">{publicationLabels[editor.publicationState]}</div></Field><Field label="Scheduled time"><Input type="datetime-local" value={toLocalDateTime(editor.scheduledFor)} onChange={(event) => setValue("scheduledFor", toIsoDateTime(event.target.value))} className={fieldClassName} /></Field></div></details>
+            <details open className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">Post settings</summary><div className="mt-4 space-y-4"><Field label="Category"><Input value={editor.category} onChange={(event) => setValue("category", event.target.value)} className={fieldClassName} /></Field><Field label="Workflow"><Select value={editor.status} onValueChange={(value) => setValue("status", value as BlogPostStatus)}><SelectTrigger className={fieldClassName}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="in_review">In review</SelectItem><SelectItem value="approved">Approved</SelectItem><SelectItem value="scheduled">Scheduled</SelectItem><SelectItem value="archived">Archived</SelectItem></SelectContent></Select></Field><Field label="Readiness"><Select value={editor.readiness} onValueChange={(value) => setValue("readiness", value as typeof editor.readiness)}><SelectTrigger className={fieldClassName}><SelectValue /></SelectTrigger><SelectContent>{Object.entries(readinessLabels).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent></Select></Field><Field label="Publication record" help="Updated automatically by the Publish action."><div className="flex h-11 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-600">{publicationLabels[editor.publicationState]}</div></Field><Field label="Scheduled time"><Input type="datetime-local" value={toLocalDateTime(editor.scheduledFor)} onChange={(event) => setValue("scheduledFor", toIsoDateTime(event.target.value))} className={fieldClassName} /></Field></div></details>
 
             <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">Cover image details</summary><div className="mt-4 space-y-4"><label className={cn(adminSecondaryButtonClassName, "cursor-pointer")}><ImagePlus className="h-4 w-4" /> {isUploading ? "Uploading…" : "Choose image"}<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" onChange={(event) => void handleImageUpload(event)} disabled={isUploading} /></label><Field label="Image URL"><Input value={editor.coverImageUrl} onChange={(event) => setValue("coverImageUrl", event.target.value)} className={fieldClassName} /></Field><Field label="Alternative text"><Input value={editor.coverImageAlt} onChange={(event) => setValue("coverImageAlt", event.target.value)} className={fieldClassName} /></Field><Field label="Caption"><Input value={editor.coverImageCaption} onChange={(event) => setValue("coverImageCaption", event.target.value)} className={fieldClassName} /></Field><Field label="Credit"><Input value={editor.coverImageCredit} onChange={(event) => setValue("coverImageCredit", event.target.value)} className={fieldClassName} /></Field></div></details>
 
-            <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">SEO and social</summary><div className="mt-4 space-y-4"><Field label={`SEO title (${editor.seoTitle.length}/60)`}><Input value={editor.seoTitle} onChange={(event) => setValue("seoTitle", event.target.value)} className={fieldClassName} placeholder={editor.title} /></Field><Field label={`Meta description (${editor.metaDescription.length}/160)`}><Textarea value={editor.metaDescription} onChange={(event) => setValue("metaDescription", event.target.value)} className={textareaClassName} rows={4} /></Field><Field label="Canonical path"><Input value={editor.canonicalPath} onChange={(event) => setValue("canonicalPath", event.target.value)} className={fieldClassName} /></Field><Field label="Robots"><Select value={editor.robots} onValueChange={(value) => setValue("robots", value as typeof editor.robots)}><SelectTrigger className={fieldClassName}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="noindex, follow">Noindex, follow</SelectItem><SelectItem value="index, follow">Index, follow</SelectItem><SelectItem value="noindex, nofollow">Noindex, nofollow</SelectItem></SelectContent></Select></Field><Field label="Social title"><Input value={editor.ogTitle} onChange={(event) => setValue("ogTitle", event.target.value)} className={fieldClassName} /></Field><Field label="Social description"><Textarea value={editor.ogDescription} onChange={(event) => setValue("ogDescription", event.target.value)} className={textareaClassName} rows={3} /></Field><Field label="Social image URL"><Input value={editor.ogImageUrl} onChange={(event) => setValue("ogImageUrl", event.target.value)} className={fieldClassName} /></Field><div className="rounded-lg border border-slate-200 p-3"><p className="truncate text-[10px] text-emerald-700">shanayasdrivingschool.com › blog › {editor.slug}</p><p className="mt-1 text-sm font-semibold text-[#1a0dab]">{editor.seoTitle || editor.title}</p><p className="mt-1 line-clamp-3 text-xs text-slate-500">{editor.metaDescription || "Add a meta description."}</p></div></div></details>
-
-            <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">Schema</summary><div className="mt-4 space-y-4"><Field label="Article type"><Select value={editor.schemaType} onValueChange={(value) => setValue("schemaType", value as typeof editor.schemaType)}><SelectTrigger className={fieldClassName}><SelectValue /></SelectTrigger><SelectContent><SelectItem value="BlogPosting">BlogPosting</SelectItem><SelectItem value="Article">Article</SelectItem></SelectContent></Select></Field><ToggleField label="Breadcrumb schema" help="Generate the visible breadcrumb structure." checked={editor.breadcrumbSchemaEnabled} onChange={(checked) => setValue("breadcrumbSchemaEnabled", checked)} /><ToggleField label="FAQ schema" help="Use the visible FAQs from the canvas." checked={editor.faqSchemaEnabled} onChange={(checked) => setValue("faqSchemaEnabled", checked)} /><details><summary className="cursor-pointer text-xs font-bold text-[#1d52a1]">View generated JSON-LD</summary><pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-950 p-3 text-[10px] leading-relaxed text-slate-200">{JSON.stringify(schemaPreview, null, 2)}</pre></details></div></details>
+            <SeoPanel
+              value={editor}
+              onContentNavigate={() => { setViewMode("write"); requestAnimationFrame(() => { const content = document.getElementById("seo-content-editor"); content?.scrollIntoView({ block: "start" }); content?.focus(); }); }}
+              fallbackTitle={editor.title}
+              slugLocked={Boolean(editor.publishedSnapshot)}
+              htmlContent={blogAnalysisHtml(editor)}
+              documentId={editor.id}
+              revision={editor.id ? String((editor as BlogPostRecord).updatedAt ?? "") : ""}
+              loadContext={!previewMode}
+              onHighlight={(marks) => { setSeoMarks(marks); if (marks.length) setViewMode("preview"); }}
+              onChange={(patch) => setEditor((current) => current ? { ...current, ...patch,
+                canonicalPath: patch.slug !== undefined && current.canonicalPath === `/blog/${current.slug}/` ? "" : patch.canonicalPath ?? current.canonicalPath,
+              } : current)}
+            />
+            <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">Schema</summary><div className="mt-4 space-y-4"><ToggleField label="Breadcrumb schema" help="Generate the visible breadcrumb structure." checked={editor.breadcrumbSchemaEnabled} onChange={(checked) => setValue("breadcrumbSchemaEnabled", checked)} /><ToggleField label="FAQ schema" help="Use the visible FAQs from the canvas." checked={editor.faqSchemaEnabled} onChange={(checked) => setValue("faqSchemaEnabled", checked)} /><details><summary className="cursor-pointer text-xs font-bold text-[#1d52a1]">View generated JSON-LD</summary><pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-950 p-3 text-[10px] leading-relaxed text-slate-200">{JSON.stringify(schemaPreview, null, 2)}</pre></details></div></details>
 
             <details className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-black text-slate-900">Editorial brief</summary><div className="mt-4 space-y-4">{([ ["primaryReader", "Primary reader"], ["targetQuestion", "Target question"], ["location", "Location"], ["intendedOutcome", "Intended outcome"], ["scope", "Scope"], ["overlap", "Existing coverage and overlap"], ["evidenceGaps", "Evidence gaps"], ["originalContribution", "Original contribution"], ["responsibleAuthor", "Responsible organization"], ["nextStep", "Reader's next step"], ["maintenanceDate", "Maintenance trigger"] ] as const).map(([key, label]) => <Field key={key} label={label}><Textarea value={editor.brief[key]} onChange={(event) => setValue("brief", { ...editor.brief, [key]: event.target.value })} className={textareaClassName} rows={3} /></Field>)}</div></details>
 

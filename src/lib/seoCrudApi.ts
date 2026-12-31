@@ -1,7 +1,9 @@
+import { isValidCanonicalOverride } from "@/lib/seoMetadata";
 import type { AdminBlogPostUpsertInput } from "@/lib/blogAdmin";
 import { requireBlogEditorUser } from "@/lib/seoAccess";
 
 export const saveSeoBlogPost = async (input: AdminBlogPostUpsertInput) => {
+  if (!isValidCanonicalOverride(input.canonicalPath)) throw new Error("Enter a valid HTTPS canonical URL or /blog/ path without credentials or a fragment.");
   const { client, user } = await requireBlogEditorUser();
   const nullableDate = (value: string) => value.trim() || null;
   const payload = {
@@ -17,6 +19,8 @@ export const saveSeoBlogPost = async (input: AdminBlogPostUpsertInput) => {
     cover_image_alt: input.coverImageAlt.trim(),
     cover_image_caption: input.coverImageCaption.trim(),
     cover_image_credit: input.coverImageCredit.trim(),
+    seo_options: input.seoOptions ?? { synonyms: "", relatedKeyphrases: [], cornerstone: false, inclusiveLanguage: false, pageType: "WebPage" },
+    focus_keyword: input.focusKeyword.trim(),
     seo_title: input.seoTitle.trim(),
     meta_description: input.metaDescription.trim(),
     canonical_path: input.canonicalPath.trim(),

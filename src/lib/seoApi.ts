@@ -10,7 +10,7 @@ const asRecord = (value: unknown): Record<string, unknown> =>
     ? (value as Record<string, unknown>)
     : {};
 
-const mapBlogPost = (row: Record<string, unknown>): BlogPostRecord => ({
+export const mapBlogPost = (row: Record<string, unknown>): BlogPostRecord => ({
   id: String(row.id),
   slug: String(row.slug),
   title: String(row.title),
@@ -24,6 +24,8 @@ const mapBlogPost = (row: Record<string, unknown>): BlogPostRecord => ({
   coverImageAlt: String(row.cover_image_alt ?? ""),
   coverImageCaption: String(row.cover_image_caption ?? ""),
   coverImageCredit: String(row.cover_image_credit ?? ""),
+  seoOptions: row.seo_options as BlogPostRecord["seoOptions"],
+  focusKeyword: String(row.focus_keyword ?? ""),
   seoTitle: String(row.seo_title ?? ""),
   metaDescription: String(row.meta_description ?? ""),
   canonicalPath: String(row.canonical_path ?? ""),
