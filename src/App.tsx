@@ -103,6 +103,8 @@ const RouteSeoManager = () => {
 
 const queryClient = new QueryClient();
 
+const ParkingSimulator = lazy(() => import("./pages/ParkingSimulator"));
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <CartProvider>
@@ -121,6 +123,7 @@ const App = () => (
             <Suspense fallback={null}>
               <Routes>
                 <Route path="/" element={<Index />} />
+                <Route path="/parking-simulator" element={<ParkingSimulator />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/driving-lessons" element={<SeoLandingPage pageId="driving-lessons" />} />
                 <Route path="/driving-lessons-langford" element={<Navigate to="/locations/langford/" replace />} />

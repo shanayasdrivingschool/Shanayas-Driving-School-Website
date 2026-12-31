@@ -156,6 +156,11 @@ type SeoDetails = {
 type JsonLdObject = Record<string, unknown>;
 
 const staticRouteSeo: Record<string, Omit<SeoDetails, "path">> = {
+  "/parking-simulator": {
+    title: "Parking Trainer | Shanaya’s Driving School",
+    description: "Play two diagonal-parking levels with keyboard or touch controls in Shanaya’s Parking Trainer, a simplified browser game.",
+    robots: "noindex, follow",
+  },
   "/lp/road-test-assessment": { title: roadTestAssessment.title, description: roadTestAssessment.description, image: roadTestAssessment.image, faqs: [...roadTestAssessment.faqs], robots: "noindex, follow" },
   "/multilingual-driving-lessons": { title: multilingualPage.title, description: multilingualPage.description, image: multilingualPage.image, faqs: multilingualPage.faqs },
   "/partnerships": { title: partnershipsPage.title, description: partnershipsPage.description, image: partnershipsPage.image, faqs: partnershipsPage.faqs },

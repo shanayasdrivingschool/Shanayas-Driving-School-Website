@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node scripts/generate-static-seo-pages.mjs",
+    "postbuild": "node scripts/generate-static-seo-pages.mjs && node scripts/build-parking-simulator.mjs",
     "deploy": "node scripts/deploy.mjs",
     "deploy:check": "node scripts/deploy.mjs --dry-run",
     "build:dev": "vite build --mode development",
@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:meta": "vitest run src/lib/leadAttribution.test.ts src/lib/metaLeadTracking.test.ts src/test/metaConversions.test.ts && vitest run --config supabase/tests/vitest.config.ts",
-    "prebuild": "node scripts/build-christmas-form.mjs"
+    "prebuild": "node scripts/build-christmas-form.mjs",
+    "build:parking": "node scripts/build-parking-simulator.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
