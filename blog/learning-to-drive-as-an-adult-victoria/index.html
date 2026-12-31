@@ -11,7 +11,7 @@
     <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
     <script data-marketing-loader>
       (function (w, d) {
-        var isPrivate = function () { return /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(w.location.pathname); };
+        var isPrivate = function () { return new URLSearchParams(w.location.search).get('seo_capture') === '1' || /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(w.location.pathname); };
         if (isPrivate()) return;
         // Backend-confirmed lead tracking owns all sales forms in this release.
         // Compatibility bridge for GTM tag 18; remove after its migration is published.
@@ -92,13 +92,13 @@
     <meta property="og:title" content="Adult Driving Lessons in Victoria, BC" />
     <meta property="og:description" content="A practical guide for adult learners in Victoria, BC: choose the right licence path, prepare for a first lesson, manage nerves and plan practice without guessing." />
     <meta property="og:image" content="https://www.shanayasdrivingschool.com/landing/nervous-driver-lessons-victoria.webp" />
-    <meta property="og:image:alt" content="Shanaya's Driving School branded social preview" />
+    <meta property="og:image:alt" content="Learning to Drive as an Adult in Victoria: A Practical Starting Guide" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Adult Driving Lessons in Victoria, BC" />
     <meta name="twitter:description" content="A practical guide for adult learners in Victoria, BC: choose the right licence path, prepare for a first lesson, manage nerves and plan practice without guessing." />
     <meta name="twitter:image" content="https://www.shanayasdrivingschool.com/landing/nervous-driver-lessons-victoria.webp" />
-    <meta name="twitter:image:alt" content="Shanaya's Driving School branded social preview" />
+    <meta name="twitter:image:alt" content="Learning to Drive as an Adult in Victoria: A Practical Starting Guide" />
 
     <!-- Hide the SEO / no-JS fallback (#seo-fallback) so it doesn't flash unstyled before React mounts.
          React replaces #root on load; no-JS users still get the fallback via the noscript override. -->
@@ -110,8 +110,8 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-D6yHI5wE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DOfjJLCC.css">
+    <script type="module" crossorigin src="/assets/index-SplqMMqX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BrjSftCS.css">
       <link rel="alternate" hreflang="en-ca" href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-as-an-adult-victoria/" />
       <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/blog/learning-to-drive-as-an-adult-victoria/" />
       <meta property="article:published_time" content="2026-09-07" />

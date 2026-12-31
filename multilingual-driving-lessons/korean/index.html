@@ -11,7 +11,7 @@
     <!-- Queue analytics immediately; load vendors after paint or first interaction. -->
     <script data-marketing-loader>
       (function (w, d) {
-        var isPrivate = function () { return /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(w.location.pathname); };
+        var isPrivate = function () { return new URLSearchParams(w.location.search).get('seo_capture') === '1' || /^\/(?:admin|seo|giftcard)(?:\/|$)/.test(w.location.pathname); };
         if (isPrivate()) return;
         // Backend-confirmed lead tracking owns all sales forms in this release.
         // Compatibility bridge for GTM tag 18; remove after its migration is published.
@@ -110,8 +110,8 @@
         #seo-fallback { display: block; }
       </style>
     </noscript>
-    <script type="module" crossorigin src="/assets/index-D6yHI5wE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DOfjJLCC.css">
+    <script type="module" crossorigin src="/assets/index-SplqMMqX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BrjSftCS.css">
       <link rel="alternate" hreflang="en" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/korean/" />
       <link rel="alternate" hreflang="ko" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/korean/ko/" />
       <link rel="alternate" hreflang="x-default" href="https://www.shanayasdrivingschool.com/multilingual-driving-lessons/korean/" />
