@@ -1,0 +1,1 @@
+import{r as s,aU as o,aX as u}from"./index-DtvKTmqv.js";var c=u[" useId ".trim().toString()]||(()=>{}),n=0;function i(t){const[a,r]=s.useState(c());return o(()=>{r(e=>e??String(n++))},[t]),t||(a?`radix-${a}`:"")}export{i as u};
