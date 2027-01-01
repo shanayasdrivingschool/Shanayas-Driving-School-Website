@@ -1,6 +1,6 @@
 # Website navigation optimization — January 2, 2027
 
-Publication state: **implemented locally; not deployed**. This work follows the supplied “Complete Website Navigation Optimization” task. Its final instruction requires separate deployment authorization. The earlier routing-only release is separate and remains documented in `website-routing-release-20270102.json`.
+Publication state: **live confirmed**. Deployment was authorized after this original implementation report. The isolated release, corrected test/type checks and live verification are documented in [the release report](website-navigation-release-20270102.md). The earlier routing-only release remains documented separately in `website-routing-release-20270102.json`.
 
 ## Implemented scope
 
@@ -63,7 +63,7 @@ This is a focused navigation implementation, not a full editorial or legal revie
 
 The implementation changes no database schema, catalogue price, payment provider rule, coupon rule or publication URL. New navigation URLs may carry booking context, while canonical metadata remains clean. Existing attribution/referral storage and successful-submission conversion paths are preserved.
 
-Before deployment, isolate these task-specific changes from the workspace’s unrelated existing edits and repeat the release checks against that release build. Production publication and live verification remain outstanding because this task expressly requires separate authorization to publish.
+The owner subsequently authorized deployment. These task-specific changes were isolated from unrelated workspace edits and checked again against the release build; production publication and live browser checks are complete. See the release report for final results and rollback instructions.
 
 ## Modified files
 

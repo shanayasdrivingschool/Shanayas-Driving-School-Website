@@ -1,6 +1,6 @@
 # Navigation release — January 2, 2027
 
-Publication state: **release verified locally; deployment pending**.
+Publication state: **live confirmed**.
 
 The owner authorized testing, fixes and production deployment in this conversation. Release scope is the navigation implementation, requested testimonial tagline, and fixes to the reported test/type-check failures. The release was merged onto current production source `da73a8b1` in an isolated checkout; unrelated workspace edits are excluded.
 
@@ -24,3 +24,15 @@ Publish the isolated source commit to `main` and the verified built overlay to `
 If live verification fails, revert this release's deployment commit in the isolated publish worktree and push the revert normally: `git revert <deployment-commit>` followed by `git push origin HEAD:public_html`. Check that the homepage and booking routes serve the previous deployment's entry script. Do not reset or force-push either branch.
 
 Live deployment identifiers and verification will be recorded in `website-navigation-release-20270102.json`.
+
+## Live verification
+
+Source: `1ca85d18ce42432b747791e9b31b4a871024ad23`. Production deployment: `1248200ae947b2c175a7a2f527961151cb5818ac`. Both branches were published together with an atomic push.
+
+Live checks completed January 2, 2027 (Asia/Karachi; exact UTC timestamps in the JSON record): all nine viewport checks and 390/1440px booking journeys pass, without unexpected runtime errors. All 335 checked assets/pages match the release. Two transient asset mismatches during the first HTTP sweep passed exact-hash rechecks; `/driving-lessons-langford/` follows the documented 301 to `/locations/langford/`, whose HTML matches the build. No enquiry, payment or customer email was submitted.
+
+The requested testimonial wording is included: “Real lessons. Patient instructors. Your licence, sooner.” This release does not claim a full editorial review of existing content.
+
+Evidence: [live HTTP checks](navigation-release-20270102/live-http.json), [live viewport checks](navigation-release-20270102/live-responsive.json), [live booking journeys](navigation-release-20270102/live-journeys.json), [desktop screenshot](navigation-release-20270102/live-desktop-menu.png), [mobile screenshot](navigation-release-20270102/live-mobile-menu.png).
+
+Rollback: in a clean checkout of the current production branch, run `git revert 1248200ae947b2c175a7a2f527961151cb5818ac` and `git push origin HEAD:public_html`, then verify the previous entry script and booking routes. No force push is needed.

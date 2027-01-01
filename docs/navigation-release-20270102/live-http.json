@@ -1,0 +1,2083 @@
+{
+  "checkedAt": "2027-01-01T21:19:46.711Z",
+  "origin": "https://www.shanayasdrivingschool.com",
+  "entry": "/assets/index-D-UWISR-.js",
+  "files": 335,
+  "passed": true,
+  "results": [
+    {
+      "path": "assets/AdminRateLimits-B_dVwhHm.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "161f5a2ce5b807a243e52d06d325b5eb4ad33ee1888303885b638ad5b803982c"
+    },
+    {
+      "path": "assets/About-CHUBnpjL.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7b85fdc188f176b354bf391465c644e5e797dd33b93d6543e731ba85b93d07b8"
+    },
+    {
+      "path": "assets/ExtraProductPage-Bz3D4uh3.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "e4b35a6906d55f3fb4807a37346e59c7dc4ef9bc169981069a635f2e745328e6"
+    },
+    {
+      "path": "assets/popover-BwzC6MCF.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "32700e8a2dc9a75815de9a753cbee15f7bf9bc4965383062fe6c822bfa1143ac",
+      "initialMatching": false,
+      "url": "https://www.shanayasdrivingschool.com/assets/popover-BwzC6MCF.js",
+      "expectedPath": "assets/popover-BwzC6MCF.js",
+      "checkedAt": "2027-01-01T21:19:45.670Z"
+    },
+    {
+      "path": "assets/external-link-k8BIhOxi.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0a8ba4566d202a3ed78bc90d6941814615159e1fadf3dfc0cc9d4b6f480d1921",
+      "initialMatching": false,
+      "url": "https://www.shanayasdrivingschool.com/assets/external-link-k8BIhOxi.js",
+      "expectedPath": "assets/external-link-k8BIhOxi.js",
+      "checkedAt": "2027-01-01T21:19:46.003Z"
+    },
+    {
+      "path": "assets/SeoAssessmentList-noatSAhW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "6979749006f06bf2607080834a2d0131e3d02daf60f2d4f259c1e596c73f5309"
+    },
+    {
+      "path": "assets/refresh-cw-CFKq2Jor.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "153f8395bbae529f5db1e726e952fce8507a5abb1aa2a7795c011e9bbae6ed6c"
+    },
+    {
+      "path": "assets/map-pin-UsvMHz8q.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "de377bfb4e8a6e4c24372f561c0716085b0621575d5b4f0ff8f9209d9859cccb"
+    },
+    {
+      "path": "assets/courseService-CQFs86kf.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "9ad8935ddceb2a23e805c2ad045dc09338debeaf37b59c87d9b114496bb7bfc1"
+    },
+    {
+      "path": "assets/policyIcons-BGPahdZu.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1385f4a4c9e50766622063e3244c2827d7f5b1e59e8d12c05ad8a0e4c06ba00a"
+    },
+    {
+      "path": "assets/MultilingualDrivingLessons-8qHdgrEW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "204a74e6e58b61dc0dc4cb5601f1f587fc1efa8e8f49906d31f7911d08b92da8"
+    },
+    {
+      "path": "assets/plus-CMXXy_Qq.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "697d893a75671a83311d073f76e90b3017ccda2eb13fb55b8b0d84a29575263a"
+    },
+    {
+      "path": "assets/briefcase-fXYOp7UZ.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a2d4b0b74b46ee6af5e2fd9b1069d15070d2c7b398046cab614d4453285f03cc"
+    },
+    {
+      "path": "assets/useSeoSession-Be6q1rpg.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "f1d35d9e6730d6a0f9e6fef4739952c4264dab28ebd0776fb6ca5b531997d6c4"
+    },
+    {
+      "path": "assets/Contact-DjCZlSDe.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "46900b1c6684d18d590e015027c9908871bccdad4e88b324505e50f57a27626c"
+    },
+    {
+      "path": "assets/AdminInvoices-CvL0qs6B.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0ed9468f90a8454b230ae2b29378c667ee7293ba58a6938663492bdba885bd59"
+    },
+    {
+      "path": "assets/index-DRv3GahQ.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "346aea12f2fb27f72a99c65c2029f0deb50937e58dc96a2883ab53bae34e7471"
+    },
+    {
+      "path": "assets/roadTestRentalPromotionPolicy-DjnpYaeu.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "773d412d1bd4c36b81f404224a66be8dac228ceabc421ca66fdf5979b634d2ae"
+    },
+    {
+      "path": "assets/circle-check-D9UMgkCA.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "48e708887c9656237ba72692300f47af37bcd96ff379dbf363420bf8105e73c0"
+    },
+    {
+      "path": "assets/calendar-clock-civnkSk2.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c6b72f052b106120d6d56779ac9710ee5985d4fce943bf6c2464add5abcfd3dc"
+    },
+    {
+      "path": "assets/AffiliateDashboard-uG1d-Vkh.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "913c44d4862c420bbec5f6005bc55522df90878bf6f75ea40c04d72122c5d7a6"
+    },
+    {
+      "path": "assets/SeoPanel-vdi2vWAN.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "9fda3fb10c7481204ba6a2247a15509a24cd3f7dfdd4001767527cb244f35891"
+    },
+    {
+      "path": "assets/SeoLogin-C8-HXEiR.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "dc5430fbe2f790afdae9555f8f298d86ced4be08dfac40aa24b7c2b5ba49a434"
+    },
+    {
+      "path": "assets/BeginnerDrivingLessons-CD2OOsvO.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c426af7c0627f904c5eb231c6c044e56d65ec6563cf1bec99aea954fe2472712"
+    },
+    {
+      "path": "assets/CheckoutSuccess-BnAs7pI3.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "90664e07cdff5311199fcd45c9232407664111e62358710cc021c76474caf823"
+    },
+    {
+      "path": "assets/chevron-right-CzXGJ_sK.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "79ea550f35a23b7348890b231cd4b31efafd1d1675fcc6ae883d8422fe5aa309"
+    },
+    {
+      "path": "assets/index-DpAR18ay.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "02a872123c7284097166059787007906bf5d78b5d1b0566f649afe8033f0cd26"
+    },
+    {
+      "path": "assets/Paper-BXg3NG9u.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "464d5934df1c5445b0ef4431eb9f2fc6fe2a8565eefcb86f24666f8e73f25e67"
+    },
+    {
+      "path": "assets/AdminPayouts-CXNyeNEo.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7ded6f0393c49e082094d8c434625e2af20e7f7d34c64986be482d91e17f84aa"
+    },
+    {
+      "path": "assets/referralTerms-Dx_HaJOd.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "e8ca042cb89e1f776048fb809cc65895a44b120bc893b88cc8970c6b1bca3418"
+    },
+    {
+      "path": "assets/circle-alert-C49ecph8.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "2787f89ecca13ed8fa72e484e35287eaa9b8666815777e4f6d9d802e38ae8357"
+    },
+    {
+      "path": "assets/AnimatedSection-D8gkLXoz.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "efb748a026d8c1f4a8c3b4207dca606d4b94ff7286aa365248d64a3bf0327144"
+    },
+    {
+      "path": "assets/Checkout-DpH9U9Of.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0a3703b1c414a4e55e3d5b5c4ab0d6fd0d1a389e952460d93f8a969a09562cb2"
+    },
+    {
+      "path": "assets/Blog-Vvs5Lpc4.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "43a39117bbca70c8be8f172d78d8324668cd213530a019a053edb24cd2de93cb"
+    },
+    {
+      "path": "assets/circle-x-BA9eC9ib.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ad3c5bebc338f68dc1ceb26d85c415923777f300c72e433e3d5292a512eee297"
+    },
+    {
+      "path": "assets/AffiliateStatusBadge-BpEeor6D.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b792582efa64c182ceef296d329a3fd4e595c65eaa0f769f6cfb85a37cb91bd9"
+    },
+    {
+      "path": "assets/dialog-Bz-pPJMe.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "2a3502f8de79bdf404e3e0ee719f25539baf66080f0e8ef125be016494c45e8e"
+    },
+    {
+      "path": "assets/Unauthorized-ZXZZKUIn.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1ef5c84d92c591da79f524eae4fe7ea8dd269646ae3a61abeb8d734d4e30d943"
+    },
+    {
+      "path": "assets/graduation-cap-Bnz_CyqL.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4c5fff7a11d4e0b9c6041bf98279d5279a74f9bc80764427a1bf9d674fb7edc4"
+    },
+    {
+      "path": "assets/Packages-Db9M6mAg.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8e7b7a104583936de157402b4bd0548c34ad1e5220d0b55b9df48f847de0e406"
+    },
+    {
+      "path": "assets/SeoLandingPage-CfIUZgVf.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "06fdadb1b19fb8943518c9b44ffa0f139c0efb1270e248ce2b77b4c513c8c548"
+    },
+    {
+      "path": "assets/multilingualPage-BZW67_qg.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7abf782dd30a660f12d3f527c9b3d2fa6918d4fe9b9e9054366ac5c2282ef91d"
+    },
+    {
+      "path": "assets/minus-BsrB3Txb.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b7789c71f355d30d45ed94b0a83e03e68807c935b3d289cc39cc61f049666d2a"
+    },
+    {
+      "path": "assets/index-DfR69q5r.css",
+      "status": 200,
+      "matching": true,
+      "sha256": "9878941a80c1f521231ad9fa2ad9453a7fe9962b6a0ac591253d3471095fedcb"
+    },
+    {
+      "path": "assets/SiteSearchDialog-CPSz4OQF.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "24b5c0b1e2dadf292fc7e159b213b7d7fa81c3b210677132d89bd3306a57de8a"
+    },
+    {
+      "path": "assets/AdminSeo-DpjpuXgX.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "84693ba8eed7fbeb697ecb91ede1fadbc7ae127ace4b6eb9242c4a8597186842"
+    },
+    {
+      "path": "assets/chevron-up-qReXcpoG.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ef5cce7f5f4fc03cc998e86df7b5eb3c3eb57c0398683680b33036f08137302f"
+    },
+    {
+      "path": "assets/LanguageDrivingLessons-DJd17SdR.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "49111baae4e33c35565f6ea2db09ec72410ac58176d908550986edb5539b80f4"
+    },
+    {
+      "path": "assets/PickupPolicyReminder-BO4lM1FV.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1d64a07d902ad2908efcefc7fa033f2d437b55c209fb9f51f8fc09269771beaf"
+    },
+    {
+      "path": "assets/ReferralRedirect-UPxhtZeW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "34b0d27c85825fcbdfdab09d026ced932ab3a962d5830b289c674d40c3098b36"
+    },
+    {
+      "path": "assets/VehicleGallery-557nO3pU.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8e450875925fa3743894d192b28cc755443eb39f3610e52969bcce9ba0a84568"
+    },
+    {
+      "path": "assets/alert-dialog-B3Zdm29v.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "2121628ab4a1ab2e82d4cc0411d380eff9cb5baf235dd5ae4de51409b9ab4934"
+    },
+    {
+      "path": "assets/FreeTrial-Dex7gV18.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b71ff3f9957b7a41b290359abd7578fd1d4a62fd7d3cf04ab18c363652bda2f2"
+    },
+    {
+      "path": "assets/branchLocations-C7xFkwVW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7f637f390f74de5f482332c762b4514c6ccf07328d1b1e7535d16fc52d2b95c3"
+    },
+    {
+      "path": "assets/KnowledgeTestGuide-BlbTUzJn.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d51233978a82cd59ef7dc1a241f16ea75719c2e8adeee1bdb0c63140a46d2e3e"
+    },
+    {
+      "path": "assets/Cart-C8wUF9gf.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "426cd726ac08b22b644cd1f462c3e0b86052a67a1665dbafb1e7fc9731513066"
+    },
+    {
+      "path": "assets/AdminCommissions-DRGU1VMe.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7a6c963ad1d753aa21714abed1dae5ad64b785f932e687d83d1245fd3c5f12e3"
+    },
+    {
+      "path": "assets/AdminDashboard-BL18Ms2E.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "803d9e54e3bd9b39863d3bd4801907b8d721004dbe5071da4bb396aa0ccab8b6"
+    },
+    {
+      "path": "assets/wallet-QNAmvEku.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "6b17cfcdeba0dbce7ce7b72e777e5eb8dfc08a77893ce6f65346dbdb287f7b97"
+    },
+    {
+      "path": "assets/EmployeeApply-DV_wvvhj.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "30dfa388f57ee52a56800cbf415768f14b1dc7976cc66d109c7991d866c2834e"
+    },
+    {
+      "path": "assets/AdminRouteGuard-F_SjAcay.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7d02bced11b9ffd9c13e2872ace173c8d286fe939df0462b5b5f335350b19cce"
+    },
+    {
+      "path": "assets/log-out-NVZHO0Vg.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "88de5e8b9f1aa549b5ad040c136445dbdafe773a62fe6ef13dff8ba8eef07b66"
+    },
+    {
+      "path": "assets/list-checks-BM2GXuRT.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "bdf1041dfd322dbfa09e9ccab85991c9f5f0be0ed7e1636a6fc1fe72329f08bf"
+    },
+    {
+      "path": "assets/button-ByymzuWz.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4c04ee6cb48b1850251d9f701cbe9ce1e85edded8e9a8586d94804688f75edaa"
+    },
+    {
+      "path": "assets/index-D41ggJxB.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "38e1c4ef16c097b5473b3e593250fc8f77375f3429ab77c479f7ecccd90cffc5"
+    },
+    {
+      "path": "assets/adminQueries-qEynK6JP.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "51f45d4bdf297e33ee604aa1f8bf3c1b84893fd6e19f544fb48805b9a117106a"
+    },
+    {
+      "path": "assets/Search-D0s1tdjy.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "06e428434b7bc8e5046fc1a47cc2e3733c4a0931835ea3d28b10759b6997e44e"
+    },
+    {
+      "path": "assets/LanguageEnquiryForm-7PzuSAhe.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "bfadc6a9f128b7d68001b9ae6180ebc14c5bd3b6d056bf4c2fc6e2f99ecd57be"
+    },
+    {
+      "path": "assets/BlogPost-BXu5-rdf.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d3707425bb88435621081fdf0dce1a03c548ad1bcb3d0206d88431e4f4ec31fd"
+    },
+    {
+      "path": "assets/useAdminSession-DO-LAH5I.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7a28465908e18d5d62c431dbc2af6f8e76b92020aae290257bdb8e3892efdbdb"
+    },
+    {
+      "path": "assets/rotate-ccw-DNYnFeTv.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8d881854023de8f394e215cb0e5c7b1273bd36ec3ead01acc3153cddd94bca01"
+    },
+    {
+      "path": "assets/CourseProductPage-DXVgXcwu.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ba10c13470a3d649928ff94f3fb3c3fb22ac6d254fbf30e01fcec80276239d6a"
+    },
+    {
+      "path": "assets/PaymentPlanOptions-GrTg8i69.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d22060c0eb6570158fe23237b2b14d1e765b93bd1882f6602e52610676a24f79"
+    },
+    {
+      "path": "assets/download-DyihpTXM.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "5d7cf0a53009ed1d42fda2ecef1e68ee3fd71da08a752be4ee0fe41c49d8d5e6"
+    },
+    {
+      "path": "assets/SeoPageEditor-mmwOi6Qq.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a56ce9b0eb00af75b672c48f148d9a72b4859a2331f011390963111a43014775"
+    },
+    {
+      "path": "assets/RoadTestAssessment-DH6GfoJr.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a9e61378bed09dba507eb5c281fdeb35d84f5ad1721affbef8b69c0c96eb4922"
+    },
+    {
+      "path": "assets/index-CXNJJd1R.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "fade5460410d27674dba72dfeb399d6935de22677edb3c821226128a6b68e792"
+    },
+    {
+      "path": "assets/GiftCard-DVDIWXbh.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ff889c6cce8e3d88a7988b77034e332f1e293176618cdcca35a7b5091a762142"
+    },
+    {
+      "path": "assets/table-BMrJVgbd.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a7a41067f1c7890603e45d925b52d6fedbec54d7642efca25a3631c2dd6838bc"
+    },
+    {
+      "path": "assets/AdminPortalShell-DAHPzD8b.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "e22360ea5a46dd78ff343b928e802e5d4fc96b5a59056595d69b869770daa735"
+    },
+    {
+      "path": "assets/AdminLeads-4PDLxWUr.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "14f2caee9fee0212eed613333f4341f8d00fbe4e9d485c9bba5f87fde67d822d"
+    },
+    {
+      "path": "assets/car-_m5pLmO_.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "47db08dc3ae0b64d10a8979dd85f191a321dc1e11c7a0ff00ec6d4b09f2242ce"
+    },
+    {
+      "path": "assets/AdminKnowledgeTestQuestions-DeWtoLpx.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "19cef5dea0333682d6b8e6dfbe709c7e1117a7e4ac14da45c84b926e0cd70dcf"
+    },
+    {
+      "path": "assets/leadService-BgPAJ8Vh.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7560dba87acb7627141f69daac96c2d681403e725c5faef07b667647249d81fd"
+    },
+    {
+      "path": "assets/policies-4VlxT2qW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "83a075d71662ee4a830e032f969e81125301b3343c693069e9e634af81878354"
+    },
+    {
+      "path": "assets/AdminMetricCard-Cy_218ml.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "216719781ddb65149db86c787a3a0f3ad0c72ce030a8e2d74f4b61d1d53f2ae7"
+    },
+    {
+      "path": "assets/admin-BJauVes2.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0da658d71352b080d8764cc3f05f2e338e25c684a175da19c5097a3c27a23c91"
+    },
+    {
+      "path": "assets/credit-card-B_pFs78U.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a57dfea110dc00dbf06396febb0dbdde29c0fb322174295ace2e69ffc6e8d3bf"
+    },
+    {
+      "path": "assets/shield-check-CBwYhBeO.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7e845d75fcc6dda475c799acb31ca7d043cfa1e27a8f3aee914bb76c3e052add"
+    },
+    {
+      "path": "assets/adminCrudApi-DpBCelg5.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d87696eca70359f996808ce37785b3c593d5116d9fe37ee364e5910ad985d866"
+    },
+    {
+      "path": "assets/AdminLogin-Du6W8Kqr.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b3daede8c1711b07890d63c54ed28c4e6cc3a83ad51445b26d4cdd7faff2ddbe"
+    },
+    {
+      "path": "assets/Faq-BpBAx2qT.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d2d38d89b25e2969731fe15abd66ef406378b57ec3fad31e7b306c0942c48263"
+    },
+    {
+      "path": "assets/index-D-UWISR-.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4583ecb0abf2d82e1c5611393f7eb2a22e296758e87e3016486942440a9dfa16"
+    },
+    {
+      "path": "assets/Breadcrumbs-XdOi_ckU.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4d25a9d3af630534b60630c56617cdaf28c58692bf157f0bdfa08a74ecd6e00f"
+    },
+    {
+      "path": "assets/CheckoutSecurePayment-CoVnwFAW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "3e6ddc89c49adf638145fb24c47a1539ae2501338f45e1b4bfb3d0e094e1ce0b"
+    },
+    {
+      "path": "assets/Forbidden-DFnSBPtX.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "5f82c0500236c281ace8c8365f62cb7f2d1de18d8737e601670157e9c2105f35"
+    },
+    {
+      "path": "assets/LanguageLessonFacts-B1XtIMbB.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c192dc760c2da954564a4c101fb97984056726f92eebda68b208829095a65562"
+    },
+    {
+      "path": "assets/Policies-fuvG6Q8r.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "47dd706a2b59846d38d31314455741bc32473f068c48711181e27558ee1dcf33"
+    },
+    {
+      "path": "assets/switch-DQGwZ1J6.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "e54c5a0f56732a3209ba831b81a4b37cc88cee6e1be95189a2b37efcef962d25"
+    },
+    {
+      "path": "assets/ReferralTerms-DZtgHTcY.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "6888b9c2609bbc3f07b5e52ac52c78f3f89d6af72e064100f727800dfb326bb8"
+    },
+    {
+      "path": "assets/Apply-Dt4kga1a.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8a8ca72f6bb4177f9236932978ca3a72494e97648a33c1eb223ec297e761943f"
+    },
+    {
+      "path": "assets/styles-oN8xLA7F.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "32846914a3cd573c9f2c76d9e416c9b5cd8923695b0487e52730ecf4b09442db"
+    },
+    {
+      "path": "assets/AffiliateLogin-pttKfcy2.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "aa7166d169fbcf778cd41e8d02db55f85f666437ee851182d635aa021138e554"
+    },
+    {
+      "path": "assets/index-DpHhl6gO.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1b4d41bf0ead8b34e056f5e83272e6aa28d499260faf250f01aec5a95e9cb2b0"
+    },
+    {
+      "path": "assets/clock-3-DyJDjX0f.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "5b90af91c3961dcd57e2d363ecace4342169d5c440b1a2e0b2d569a23244a6d8"
+    },
+    {
+      "path": "assets/users-C_Zvr6HC.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c98e292411768e731c2a20f467901e84828470617fd39ecd9986ffb321e616a7"
+    },
+    {
+      "path": "assets/AuthorProfile-6hU-875T.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "2bf18f1467963ac30bb454d63bce51c507ba680678397b310d59a498ad79126a"
+    },
+    {
+      "path": "assets/MobileSearch-nm4WH2jg.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "f332486fcc6f512282788e727e483df80809f263b4ab0d5609e92efdbd5c1304"
+    },
+    {
+      "path": "assets/usePublicCourses-DYeWTFMJ.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "cfe0cd229a3fa6f6d2c182c8c5158a2e998328f1c99ec7ec10502ae3bc206416"
+    },
+    {
+      "path": "assets/AdminJsonDialog-TYUmLq6l.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "80e4cc0318a8b8fc6668961f5bdb12b8f9682409e294fe9b04c1d7bd5021db7f"
+    },
+    {
+      "path": "assets/search-check-COaNfj30.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "385a29ee5641070ffd87ee3a75e02b7ea43c1d7cc8233c78b3aa611e676079eb"
+    },
+    {
+      "path": "assets/Index-CubtTPnC.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "6af91b0f9e2304ad1a3ccbf66b3fea6e64981211959ce7b46ac578c80289a7d2"
+    },
+    {
+      "path": "assets/star-DcRWahlE.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "9b501e77946facac77b11d59d7fd7ba1a3f75b33a4368ffec09f637da133baee"
+    },
+    {
+      "path": "assets/copy-DBreT_20.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ea33bda1e99276c130ea9773fd1160c509990d0ec734bc97c0bed285effa0bb9"
+    },
+    {
+      "path": "assets/AdminAffiliates-DiJTKJnP.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7df7f232d0ef3fc04b4fde31e0c04d2bab8202aeaeec2a093caef3923f208e2e"
+    },
+    {
+      "path": "assets/AuthorBioCard-kVGQEF9v.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "55f714f13313c1b67cb97436da852f59cad78325dd35da3f81f0b3adcede0796"
+    },
+    {
+      "path": "assets/SafetyStandardsSection-CMCYDFug.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "da404cd008744c7b1163fa13b4d6e2bc3ebf24b496c9cc18445be3745912bbb9"
+    },
+    {
+      "path": "assets/CustomPackagePromoCard-C2CwDhpN.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "100d8ff5f310012fd91ac9ab3f07a8c97de08e21bcb59c4c337fc5842fff5d36"
+    },
+    {
+      "path": "assets/PaidLandingPage-DyI5UzND.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a5a1fdd5ee96dfced21a50a71ea259380760bf0e5927cf7c1f06ace596579222"
+    },
+    {
+      "path": "assets/NotFound-CMznd6rU.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "af4149420d9fc167699c4a9e93414d63ebbba31ef6fa776a180154d59fbf2baa"
+    },
+    {
+      "path": "assets/textarea-1W2xDumq.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "103fccf91d04270e022635e9b22b98c266078f2af5ce82dbdf3b10888d13a5a5"
+    },
+    {
+      "path": "assets/BlogSeoManager-B40wu2nK.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1989dc2347aee27ee16638bc205a53ea5793a494c5363848d9ead5fd9e48d113"
+    },
+    {
+      "path": "assets/AdminCourses-HcBvC2EP.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "f4f81fda8a59a723317079ec5268c8b704b969d12478b594900347bf2e9936f9"
+    },
+    {
+      "path": "assets/affiliateApi-CGrGua5H.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "25eaa77d20673749d530e233d221b1c9ac0b9fdb3472de3ac2a6ba309dad2837"
+    },
+    {
+      "path": "assets/user-plus-jEHOy1SN.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4201decc047196b8670809c989bcb2af6c740c1284e94d60a1f5f7f8736ba344"
+    },
+    {
+      "path": "assets/useRoadTestSelection-Bud6mOmO.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "26f17d581b7efd91ae2d9d67029a8a38906493c3cdd28cee23c20c76904fb961"
+    },
+    {
+      "path": "assets/PageNameSection-Dv4qgGQG.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "31da940380659b9ab2c224350c1e6a6050a61691463e4dd5ccd51ced7b783350"
+    },
+    {
+      "path": "assets/useQuery-CddyMlxt.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8dc97d0f50e1e976d11932bf93844e90a45f66cc13a17210267e3cc37a1fe0a7"
+    },
+    {
+      "path": "assets/PromotionDetails-CzG8SV1o.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d0fec69faf0e9c3e8cd4d1d459be8d014a31d7d79c27ab272deaf9de78ca5e95"
+    },
+    {
+      "path": "assets/ParkingSimulator-ZWY4SOH5.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "35b57cefa495d274afec27eaead6fa81d08e17b3cae27d568ac289d74cf9b259"
+    },
+    {
+      "path": "assets/FreeTrial-Dkub_mfb.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b008411dc62d5c738fcf34c03a2aaf8aafecae147afd9386997b3d37f1541a2f"
+    },
+    {
+      "path": "assets/file-text-B0gUG1qc.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "285dfe2551117c9aa23067e4bd991543cb730904a24b241b35e092f53a047d68"
+    },
+    {
+      "path": "assets/SiteCtaSection-RxxSolco.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a01b84ffde412a59f0a4c48fc255317dd7bb6804c8879ea0f55e034b9c58f37d"
+    },
+    {
+      "path": "assets/BadRequest-B_E6vL-k.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "42d88b65c3927050aa04f600aac227e4afde1611710f25fab9d39e2a5cac57e1"
+    },
+    {
+      "path": "assets/triangle-alert-BAa_uBux.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0570feb3ca2537ee5f7b35832c22c288b89002e1ec0d76d101997d51ff4e39da"
+    },
+    {
+      "path": "assets/upload-CUA8gWw5.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "58ffe1099cffc076d831e088752a93def25c31a26914a5814cf2cb9a5e4b11f9"
+    },
+    {
+      "path": "assets/Courses-TdHAjVIM.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "f435fff56a1b2dc7eeb6905ccddbc166928d1b859bbbc9ede6698b25f5216dd6"
+    },
+    {
+      "path": "assets/progress-CthtQ231.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a2e97a6b27cea019d7f2b23195eca9f1ad1993cc2cf29a921736992fcffaea88"
+    },
+    {
+      "path": "assets/smartphone-C0tbevXt.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "f9a191ef1f4bd9aa44b664012b0b6af23f8cff96071e5794428206b745d99142"
+    },
+    {
+      "path": "assets/eye-Bl39gl7x.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d35c295366842ba36ca2b49edc848df838c7239b0669db7636250748096c9078"
+    },
+    {
+      "path": "assets/BranchLandingPage-BzRXqwGX.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "97c29f8c5015c007733ff6126e434f04a3ec1f24fa375514c6accf8e8ce102d1"
+    },
+    {
+      "path": "assets/clock-Bo8RkwVU.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "344ed156eefcabe81d7f1320d89c22342adc2335910d60cdb18d99b96b479bbc"
+    },
+    {
+      "path": "assets/tabs-GmB8kojL.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "f58d209a8a889f24577c3e5b922b4a53a65d1f5b1030806891d7ba8ab98014a1"
+    },
+    {
+      "path": "assets/PolicyDetail-D1v9H4e9.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4aaedae45739f66d1131b79a1cf59593deb6ca64ad8fdc45c60d1890f282e3fd"
+    },
+    {
+      "path": "assets/arrow-up-right-BK_bo2wD.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "26261609f62b51336660d2683d0524880f69f8bb935bf0fe836f8a6c466b1c17"
+    },
+    {
+      "path": "assets/PackageProductPage-CbIVcfhm.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d24f2f7581ac3d2b93d6384d0475dbf80ec1b49664c701a4eafcd2cf9a084f82"
+    },
+    {
+      "path": "assets/AdminOrders-BC47UTxq.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0baa67506b2aecb85fb4fbbc6db7481b61835cb83a2c8d587ff37bdacbb2429b"
+    },
+    {
+      "path": "assets/user-Ctl8lHut.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1e092409f4d84856f03eb6b7849ba05b15c8f2326a3b85877848945faa360799"
+    },
+    {
+      "path": "assets/checkbox-CfWgV_10.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "98c08dfb814e8c060ebe1a856ad4b3d7a5466f9107020ed3b6a4c83128ea146d"
+    },
+    {
+      "path": "assets/book-open-CSlRoSxl.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "1ed77513d994802337edebd8f6413d139f20c29bc396dcb2ad0f96665529eec1"
+    },
+    {
+      "path": "assets/chevron-left-W3UWTUXr.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "e16bd2c8ca26eddc2fc62c628d7bb16880a9c098f6ca7abc7449263f790810fb"
+    },
+    {
+      "path": "assets/arrow-left-BkwMtiKf.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b261c487882a569d07cb1b62bca1ab5a818400178a72ca2e27b0f8645b55e3e5"
+    },
+    {
+      "path": "assets/index-3jzCvZRA.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8febc79c81c428184cfc472c026d8203243f3e4b102bfe3ea94d0eccb76df287"
+    },
+    {
+      "path": "assets/arrow-down-CiGQSlHL.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c57842988ade65841e19758ad1d011aa4caf6595eb6b6e7ba16dccf5f2026e76"
+    },
+    {
+      "path": "assets/blogPosts-CYy2p9Ey.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "88cd30e1e4e799af7261d111b14f26768cd9997bc5e49e8d91d6392c1596b552"
+    },
+    {
+      "path": "assets/CheckoutPayment-CoVnwFAW.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "3e6ddc89c49adf638145fb24c47a1539ae2501338f45e1b4bfb3d0e094e1ce0b"
+    },
+    {
+      "path": "assets/AdminStatusBadge-VaNQs0_2.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "77e993a357e15e3b8a81082ac9c68c3dd3cf2cc2e517778e81d291dd3f0f5525"
+    },
+    {
+      "path": "assets/ConsultationCourseChoices-3Rf1mkV9.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "a16955ebe0173582e90f9c4624c1cc21128289423c9dfd1972d3729ed38dde29"
+    },
+    {
+      "path": "assets/check-DiNMZKY2.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "541d8a430864a34fe0d4afe0cdbf9f8a65b4646846b2788d52c367833c9bc2eb"
+    },
+    {
+      "path": "assets/AdminGiftVouchers-BdqQuGfa.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "93c63677a316d2646faec0bcc6841181bcdfca40525fb08f10ed3ca980b2fe8e"
+    },
+    {
+      "path": "assets/blogHtml-CL6wLb12.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0eb050d55a283722cdec965217adb7aeff7ec0528fa6ee3fc87ef4dd0646c14d"
+    },
+    {
+      "path": "assets/AnalysisWorkerWrapper-DKWN053c.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ce500673382aeae2efee264bd70c06723f52307c754cecaec327e8aa1cab43ee"
+    },
+    {
+      "path": "assets/KnowledgeTestPractice-CN6qnHVD.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "2fe56e0b8be9c9e38ec023e49cfd3326229307d97c40c9246a9d82e6f994b259"
+    },
+    {
+      "path": "assets/save-hHfLo9ZD.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ce735258ed21f7d1886310c7d182fee6a6b977fe6a88d0af9e516a671fbd367d"
+    },
+    {
+      "path": "assets/useProductSelection-B5Mk3WSZ.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "28c9f677481b1d38b1903418c53dcc08522572e7dcc669b42f8d330d5a0631f6"
+    },
+    {
+      "path": "assets/Partnerships-DkwQLhqb.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c4ee688c4cb21253d2c0e731ebd8d80fdfcbaaba06f544a7d408b71545ed5701"
+    },
+    {
+      "path": "assets/publicBlog-BEnF9Xme.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "c208ce816c35097428e7c24a778b2238f4f81a2dc54c131b19cff5aa927a17f3"
+    },
+    {
+      "path": "assets/AdminReferrals-CaK8j9YG.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "7f4c76f907dd4720366e4e98b019d3fe4ef6cd9cc217c681ea0fd1ae2c8d5951"
+    },
+    {
+      "path": "assets/customClassPlan-B6pyl9Jr.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8616e6446139ea443315e2769cb52d0e0307cfe27469f5edb2ad4410461f7f25"
+    },
+    {
+      "path": "assets/index-BPuO5Xr0.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "b85cba5228a0b3e986a85fb1554bab596d8bd4a54b031c38b8597296bf1b1cb3"
+    },
+    {
+      "path": "assets/AffiliateSignup-Kplmt0RR.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "daecba88fa0c908b40b9ba9eb7fe1c506cc63ed14776a9723631d25628bd4038"
+    },
+    {
+      "path": "assets/SearchResults-5wyMH5yR.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "520306e227137dadccf2bf6a414678c8c7349084f59ac6689f9148d954ed8162"
+    },
+    {
+      "path": "assets/accordion-BwKkUJC4.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "2f037fe6339948bfdc05a5a4cbf245ce16eaacb232b9580c5fcd0152461fa41f"
+    },
+    {
+      "path": "assets/RenderedCaptureButton-BVx8UaXB.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4397ca34d263f89c9a83b6eaba9e872598796783e884f5e6fa43ce0088b2b17c"
+    },
+    {
+      "path": "assets/AdminCoupons-BN4huuqr.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "041bcef845a2c160f3821e0063ccd935d0f7fce14be36d88747ce8ab81b96916"
+    },
+    {
+      "path": "assets/trash-2-CxrD0UQq.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0cbf944e0daebde74a742f3745fb7f082a20ef469c40248193d70aed353ed5ec"
+    },
+    {
+      "path": "assets/SeoRouteGuard-K4uHNalb.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "d3d5ec5ef1d8ef1d39f09d2c45c4661c25a5389819f8e682814fb06697f98741"
+    },
+    {
+      "path": "assets/NativeLanguageLessons-CkVFaesE.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "5263e69c306ef741e34f5985de719cb02004fe4b424181e16562911ca732508b"
+    },
+    {
+      "path": "assets/gift-BBahtFUZ.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "835e6e25db3694bc6c073f842206604103c089e6a5e869efe8f58546fb42132c"
+    },
+    {
+      "path": "assets/play-B6fVlcbY.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "fcfd464cc01c15cd637c8637506d6021b86f63c3eaca898fade0506599990e9e"
+    },
+    {
+      "path": "assets/HiringDashboard-DG4ujcrC.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "85892d9ecee7c5ba25730d61b66379279d7c58b12902858746778b67ae19752f"
+    },
+    {
+      "path": "assets/RoadTestEnquiry-CHyM8su1.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "69d13f3ab9a93da6f1e9a1bdfdcf7d1ec5b637a447f2ab1d464f0bf52f671073"
+    },
+    {
+      "path": "assets/CourseQuiz-BpgtzXgm.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "4a95c8fe84a5691fdcdcf215c08e660b8e98cd59cf09aaa8dde205ca59a48ce7"
+    },
+    {
+      "path": "assets/SeoBlogs-DWC15_9-.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "3e0b6274697b76afb3c7371a824ed396713fbe4bf1cdf969bf31a8c1105762f1"
+    },
+    {
+      "path": "assets/Careers-BbGnM7JT.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "8f9e40014a6e5762d218e22754e005562adbbe2148a6191fa6c8dd28902a3548"
+    },
+    {
+      "path": "assets/ProductDetailTemplate-Cps7S3qb.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "ebfcb4b9d7a5da1b5938a7a7db6ffd19e92d89ec67c7c6a94abcf487edc28667"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "7430e6412df4a42219707c2916d49ba85c10053ef73cd47b01d9215e5e6c5660"
+    },
+    {
+      "path": "apply/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "49a469391bcd3e4698b79f718b41793cf12f09a6825fd2c8c46363a32fbb7a4b"
+    },
+    {
+      "path": "driving-lessons-salt-spring/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "8d53dbb63a6d22c613d1b1d3e8ec06e1a0ec17dab84bdfa773a5f4e614a8ecfa"
+    },
+    {
+      "path": "driving-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "962cfeb76bc1ebdcb46a31f9276bf67dad1a2615ec11ad6cc56049bf0620894b"
+    },
+    {
+      "path": "knowledge-test-guide/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "cadc510aefcc88735519d94aaca5948abb0390f90cccffbc291e00bc5fc1f308"
+    },
+    {
+      "path": "mock-road-test-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "da24447acb01c06a68f6f03fbbe57e75b5ccc110dcf3f0e368786924a7477bf5"
+    },
+    {
+      "path": "contact/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "a339b86a6483773a6e6089bfc963b244521391338432fdf5bb3be344ce016738"
+    },
+    {
+      "path": "driving-lessons-duncan/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "54d1a6707ea522a93fbf8f62ca2ffdbed52c029def069f151b68d75338e1456c"
+    },
+    {
+      "path": "knowledge-test-practice/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "444bdc86817271c3437b3f52b64328c6914443359c71b3ec5a9b8d1a1e1f4dc2"
+    },
+    {
+      "path": "faq/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "b879ea1133888fa908a3f90018c016e61510217ea13b87b213d8627d7c12f805"
+    },
+    {
+      "path": "payment-plan-options/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "f9b4af2dbdbd7a13be2e0ecc20eb0662626f2767e90cc2770c2a4bf4eb06cec2"
+    },
+    {
+      "path": "road-test-prep/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "2e09b0cdac33bd767bb5002d67d0594381440895a664e198f9af403795f40295"
+    },
+    {
+      "path": "driving-lessons-oak-bay/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "f84baab3018b4f7972f65a94af0333e6519de31c3d3531250cad0620d18d8a5c"
+    },
+    {
+      "path": "road-test-readiness-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "6eb9b4f7b7a0e5c42975a803648a7ea88d013f2a822c886304894405fae9ccf9"
+    },
+    {
+      "path": "driving-lessons-sooke/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "e4f51eea0d7b8612077a0b3b1d8b4ab676b50ebf015644fa118eca2efda46b3b"
+    },
+    {
+      "path": "icbc-approved-driving-school/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "9d92c96eb5c55050c04ad6228e687153f9c01de49f1b85e82065738e37c57232"
+    },
+    {
+      "path": "intensive-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3cfc3e1ec55b77397a805d698c31b964c628b8a6bd985074545e760faa7ce6ed"
+    },
+    {
+      "path": "driving-lesson-discounts-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "96d24cbf49db4e7ed58baa2a43c10fa76d2980ec6f8769ae7f6018a1a63776e6"
+    },
+    {
+      "path": "driving-lessons-esquimalt/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "38315ba8e6f0281e06e7d5bdfb0d24098be6dc6862086719f44ee9876070a573"
+    },
+    {
+      "path": "about/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "92e06e77ce916a1b879c6016466eea3169d6faa4a12ff080eaa669be59e10f88"
+    },
+    {
+      "path": "driving-lessons-view-royal/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "62a24a9a0370e3b8ec5b35e3455e26daa838912d6a6c45bd40523327ac3871be"
+    },
+    {
+      "path": "nervous-driver-lessons-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "75d5d42ef72ab208676273e1834106517e6da201224e429bcdcf667ee2213ade"
+    },
+    {
+      "path": "policies/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "17850e0f16c150d3cdd4377ec9ebf3dafc3826209f4469a02f8e57ed12d0ccf4"
+    },
+    {
+      "path": "blog/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "a961781e98463f17608eb4945b32121c37811b93d8db0f1f8df4af65e598c21a"
+    },
+    {
+      "path": "driving-lessons-metchosin/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "160598c0ed8c66c4733ae07dafe5ad76f46d4739fdba509fe206e12957f32741"
+    },
+    {
+      "path": "courses/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "49ce3d699110e8084b5334836bbe15e1ba4a8310c2bd008a1c0305613422974a"
+    },
+    {
+      "path": "road-test-vehicle/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "eecd29e688987a68ef8de643314a28ca6452bf8e79a6c96532cc72b1826a4ab4"
+    },
+    {
+      "path": "giftcard/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "a3a17b15f2d0fa7cea636bde100f22c4cff72ff2cd01d9ca7f272909f3f4a9ba"
+    },
+    {
+      "path": "packages/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "f0acbb2de9d8b7357f0ea7ef97703cba74499e5c07032a5b9208967f6955e0b9"
+    },
+    {
+      "path": "driving-lessons-langford/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3ed19945441bf2d390f74a65fb41ca2f9ee52102500b6979227666e32fb86826",
+      "initialMatching": false,
+      "url": "https://www.shanayasdrivingschool.com/locations/langford/",
+      "expectedPath": "locations/langford/index.html",
+      "checkedAt": "2027-01-01T21:19:46.711Z"
+    },
+    {
+      "path": "road-test-prep-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "739057b0ca9c54f29dc22c48a8f548f4cd40eff6944e9b2a27d4a87991c43a4d"
+    },
+    {
+      "path": "partnerships/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "176422e6f6a44d8f41ae2f48902049a45dbb271259e27028e40d88cc1c0f183d"
+    },
+    {
+      "path": "multilingual-driving-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d0c9f1964d1c7c8d2c68c1fb30833acb3ab6d2042cf1b7c8e6c40af403472f6f"
+    },
+    {
+      "path": "driving-lessons-sidney/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "97349902b7a32d8fa482073932380757ec4dedceac90f218ba1c18d9e183aeb0"
+    },
+    {
+      "path": "bc-graduated-licensing-program/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "7ed3fe24754080a368703f1b15f570d696a82c153109080f09b4265a8cb4ddd3"
+    },
+    {
+      "path": "driving-instructor-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "cf5dd7159ec9ec36ef2c0f870f801290b8d4d169fcd707e7cb25ab8f1a79e43b"
+    },
+    {
+      "path": "driving-lesson-progress-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d68e095d2355d6223417bf26950253232686ee693ddceabe55ad78971a1089c6"
+    },
+    {
+      "path": "driving-lessons-saanich/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "1cc015a9e49ad5c96d74dc6ea31a4934717ff5b26f6dc32bc454061303c8e624"
+    },
+    {
+      "path": "driving-lessons-colwood/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "95ac3e3e5523ea7c8fd92a3daa1d1e03e99544471f3d22c84ae522eba0788256"
+    },
+    {
+      "path": "pricing/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "c73cf74140d45aaaf3c508380a39ff769e09773d48d63f71c9f4c79248a6731d"
+    },
+    {
+      "path": "driver-education-training/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "97d8a04b4d4ee0a738bcc9270eb88a6d7d60657351f0a1899aae888282374b8c"
+    },
+    {
+      "path": "beginner-driving-lessons-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "af476b64782fedeeee4ce40a2e88cd099b9dd05288a8d8943f24b8a7a0601b23"
+    },
+    {
+      "path": "free-trial/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "c072973f479e60522d0c86c97f3be2fb02ba86b2cf420d4b1f4d3c4b360c5462"
+    },
+    {
+      "path": "multilingual-driving-lessons/korean/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "1d0c574b211749e1743d187ca7489f6873f3c83f4189544d42730a43c94bd33c"
+    },
+    {
+      "path": "extras/car-rental/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "9ec2ee09e8a96e0388b408da80e636832c14936d62455e84042f88a80abd0c24"
+    },
+    {
+      "path": "multilingual-driving-lessons/urdu/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "63c737e3c517fc467e4536c46f0f4f95a224c84b9324b6862c2df2ee2b63af69"
+    },
+    {
+      "path": "multilingual-driving-lessons/mandarin/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "724221b39e6f3459ea1ce145895d02b89e8b1573a0116f7de0191a2e3adc2927"
+    },
+    {
+      "path": "multilingual-driving-lessons/hindi/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "37486638d0ea2e22189ae608ccff7c91d76ac4353892ce1ee65d940569ce0feb"
+    },
+    {
+      "path": "multilingual-driving-lessons/english/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "73dee2117105a8dff690e9f79d6c30d5a3557a6d6cebcfa6e28cfe8c51089355"
+    },
+    {
+      "path": "multilingual-driving-lessons/tagalog/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "136bab02c5f2bdd21275b95b37cd98c161762238a1d8d4b6c52f27452bf9331f"
+    },
+    {
+      "path": "multilingual-driving-lessons/punjabi/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d49aa1d554d122e24dc2acb7b074018ead41b12278f2d8ba34885b213bfd9682"
+    },
+    {
+      "path": "multilingual-driving-lessons/french/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ca7dd4b515a193f711eba5f12305c47aad39c000babdc436ce5f33a31d6370f9"
+    },
+    {
+      "path": "multilingual-driving-lessons/spanish/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "7c831f60252cda91ddfd977e6eedb0340c0d69e2002b4666f31447178a2fdef8"
+    },
+    {
+      "path": "multilingual-driving-lessons/cantonese/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "b1644e5b501b57bc5a1807e2d59550ef91bdf28dbd287cd9d4a795aacb68f19b"
+    },
+    {
+      "path": "multilingual-driving-lessons/arabic/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "5d2b2814f4e603ee016be45d2661a20bb7bf67bc20962ccad3d75b9086b2fde7"
+    },
+    {
+      "path": "multilingual-driving-lessons/farsi/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3ef3195fb5eb9bad9fd84a736c2cbff93345905dbdc893d2576ff4253fd86064"
+    },
+    {
+      "path": "multilingual-driving-lessons/arabic/ar/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "0ea8978e4f64170ff452787be92e76f9ab15a2bb5c2bc6f3c3d0dc6484604b63"
+    },
+    {
+      "path": "multilingual-driving-lessons/farsi/fa/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "b36b9287ba5e0d812053bfe4e088c1fff73e924d5e5bd800b41925bc1aa09937"
+    },
+    {
+      "path": "multilingual-driving-lessons/spanish/es/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "e286152337662cd640c48bf8d8560dd2bf709f2f15a27da8fd914433465ad717"
+    },
+    {
+      "path": "multilingual-driving-lessons/cantonese/zh-hant/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "9657849b3c14532b75ddd6fa9ff512f0fe28eeb290ef3c2f613750abc4089ac0"
+    },
+    {
+      "path": "multilingual-driving-lessons/tagalog/tl/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "10b1bf1741e1bcb866ed7c062f52c35d200deabf6523f5ad4cb11344c419fdec"
+    },
+    {
+      "path": "multilingual-driving-lessons/french/fr/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d08430c9639fa43dd7be3f24e71fe4fd54172d04c3c255d8096eb8c5f1f64600"
+    },
+    {
+      "path": "multilingual-driving-lessons/mandarin/zh-hans/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "04b3a0545989c87f789c88c788d7c1169e04a880e670dd2afb8b4b0e4f8c5b64"
+    },
+    {
+      "path": "multilingual-driving-lessons/urdu/ur/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "a6857a186551ed2dd8f21fc6a2293260a13a2b8c148671af26c457fe6f40dd4d"
+    },
+    {
+      "path": "multilingual-driving-lessons/hindi/hi/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "160d9784e96dab8d96ca8db447c2c5e2ddbb185b9922af4cbb9759a344ebb7d4"
+    },
+    {
+      "path": "packages/skill-builder/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "268b1af1c07c333d541eba09f183bfd7b63b62aaa3faf530f42fb87ed9d98aa6"
+    },
+    {
+      "path": "multilingual-driving-lessons/punjabi/pa/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3251c21c76d491e8be8d3916e50f78dcb726e2455086089cd3bb303d0cb3f22f"
+    },
+    {
+      "path": "packages/fresh-start/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "894d5c3f41c13fc78068e6c1ee17daa028fc15fdb8383ac1c0962653d41921f7"
+    },
+    {
+      "path": "multilingual-driving-lessons/korean/ko/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d6db55889d34e48343b4fadf015b25e0aaf9a16cf9532c9e51f2e3c65b6bbe4e"
+    },
+    {
+      "path": "packages/final-lap/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3159d6ad5c8aa1dc47aaa46d987ee394f4c68aa981fdd09fafe8553fc9f079d0"
+    },
+    {
+      "path": "locations/victoria-james-bay/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "4de18ebb6264993f73eb3132ebe17c15ee2c7b360fd9936b0337fb990e464ec3"
+    },
+    {
+      "path": "courses/winter-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "e1214f9bedd3530b7415078b77360c25a3a504ce1ce10f27c0e3377a07224f73"
+    },
+    {
+      "path": "courses/confidence-booster-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ac62fd86959253b7d71c726f8654456ed6495da85301922119a40b4e4a62b780"
+    },
+    {
+      "path": "courses/lesson-road-test-prep-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "11e7e01b0ae785c45715dfdaa5aa97c2004fceb21d7f7694810553a7deab80a5"
+    },
+    {
+      "path": "locations/langford/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3ed19945441bf2d390f74a65fb41ca2f9ee52102500b6979227666e32fb86826"
+    },
+    {
+      "path": "courses/refresher-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "5631b23a209d0f32a3d6c3d5ac02b24d2aec110b35d608e286fcfb601cc1f1d8"
+    },
+    {
+      "path": "courses/defensive-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "bf430c812a4bc67e3ce8826e3aa3c54ed4408adc4f2e283dbdc7817717b6af23"
+    },
+    {
+      "path": "courses/knowledge-test-prep-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "f81f426a0246c4949f21a01c7dd16acda9deeddc66cd5f1fcb98ffc0cd509e5f"
+    },
+    {
+      "path": "courses/parking-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "49dba31b0b4ac773a873003807f67f1b836ec0208fe8090bad594705cd9aa0fb"
+    },
+    {
+      "path": "courses/road-test-prep-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "86b410d591a4b265e5f197b0920fc698340d7c4efb1206fcfa00c7d21a9e2700"
+    },
+    {
+      "path": "courses/beginner-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "dc55b9aedbb39b62f8c647ca2e6a0c4cd38dc976917487af110a03863043ae85"
+    },
+    {
+      "path": "courses/new-to-canada/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "fcd7e0ccb6cf84678dc4e9e01c455cdb34baca866295e68b33e27c6377b90cb4"
+    },
+    {
+      "path": "courses/make-your-own-class/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "196ad1f1e1d7e5f972c3875920b526d8968cbba3712c582a7bde046c81094a3d"
+    },
+    {
+      "path": "courses/mock-test-evaluation/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "67603300b2d4a5d8e2c3f444b6925a816ff1e623e34d1626a8c1c41b8f3c1fc3"
+    },
+    {
+      "path": "courses/advanced-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "fb14e6d5e870f574942ae0e8e95421e016f579bc68c5a45c572ece3f69e41cbc"
+    },
+    {
+      "path": "courses/seniors-driving-course/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "9381d94ed2eeb2d4fee959983cf9f2bc0dd5643d7f91b109ecb62b0b864747dd"
+    },
+    {
+      "path": "blog/newcomers-guide-bc/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "391b3077b51aabc9e67f72694b82cf8230b699de9cd8c49b3ece86ad1a43ff93"
+    },
+    {
+      "path": "blog/how-many-driving-lessons-before-victoria-driving-test/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "056818c7c8547041df8cfc4d60a47c93ed45604a5c88352ded62ae4c914ff755"
+    },
+    {
+      "path": "blog/senior-refresher-driving-options-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "cc6e0dc59e8f41330eb98f5724660740a8b9345c5963334c9b35acbbcb9aaf96"
+    },
+    {
+      "path": "blog/how-to-book-icbc-road-test-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "19286ad024d8b0361315cc58532a8d2ded28dae99931b0ee893e6bdf9b957f87"
+    },
+    {
+      "path": "blog/driving-lessons-james-bay-getting-started/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "e3de390e8cc31515a0f0b237beaf5cc4d51fe00dfeac7f7fe0b2852f59fdb11a"
+    },
+    {
+      "path": "blog/project-red-ribbon-sober-driving-pledge-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "39016552b524bcc2206ce24a023ef07df1330315d3ce4c2d153b3b790595a3f5"
+    },
+    {
+      "path": "blog/helping-parent-era-preparation-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d454bc1cc79098cf55f015a769631fda5871a57035d83187987f9ebe7b181d9f"
+    },
+    {
+      "path": "blog/enhanced-road-assessment-victoria-preparation/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "02c0627f9d1a8ad386b554f5e27681c6317d749031a370ae36c34107a5577493"
+    },
+    {
+      "path": "blog/community-driving-lesson-partnerships/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "65be4f2fa92c3be3dcfdef02ad63b07d8119daf980e1293c2dc08809c901c8a5"
+    },
+    {
+      "path": "blog/multilingual-driving-lessons-shanayas-questions/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "938ec6a13e32ec847586f19c23f349e88fe15791ede7740bfacc0b5b25e560fd"
+    },
+    {
+      "path": "blog/defensive-driving/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "b8a8c8e740a6d1b31ea1837bb6c966cec56d80874987f18c6910b3ba542d0cd4"
+    },
+    {
+      "path": "blog/icbc-road-test-tips-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "b212f236de4a1512d0d91fbd9ec54af9a0c093f09e9778c798de16bd8452c37c"
+    },
+    {
+      "path": "blog/mckenzie-avenue-highway-collisions-safety-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "fda3b9effc99c5b67542b1fa00e880bda7b3170b0fdb46d0d1bd215488656ac4"
+    },
+    {
+      "path": "blog/choosing-driving-school-first-time-victoria-langford/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "5e514baf2ff770dc762fe9b3bd6d5f7e2af9ee9e72676c1e9e351a0de3516b37"
+    },
+    {
+      "path": "blog/learning-to-drive-victoria-english-second-language/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "861dd4a7222860e414084b4fd54aef282eb76626edc8d778624873670314d1d7"
+    },
+    {
+      "path": "blog/glp-classroom-online-course-options-bc/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ac04563b57bf8fca7d35a361dcf325a23086e0a090c521682ec44ccbb8dd2876"
+    },
+    {
+      "path": "blog/bc-glp-changes-2026/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "f20e91528202b2d730079c1431186b363fda8cb93bca29d28c04dd1e77438c6e"
+    },
+    {
+      "path": "blog/learning-to-drive-as-an-adult-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "f0c7121626bfd93853a675126076b0f7efc58a05d87b3ff26c294397850a40d7"
+    },
+    {
+      "path": "blog/era-assessments-packages-victoria-langford/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "e60ce5b788e896ab7ce0f4950b5845c48bb656cd0ba9a49a73b1b8347662bf1b"
+    },
+    {
+      "path": "blog/victoria-transit-strike-november-27-2026/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "4c9891eabe64221021ec3fc480430c69d348d024085f5e4aa1a6439af6ca2b3b"
+    },
+    {
+      "path": "blog/parents-teen-drivers-victoria-bc-guide/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "815566c25091b8d110425473fa2182e9119ec193be59a82c9fa759bdb8762660"
+    },
+    {
+      "path": "blog/free-icbc-reflectors-victoria-schools/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d978486be9fdeaea73081f2c58189a354e5a1646219aa235bcdc46dfbfd6e3a7"
+    },
+    {
+      "path": "blog/knowledge-test-practice-langford-step-by-step/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "77437b37ef09e5b17e9e54203e286cd967d265e784d3aafd8d46e4876c024ee1"
+    },
+    {
+      "path": "blog/six-mile-exit-pileup-lessons-student-drivers/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "c3f83f6492f16283e212ca9b0bb008a3b77a730a542e17518f9e178a811fd314"
+    },
+    {
+      "path": "blog/pass-road-test/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ab921d91ac36b70f60fc9ea3a7fa5903ad29b0ef5fd6f7e08609f4da4b6f1ad8"
+    },
+    {
+      "path": "blog/driving-lesson-languages-vs-icbc-test-languages/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ac828703f7a9b538b7966172576922a9f39b2cc9cbe36ff2371a5a374d5e243d"
+    },
+    {
+      "path": "blog/driving-vocabulary-punjabi-hindi-urdu/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "2b136df613303f3229991c4a456d2a9edcb898cad2b80644e1031b5bc977cab6"
+    },
+    {
+      "path": "blog/returning-to-driving-victoria-refresher-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "477b398b5f3872ba39a6834e9ee74851c2907224cd2b025609a55075b55f086b"
+    },
+    {
+      "path": "blog/late-night-crash-langford-night-driving-safety/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "920c2b7857d2ae052a864bfc1ee315d959083ff312a22afb0dcf5e95753e5cca"
+    },
+    {
+      "path": "blog/weekday-driving-lessons-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "361e5dcaa1435dad9f2119996705a06f6b2f1f5d446a688281d9d0f465216b7e"
+    },
+    {
+      "path": "blog/icbc-road-test-victoria-mckenzie-office/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "699d40399fdba4389d8d1f26de571864d90c7bc56cff9a501899705ba1a14380"
+    },
+    {
+      "path": "blog/knowledge-test-practice-victoria-what-to-study/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "4e6d0800e01b1014f678ca4f23ccfbba7246bb5828f40040a9424dc66a40dced"
+    },
+    {
+      "path": "blog/knowledge-test-practice-langford-road-signs/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "82208f8ded8a9cafa03b1a6d784f4153748a90cb798f4ad5267b61d5c4cbaba3"
+    },
+    {
+      "path": "blog/driving-lessons-cost-victoria-bc-2026/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "0b4dfc2945de0e554cd33749f0c62652edbbf68a9c66cca6dfc0cd670fd85b66"
+    },
+    {
+      "path": "blog/lets-get-visible-greater-victoria-driver-pedestrian-checklist/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "fbb8eeefbff85fef4be78e958307c97dfe58f5ebfc700698f80e7fbe21003d8a"
+    },
+    {
+      "path": "blog/knowledge-test-practice-langford-confidence/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "604ff3f14abea6390069032868e9b4ab8e4319fc2d709e5039a1792ffef4fd3c"
+    },
+    {
+      "path": "blog/knowledge-test-practice-victoria-common-questions/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "be3ea4b7c76c25ca16493893114a3c6f88688111254a1bc25e9eb5de3dbba2eb"
+    },
+    {
+      "path": "blog/fog-malahat-island-highway-driving-checklist/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "6e89a5021c2869e1f5ba819fde09e06b998e6c825e71b161dd5f0022d64a9b3a"
+    },
+    {
+      "path": "blog/becoming-driving-instructor-bc/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "8ff5657dda563bb2929148e0f18c0368feeb474f8caf30f2e4a23d17906e2f7c"
+    },
+    {
+      "path": "blog/greater-victoria-roadwork-route-alerts-november-2026/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "0ef31fd30f227671bf91ff2354ddb67b12ce11726fb57f08cacc5e6f51c48ca2"
+    },
+    {
+      "path": "policies/privacy-policy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "8d7b1ff583681adba8722fed1f9c243055df1ca09c8cb33c9a5e4369e9bc6542"
+    },
+    {
+      "path": "policies/installment-policy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ba436d85c736795de576a1139b6181d8cb88c4f3911ae32d04ff1215eae82060"
+    },
+    {
+      "path": "policies/terms-and-conditions/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "cf37902bd2a971a8c315a41757f5819825253e121af1cdd79fc4c72f7949524b"
+    },
+    {
+      "path": "policies/cancellation-and-rescheduling/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "48278c78be89e9cb38608ba4f71e1f665c3368435ff510af2b5b42ded47e5397"
+    },
+    {
+      "path": "policies/49-99-road-test-readiness-assessment/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "8c802fae9096b4ebf68cdaf2c2e8cd4bb6be460c15bc9efdc87275d57953b542"
+    },
+    {
+      "path": "policies/99-road-test-car-rental/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "58e1e6bdf932d561daa46985b4de02db53647e2e286a5937795648ba41733ca9"
+    },
+    {
+      "path": "policies/promotions-and-discounts/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "6744d5bc2fbe71a77e288e0472f5919858693947ab4ff9cc23c3962860a97dbc"
+    },
+    {
+      "path": "policies/in-vehicle-passenger-policy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "72fb4209b26d3e1c1a7570bb1ee37bcb62d48b596443c52e04f7076bdf066b6e"
+    },
+    {
+      "path": "policies/health-and-illness-policy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "a1c253f16c7a6aef3885585363761cdd8b86e815c11f295834780500690b3405"
+    },
+    {
+      "path": "policies/student-safety-policy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "8f66da7236be551b6c034b5671805473b6bc161b1b8a74d6ec78bcf52bc91ee4"
+    },
+    {
+      "path": "policies/student-service-and-road-test-policy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "4ae25a20aeebe05d176dc834f1e36cb2d01c6f1a2d16aeb84fae610467db027c"
+    },
+    {
+      "path": "lp/driving-school-near-me/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "7637e0273510fc57dea643089cfbe43f4b4f3d75f41fcb4a04bf6b9f244ff553"
+    },
+    {
+      "path": "lp/icbc-driving-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "6b1d4f1390ddf7b02109f5b2edf568a55dab4b75234c1bac48032a3cb7ef80d4"
+    },
+    {
+      "path": "lp/beginner-driving-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "efc396aa208eba0c0e5a6f426037718c712d07458e10c71885fe7de405f12e08"
+    },
+    {
+      "path": "lp/driving-lessons-victoria/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "05f34c6281d6a3f913de793c9072fbd74a8f768cd9908593f7072de450c870d7"
+    },
+    {
+      "path": "lp/road-test-assessment/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "432f348a6b9c574c9960bbeb03c55fd6db82afaafe2f85ea1a0fff26b4560265"
+    },
+    {
+      "path": "lp/road-test-confidence/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "78d6833faab5b2d2aae005bddd4ee10cf565dd7479b3d6aeb6a94c57597a5bcb"
+    },
+    {
+      "path": "lp/driving-lesson-prices/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "39938111f0aa580c113e8ce26d899e7e68a4e95c20ae207d718215b148a3f94e"
+    },
+    {
+      "path": "lp/icbc-road-test-preparation/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "0ef22172051c74cd399844485bee4d9d748f9287540f31f5c7f78e64e415ffc4"
+    },
+    {
+      "path": "lp/nervous-driver-lessons/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "ad12e917ea8bd84f8e47ff45ad4a644dab5bb64d8f962381c4eec46c115aef0e"
+    },
+    {
+      "path": "authors/alden/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "d718189af056700e4d000995e79e16e1a81b5917444da0d013d302d37d57e1da"
+    },
+    {
+      "path": "authors/azy/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "baedd8924927b86b411f9f9e1d1e7e64360c36125360744a332f1c9a115bce7c"
+    },
+    {
+      "path": "authors/joyce/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "c91dd68fe66b729ed3dd99f7bda47d442d0ee9cc62313ab7cef876b03d8df711"
+    }
+  ],
+  "initialMismatches": [
+    {
+      "path": "assets/popover-BwzC6MCF.js",
+      "status": 200,
+      "matching": false,
+      "sha256": "7430e6412df4a42219707c2916d49ba85c10053ef73cd47b01d9215e5e6c5660"
+    },
+    {
+      "path": "assets/external-link-k8BIhOxi.js",
+      "status": 200,
+      "matching": false,
+      "sha256": "7430e6412df4a42219707c2916d49ba85c10053ef73cd47b01d9215e5e6c5660"
+    },
+    {
+      "path": "driving-lessons-langford/index.html",
+      "status": 200,
+      "matching": false,
+      "sha256": "3ed19945441bf2d390f74a65fb41ca2f9ee52102500b6979227666e32fb86826"
+    }
+  ],
+  "rechecks": [
+    {
+      "path": "assets/popover-BwzC6MCF.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "32700e8a2dc9a75815de9a753cbee15f7bf9bc4965383062fe6c822bfa1143ac",
+      "initialMatching": false,
+      "url": "https://www.shanayasdrivingschool.com/assets/popover-BwzC6MCF.js",
+      "expectedPath": "assets/popover-BwzC6MCF.js",
+      "checkedAt": "2027-01-01T21:19:45.670Z"
+    },
+    {
+      "path": "assets/external-link-k8BIhOxi.js",
+      "status": 200,
+      "matching": true,
+      "sha256": "0a8ba4566d202a3ed78bc90d6941814615159e1fadf3dfc0cc9d4b6f480d1921",
+      "initialMatching": false,
+      "url": "https://www.shanayasdrivingschool.com/assets/external-link-k8BIhOxi.js",
+      "expectedPath": "assets/external-link-k8BIhOxi.js",
+      "checkedAt": "2027-01-01T21:19:46.003Z"
+    },
+    {
+      "path": "driving-lessons-langford/index.html",
+      "status": 200,
+      "matching": true,
+      "sha256": "3ed19945441bf2d390f74a65fb41ca2f9ee52102500b6979227666e32fb86826",
+      "initialMatching": false,
+      "url": "https://www.shanayasdrivingschool.com/locations/langford/",
+      "expectedPath": "locations/langford/index.html",
+      "checkedAt": "2027-01-01T21:19:46.711Z"
+    }
+  ]
+}

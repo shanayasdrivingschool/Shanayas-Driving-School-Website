@@ -1,0 +1,79 @@
+{
+  "publicationState": "live confirmed",
+  "verifiedAt": "2027-01-01T21:23:02.262838+00:00",
+  "url": "https://www.shanayasdrivingschool.com/",
+  "sourceCommit": "1ca85d18ce42432b747791e9b31b4a871024ad23",
+  "deploymentCommit": "1248200ae947b2c175a7a2f527961151cb5818ac",
+  "sourceBaseline": "da73a8b1fc342c0926328a0e952e6534c2346b73",
+  "rollbackDeployment": "602a255cce1e9b132dcf028c144ece3d34fc49c8",
+  "scope": "Navigation upgrades, requested testimonial tagline, stale test corrections and TypeScript fixes. Isolated from unrelated workspace edits.",
+  "validation": {
+    "initialFullSuite": {
+      "passed": 388,
+      "failed": 3,
+      "skipped": 8
+    },
+    "correctedSuitesRerun": {
+      "passed": 26,
+      "failed": 0
+    },
+    "combinedPassingTests": 391,
+    "unresolvedTestFailures": 0,
+    "skippedTests": 8,
+    "skipNote": "Existing Yoast worker integration tests require their separate browser harness; not changed by this release.",
+    "typecheck": "passed",
+    "navigationLint": "passed",
+    "productionBuild": "passed",
+    "staticRoutes": 149,
+    "blogPosts": 40,
+    "builtAssetReferences": 1823,
+    "metadataPagesCompared": 151,
+    "metadataChanges": 0,
+    "duplicateBreadcrumbs": 0,
+    "localViewportWidths": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "liveViewportWidths": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "localBookingJourneys": "passed at 390 and 1440px",
+    "liveBookingJourneys": "passed at 390 and 1440px",
+    "liveAssetsAndPagesChecked": 335,
+    "liveFilesMatchBuild": true,
+    "liveLeadOrPaymentSubmitted": false,
+    "browserThirdPartyRequestsBlocked": true,
+    "unexpectedBrowserExceptions": 0
+  },
+  "deployment": {
+    "changedFiles": 150,
+    "addedAssets": 186,
+    "deletedFiles": 0,
+    "preserved": [
+      ".htaccess",
+      "robots.txt",
+      "sitemap.xml",
+      "public-seo-metadata.json",
+      "christmas/index.html",
+      "parking-simulator/index.html"
+    ],
+    "notes": "Initial HTTP sweep observed two transient asset mismatches; both exact hashes passed recheck. Legacy Langford URL follows the existing 301 and its destination matches the build."
+  },
+  "evidenceDirectory": "docs/navigation-release-20270102",
+  "rollbackCommand": "In a clean checkout of the current public_html branch: git revert 1248200ae947b2c175a7a2f527961151cb5818ac && git push origin HEAD:public_html"
+}
