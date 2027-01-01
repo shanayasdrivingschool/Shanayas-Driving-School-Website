@@ -1,11 +1,15 @@
 [
   {
+    "check": "all slots match owner-selected weekdays 9\u201317 and 15-minute duration",
+    "passed": true
+  },
+  {
     "check": "public availability contains only slot instants",
     "status": 200,
-    "slots": 1450,
+    "slots": 640,
     "firstSlot": {
-      "endsAt": "2027-01-02T01:45:00+00:00",
-      "startsAt": "2027-01-02T01:30:00+00:00"
+      "endsAt": "2027-01-04T16:15:00+00:00",
+      "startsAt": "2027-01-04T16:00:00+00:00"
     }
   },
   {

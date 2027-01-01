@@ -1,6 +1,6 @@
 # Callback scheduler — January 2, 2027
 
-Publication: backend deployed; frontend release prepared, live verification pending.
+Publication: **live confirmed**, January 2, 2027 (Asia/Karachi).
 
 Customers can use `/book-callback/` to select a calendar date and available phone-call time, enter contact details, and receive an on-screen confirmation with an ICS calendar download. The option appears in shared contact, free-trial popup, paid landing popup, and road-test enquiry forms. A callback reserves a phone call, not a lesson. Optional marketing consent stays separate and unchecked.
 
@@ -8,7 +8,7 @@ Administrators have `/admin/callbacks` and an upcoming-callbacks section on `/ad
 
 ## Schedule and time zone
 
-An optional schedule question was presented. With no reply received during implementation, the stated editable initial defaults are 15-minute calls daily 09:00–21:00, two hours' notice, 30 days ahead, one concurrent call. School operating hours are owner-confirmed in COMPANY_KNOWLEDGE.md; these callback defaults are implementation assumptions, not a separate staffing confirmation. Pause or change them in admin at any time. The migration defaults to closed; the initial production schedule was enabled separately.
+Owner selected **15-minute calls, Monday–Friday, 09:00–17:00 Victoria time** in this conversation. Applied to production settings and verified against every returned slot. Two hours' notice, 30 days ahead and one concurrent call remain editable defaults. The earlier temporary daily 09:00–21:00 setting was replaced; there were zero callbacks at that change, so no customer booking was affected. The migration itself defaults to closed; production configuration is managed separately in admin.
 
 Victoria adopted permanent UTC−7 in March 2026. Verified January 2, 2027 against [BC Government](https://news.gov.bc.ca/releases/2026AG0013-000209) and the [PCT abbreviation announcement](https://news.gov.bc.ca/releases/2026CITZ0009-001073). New appointments use the explicit offset to prevent outdated browser/server timezone data introducing a winter rollback. The public timezone identity remains America/Vancouver. UTC instants are used for storage and calendar exports.
 
@@ -27,9 +27,10 @@ Automatic approval review initially rejected deployment because it lacked proof 
 - Disposable PostgreSQL tests: closed/open availability, private table/function access, ordinary-user RLS, idempotent retries, occupied/off-grid/past slots, rollback of leads and CRM queue, admin authorization, revision conflicts, rescheduling, cancellation and closed dates. Two simultaneous bookings for one slot yielded exactly one reservation and one controlled conflict. Historical DST and permanent-UTC−7 formatting/calendar-export tests passed.
 - Live backend: public availability works; private callback tables and direct reservation RPC reject anonymous requests; invalid callback rejected without a lead or outgoing notification.
 - Native Safari desktop preview: correct page title; calendar dates and real available times; selected date/time summary; contact fields; consent starts unchecked. No real lead or booking submitted. A dedicated mobile viewport inspection was not completed; existing responsive styles are used and component interaction tests passed.
+- Live deployment: 340 of 341 changed/added URLs matched built bytes directly. The remaining existing `/driving-lessons-langford/` alias returned the expected 301 to `/locations/langford/`, whose live bytes matched the built destination. All 341 URLs verified. All 640 returned slots matched the selected weekday hours and 15-minute duration.
 - Built modules/preloads resolved; existing comparable HTML metadata and critical routing/robots files remained unchanged. Old hashed assets retained for cached pages.
 
-This is a focused application feature verification, not a full editorial or driving-instruction review. Public copy only explains the implemented callback flow. Source/deployment commits and final live checks will be recorded after rollout.
+This is a focused application feature verification, not a full editorial or driving-instruction review. Public copy only explains the implemented callback flow. Source commit: `b47a8126`. Frontend deployment: `e3304a2b`. Both branches published atomically. Native Safari confirmed the live HTTPS route renders the calendar, correct title, disabled weekends and unchecked optional marketing consent. No real callback, customer email, lead or payment was submitted during verification. Live HTTP results are in `docs/callback-scheduler-20270102/live-http.json`.
 
 ## Rollback
 
