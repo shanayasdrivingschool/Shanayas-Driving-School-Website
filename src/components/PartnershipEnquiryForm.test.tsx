@@ -12,7 +12,7 @@ const fill = (label: string, value: string) => fireEvent.change(screen.getByLabe
 const submit = () => fireEvent.submit(screen.getByRole("form", {name:"Partnership enquiry"}));
 const setup = () => {
  render(<PartnershipEnquiryForm />);
- fill("Organisation name", " Example Organisation ");fill("Organisation type", "Local business / employer");fill("Partnership interest", "Employee or student lessons");fill("Your name", "Alex Example");fill("Email address", "alex@example.com");fireEvent.click(screen.getByRole("checkbox"));
+ fill("Organisation name", " Example Organisation ");fill("Organisation type", "Local business / employer");fill("Partnership interest", "Employee or student lessons");fill("Your name", "Alex Example");fill("Email address", "alex@example.com");fireEvent.click(screen.getByRole("checkbox", { name: /contact me about this partnership enquiry/ }));
 };
 describe("partnership enquiry", () => {
  it("validates required fields and optional phone without creating a lead", () => {
@@ -40,6 +40,6 @@ describe("partnership enquiry", () => {
   mocks.captcha.mockRejectedValueOnce(new Error("captcha failed"));setup();submit();await waitFor(()=>expect(screen.getByRole("alert")).toHaveTextContent("couldn’t be sent"));expect(mocks.invoke).not.toHaveBeenCalled();expect(mocks.conversion).not.toHaveBeenCalled();
  });
  it("validates an entered optional phone and unselected consent", () => {
-  setup();fill(/Phone number/,"123");fireEvent.click(screen.getByRole("checkbox"));submit();expect(screen.getByLabelText(/Phone number/)).toHaveFocus();expect(screen.getAllByRole("alert")).toHaveLength(2);expect(mocks.captcha).not.toHaveBeenCalled();
+  setup();fill(/Phone number/,"123");fireEvent.click(screen.getByRole("checkbox", { name: /contact me about this partnership enquiry/ }));submit();expect(screen.getByLabelText(/Phone number/)).toHaveFocus();expect(screen.getAllByRole("alert")).toHaveLength(2);expect(mocks.captcha).not.toHaveBeenCalled();
  });
 });

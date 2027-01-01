@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -125,6 +126,7 @@ const Apply = () => {
   const formSectionRef = useRef<HTMLDivElement | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState<FormData>(initialFormData);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
@@ -270,6 +272,7 @@ const Apply = () => {
     try {
       const captcha = await getCaptchaVerification("student_assessment_submit");
       await submitStudentAssessmentLead({
+        marketingConsent,
         leadId,
         fullName: formData.fullName,
         phone: formData.phone,
@@ -784,6 +787,7 @@ const Apply = () => {
                   </div>
                 )}
 
+                {currentStep === steps.length - 1 && <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={isSubmitting} />}
                 <div className="mt-8">
                   <div className="flex items-center justify-between">
                     {currentStep > 0 ? (

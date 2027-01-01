@@ -15,7 +15,7 @@ beforeEach(() => {
   mocks.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });
   mocks.captcha.mockResolvedValue({ provider: "turnstile", token: "test-token", action: "language_support_enquiry" });
 });
-const fill = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+const fill = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label, { selector: "input:not([type=checkbox]), textarea, select" }), { target: { value } });
 const submit = () => fireEvent.submit(screen.getByRole("form", { name: "Language support enquiry" }));
 const setup = (language = "العربية") => {
   render(<LanguageEnquiryForm />);
@@ -80,7 +80,7 @@ describe("language support enquiry", () => {
     disclosure.open = true;
     fill(/Email/, "invalid-email"); disclosure.open = false; submit();
     expect(disclosure.open).toBe(true);
-    expect(screen.getByLabelText(/Email/)).toHaveFocus();
+    expect(screen.getByRole("textbox", { name: /Email/ })).toHaveFocus();
     expect(mocks.invoke).not.toHaveBeenCalled();
   });
 
@@ -116,7 +116,7 @@ describe("language support enquiry", () => {
     mocks.invoke.mockResolvedValueOnce({ error: new Error("temporary failure") });
     setup("Hindi"); fill(/Email/, "learner@example.com"); submit();
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("couldn’t be sent"));
-    expect(screen.getByLabelText("Preferred language")).toHaveValue("Hindi"); expect(screen.getByLabelText(/Email/)).toHaveValue("learner@example.com");
+    expect(screen.getByLabelText("Preferred language")).toHaveValue("Hindi"); expect(screen.getByRole("textbox", { name: /Email/ })).toHaveValue("learner@example.com");
     expect(mocks.conversion).not.toHaveBeenCalled();
     const id = mocks.invoke.mock.calls[0][1].body.payload.client_lead_id;
     submit(); await waitFor(() => expect(screen.getByRole("status")).toBeInTheDocument());

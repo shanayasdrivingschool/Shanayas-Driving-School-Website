@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { FINANCING_PAYMENT_METHODS } from "@/lib/financing";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
@@ -480,6 +481,7 @@ const Checkout = () => {
     retry: false,
   });
   const activeInvoice = invoiceQuery.data ?? null;
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [formValues, setFormValues] = useState<CheckoutFormValues>(readStoredCheckoutFormValues);
   const [touchedFields, setTouchedFields] = useState<Partial<Record<CheckoutInputErrorKey, boolean>>>({});
   const [prepareError, setPrepareError] = useState("");
@@ -507,6 +509,7 @@ const Checkout = () => {
     () =>
       [
         paymentPreparationSignature,
+        String(marketingConsent),
         formValues.fullName.trim(),
         formValues.email.trim().toLowerCase(),
         formValues.phone.trim(),
@@ -517,6 +520,7 @@ const Checkout = () => {
         "CA",
       ].join("::"),
     [
+      marketingConsent,
       formValues.addressLine1,
       formValues.city,
       formValues.email,
@@ -605,6 +609,7 @@ const Checkout = () => {
     !errors.postalCode;
   const paymentSessionMatchesSelection =
     preparedPaymentSession &&
+    (preparedPaymentSession.marketingEmailConsent === true) === marketingConsent &&
     (preparedPaymentSession.invoiceToken ?? null) === (invoiceToken || null) &&
     preparedPaymentSession.itemSnapshot.length === activeItems.length &&
     preparedPaymentSession.itemSnapshot.every((snapshot) =>
@@ -769,6 +774,7 @@ const Checkout = () => {
     try {
       const captcha = await getCaptchaVerification("checkout_submit");
       const order = await submitCheckoutOrder({
+        marketingConsent,
         appliedCouponCodes,
         bundleDiscountAmount: summaryValues.bundleDiscountAmount,
         bundleDiscountPercent: summaryValues.bundleDiscountPercent,
@@ -825,6 +831,7 @@ const Checkout = () => {
       }
 
       const nextPaymentSession: CheckoutPaymentSession = {
+        marketingEmailConsent: marketingConsent,
         giftAppliedAmount: paymentIntent.giftAppliedAmount,
         appliedCoupons: paymentIntent.appliedCoupons,
         amountDueToday: paymentIntent.amountDueToday,
@@ -1225,6 +1232,7 @@ const Checkout = () => {
                         ) : null}
                       </div>
 
+                      <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={isPreparingPayment} />
                       <PickupPolicyReminder />
                       <div className="border-t border-slate-200 pt-5">
                         <label htmlFor="checkout-consent" className="flex items-start gap-3">

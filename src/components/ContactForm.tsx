@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getCaptchaVerification } from "@/lib/captcha";
@@ -20,6 +21,7 @@ function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant 
   const [values, setValues] = useState(initialValues);
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Errors>({});
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [failure, setFailure] = useState("");
@@ -58,6 +60,7 @@ function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant 
         fullName: values.fullName.trim(),
         email: values.email.trim(), phone: values.phone.trim(),
         message: `Free consultation requested. Course interest: ${values.course}.`,
+        marketingConsent,
         sourcePage, leadId: leadId.current, landingPageId, landingVariant,
         captchaProvider: captcha.provider ?? undefined,
         captchaToken: captcha.token ?? undefined,
@@ -117,6 +120,7 @@ function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant 
           </div>
           {errors.course && <p id={`${id}-course-error`} className="mt-2 text-sm text-red-700">{errors.course}</p>}
         </fieldset>
+        <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} />
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           <button type="button" disabled={busy} onClick={() => { setStep(1); setErrors({}); setFailure(""); requestAnimationFrame(() => document.getElementById(`${id}-fullName`)?.focus()); }} className="min-h-[44px] rounded-full px-5 py-3 text-sm font-semibold text-[#1d52a1] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60">Back</button>
           <button type="submit" disabled={busy} className="min-h-[48px] rounded-full bg-[#1d52a1] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#164281] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d52a1] disabled:cursor-wait disabled:opacity-60">{busy ? "Sending…" : "Book My Free Consultation"}</button>

@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { partnershipOrganisationTypes, partnershipInterests } from "@/data/partnershipsPage";
@@ -23,6 +24,7 @@ const validate = (values: Values) => {
 export default function PartnershipEnquiryForm() {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [failure, setFailure] = useState("");
@@ -55,7 +57,7 @@ export default function PartnershipEnquiryForm() {
     try {
       const captcha = await getCaptchaVerification("partnership_enquiry");
       const { submitPartnershipLead } = await import("@/lib/leadService");
-      await submitPartnershipLead({ ...values, consentTimestamp: new Date().toISOString(), leadId: leadId.current, captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined });
+      await submitPartnershipLead({ ...values, marketingConsent, consentTimestamp: new Date().toISOString(), leadId: leadId.current, captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined });
       setSent(true);
     } catch {
       lock.current = false;
@@ -75,6 +77,7 @@ export default function PartnershipEnquiryForm() {
       <div className="sm:col-span-2"><label htmlFor="partner-phone" className="font-semibold text-slate-800">Phone number <span className="font-normal text-slate-500">(optional)</span></label><input {...inputProps("phone")} className={fieldClass} type="tel" autoComplete="tel" maxLength={40} value={values.phone} onChange={e=>update("phone",e.target.value)} />{errorFor("phone")}</div>
       <div className="sm:col-span-2"><label htmlFor="partner-message" className="font-semibold text-slate-800">What would you like to explore? <span className="font-normal text-slate-500">(optional)</span></label><textarea {...inputProps("message")} className={`${fieldClass} resize-y`} rows={3} maxLength={2000} value={values.message} onChange={e=>update("message",e.target.value)} aria-describedby="partner-message-help" /><p id="partner-message-help" className="mt-2 text-sm leading-6 text-slate-500">Your location, audience and goals are helpful. Please leave out student or client personal information.</p></div>
       <div className="sm:col-span-2"><label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-slate-600"><input {...inputProps("consent")} type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#1d52a1]" required checked={values.consent} onChange={e=>update("consent",e.target.checked)} /><span>I agree that Shanaya’s Driving School may contact me about this partnership enquiry.</span></label>{errorFor("consent")}<p className="mt-3 text-sm leading-6 text-slate-500">Your details are used to respond to this enquiry. <a href="/policies/privacy-policy/" className="text-[#1d52a1] underline underline-offset-4">Privacy Policy</a></p></div>
+      <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} className="sm:col-span-2" />
       <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c91d23] px-6 py-3 font-bold text-white hover:bg-[#ac191f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d52a1] disabled:cursor-wait disabled:opacity-60 sm:col-span-2">{busy ? "Sending your enquiry…" : "Send partnership enquiry"}<ArrowRight size={18} aria-hidden="true" /></button>
     </fieldset>
     {failure ? <p ref={failureRef} tabIndex={-1} role="alert" className="mt-5 rounded-lg bg-red-50 p-4 text-sm leading-6 text-red-800">{failure}</p> : null}

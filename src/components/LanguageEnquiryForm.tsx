@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import { englishLanguageFormCopy, type LanguageFormCopy } from "@/data/languageFormCopy";
 import { multilingualPage } from "@/data/multilingualPage";
@@ -20,6 +21,7 @@ export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, la
   const [localValues, setValues] = useState(() => ({ ...initial, language: defaultLanguage }));
   const values = { ...localValues, language: language ?? localValues.language };
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [failure, setFailure] = useState("");
@@ -82,7 +84,7 @@ export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, la
         goal: `Language support: ${values.language.trim()}`,
         note: `Preferred language: ${values.language.trim()}. Learning preferences: ${values.message.trim() || "Not specified"}.`,
         ontendoAnswers: [{ question: `${copy.area} ${copy.optional}`, answer: values.area.trim() }],
-        serviceArea: values.area, marketingConsent: false, consentTimestamp: new Date().toISOString(),
+        serviceArea: values.area, marketingConsent, consentTimestamp: new Date().toISOString(),
         leadId: leadId.current, attribution: { landingPageId: context.landingPageId },
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
@@ -115,6 +117,7 @@ export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, la
       <div><label htmlFor="language-email" className="font-semibold text-slate-800">{copy.email} <span className="text-sm font-normal text-slate-500">{copy.optional}</span></label><input {...props("email")} type="email" dir="ltr" maxLength={200} autoComplete="email" />{error("email")}</div>
       <div><label htmlFor="language-message" className="font-semibold text-slate-800">{copy.message} <span className="text-sm font-normal text-slate-500">{copy.optional}</span></label><textarea {...props("message")} dir="auto" rows={3} maxLength={1200} placeholder={copy.messagePlaceholder} /></div>
       </div></details>
+      <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} email={values.email} className="sm:col-span-2" />
       <p className="language-consent sm:col-span-2">{copy.consent} <a href="/policies/privacy-policy/" className="text-[#1d52a1] underline underline-offset-4">{copy.privacy}</a>.</p>
       <button type="submit" className="language-submit min-h-[52px] rounded-full bg-[#c3232b] px-6 py-4 font-bold text-white transition-colors hover:bg-[#a51b23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d52a1] disabled:cursor-wait disabled:opacity-60 sm:col-span-2">{busy ? copy.sending : copy.submit}{!busy && <span aria-hidden="true">→</span>}</button>
     </fieldset>

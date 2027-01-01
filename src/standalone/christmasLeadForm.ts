@@ -74,6 +74,7 @@ if (form) {
     const firstError = Object.keys(errors).find(name => errors[name as keyof typeof errors]);
     if (firstError) { control(firstError).focus(); return; }
 
+    const marketingConsent = (control("marketingEmailConsent") as HTMLInputElement).checked;
     pending = true;
     fields.disabled = true;
     form.setAttribute("aria-busy", "true");
@@ -91,7 +92,7 @@ if (form) {
         sourcePage: "/christmas",
         goal: interest,
         note: `Christmas 30% offer enquiry. Lesson interest: ${interest}. Callback requested; confirm eligibility and available lesson dates.`,
-        marketingConsent: false,
+        marketingConsent,
         consentTimestamp: new Date().toISOString(),
         leadId,
         attribution: { landingPageId: "christmas" },

@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
 import { consultationCourses } from "@/data/consultationCourses";
 import { useEffect, useRef, useState, type RefObject, type FormEvent } from "react";
@@ -36,6 +37,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
   const [course, setCourse] = useState("");
   const courseRef = useRef<HTMLInputElement>(null);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -63,7 +65,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
       await submitFreeTrialLead({
         ...values, formLocation: "popup", intent: "lesson_plan_request", sourcePage: context.sourcePage, goal: course,
         note: `${context.note} Course interest: ${course}.`,
-        marketingConsent: false, consentTimestamp: new Date().toISOString(), leadId: leadId.current,
+        marketingConsent, consentTimestamp: new Date().toISOString(), leadId: leadId.current,
         attribution: { landingPageId: context.landingPageId, gclid: param("gclid"), utmSource: param("utm_source"), utmMedium: param("utm_medium"), utmCampaign: param("utm_campaign"), utmContent: param("utm_content"), utmTerm: param("utm_term"), campaign: param("campaign"), adGroup: param("adgroup") },
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
@@ -90,6 +92,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
           </div>)}
         </fieldset> : <ConsultationCourseChoices value={course} onChange={value => { setCourse(value); setError(""); }} disabled={busy} firstInputRef={courseRef} invalid={Boolean(error) && !course} />}
         {error && <p ref={resultRef} tabIndex={-1} role="alert" className="trial-error">{error}</p>}
+        {step === 2 && <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} />}
         <div className="mt-5 flex items-center gap-3">
           {step === 2 && <button type="button" disabled={busy} onClick={() => { setStep(1); setError(""); requestAnimationFrame(() => document.getElementById("callback-fullName")?.focus()); }} className="min-h-12 rounded-full px-4 text-sm font-bold text-[#1d52a1] underline underline-offset-4 disabled:opacity-60">Back</button>}
           <button type="submit" disabled={busy} className="trial-submit !mt-0 flex-1">{busy ? "Sending your request…" : step === 1 ? "Next" : "Book My Free Consultation"}</button>

@@ -1,3 +1,4 @@
+import { marketingEmailConsentRecord } from "@/lib/marketingConsent";
 import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabaseClient";
 import { prepareMetaLeadPayload, trackStoredMetaLead } from "@/lib/metaLeadTracking";
@@ -35,6 +36,7 @@ type LeadInsert = {
 };
 
 type ContactLeadInput = {
+  marketingConsent?: boolean;
   landingPageId?: string;
   landingVariant?: string;
   fullName?: string;
@@ -99,6 +101,7 @@ type FreeTrialLeadInput = {
 };
 
 type StudentAssessmentLeadInput = {
+  marketingConsent?: boolean;
   leadId?: string;
   fullName: string;
   phone: string;
@@ -150,6 +153,7 @@ type EmployeeLeadInput = {
 };
 
 type CustomPackageLeadInput = {
+  marketingConsent?: boolean;
   fullName: string;
   email: string;
   phone: string;
@@ -347,6 +351,7 @@ export const submitContactLead = async (input: ContactLeadInput) => {
     phone: input.phone?.trim() || undefined,
     source_page: input.sourcePage ?? "/contact",
     payload: {
+      ...marketingEmailConsentRecord(input.marketingConsent, input.email),
       first_name: input.firstName,
       last_name: input.lastName,
       message: input.message,
@@ -388,7 +393,7 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
       licence_class: normalizeSingle(input.licenceClass ?? "") || undefined,
       test_date: normalizeSingle(input.testDate ?? "") || undefined,
       service_area: normalizeSingle(input.serviceArea ?? "") || undefined,
-      marketing_consent: Boolean(input.marketingConsent),
+      ...marketingEmailConsentRecord(input.marketingConsent, input.email),
       consent_timestamp: normalizeSingle(input.consentTimestamp ?? "") || undefined,
       client_lead_id: normalizeSingle(input.leadId ?? "") || undefined,
       attribution: input.attribution
@@ -429,6 +434,7 @@ export const submitStudentAssessmentLead = async (input: StudentAssessmentLeadIn
     phone: normalizeSingle(input.phone),
     source_page: "/apply",
     payload: {
+      ...marketingEmailConsentRecord(input.marketingConsent, input.email),
       client_lead_id: input.leadId,
       preferred_contact_methods: preferredContactMethods,
       preferred_contact_methods_state: toCheckboxState(
@@ -629,6 +635,7 @@ export const submitCustomPackageLead = async (input: CustomPackageLeadInput) => 
     phone,
     source_page: "/packages",
     payload: {
+      ...marketingEmailConsentRecord(input.marketingConsent, input.email),
       request_type: "custom_package_request",
       selected_course_ids: selectedCourses.map((course) => course.id),
       selected_courses: selectedCourses,
@@ -692,6 +699,7 @@ export const fetchEmployeeApplications = async (): Promise<EmployeeApplicationRe
 };
 
 export type PartnershipLeadInput = {
+  marketingConsent?: boolean;
   organisation: string;
   organisationType: string;
   interest: string;
@@ -723,7 +731,7 @@ export const submitPartnershipLead = async (input: PartnershipLeadInput) => {
       note: `Partnership enquiry: ${input.organisation.trim()} (${input.organisationType}). Interest: ${input.interest}.${input.message?.trim() ? ` ${input.message.trim()}` : ""}`,
       contact_consent: true,
       consent_timestamp: input.consentTimestamp,
-      marketing_consent: false,
+      ...marketingEmailConsentRecord(input.marketingConsent, input.email),
       client_lead_id: input.leadId,
       attribution: { landing_page_id: "partnerships" },
     },

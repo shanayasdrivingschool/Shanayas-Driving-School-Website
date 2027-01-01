@@ -119,3 +119,20 @@ describe("shared contact form", () => {
     expect(mocks.invoke.mock.calls[0][1].body.source_page).toBe("/contact");
   });
 });
+
+
+describe("consultation email permission", () => {
+  it.each([false, true])("persists the explicit email-offers choice: %s", async (accepted) => {
+    setup(); fillValid(); next(); choose();
+    const checkbox = screen.getByRole("checkbox", { name: /Email me offers/ });
+    expect(checkbox).not.toBeChecked();
+    if (accepted) fireEvent.click(checkbox);
+    submit();
+    await screen.findByRole("status");
+    expect(mocks.invoke).toHaveBeenCalledWith("submit-lead", expect.objectContaining({ body: expect.objectContaining({
+      payload: expect.objectContaining({ marketing_consent: accepted, marketing_email_consent: accepted,
+        marketing_email_consent_at: accepted ? expect.any(String) : null,
+        marketing_email_consent_address: accepted ? "alex@example.com" : null }),
+    }) }));
+  });
+});

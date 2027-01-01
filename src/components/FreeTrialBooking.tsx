@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, CheckCircle2, Phone } from "lucide-react";
@@ -41,6 +42,7 @@ const readAttribution = (): PaidLeadAttribution => {
 
 export default function FreeTrialBooking() {
   const [values, setValues] = useState(initialValues);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -131,7 +133,7 @@ export default function FreeTrialBooking() {
         ontendoAnswers: [{ question: "Contact me to arrange my free trial. I understand the team must confirm the time, pickup and duration.", answer: values.consent ? "Yes" : "No" }],
         pickupAddress: values.address, preferredDate: values.date, preferredTime: values.time,
         note: `Free trial request (30–60 minutes; final time and duration to be confirmed). Pickup: ${values.address.trim()}, ${values.city.trim()}. Preferred: ${values.date}, ${values.time} (Victoria, BC time).${values.notes.trim() ? ` Instructor notes: ${values.notes.trim()}` : ""}`,
-        marketingConsent: false, consentTimestamp: new Date().toISOString(), leadId: leadId.current,
+        marketingConsent, consentTimestamp: new Date().toISOString(), leadId: leadId.current,
         attribution: readAttribution(),
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
@@ -190,6 +192,7 @@ export default function FreeTrialBooking() {
                     <div><p><strong>{values.address}, {values.city}</strong><span>{values.date} · {values.time}</span></p><button type="button" onClick={() => goToStep(1)} aria-label="Edit pickup and time">Edit</button></div>
                   </div>
                   <details className="trial-notes"><summary>Add a note for your instructor (optional)</summary><label>Anything your instructor should know? <span className="trial-optional">Optional</span><textarea name="notes" rows={2} maxLength={1000} value={values.notes} onChange={e => update("notes", e.target.value)} placeholder="Experience, concerns or anything we should know" /></label></details>
+                  <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} />
                   <div><label className="trial-consent"><input {...fieldProps("consent")} name="consent" type="checkbox" required checked={values.consent} onChange={e => update("consent", e.target.checked)} /><span>Contact me to arrange my free trial. I understand the team must confirm the time, pickup and duration. <Link to="/policies/privacy-policy" target="_blank" rel="noreferrer">Privacy policy</Link></span></label>{fieldError("consent")}</div>
                   </>}
                 </fieldset>

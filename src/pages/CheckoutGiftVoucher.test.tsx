@@ -81,3 +81,19 @@ describe("gift voucher checkout", () => {
     expect(submitCheckoutOrder).not.toHaveBeenCalled();
   });
 });
+
+
+it("saves optional email consent and prepares a new order when that choice changes", async () => {
+  setup(); await apply();
+  const checkbox = screen.getByRole("checkbox", { name: /Email me offers/ });
+  expect(checkbox).not.toBeChecked(); expect(checkbox).not.toBeRequired();
+  fireEvent.click(checkbox);
+  fireEvent.click(screen.getByRole("button", { name: "Continue with gift voucher" }));
+  await screen.findByRole("button", { name: "Confirm booking with gift voucher" });
+  expect(submitCheckoutOrder).toHaveBeenLastCalledWith(expect.objectContaining({ marketingConsent: true }));
+  fireEvent.click(checkbox);
+  await waitFor(() => expect(giftRequest).toHaveBeenCalledWith("cancel", gift.code, "test-order"));
+  fireEvent.click(await screen.findByRole("button", { name: "Continue with gift voucher" }));
+  await screen.findByRole("button", { name: "Confirm booking with gift voucher" });
+  expect(submitCheckoutOrder).toHaveBeenLastCalledWith(expect.objectContaining({ marketingConsent: false }));
+});

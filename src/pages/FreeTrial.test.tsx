@@ -25,7 +25,7 @@ const fill = (label: string, value: string) => fireEvent.change(screen.getByLabe
 const next = () => fireEvent.submit(screen.getByRole("form", { name: "Request a free trial lesson" }));
 const contact = () => { fill("Full name", "Test Learner"); fill("Phone number", "+1 (250) 555-0123"); fill("Email address", "learner@example.com"); };
 const pickup = () => { fill("Preferred pickup address", "123 Example Street"); fill("City or community", "Langford"); fill("Preferred date", "2030-01-10"); fill("Preferred time", trialTimeOptions[0]); };
-const setup = () => { start(); contact(); next(); pickup(); next(); fireEvent.click(screen.getByRole("checkbox")); };
+const setup = () => { start(); contact(); next(); pickup(); next(); fireEvent.click(screen.getByRole("checkbox", { name: /Contact me to arrange my free trial/ })); };
 describe("free trial request", () => {
   it("shows one short step at a time and sends the complete request only on final confirmation", async () => {
     start();
@@ -39,7 +39,7 @@ describe("free trial request", () => {
     expect(mocks.captcha).not.toHaveBeenCalled();
     fireEvent.click(screen.getByText("Add a note for your instructor (optional)"));
     fill("Anything your instructor should know? Optional", "Returning to driving");
-    fireEvent.click(screen.getByRole("checkbox")); next();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Contact me to arrange my free trial/ })); next();
     await waitFor(() => expect(within(screen.getByRole("region", { name: "Tell us what works for you" })).getByRole("status")).toHaveTextContent("Your time is not reserved yet"));
     expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({fullName:"Test Learner",phone:"+1 (250) 555-0123",email:"learner@example.com",pickupAddress:"123 Example Street",serviceArea:"Langford",preferredDate:"2030-01-10",preferredTime:trialTimeOptions[0],sourcePage:"/free-trial/",intent:"free_assessment_drive",marketingConsent:false,note:expect.stringContaining("Returning to driving")}));
     expect(mocks.conversion).toHaveBeenCalledTimes(1);
@@ -51,7 +51,7 @@ describe("free trial request", () => {
     fill("Full name", "Updated Learner"); next();
     expect(screen.getByLabelText("Preferred pickup address")).toHaveValue("123 Example Street");
     next(); expect(screen.getByText("Updated Learner")).toBeInTheDocument();
-    expect(screen.getByRole("checkbox")).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /Contact me to arrange my free trial/ })).toBeChecked();
     expect(mocks.submit).not.toHaveBeenCalled();
   });
   it("validates only the current step with linked errors and first-invalid focus", () => {

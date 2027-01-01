@@ -10,6 +10,7 @@ export type CheckoutAppliedCoupon = {
 };
 
 export type CheckoutPaymentSession = {
+  marketingEmailConsent?: boolean;
   giftAppliedAmount?: number;
   appliedCoupons: CheckoutAppliedCoupon[];
   amountDueToday: number;
@@ -104,6 +105,7 @@ export const readCheckoutPaymentSession = (): CheckoutPaymentSession | null => {
     }
 
     return {
+      marketingEmailConsent: parsed.marketingEmailConsent === true,
       giftAppliedAmount: typeof parsed.giftAppliedAmount === "number" ? parsed.giftAppliedAmount : 0,
       appliedCoupons,
       clientSecret: parsed.clientSecret,

@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { readPaidLandingAttribution } from "@/lib/paidLandingAttribution";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
 import { Link } from "react-router-dom";
@@ -36,6 +37,7 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
   const [testCentre, setTestCentre] = useState("");
   const [testDate, setTestDate] = useState("");
   const [step, setStep] = useState(1);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -82,7 +84,7 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
         testCentre: booked ? testCentre.trim() : undefined,
         note: `Availability enquiry: ${selected.name}. No lesson, vehicle or ICBC test appointment has been booked.${area === "saanich" ? " Saanich quote and pickup confirmation requested." : ""}`,
         ontendoAnswers: answers, attribution,
-        marketingConsent: false, consentTimestamp: new Date().toISOString(),
+        marketingConsent, consentTimestamp: new Date().toISOString(),
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
       });
       setSent(true);
@@ -140,6 +142,7 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
     <div className="flex gap-3">{step === 2 && <button type="button" disabled={busy} onClick={() => { setStep(1); setError(""); requestAnimationFrame(() => document.getElementById(`${id}-name`)?.focus()); }} className="min-h-12 px-4 font-semibold text-[#1d52a1] underline">Back</button>}
       <button type="submit" disabled={busy} className={`${buttonClass} flex-1`}>{busy ? "Sending enquiry…" : step === 1 ? "Next" : "Send availability enquiry"}</button>
     </div>
+    {step === 2 && <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} email={email} />}
     <p className="text-sm leading-relaxed text-slate-600">No payment required. By submitting, you ask Shanaya’s Driving School to contact you about this enquiry. <Link to="/policies/privacy-policy" className="underline underline-offset-4">Privacy policy</Link>.</p>
   </form>;
   if (formLocation === "embedded") return content;

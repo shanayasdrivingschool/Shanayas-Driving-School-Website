@@ -1,3 +1,4 @@
+import { marketingEmailConsentRecord } from "@/lib/marketingConsent";
 import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from "@supabase/supabase-js";
 import type { CartItem } from "@/lib/cart";
 import { calculateCheckoutPaymentPlan } from "@/lib/checkoutPaymentPlan";
@@ -57,6 +58,7 @@ export type CheckoutBillingAddressInput = {
 };
 
 export type SubmitCheckoutInput = {
+  marketingConsent?: boolean;
   appliedCouponCodes?: string[];
   bundleDiscountAmount?: number;
   bundleDiscountPercent?: number;
@@ -245,6 +247,7 @@ export const submitCheckoutOrder = async (input: SubmitCheckoutInput): Promise<S
     }));
 
   const metadata = {
+    ...marketingEmailConsentRecord(input.marketingConsent, input.email),
     request_type: requestType,
     source_page: input.sourcePage,
     invoice: input.invoiceToken

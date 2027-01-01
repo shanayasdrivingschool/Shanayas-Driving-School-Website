@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
@@ -7,6 +8,7 @@ import { getCaptchaVerification } from "@/lib/captcha";
 const inputClass = "mt-2 w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900 focus:border-[#1d52a1] focus:outline-none focus:ring-2 focus:ring-[#1d52a1]/30";
 
 export default function BranchBookingForm({ branch }: { branch: BranchLocation }) {
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -32,7 +34,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
         serviceArea: branch.city,
         goal: String(values.get("goal")),
         note: `Branch: ${branch.label}. Pickup area: ${String(values.get("pickup"))}. Preferred times: ${String(values.get("times"))}.`,
-        marketingConsent: false,
+        marketingConsent,
         captchaProvider: captcha.provider ?? undefined,
         captchaToken: captcha.token ?? undefined,
         captchaAction: captcha.action ?? undefined,
@@ -53,6 +55,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
       <label className="text-sm font-semibold">Pickup neighbourhood<input name="pickup" maxLength={160} className={inputClass} /></label>
       <label className="text-sm font-semibold">Preferred days and times<input name="times" maxLength={200} className={inputClass} /></label>
       <label className="text-sm font-semibold sm:col-span-2">Licence stage and lesson goals<textarea name="goal" rows={3} maxLength={1000} className={inputClass} placeholder="Tell us your experience and what you would like help with." /></label>
+      <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} className="sm:col-span-2" />
       <PickupPolicyReminder className="sm:col-span-2" />
       <p className="sm:col-span-2 text-sm leading-relaxed text-slate-600">By sending this request, you ask us to contact you about lessons at this branch. <Link to="/policies/privacy-policy" className="underline">Privacy policy</Link>.</p>
       {error ? <p role="alert" className="sm:col-span-2 text-red-700">{error}</p> : null}

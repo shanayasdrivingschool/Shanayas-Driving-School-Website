@@ -1,3 +1,4 @@
+import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
 import { consultationCourses } from "@/data/consultationCourses";
 import LocationContact from "@/components/LocationContact";
@@ -59,6 +60,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
   const [course, setCourse] = useState("");
   const [step, setStep] = useState(1);
   const courseRef = useRef<HTMLInputElement>(null);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -101,7 +103,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
         sourcePage: tracking.sourcePage,
         goal: course,
         note: ["Free callback requested.", config.supportProgramme ? "Programme: Road Test Confidence." : null, variant ? `Landing variant: ${variant.id} (${variant.adGroup}).` : null, selectedPackage ? `${variant ? "Lesson interest" : "Package interest"}: ${selectedPackage}.` : null, `Course interest: ${course}.`].filter(Boolean).join(" "),
-        marketingConsent: false,
+        marketingConsent,
         consentTimestamp: new Date().toISOString(),
         leadId: leadIdRef.current,
         attribution,
@@ -150,6 +152,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
           {isSubmitting ? "Sending request…" : step === 1 ? "Next" : "Book My Free Consultation"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </button>
       </div>
+      {step === 2 && <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={isSubmitting} />}
       <p className="text-center text-sm text-slate-600">No payment required to enquire.</p>
       {submitError && <p ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800 focus:outline-none focus:ring-2 focus:ring-red-300">{submitError}</p>}
       <p className="text-xs leading-relaxed text-slate-500">By submitting, you ask Shanaya’s Driving School to contact you about this enquiry. <Link to="/policies/privacy-policy" className="text-[#1d52a1] underline underline-offset-2">Privacy policy</Link>.</p>
