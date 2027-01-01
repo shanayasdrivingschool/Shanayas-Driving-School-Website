@@ -1,6 +1,6 @@
 # Optional promotional email consent — 1 January 2027
 
-Implemented locally; live verification pending.
+**Live confirmed** on 1 January 2027. Source `76ac76a1`, deployment `b4c307bd`; rollback deployment `74e4b79f`. Twenty live files matched the build byte for byte and nine affected routes returned the expected entrypoint. See `marketing-email-consent-release-20270101.json`.
 
 Owner scope: add a small promotional-email consent choice to all customer enquiry and booking forms. The owner selected an optional, initially unchecked checkbox after reviewing the existing privacy policy and the difference between enquiry contact and promotional email.
 
@@ -23,6 +23,7 @@ Checkout records the current choice when preparing its order. A changed choice i
 
 - 114 relevant tests passed across 11 files when combining the successful runs: shared consent behaviour, enquiry submission with and without consent, free-trial/callback/branch/language/partnership/road-test flows, lead conversion ownership, checkout gift-voucher behaviour and actual service payloads. Initial runs under concurrent build load had timing failures; the affected files passed when rerun separately. Email label and checkbox queries were updated to distinguish the new optional control.
 - Production app build, static generation (149 routes; 40 blog posts) and standalone parking build passed. Static generation required an authorized network-enabled retry for public Supabase data.
+- Targeted ESLint passed.
 - 1,830 local module/stylesheet references checked with no missing files; seasonal checkbox checked for optional and unchecked markup.
 - Desktop/mobile visual verification remains unconfirmed: browser connector unavailable; native Chrome reported concurrent user activity, so interactions stopped. Component interaction tests are not a substitute for a visual browser check.
 - Email platform suppression lists and unsubscribe handling must still be applied before sending campaigns. This feature does not establish permission for old contacts or bypass opt-outs.

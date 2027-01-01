@@ -1,0 +1,204 @@
+{
+  "sourceCommit": "76ac76a17d83cda75629b62874837f6fbb2b59cf",
+  "deploymentCommit": "b4c307bd35eb7361b8ff6e2b7e6d9f68f885f04b",
+  "rollbackDeployment": "74e4b79feaa8f02b48576212cc7beb53cc7eb852",
+  "changedDeploymentFiles": 332,
+  "removedFiles": 0,
+  "buildVerification": {
+    "checkedAt": "2027-01-01T00:46:07.099Z",
+    "files": 667,
+    "assetReferences": 1830,
+    "missingAssets": 0,
+    "seasonalCheckboxOptional": true
+  },
+  "publicationState": "live confirmed",
+  "httpVerification": {
+    "live": true,
+    "checkedAt": "2027-01-01T00:47:54.471Z",
+    "entry": "/assets/index-D2uheiE5.js",
+    "verified": [
+      {
+        "path": "/assets/index-D2uheiE5.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 780247,
+        "sha256": "84c1197ad21517b24a2f71855d5cff9c2f85ba742b6069f57de3f971a33833a9"
+      },
+      {
+        "path": "/assets/AdminSeo-C254BBYm.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 34612,
+        "sha256": "2ee523ca4210f09544a1db80a7fb6e0bf492468c626314dcc377d7e748f5e03b"
+      },
+      {
+        "path": "/assets/Apply-CDt9Q0Bq.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 20387,
+        "sha256": "7825be91f8dad3acca21b8edb2c3579f4fa7542b2c7aa5b43d677c25c63332ae"
+      },
+      {
+        "path": "/assets/BranchLandingPage-Chm8kHyD.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 11170,
+        "sha256": "59931e8a8bc94871ca50a7af50116bca88bce89c6b0d6d78acd8b9d9fdf01622"
+      },
+      {
+        "path": "/assets/Checkout-aIm82QXk.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 61434,
+        "sha256": "bed686e8df2425ffca298783d4933fcca2d04bdb65994d0fa9bceedb35fb4b32"
+      },
+      {
+        "path": "/assets/Contact-DMtDqXzS.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 8553,
+        "sha256": "dfd40041b2541f4d4fa91a18bba74efa4220f3bcf09b13a39817082c82939e93"
+      },
+      {
+        "path": "/assets/FreeTrial-CNqvLaVJ.css",
+        "status": 200,
+        "type": "text/css",
+        "bytes": 13489,
+        "sha256": "469216a9ea8c5910cb0ad84f0b8cfd737a78c72a6d9f02c2634140397dfe76f7"
+      },
+      {
+        "path": "/assets/FreeTrial-DiknGvyi.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 23379,
+        "sha256": "498f1e82ee62297db7fb327a64f887ea8623e3ce99e7718a1b504255c79c6f97"
+      },
+      {
+        "path": "/assets/FreeTrial-x0wzB7Hr.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 14430,
+        "sha256": "64d2478d09a7f564f63b02c7b099172e88333c7224d22d667cd2552428dea7fe"
+      },
+      {
+        "path": "/assets/LanguageEnquiryForm-4so6ugsp.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 23446,
+        "sha256": "6becd3826e4946171e67231b708093f78eee37e99b71060fb5e7cf6038657ec9"
+      },
+      {
+        "path": "/assets/PaidLandingPage-lGsgoPqj.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 140746,
+        "sha256": "1cb1544d6a5c56203ffafe2dc6e00e3b8ce72096a478b81693ad0536f61312f5"
+      },
+      {
+        "path": "/assets/Partnerships-CbjXrECw.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 22405,
+        "sha256": "c5a0eb6912ee30fd049eaa9d49130a6991fbac9110845b53cdd0865a74173d67"
+      },
+      {
+        "path": "/assets/leadService-D-Co22bp.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 12678,
+        "sha256": "d6d80ea952a5963febdfc313822a6d5eafb45024cfb349b2038af35cf54eb67d"
+      },
+      {
+        "path": "/assets/seo.worker-4EnlhAOa.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 1432040,
+        "sha256": "5238c35eb8c30858810ac87b5675d2ab3c117c961ea347021a1778b8cf79a589"
+      },
+      {
+        "path": "/seo-inventory.json",
+        "status": 200,
+        "type": "application/json",
+        "bytes": 1054056,
+        "sha256": "d6f0af20935e7b043ea865886dec06bd65364d378d119a9e3bc44b2dda89b046"
+      },
+      {
+        "path": "/public-seo-metadata.json",
+        "status": 200,
+        "type": "application/json",
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "path": "/seo-sitemap.json",
+        "status": 200,
+        "type": "application/json",
+        "bytes": 12136,
+        "sha256": "1b9bfa09f42c08afa8d4e747cf8a769eeb9005f4a90ad7ca6ce74247f0622e5d"
+      },
+      {
+        "path": "/christmas/index.html",
+        "status": 200,
+        "type": "text/html",
+        "bytes": 55362,
+        "sha256": "1ee473e7f95d016759d9de977cbc1091c9a94ea2c81ebe80e3cd2a2793a7e1f0"
+      },
+      {
+        "path": "/christmas/form-assets/lead-form-ciJ4x363.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 5605,
+        "sha256": "79328dc16a85120bc1a1810db37170e744666fb949405c344ee943f6b8b19ffe"
+      },
+      {
+        "path": "/christmas/form-assets/leadService-CiqGoDgK.js",
+        "status": 200,
+        "type": "application/x-javascript",
+        "bytes": 205511,
+        "sha256": "575fa411abbeb50b04aedc71a42cc86191995bcdf3cfe94ef83a193a6abbb684"
+      }
+    ],
+    "routes": [
+      {
+        "route": "/admin/seo",
+        "status": 200
+      },
+      {
+        "route": "/contact/",
+        "status": 200
+      },
+      {
+        "route": "/locations/victoria-james-bay/",
+        "status": 200
+      },
+      {
+        "route": "/free-trial/",
+        "status": 200
+      },
+      {
+        "route": "/apply/",
+        "status": 200
+      },
+      {
+        "route": "/checkout",
+        "status": 200
+      },
+      {
+        "route": "/partnerships/",
+        "status": 200
+      },
+      {
+        "route": "/multilingual-driving-lessons/",
+        "status": 200
+      },
+      {
+        "route": "/lp/road-test-assessment/",
+        "status": 200
+      }
+    ]
+  },
+  "relevantTestsPassed": 114,
+  "targetedLintPassed": true,
+  "browserVisualVerification": "not completed: browser connector unavailable and concurrent native browser activity",
+  "liveLeadOrPaymentSubmitted": false
+}
