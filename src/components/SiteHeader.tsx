@@ -678,7 +678,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         <nav className="space-y-1">{renderMobileNavItems(navItems)}</nav>
         <div className="mt-6 border-t border-white/15 pt-5">
           <Link
-            to="/apply"
+            to="/courses/make-your-own-class#product-location"
             onClick={() => {
               setMobileMenuOpen(false);
               setMobileDropdownState({});
@@ -849,7 +849,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/apply"
+              to="/courses/make-your-own-class#product-location"
               className={`${compactBookingButtonClass} ${showCompactBookingCta ? "inline-flex" : "hidden"}`}
             >
               Book your driving lesson
@@ -880,7 +880,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
             </Link>
             <div className={`${desktopActionShellBaseClass} ${showDesktopNav ? "flex" : "hidden"}`}>
               <Link
-                to="/apply"
+                to="/courses/make-your-own-class#product-location"
                 className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E6242A] px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#C41E23] xl:px-7 xl:text-sm"
               >
                 Book your driving lesson

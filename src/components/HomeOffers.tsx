@@ -1,3 +1,4 @@
+import { enquiryHref } from "@/lib/bookingNavigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -7,7 +8,7 @@ const offers = [
   {
     id: "trial",
     title: "Free trial lesson",
-    href: "/free-trial/",
+    href: "/free-trial/#trial-booking-title",
     price: "$0.00",
     image: "trial-natural",
     imageWidth: 1448,
@@ -16,7 +17,7 @@ const offers = [
   {
     id: "readiness",
     title: "Mock test",
-    href: "/policies/49-99-road-test-readiness-assessment/",
+    href: enquiryHref("mock-test-promotion"),
     price: "$49.99",
     image: "mock-test-natural",
     imageWidth: 1448,
@@ -34,7 +35,7 @@ const offers = [
   {
     id: "rental",
     title: "Road-test car rental",
-    href: "/policies/99-road-test-car-rental/",
+    href: enquiryHref("rental-promotion"),
     price: "$99",
     image: "rental-natural",
     imageWidth: 1448,

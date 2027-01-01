@@ -1,5 +1,6 @@
+import { useProductSelection } from "@/hooks/useProductSelection";
 import { ArrowRight, Check, MapPin, ShoppingCart } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
@@ -25,7 +26,7 @@ const ExtraProductPage = () => {
   const { addExtra } = useCart();
   const { toast } = useToast();
   const extra = slug ? optionalExtrasById[slug] : undefined;
-  const [selectedLocationId, setSelectedLocationId] = useState(officeLocation.id);
+  const { location: selectedLocationId, setLocation: setSelectedLocationId } = useProductSelection(`extra:${slug ?? ""}`);
 
   const selectedLocation = serviceLocationsById[selectedLocationId] ?? officeLocation;
   const relatedCourses = useMemo(

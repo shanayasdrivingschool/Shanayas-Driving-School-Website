@@ -57,7 +57,7 @@ export const useCheckoutSelection = () => {
             itemType: "package",
             productId: packageId,
             locationId,
-            quantity: 1,
+            quantity,
             customization: sanitizeCartEntryCustomization({ lessonDurationMinutes }),
           },
         ]);
@@ -69,7 +69,7 @@ export const useCheckoutSelection = () => {
 
       const customClassPlan =
         courseId === CUSTOM_CLASS_COURSE_ID ? readCustomClassPlan(courseId, locationId) : null;
-      const selectedQuantity = courseId === CUSTOM_CLASS_COURSE_ID ? quantity : 1;
+      const selectedQuantity = quantity;
       const customClassCustomization =
         customClassPlan && customClassPlan.quantity === selectedQuantity
           ? buildCustomClassCustomization(

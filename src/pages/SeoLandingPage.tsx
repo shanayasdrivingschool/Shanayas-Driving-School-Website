@@ -1,6 +1,7 @@
+import { contextualContentHref, pageBookingHref, selectionHref, validPricedLocation } from "@/lib/bookingNavigation";
 import { VehicleGallerySection } from "@/components/VehicleGallery";
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import PageNameSection from "@/components/PageNameSection";
 import { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
 import SiteFooter from "@/components/SiteFooter";
@@ -13,14 +14,15 @@ type SeoLandingPageProps = {
 };
 
 const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
+  const navigate = useNavigate();
   const page = seoLandingPagesById[pageId];
 
   if (!page) {
     return <NotFound />;
   }
 
-  const primaryHref = page.booking?.ctaHref ?? (page.id === "pricing" ? "/packages" : "/apply");
-  const secondaryHref = page.id === "pricing" ? "/contact" : "/courses";
+  const primaryHref = pageBookingHref(page.id, page.booking?.ctaHref);
+  const secondaryHref = page.id === "pricing" ? "#contact-enquiry" : selectionHref("/courses", { location: validPricedLocation(page.id.replace(/^driving-lessons-/, "")) || undefined });
   const primaryLabel = page.primaryCtaLabel ?? "Book a lesson";
   const secondaryLabel = page.secondaryCtaLabel ?? "View courses";
   const isInformationGuide = [
@@ -143,7 +145,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
                   <p className="mt-6 text-sm leading-relaxed text-slate-600">{page.serviceAreaNote}</p>
                 ) : null}
                 <Link
-                  to="/contact"
+                  to="#contact-enquiry"
                   className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#1d52a1] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#17488d]"
                 >
                   Ask about availability
@@ -190,7 +192,10 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
                 <h3 className="text-2xl font-black text-slate-900">{section.title}</h3>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">{section.body}</p>
                 {section.source ? (
-                  <a href={section.source.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-[#1d52a1] underline underline-offset-4">
+                  <a href={contextualContentHref(section.source.href, page.id)} target={section.source.href.startsWith("https://") ? "_blank" : undefined} rel="noopener noreferrer" onClick={(event) => {
+                    const href = contextualContentHref(section.source!.href, page.id);
+                    if ((href.startsWith("/") && !href.startsWith("//") || href.startsWith("?")) && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(href); }
+                  }} className="mt-3 inline-block text-sm font-semibold text-[#1d52a1] underline underline-offset-4">
                     {section.source.label}
                   </a>
                 ) : null}
@@ -249,7 +254,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
             <div>
               <h2 className="text-3xl font-black leading-tight text-[#1d52a1] sm:text-4xl">{page.booking.title}</h2>
               <p className="mt-5 leading-relaxed text-slate-600">{page.booking.body}</p>
-              <Link to={page.booking.ctaHref ?? "/apply"} className={`${siteCtaPrimaryClassName} mt-6`}>{page.booking.ctaLabel ?? "Enquire about a lesson"}</Link>
+              <Link to={primaryHref} className={`${siteCtaPrimaryClassName} mt-6`}>{page.booking.ctaLabel ?? "Enquire about a lesson"}</Link>
             </div>
             <div>
               <h3 className="text-xl font-bold text-slate-900">Details to discuss before booking</h3>
@@ -264,7 +269,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-[#1d52a1]">
                 <Link to="/payment-plan-options" className="underline underline-offset-4">View payment plans</Link>
                 <Link to="/policies" className="underline underline-offset-4">Read our policies</Link>
-                <Link to="/contact" className="underline underline-offset-4">Contact us</Link>
+                <Link to="#contact-enquiry" className="underline underline-offset-4">Contact us</Link>
               </div>
               {page.bookingSource ? (
                 <p className="mt-5 text-sm text-slate-600">

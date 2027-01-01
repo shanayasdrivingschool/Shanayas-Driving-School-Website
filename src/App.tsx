@@ -1,3 +1,4 @@
+import PublicRedirect from "@/components/PublicRedirect";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -128,7 +129,7 @@ const App = () => (
                 <Route path="/parking-simulator" element={<ParkingSimulator />} />
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/driving-lessons" element={<SeoLandingPage pageId="driving-lessons" />} />
-                <Route path="/driving-lessons-langford" element={<Navigate to="/locations/langford/" replace />} />
+                <Route path="/driving-lessons-langford" element={<PublicRedirect to="/locations/langford/" />} />
                 <Route path="/locations/langford" element={<BranchLandingPage branchId="langford" />} />
                 <Route path="/locations/victoria-james-bay" element={<BranchLandingPage branchId="victoria-james-bay" />} />
                 <Route path="/driving-lessons-sidney" element={<SeoLandingPage pageId="driving-lessons-sidney" />} />
@@ -179,7 +180,7 @@ const App = () => (
                 <Route path="/packages/:slug" element={<PackageProductPage />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/newcomers-guide" element={<Navigate to="/blog/newcomers-guide-bc/" replace />} />
+                <Route path="/newcomers-guide" element={<PublicRedirect to="/blog/newcomers-guide-bc/" />} />
                 <Route path="/knowledge-test-practice" element={<KnowledgeTestPractice />} />
                 <Route path="/knowledge-test-guide" element={<KnowledgeTestGuide />} />
                 <Route path="/policies" element={<Policies />} />
@@ -198,7 +199,7 @@ const App = () => (
                 <Route path="/blog" element={<Blog />} />
                 <Route
                   path="/blog/how-to-pass-driving-test-victoria-bc"
-                  element={<Navigate to="/blog/pass-road-test/" replace />}
+                  element={<PublicRedirect to="/blog/pass-road-test/" />}
                 />
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/authors/:slug" element={<AuthorProfile />} />

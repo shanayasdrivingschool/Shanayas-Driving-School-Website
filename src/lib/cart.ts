@@ -1,3 +1,4 @@
+import { selectionHref } from "@/lib/bookingNavigation";
 import { isRoadTestService } from "@/lib/roadTestBooking";
 import type { CourseCatalogItem } from "@/data/courseCatalog";
 import { courseCatalogById } from "@/data/courseCatalog";
@@ -277,7 +278,7 @@ export const buildCartItem = (entry: CartEntry): CartItem | null => {
       secondaryMetricValue: isTestPackage ? "Demo checkout" : `${includedCourses.length} course items`,
       secondaryMetricDetail: isTestPackage ? "Temporary package for payment testing." : "Structured package plan.",
       levelLabel: isTestPackage ? "Test package" : "Structured package",
-      editHref: `/packages/${pkg.id}`,
+      editHref: selectionHref(`/packages/${pkg.id}`, { location: location.id, duration: lessonDurationMinutes, quantity: entry.quantity }, "#product-location"),
       customization: entry.customization,
     };
   }
@@ -307,7 +308,7 @@ export const buildCartItem = (entry: CartEntry): CartItem | null => {
       secondaryMetricValue: "Road test support",
       secondaryMetricDetail: "Optional extra",
       levelLabel: "Optional extra",
-      editHref: `/extras/${extra.id}`,
+      editHref: selectionHref(`/extras/${extra.id}`, { location: location.id, quantity: entry.quantity }, "#extra-location"),
     };
   }
 
@@ -387,7 +388,7 @@ export const buildCartItem = (entry: CartEntry): CartItem | null => {
     secondaryMetricDetail: course.level,
     levelLabel: course.level,
     deliveryFormat: course.deliveryFormat,
-    editHref: isRoadTestService(course.id) ? `/courses/${course.id}?${new URLSearchParams({ location: location.id, ...(lessonDurationMinutes ? { duration: String(lessonDurationMinutes) } : {}), ...(addOnLessonCount ? { lessons: String(addOnLessonCount) } : {}) })}` : `/courses/${course.id}`,
+    editHref: selectionHref(`/courses/${course.id}`, { location: location.id, duration: lessonDurationMinutes, quantity: entry.quantity, lessons: addOnLessonCount }, "#product-location"),
     customization,
   };
 };

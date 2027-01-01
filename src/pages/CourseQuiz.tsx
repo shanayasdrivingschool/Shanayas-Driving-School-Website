@@ -1,3 +1,4 @@
+import { PACKAGE_BUILDER_HREF } from "@/lib/bookingNavigation";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, CarFront, CheckCircle2, ChevronLeft, GraduationCap, RotateCcw, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -678,13 +679,13 @@ const CourseQuiz = () => {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
-                  to="/apply"
+                  to={visibleRecommendation.primaryRecommendations[0] ? `/courses/${visibleRecommendation.primaryRecommendations[0].id}#product-location` : "/contact#contact-enquiry"}
                   className="inline-flex items-center justify-center rounded-full bg-[#E6242A] px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C41E23]"
                 >
                   Book your driving lesson
                 </Link>
                 <Link
-                  to="/packages#custom-package-builder"
+                  to={PACKAGE_BUILDER_HREF}
                   className="inline-flex items-center justify-center rounded-full border-2 border-[#1d52a1] px-8 py-3 text-sm font-bold text-[#1d52a1] transition-colors hover:bg-[#1d52a1] hover:text-white"
                 >
                   Build My Own Package

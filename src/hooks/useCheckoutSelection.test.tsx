@@ -25,3 +25,11 @@ it.each([[60, 120, 126], [90, 99, 103.95]])("keeps mock %i-minute price and tax 
   expect(result.current.activeItems[0]).toMatchObject({price, sessionDetail:`1 x ${duration} min class`});
   expect(result.current.total).toBe(total);
 });
+
+it.each([["package", "fresh-start"], ["course", "parking-course"]])("keeps quantity and configuration when a %s is edited and returned to checkout", (type, id) => {
+  const wrapper = ({ children }: { children: ReactNode }) => <MemoryRouter initialEntries={[`/checkout?${type}=${id}&location=victoria&quantity=2&duration=60`]}>{children}</MemoryRouter>;
+  const { result } = renderHook(useCheckoutSelection, { wrapper });
+  expect(result.current.activeItems[0]).toMatchObject({ productId: id, locationId: "victoria", quantity: 2, customization: { lessonDurationMinutes: 60 } });
+  expect(result.current.activeItems[0].editHref).toContain("quantity=2");
+  expect(result.current.activeItems[0].editHref).toContain("duration=60");
+});

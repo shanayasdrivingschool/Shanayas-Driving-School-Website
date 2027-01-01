@@ -1,6 +1,7 @@
+import { selectionHref, validPricedLocation } from "@/lib/bookingNavigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, CarFront, GraduationCap, Minus, Plus, Trash2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "@/components/cart/CartProvider";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
@@ -8,7 +9,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/components/ui/use-toast";
 import type { CourseCatalogItem } from "@/data/courseCatalog";
-import { officeLocation } from "@/data/serviceLocations";
+import { officeLocation, serviceLocationsById } from "@/data/serviceLocations";
 import { COURSE_IMAGE_SIZES, getResponsiveImage } from "@/data/responsiveImages";
 import { usePublicCourses } from "@/hooks/usePublicCourses";
 import { getCartItemKey } from "@/lib/cart";
@@ -69,12 +70,14 @@ const courseFaqs = [
 
 const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority: boolean }) => {
   const image = getResponsiveImage(course.image);
+  const [params] = useSearchParams();
+  const location = serviceLocationsById[validPricedLocation(params.get("location"))] ?? officeLocation;
   const { addCourse, items, removeItem, updateQuantity } = useCart();
   const { toast } = useToast();
   const isBlue = course.tone.includes("202121");
   const DeliveryIcon =
     course.deliveryFormat === "In-class" ? GraduationCap : course.deliveryFormat === "In-class + In-car" ? BookOpen : CarFront;
-  const courseEntryKey = getCartItemKey("course", course.id, officeLocation.id);
+  const courseEntryKey = getCartItemKey("course", course.id, location.id);
   const courseQuantity = items.find((item) => item.key === courseEntryKey)?.quantity ?? 0;
   const viewCourseClassName = isBlue
     ? "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-xs font-bold text-[#1d52a1] transition-colors hover:bg-white/90 sm:px-7 sm:text-sm"
@@ -90,10 +93,10 @@ const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority:
     : "inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border-2 border-[#1d52a1] px-5 py-3 text-xs font-bold text-[#1d52a1] transition-colors hover:bg-[#1d52a1] hover:text-white sm:px-7 sm:text-sm";
 
   const handleAddCourse = () => {
-    addCourse({ courseId: course.id, locationId: officeLocation.id });
+    addCourse({ courseId: course.id, locationId: location.id });
     toast({
       title: "Course added to cart",
-      description: `${course.title} was added for ${officeLocation.name}.`,
+      description: `${course.title} was added for ${location.name}.`,
     });
   };
 
@@ -147,7 +150,7 @@ const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority:
 
         <div className="mt-auto pt-6 responsive-cta-row">
           <Link
-            to={`/courses/${course.id}`}
+            to={selectionHref(`/courses/${course.id}`, { location: location.id })}
             aria-label={`Open ${course.title}`}
             className={viewCourseClassName}
           >

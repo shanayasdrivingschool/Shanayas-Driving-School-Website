@@ -1,3 +1,4 @@
+import { selectionHref } from "@/lib/bookingNavigation";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
 import { consultationCourses } from "@/data/consultationCourses";
@@ -215,7 +216,7 @@ const PackageCards = ({ config, tracking }: { config: PaidLandingPageConfig; tra
               </ul></details>
               {id === "lesson-road-test-prep-course" && <p className="mt-4 text-xs leading-relaxed text-slate-500">Optional 60-minute practice lessons: {formatCoursePrice(getCourseAddOnLessonPrice(course))} CAD + GST each. The package already includes one hour of preparation. Confirm test-centre coverage and pickup arrangements in your written quote.</p>}
               <div className="mt-auto grid gap-1 pt-5">
-                <Link to={`/courses/${id}`} onClick={() => pushLandingCtaClick(tracking, "Book Your Course Now", `product-${id}`)} className={primaryButton}>Book Your Course Now <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link to={selectionHref(`/courses/${id}`, { location: config.id === "victoria" ? "victoria" : undefined }, "#product-location")} onClick={() => pushLandingCtaClick(tracking, "Book Your Course Now", `product-${id}`)} className={primaryButton}>Book Your Course Now <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             </article>
           );

@@ -77,7 +77,7 @@ describe("shared contact form", () => {
     expect(mocks.invoke).toHaveBeenCalledWith("submit-lead", { body: expect.objectContaining({
       lead_type: "contact", full_name: "Alex Example", email: "alex@example.com", phone: "250-555-0123",
       source_page: "/driving-lessons-colwood", captcha_provider: "turnstile", captcha_token: "test-token",
-      payload: expect.objectContaining({ message: "Free consultation requested. Course interest: Road Test Package.", client_lead_id: expect.any(String) }),
+      payload: expect.objectContaining({ message: "Free consultation requested. Course interest: Road Test Package. Enquiry context: Preferred area: Colwood. Availability and final booking terms require confirmation.", client_lead_id: expect.any(String) }),
     }) });
     expect(mocks.stored).toHaveBeenCalledTimes(1);
   });

@@ -212,7 +212,7 @@ const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
               <Link to="/contact">Contact</Link>
             </li>
             <li>
-              <Link to="/apply">Book Lessons</Link>
+              <Link to="/courses/make-your-own-class#product-location">Book Lessons</Link>
             </li>
             <li>
               <Link to="/free-trial/">Free Trial Lesson</Link>

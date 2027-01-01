@@ -426,7 +426,7 @@ const Faq = () => {
               Contact us
             </Link>
             <Link
-              to="/apply"
+              to="/courses/make-your-own-class#product-location"
               className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-slate-300 px-7 text-sm font-semibold text-slate-900 transition-colors duration-200 hover:border-slate-900"
             >
               Book a lesson

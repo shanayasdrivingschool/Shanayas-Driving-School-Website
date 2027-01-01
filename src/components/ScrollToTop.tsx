@@ -1,23 +1,42 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const previousPath = useRef<string>();
 
   useEffect(() => {
-    if (hash) {
-      const element = document.getElementById(hash.slice(1));
-
-      if (element) {
-        requestAnimationFrame(() => {
-          element.scrollIntoView({ block: "start" });
+    const changedPage = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    if (!hash) { if (changedPage) window.scrollTo(0, 0); return; }
+    let id: string;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    let frame = 0;
+    let settled = false;
+    const jump = () => {
+      const target = document.getElementById(id);
+      if (!target || settled || frame) return;
+      // Lazy routes mount after the location changes. Wait for their layout too.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (!target.isConnected) return;
+          settled = true;
+          observer.disconnect();
+          const margin = Math.max(112, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+          window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin), behavior: "auto" });
+          const focus = target.matches("h1,h2,h3,input,select,textarea,button,a") ? target : target.querySelector<HTMLElement>("h1,h2,h3,input,select,textarea,button,a") ?? target;
+          if (!focus.matches("input,select,textarea,button,a,[tabindex]")) focus.setAttribute("tabindex", "-1");
+          focus.focus({ preventScroll: true });
         });
-        return;
-      }
-    }
-
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
+      });
+    };
+    const observer = new MutationObserver(jump);
+    observer.observe(document.body, { childList: true, subtree: true });
+    jump();
+    const timeout = window.setTimeout(() => observer.disconnect(), 10000);
+    return () => { observer.disconnect(); clearTimeout(timeout); cancelAnimationFrame(frame); };
+  }, [pathname, hash, key]);
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) {

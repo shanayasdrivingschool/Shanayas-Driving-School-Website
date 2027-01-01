@@ -1,4 +1,5 @@
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
+import { bookingEnquiryContext } from "@/lib/bookingEnquiryContext";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getCaptchaVerification } from "@/lib/captcha";
@@ -18,7 +19,12 @@ type ContactTracking = { landingPageId?: string; landingVariant?: string };
 
 function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant }: { sourcePage: string; stacked: boolean } & ContactTracking) {
   const id = useId();
-  const [values, setValues] = useState(initialValues);
+  const { search } = useLocation();
+  const context = bookingEnquiryContext(sourcePage, search);
+  const [values, setValues] = useState(() => ({ ...initialValues, course: context.selectedCourse }));
+  useEffect(() => {
+    if (context.selectedCourse) setValues(current => current.course ? current : { ...current, course: context.selectedCourse });
+  }, [context.selectedCourse]);
   const [step, setStep] = useState(1);
   const [errors, setErrors] = useState<Errors>({});
   const [marketingConsent, setMarketingConsent] = useState(false);
@@ -59,7 +65,7 @@ function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant 
       await submitContactLead({
         fullName: values.fullName.trim(),
         email: values.email.trim(), phone: values.phone.trim(),
-        message: `Free consultation requested. Course interest: ${values.course}.`,
+        message: `Free consultation requested. Course interest: ${values.course}.${context.message}`,
         marketingConsent,
         sourcePage, leadId: leadId.current, landingPageId, landingVariant,
         captchaProvider: captcha.provider ?? undefined,

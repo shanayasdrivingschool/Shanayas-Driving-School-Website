@@ -90,7 +90,7 @@ const Contact = () => {
       </section>
 
       {/* â”€â”€â”€ 3. Contact Details + Form (side by side) â”€â”€â”€ */}
-      <section className="bg-[#F2F2F2] py-16 sm:py-20">
+      <section id="contact-enquiry" className="bg-[#F2F2F2] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-center text-6xl font-black text-gray-300/80 sm:text-7xl lg:text-8xl">Connect</p>
           <h2 className="text-center text-3xl font-black text-[#1d52a1] sm:text-4xl md:text-5xl">Get In Touch</h2>

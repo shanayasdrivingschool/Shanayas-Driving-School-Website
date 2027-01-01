@@ -1,3 +1,4 @@
+import { PACKAGE_BUILDER_HREF, selectionHref } from "@/lib/bookingNavigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -739,12 +740,12 @@ const Packages = () => {
             eyebrow=""
             description=""
             action={
-              <a
-                href="#custom-package-builder"
+              <Link
+                to={PACKAGE_BUILDER_HREF}
                 className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#1d52a1] px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-[#17488d]"
               >
                 Start building
-              </a>
+              </Link>
             }
           />
         </div>
@@ -1019,7 +1020,12 @@ const Packages = () => {
                         ) : null}
 
                         <Link
-                          to="/courses"
+                          to={selectionHref(`/courses/${selectedCustomCourses[0]?.id ?? availableCustomCourses[0]?.id ?? "make-your-own-class"}`, { location: selectedCustomLocation.id })}
+                          onClick={(event) => {
+                            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            setActiveDetailCourseId(selectedCustomCourses[0]?.id ?? availableCustomCourses[0]?.id ?? null);
+                          }}
                           className="mx-auto mt-4 flex w-fit items-center justify-center rounded-full border-2 border-[#1d52a1] px-7 py-3 text-sm font-bold text-[#1d52a1] transition-colors hover:bg-[#1d52a1] hover:text-white sm:mx-0"
                         >
                           View Course Details
@@ -1288,7 +1294,7 @@ const Packages = () => {
                   {selectedCourseIds.includes(activeDetailCourse.id) ? "Review plan" : "Add to plan"}
                 </button>
                 <Link
-                  to={`/courses/${activeDetailCourse.id}`}
+                  to={selectionHref(`/courses/${activeDetailCourse.id}`, { location: selectedCustomLocation.id })}
                   className="inline-flex flex-1 items-center justify-center rounded-full border-2 border-[#1d52a1] px-6 py-3 text-sm font-bold text-[#1d52a1] transition-colors hover:bg-[#1d52a1] hover:text-white"
                 >
                   Open full course page

@@ -1,3 +1,5 @@
+import { useProductSelection } from "@/hooks/useProductSelection";
+import { selectionHref } from "@/lib/bookingNavigation";
 import RoadTestEnquiry from "@/components/RoadTestEnquiry";
 import { useRoadTestSelection } from "@/hooks/useRoadTestSelection";
 import { formatCad, isRoadTestService, roadTestQuote, roadTestServices, type RoadTestServiceId } from "@/lib/roadTestBooking";
@@ -29,7 +31,7 @@ import { useToast } from "@/hooks/use-toast";
 import { officeLocation, serviceLocations, serviceLocationsById, roadTestLocationOptions } from "@/data/serviceLocations";
 import { clearCheckoutPaymentSession } from "@/lib/checkoutPaymentSession";
 import { sanitizeCartEntryCustomization } from "@/lib/cart";
-import { buildCustomClassCustomization, writeCustomClassPlan } from "@/lib/customClassPlan";
+import { buildCustomClassCustomization, readCustomClassPlan, writeCustomClassPlan } from "@/lib/customClassPlan";
 import NotFound from "@/pages/NotFound";
 
 const CUSTOM_CLASS_COURSE_ID = "make-your-own-class";
@@ -48,12 +50,10 @@ const CourseProductPage = () => {
     [courses],
   );
   const course = slug ? courseById[slug] : undefined;
-  const [selectedLocationId, setSelectedLocationId] = useState(officeLocation.id);
-  const [selectedClassCount, setSelectedClassCount] = useState(1);
-  const [selectedLessonDurationOverride, setSelectedLessonDurationOverride] =
-    useState<LessonDurationMinutes | null>(null);
-  const [selectedAddOnLessonCount, setSelectedAddOnLessonCount] = useState(0);
-  const [learningObjective, setLearningObjective] = useState("");
+  const selection = useProductSelection(`course:${slug ?? ""}`);
+  const { location: selectedLocationId, setLocation: setSelectedLocationId, quantity: selectedClassCount, setQuantity: setSelectedClassCount, duration: selectedLessonDurationOverride, setDuration: setSelectedLessonDurationOverride, lessons: selectedAddOnLessonCount, setLessons: setSelectedAddOnLessonCount } = selection;
+  const [learningObjective, setLearningObjective] = useState(() => readCustomClassPlan(slug ?? "", selectedLocationId)?.learningObjective ?? "");
+  useEffect(() => { setLearningObjective(readCustomClassPlan(slug ?? "", selectedLocationId)?.learningObjective ?? ""); }, [slug, selectedLocationId]);
 
   const roadSelection = useRoadTestSelection(slug ?? "");
   const isRoadCourse = isRoadTestService(slug ?? "");
@@ -155,9 +155,7 @@ const CourseProductPage = () => {
       location: selectedLocation.id,
     });
 
-    if (isCustomClassCourse) {
-      searchParams.set("quantity", String(selectedClassCount));
-    }
+    searchParams.set("quantity", String(selectedClassCount));
 
     if (selectedLessonDuration) {
       searchParams.set("duration", String(selectedLessonDuration));
@@ -189,7 +187,7 @@ const CourseProductPage = () => {
       id: pkg.id,
       title: pkg.title,
       description: pkg.description,
-      href: `/packages/${pkg.id}`,
+      href: selectionHref(`/packages/${pkg.id}`, { location: selectedLocation.id }),
       meta: `${pkg.includedCourseIds.length} course items`,
     }));
   const browsePackages =
@@ -199,7 +197,7 @@ const CourseProductPage = () => {
           id: pkg.id,
           title: pkg.title,
           description: pkg.description,
-          href: `/packages/${pkg.id}`,
+          href: selectionHref(`/packages/${pkg.id}`, { location: selectedLocation.id }),
           meta: `${pkg.includedCourseIds.length} course items`,
         }));
 
@@ -404,7 +402,7 @@ const CourseProductPage = () => {
         title: item.title,
         description: item.description,
         meta: `${item.level} | ${item.detail}`,
-        href: `/courses/${item.id}`,
+        href: selectionHref(`/courses/${item.id}`, { location: selectedLocation.id }),
       }))}
       browseSectionTitle="Packages that include this course"
       browseItems={browsePackages}

@@ -130,7 +130,7 @@ describe("paid landing callbacks", () => {
     render(<MemoryRouter initialEntries={[config.path]}><PaidLandingPage pageId={config.id} /></MemoryRouter>);
     const links = screen.getAllByRole("link", { name: "Book Your Course Now" });
     expect(links).toHaveLength(config.products.length);
-    links.forEach((link, index) => expect(link).toHaveAttribute("href", `/courses/${config.products[index].id}`));
+    links.forEach((link, index) => expect(link).toHaveAttribute("href", `/courses/${config.products[index].id}${config.id === "victoria" ? "?location=victoria" : ""}#product-location`));
     fireEvent.click(links[0]);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(window.dataLayer.filter((event: { event?: string }) => event.event === "callback_open")).toHaveLength(0);

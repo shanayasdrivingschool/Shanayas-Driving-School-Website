@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useProductSelection } from "@/hooks/useProductSelection";
+import { selectionHref } from "@/lib/bookingNavigation";
+import { useMemo } from "react";
 import { useParams } from "react-router-dom";
 import ProductDetailTemplate from "@/components/ProductDetailTemplate";
 import { createPackageLocationPricing, isCourseLessonDurationSelectable } from "@/data/coursePricing";
 import { packageCatalog, packageCatalogById } from "@/data/packageCatalog";
-import type { LessonDurationMinutes } from "@/data/productTypes";
 import { usePublicCourses } from "@/hooks/usePublicCourses";
 import { officeLocation, serviceLocations, serviceLocationsById } from "@/data/serviceLocations";
 import NotFound from "@/pages/NotFound";
@@ -17,8 +18,9 @@ const PackageProductPage = () => {
     () => Object.fromEntries(courses.map((course) => [course.id, course])) as Record<string, (typeof courses)[number]>,
     [courses],
   );
-  const [selectedLocationId, setSelectedLocationId] = useState(officeLocation.id);
-  const [selectedLessonDuration, setSelectedLessonDuration] = useState<LessonDurationMinutes>(90);
+  const selection = useProductSelection(`package:${slug ?? ""}`, 90);
+  const { location: selectedLocationId, setLocation: setSelectedLocationId, setDuration: setSelectedLessonDuration } = selection;
+  const selectedLessonDuration = selection.duration ?? 90;
 
   if (!product) {
     return <NotFound />;
@@ -35,6 +37,7 @@ const PackageProductPage = () => {
   const checkoutParams = new URLSearchParams({
     package: product.id,
     location: selectedLocation.id,
+    quantity: String(selection.quantity),
   });
 
   if (canSelectLessonDuration) {
@@ -46,7 +49,7 @@ const PackageProductPage = () => {
       id: item.id,
       title: item.title,
       description: item.description,
-      href: `/packages/${item.id}`,
+      href: selectionHref(`/packages/${item.id}`, { location: selectedLocation.id }),
       meta: `${item.includedCourseIds.length} course items`,
     }));
 
@@ -105,7 +108,7 @@ const PackageProductPage = () => {
         title: course.title,
         description: course.description,
         meta: `${course.level} | ${course.detail}`,
-        href: `/courses/${course.id}`,
+        href: selectionHref(`/courses/${course.id}`, { location: selectedLocation.id, duration: selectedLessonDuration }),
       }))}
       browseSectionTitle="Compare other package options"
       browseItems={otherPackages}
@@ -115,7 +118,7 @@ const PackageProductPage = () => {
       }}
       secondaryCta={{
         label: "Contact us",
-        href: "/contact",
+        href: `?${new URLSearchParams({ location: selectedLocation.id, package: product.id })}#contact-enquiry`,
       }}
     />
   );

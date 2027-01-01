@@ -51,7 +51,7 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
             {branch.lessonGuide.lessonSteps?.map(step => <li key={step.title}><h3 className="inline text-xl font-bold">{step.title}</h3><p className="mt-3 leading-relaxed text-slate-600">{step.body}</p></li>)}
           </ol>
           <div className="mt-8 flex flex-wrap gap-5 font-semibold text-[#1d52a1]">
-            <Link to="/courses" className="underline">View courses</Link>
+            <Link to={`/courses?location=${branchId === "victoria-james-bay" ? "victoria" : "langford"}`} className="underline">View courses</Link>
             <Link to="/payment-plan-options" className="underline">View payment plans</Link>
             <Link to="/policies/student-service-and-road-test-policy" className="underline">Pickup and drop-off policy</Link>
           </div>

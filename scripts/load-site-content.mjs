@@ -94,6 +94,7 @@ export const loadSiteContent = async () => {
     const { roadTestAssessment } = await server.ssrLoadModule("/src/data/roadTestAssessment.ts");
     const { freeTrialPage } = await server.ssrLoadModule("/src/data/freeTrialPage.ts");
     const branchData = await server.ssrLoadModule("/src/data/branchLocations.ts");
+    const { pageBookingHref, contextualContentHref } = await server.ssrLoadModule("/src/lib/bookingNavigation.ts");
     const renderedCodePosts = activeBlogPosts.map((post) => [
       post.slug,
       {
@@ -216,12 +217,12 @@ export const loadSiteContent = async () => {
             benefits: page.benefits ?? [],
             lessonStepsTitle: page.lessonStepsTitle,
             lessonSteps: page.lessonSteps ?? [],
-            booking: page.booking,
+            booking: page.booking ? { ...page.booking, ctaHref: pageBookingHref(page.id, page.booking.ctaHref).replace(/^\?/, "/contact?") } : undefined,
             bookingSource: page.bookingSource,
             heroDescription: page.heroDescription,
             heroImage: page.heroImage,
             intro: page.intro ?? [],
-            sections: page.sections ?? [],
+            sections: (page.sections ?? []).map(section => ({ ...section, source: section.source ? { ...section.source, href: contextualContentHref(section.source.href, page.id).replace(/^\?/, "/contact?") } : undefined })),
             serviceAreaTitle: page.serviceAreaTitle,
             serviceAreas: page.serviceAreas ?? [],
             testimonial: page.testimonial,
