@@ -1,6 +1,6 @@
 # Google review refresh — January 2, 2027
 
-Publication state: **implemented locally**; release verification in progress.
+Publication state: **live confirmed** on January 2, 2027 (Asia/Karachi).
 
 Scope: eight paid landing page families and their variants. Shared aggregate data is in `src/data/beginnerCourseLanding.ts`; selected testimonial excerpts are in `src/data/googleReviews.ts`.
 
@@ -27,6 +27,10 @@ Only complete visible sentences are used, with omissions marked; truncated sente
 
 ## Proportionate verification
 
-43 existing paid landing page/variant tests passed, including all eight page families, carousel counts and enquiry controls. TypeScript passed. Production build and scoped ESLint passed. Built review data includes 61 reviews at 4.9/5 and the two excerpts. The deployment overlay changes 150 files and adds 182 hashed assets, with no deletions. Comparable HTML metadata and critical routing/robots/sitemap files remain unchanged. No new manual mobile rendering check was completed because the user was actively using Chrome; existing component tests pass and layout classes are unchanged. Publication verification pending. Layout classes remain unchanged. This is a focused review-data update, not a full-page editorial or instructor review.
+43 existing paid landing page/variant tests passed, including all eight page families, carousel counts and enquiry controls. TypeScript passed. Production build and scoped ESLint passed. Built review data includes 61 reviews at 4.9/5 and the two excerpts. The deployment overlay changes 150 files and adds 182 hashed assets, with no deletions. Comparable HTML metadata and critical routing/robots/sitemap files remain unchanged. No new manual mobile rendering check was completed because the user was actively using Chrome; existing component tests pass and layout classes are unchanged. Live HTTP verification passed for all eight landing pages and all 182 added assets: 190/190 exact byte matches to the tested build. Layout classes remain unchanged. This is a focused review-data update, not a full-page editorial or instructor review.
 
 Content readiness: **Ready** for the verified aggregate and explicitly labelled excerpts. Full review feed, exact new-review dates and individual permalinks remain unavailable and are not claimed.
+
+## Release
+
+Source commit: `aa7c2fde`. Deployment commit: `e009c10f`. Published together with an atomic push to `main` and `public_html`. No real enquiry, payment or customer email was submitted. Rollback: revert `e009c10f` on the production branch and push the revert normally. Live verification evidence: `docs/google-reviews-live-checks-20270102.json`.
