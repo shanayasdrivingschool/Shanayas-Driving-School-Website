@@ -1,0 +1,1110 @@
+{
+  "publicationState": "live confirmed",
+  "verifiedAt": "2027-01-01T20:19:46.501133+00:00",
+  "url": "https://www.shanayasdrivingschool.com/",
+  "sourceCommit": "42d67c789cfbddde41e9563395dfad1a12265cb4",
+  "deploymentCommit": "602a255cce1e9b132dcf028c144ece3d34fc49c8",
+  "sourceBaseline": "82d91588",
+  "rollbackDeployment": "b4c307bd35eb7361b8ff6e2b7e6d9f68f885f04b",
+  "scope": "Routing-only release applied to the current production source in an isolated checkout; unrelated shared-workspace changes excluded.",
+  "sourceAndTestFiles": 34,
+  "deploymentFilesChangedOrAdded": 329,
+  "deploymentFilesDeleted": 0,
+  "stylesheetsChangedOrAdded": 0,
+  "uiSignatureFilesUnchanged": 20,
+  "unchangedDeploymentFiles": [
+    ".htaccess",
+    "robots.txt",
+    "sitemap.xml",
+    "public-seo-metadata.json",
+    "parking-simulator/index.html",
+    "christmas/index.html"
+  ],
+  "validation": {
+    "targetedTestsPassed": 82,
+    "testFiles": 9,
+    "testRunNote": "Initial concurrent build/test run hit timeouts; both affected suites (49 tests) passed serially after the build, alongside the 33 tests already passed.",
+    "productionBuildPassed": true,
+    "staticRoutes": 149,
+    "blogPosts": 40,
+    "builtModuleAndPreloadReferencesVerified": 1762,
+    "fullProjectTypeCheck": "Not repeated for this release; previously reported unrelated errors remain.",
+    "localReleaseBrowserChecksPassed": true,
+    "liveBrowserChecksPassed": true,
+    "liveBrowserWidths": [
+      390,
+      1440
+    ],
+    "liveBrowserChecks": [
+      {
+        "width": 390,
+        "builder": {
+          "top": 237.640625,
+          "focus": "Make Your Own Package",
+          "href": "/packages#custom-package-builder"
+        }
+      },
+      {
+        "width": 390,
+        "configured": {
+          "location": "Victoria",
+          "selected": [
+            "60-minute class"
+          ],
+          "checkout": "/checkout?package=fresh-start&location=victoria&quantity=2&duration=60"
+        }
+      },
+      {
+        "width": 390,
+        "editAndRefresh": "passed"
+      },
+      {
+        "width": 390,
+        "offerEnquiry": "contact form loaded; no submission"
+      },
+      {
+        "width": 390,
+        "inPlaceOfferEnquiry": "passed"
+      },
+      {
+        "width": 390,
+        "parkingEdit": "passed"
+      },
+      {
+        "width": 1440,
+        "builder": {
+          "top": 178.953125,
+          "focus": "Make Your Own Package",
+          "href": "/packages#custom-package-builder"
+        }
+      },
+      {
+        "width": 1440,
+        "configured": {
+          "location": "Victoria",
+          "selected": [
+            "60-minute class"
+          ],
+          "checkout": "/checkout?package=fresh-start&location=victoria&quantity=2&duration=60"
+        }
+      },
+      {
+        "width": 1440,
+        "editAndRefresh": "passed"
+      },
+      {
+        "width": 1440,
+        "offerEnquiry": "contact form loaded; no submission"
+      },
+      {
+        "width": 1440,
+        "inPlaceOfferEnquiry": "passed"
+      },
+      {
+        "width": 1440,
+        "parkingEdit": "passed"
+      },
+      {
+        "width": 1440,
+        "builderDetails": "existing dialog opened; selection page retained"
+      }
+    ],
+    "thirdPartyRequestsBlocked": true,
+    "expectedBlockedServiceErrors": [
+      "Stripe.js could not load because third-party requests were deliberately blocked"
+    ],
+    "liveLeadOrPaymentSubmitted": false
+  },
+  "httpVerification": {
+    "checkedAt": "2027-01-01T20:17:29.937Z",
+    "publicationState": "live assets confirmed",
+    "entry": "/assets/index-CgkTmSUZ.js",
+    "assets": [
+      {
+        "path": "/assets/AdminLogin-t0kURm2h.js",
+        "status": 200,
+        "sha256": "4fa065275f66da9d2a55a006f550a215e58b7f9ea80351f220aaebd0f98a0006"
+      },
+      {
+        "path": "/assets/AnimatedSection-BS8wYY2A.js",
+        "status": 200,
+        "sha256": "a742f8c4ba27929cfdd8f971520c2844d5e472cc3eeb0a5a142aaf41ca184f50"
+      },
+      {
+        "path": "/assets/map-pin-CkBPqGDu.js",
+        "status": 200,
+        "sha256": "6dcb7b430e30c3619c3f6029e11a398b14d21ce11b18ce7131661a913d0daa9a"
+      },
+      {
+        "path": "/assets/chevron-right-BvZqVtf0.js",
+        "status": 200,
+        "sha256": "30848e90c8333aa597f3be2df7dfa0e1d38e9e06f5594a9c49b887d4e32e4543"
+      },
+      {
+        "path": "/assets/AdminCourses-DnJ-vBEj.js",
+        "status": 200,
+        "sha256": "3f8c724dbb769deb2d020c5261442937cead3733e4f7656c7cb4d6b530d0cf7b"
+      },
+      {
+        "path": "/assets/BadRequest-DVj3ycN7.js",
+        "status": 200,
+        "sha256": "7e84f0f74e33010b97c4c79c381f20711e76861fd8bf0d6ad12935ab8c38d6d2"
+      },
+      {
+        "path": "/assets/switch-okpoSKiU.js",
+        "status": 200,
+        "sha256": "0584990c6a31a62906b2d4558a97d17c1a273e31ef484685a71eb5cd60a87542"
+      },
+      {
+        "path": "/assets/phone-nWGr66dP.js",
+        "status": 200,
+        "sha256": "7a9b6fc3233185f01f78ff4dc21b3f421ae916428fd1e56dbb8774484d6f6d36"
+      },
+      {
+        "path": "/assets/About-Bl5VGzoX.js",
+        "status": 200,
+        "sha256": "7a3bff2b24050dd0ed24ca6e855f4bfe77de46466d07513cadfc75ac201e691c"
+      },
+      {
+        "path": "/assets/useAdminSession-r36RSHU5.js",
+        "status": 200,
+        "sha256": "89a876057b3313bfd03f70cdc03acd508aec37582ce5ca18c6252a855df0abd4"
+      },
+      {
+        "path": "/assets/BlogSeoManager-Dbd2UnBI.js",
+        "status": 200,
+        "sha256": "ceed3166e5546d3eee90b635a9c89d72d540856dcd6287dc6e65adb1bf1838c4"
+      },
+      {
+        "path": "/assets/Paper-CA5l3B8b.js",
+        "status": 200,
+        "sha256": "82d45f170671dcb0dc64467460743650b2deeb94fae6984592d8833034f95715"
+      },
+      {
+        "path": "/assets/tabs-BOIBMTJG.js",
+        "status": 200,
+        "sha256": "bed407a68a111802b7aec623baa1f312775e94f54cf76c1389d057da8adaad7e"
+      },
+      {
+        "path": "/assets/SafetyStandardsSection-Dl3MPcjg.js",
+        "status": 200,
+        "sha256": "bea96992b5ec5d1f5562ffd23df0e88b81d2890ec67a19133c01715ac8ab342b"
+      },
+      {
+        "path": "/assets/button-DJhQMzc9.js",
+        "status": 200,
+        "sha256": "b8ab4eed09f341acf37ddfc8fdbd40c1196af4663d2a818874b5400724023c65"
+      },
+      {
+        "path": "/assets/PageNameSection-DpokOtBb.js",
+        "status": 200,
+        "sha256": "fde0743b71b894c06d76a490a27f6358c75326b815e7a841f2be6a23ac79b8ef"
+      },
+      {
+        "path": "/assets/AdminPayouts-YGtjn2sO.js",
+        "status": 200,
+        "sha256": "f526e76958301ccff95531847b3c060072c9ccde62833ab17e204f8884b853fb"
+      },
+      {
+        "path": "/assets/AffiliateLogin-BLXkhcbW.js",
+        "status": 200,
+        "sha256": "85d1d2268026c140815a1c56c78f1eeec01234605dfbfe5ab563708f84537a61"
+      },
+      {
+        "path": "/assets/search-check-ISFbQW2w.js",
+        "status": 200,
+        "sha256": "7e5a67aa752c7aa05ad6c01c1675c1763cd2e1fb34c1e681d9b0aa841f90d26e"
+      },
+      {
+        "path": "/assets/ReferralRedirect-CViR_C2C.js",
+        "status": 200,
+        "sha256": "dd8cddda5d6642e664c93ec527715dd3c174cee2bd40b3b333d278ba7d8fab8e"
+      },
+      {
+        "path": "/assets/KnowledgeTestGuide-Cd8YpkJF.js",
+        "status": 200,
+        "sha256": "23821c235ced8a66fc2cdbff20d6e2f771edf7eded0f4e224289ce1412d7fb7c"
+      },
+      {
+        "path": "/assets/CourseQuiz-fQfopApq.js",
+        "status": 200,
+        "sha256": "d86bc851d2dd6e18e2c0b71aae21ca5bb7a1df193d741c1f822311b5d5862414"
+      },
+      {
+        "path": "/assets/AuthorProfile-DPOaFhEp.js",
+        "status": 200,
+        "sha256": "e5d78aa59e359f432be7a2fc04202eba4491dceeb6403633e524c60e647b1952"
+      },
+      {
+        "path": "/assets/SeoAssessmentList-0q28DpZL.js",
+        "status": 200,
+        "sha256": "0ebb3cb5f9abb70860a567e0989aa3e5dd6ae96bd7f0e7ca82f933024ee4dad9"
+      },
+      {
+        "path": "/assets/BlogPost-Tr1ssqc_.js",
+        "status": 200,
+        "sha256": "11d1de12dba3137524df01bf1cb9eede1cd220e350284416003817856eb5b9b5"
+      },
+      {
+        "path": "/assets/accordion-C9opVFqp.js",
+        "status": 200,
+        "sha256": "bf38cf434a1658214ec8bfa07a24ed09429ac6cf162d55036fad14c6be6c67f3"
+      },
+      {
+        "path": "/assets/PickupPolicyReminder-EtnMCg54.js",
+        "status": 200,
+        "sha256": "08a77af90d3d5d7849d6314c61527fa104505b73335db800f2914be2c888d633"
+      },
+      {
+        "path": "/assets/shield-check-Jy8I2zsG.js",
+        "status": 200,
+        "sha256": "310faca68b75ec3272615045bb59b0379e0a1eadac5640b195a66d3d6c84ac25"
+      },
+      {
+        "path": "/assets/EmployeeApply-BSpF7j1V.js",
+        "status": 200,
+        "sha256": "75f4dc215178ebbcfc497cf1d0c43913ea750cdd7ec81ad9eb99993c600a8189"
+      },
+      {
+        "path": "/assets/Forbidden-Dz8J8zz5.js",
+        "status": 200,
+        "sha256": "1840ed9bf7a710abeee69b56d7ff320c653e91ae43f518d7191cf9faf38762eb"
+      },
+      {
+        "path": "/assets/GiftCard-DMvdvQCz.js",
+        "status": 200,
+        "sha256": "b3d1d2d747cc482677ab8e7edb1a0bf6bdd523344669ba84ca2c2515e03e0396"
+      },
+      {
+        "path": "/assets/external-link-DIC3L0Ly.js",
+        "status": 200,
+        "sha256": "fb99ae2b2bd2d48dd6e878c105c475287bd394a6c925ce62e046354bc142f32c"
+      },
+      {
+        "path": "/assets/index-C2h2w4yJ.js",
+        "status": 200,
+        "sha256": "44ccf4e0f2968038b519af2b542909fb2a5d68d0549dc5547ceb23cb2cd6e03e"
+      },
+      {
+        "path": "/assets/SeoRouteGuard-HfA1WU9s.js",
+        "status": 200,
+        "sha256": "ecf371c71d796356d75fdd243cf2443bfcae7f6ad5a3a2cf4e2d116b45c29a16"
+      },
+      {
+        "path": "/assets/AffiliateStatusBadge-BDmg_jJj.js",
+        "status": 200,
+        "sha256": "993a13df6186cd43d8df6a573cee3a870f40f74663e3c92cddc0dbafc062d65e"
+      },
+      {
+        "path": "/assets/users-NmzMM_4h.js",
+        "status": 200,
+        "sha256": "49f6fb85b3246083b2076845f9ffb745f587cf8644102da0a4eba3ae6dfb0040"
+      },
+      {
+        "path": "/assets/AffiliateDashboard-C3JZNdIn.js",
+        "status": 200,
+        "sha256": "bb0a18b0b7b574351ed49b9260e25b6fc6157c9ca07ca9a872ac87f60c2d29ac"
+      },
+      {
+        "path": "/assets/styles-BHU8BWen.js",
+        "status": 200,
+        "sha256": "3fd372e5558e44e6d51eec6a5332a772d24c43dc77f71957a858506a7ede045c"
+      },
+      {
+        "path": "/assets/useSeoSession-CtDrtL_a.js",
+        "status": 200,
+        "sha256": "e21453a9896b258a139b0d76bf6347d2a276e577af507d0cb6ea056d9ffae0a5"
+      },
+      {
+        "path": "/assets/AdminMetricCard-CNTSujPo.js",
+        "status": 200,
+        "sha256": "0d0f21e2bf0e1992cf53fb2794dd8e2bc70cefd4a5e10aa82f425cd7d845a1ef"
+      },
+      {
+        "path": "/assets/user-DHoFshiy.js",
+        "status": 200,
+        "sha256": "48cb4ea9bb151b226b82bc93feb19eba83089b22f599bcd836562dc5d57cfe9a"
+      },
+      {
+        "path": "/assets/SeoLogin-C8UwZbHG.js",
+        "status": 200,
+        "sha256": "4634ad2852e39a879fc7672f88b0a4f59301ae5190d1f40fa64e8549808861d2"
+      },
+      {
+        "path": "/assets/AdminDashboard-BAvs0Znm.js",
+        "status": 200,
+        "sha256": "0dd70c5147ea9a6ecf0c0cffb06c4d4882063c92642ab70f77f69ad5cf60c1de"
+      },
+      {
+        "path": "/assets/triangle-alert-3JWiST4j.js",
+        "status": 200,
+        "sha256": "b9e5db1c95975502f54c40f13ef0ce2e66441392b9cf010fdc7e02ec3d1d5480"
+      },
+      {
+        "path": "/assets/SeoPanel-DRiOYZ8R.js",
+        "status": 200,
+        "sha256": "7ec5234a7219362c7e1202ac93583b2f95c60b6e8fdfeaa12b50787e8127222d"
+      },
+      {
+        "path": "/assets/copy-Crwe525e.js",
+        "status": 200,
+        "sha256": "17d2ca53d13880c599a9fdc19be12c7e1607efe33ac348f074ea0ad5d4bb9d9c"
+      },
+      {
+        "path": "/assets/progress-fYyxFXZm.js",
+        "status": 200,
+        "sha256": "a01caa4d8a82cfb9b71abc62449f8f29869c9b013eeee700e770db0bfd7e5080"
+      },
+      {
+        "path": "/assets/clock-BlnVBc2-.js",
+        "status": 200,
+        "sha256": "f231effe7511ab462207d078858dcd94ba406527bcd3d848d693a839de1fe252"
+      },
+      {
+        "path": "/assets/AdminCoupons-B5UJz6GV.js",
+        "status": 200,
+        "sha256": "7e3b9942780105e1fc2bf95012742cf5afa2709bae8d2e13f15c84bec14c2200"
+      },
+      {
+        "path": "/assets/index-DtQa4HBl.js",
+        "status": 200,
+        "sha256": "5e70ac8b3e5feec93e32fd1b828e46a776af3b212dea7b2de1ff2224d77f9730"
+      },
+      {
+        "path": "/assets/CourseProductPage-zg2pbcnt.js",
+        "status": 200,
+        "sha256": "0a4843229ff8804b67043616ab8aed6b24c7a8af5420d45bc534a214483298f2"
+      },
+      {
+        "path": "/assets/chevron-up-DAzk05zB.js",
+        "status": 200,
+        "sha256": "d16962ba8dce3a386fddbbfe8e8a654f8b9a0ff97a4f55c965f2273deb66828f"
+      },
+      {
+        "path": "/assets/AdminReferrals-CvX4IRmP.js",
+        "status": 200,
+        "sha256": "4f75a646db4e22fd994bf10ed11eacce5b48ab1014d4e8b8d37164bd813fb305"
+      },
+      {
+        "path": "/assets/branchLocations-BOjHenCD.js",
+        "status": 200,
+        "sha256": "b8e32eac2e29ec4dfc9766e29fa30be0722d2a2710fbeb88f0593449160ff2e2"
+      },
+      {
+        "path": "/assets/star-psrDlqU-.js",
+        "status": 200,
+        "sha256": "9f559f526a0c0c4e810809ca748953c050e931fb80d924e40b9a49d24cd483b6"
+      },
+      {
+        "path": "/assets/credit-card-DIegs3sI.js",
+        "status": 200,
+        "sha256": "2e85616b6986613920a0641fcb754c7759a4f9a52371abe8ef3a20b352813e8e"
+      },
+      {
+        "path": "/assets/affiliateApi-BOzMWM21.js",
+        "status": 200,
+        "sha256": "41f14ac477100f46286cbf3dfa3fd4b862c5a90fbe55fe6d53360a087dba22db"
+      },
+      {
+        "path": "/assets/Unauthorized-CvFztpHy.js",
+        "status": 200,
+        "sha256": "3ec41d6e4c35f0247e7f70f91505538d9f23614bda64cff09bcbd5f076439954"
+      },
+      {
+        "path": "/assets/VehicleGallery-BWPlAmNb.js",
+        "status": 200,
+        "sha256": "ac3618d6c7c7f2d318d6d4ef2fa12eaa2a0c9c69776a38d575fcfb12d38df5f4"
+      },
+      {
+        "path": "/assets/RoadTestAssessment-D-rLCaz4.js",
+        "status": 200,
+        "sha256": "3902c4bae2ccc1df0e394baad4a0f522fefcc3c5761d06f1a26b990ad598a9bd"
+      },
+      {
+        "path": "/assets/useProductSelection-Ctg73n0O.js",
+        "status": 200,
+        "sha256": "7e68eea1dfec99d46ac1e1deebdc981b42a2cb4b868a2a4a84509ed395e0fd46"
+      },
+      {
+        "path": "/assets/NotFound-CUnBLg3i.js",
+        "status": 200,
+        "sha256": "7b0cb39e28f9511fca8d8ede7b6a1c8061b5fe542ddbbbf078646dca0f96f3e5"
+      },
+      {
+        "path": "/assets/graduation-cap-BKTs8fcH.js",
+        "status": 200,
+        "sha256": "f37a98a599a9c3b93196c2115c6dfdd9f352771a2fa608c83e9fcaf1a1291bad"
+      },
+      {
+        "path": "/assets/PackageProductPage-4duDqT2y.js",
+        "status": 200,
+        "sha256": "358990cd7eefda6f15233da847b16da359d9f0f80b18ca20b5b5eca4103f7bec"
+      },
+      {
+        "path": "/assets/ConsultationCourseChoices-trrVDnMs.js",
+        "status": 200,
+        "sha256": "956b93c86a94c37dd9f21674cffe626a97ba021f9e382e2fa71b6ac9e06cd5aa"
+      },
+      {
+        "path": "/assets/LanguageEnquiryForm-tTFWyAon.js",
+        "status": 200,
+        "sha256": "8e38fa037b04a5b4cd701d3cbf0d14ca55a3b43172ac8cbcd47788ec4347d6c5"
+      },
+      {
+        "path": "/assets/download-DL6bwVg7.js",
+        "status": 200,
+        "sha256": "5375f7a816a48ee140051d4e6301ead79de14887ac6682c9c4fc8c5e671667cd"
+      },
+      {
+        "path": "/assets/index-BNdsm8FO.js",
+        "status": 200,
+        "sha256": "bf8ddf1db8428c19530fc379517b529fac5da05188142a02881bf4be24651bdf"
+      },
+      {
+        "path": "/assets/Packages-C67kR7sY.js",
+        "status": 200,
+        "sha256": "f6bfc47dcd9f100575dc674a1c859072994deab3324ebc72c2f73986777259e9"
+      },
+      {
+        "path": "/assets/CheckoutSuccess-Bju4NUDk.js",
+        "status": 200,
+        "sha256": "ec1417d0aa1f0f7b10f93f2c8dbe9e7b81f3c5c0d5b124159c8e08a7bf2b6fd7"
+      },
+      {
+        "path": "/assets/blogPosts-C32-kq7q.js",
+        "status": 200,
+        "sha256": "1c8709e9f61563cd10714497cc8be350d6abd3cf56f5c9f40b9680ef3a3c31df"
+      },
+      {
+        "path": "/assets/Careers-CNKf7w-6.js",
+        "status": 200,
+        "sha256": "14921c2c040b5459830b1273728ec8881e1d9a28eab2a936efcbae28626e72af"
+      },
+      {
+        "path": "/assets/wallet-CU9XWmBm.js",
+        "status": 200,
+        "sha256": "96aa09c4b7e9021691fc014ed1e054467ca665bb63f064273b05ef8e5ff0316b"
+      },
+      {
+        "path": "/assets/Faq-B-trhd4F.js",
+        "status": 200,
+        "sha256": "ab454a97dbb311d88442fc00f821efb236441f05f304f62815bc94b4115e20d4"
+      },
+      {
+        "path": "/assets/leadService-CfuCguXu.js",
+        "status": 200,
+        "sha256": "c11028759cdbaa6408f1d22beb8bb7c3abf3ce974f7b53d33f6a019738e83175"
+      },
+      {
+        "path": "/assets/KnowledgeTestPractice-CZIBl03e.js",
+        "status": 200,
+        "sha256": "85698eca731ee2cb215ca011e78dc1e7829a0a842672cb7cb79e0cdc0f5522d1"
+      },
+      {
+        "path": "/assets/arrow-up-right-m1MQnXmk.js",
+        "status": 200,
+        "sha256": "0492096b57b75755226cc9aa594d730e67c49a0e91024f13dd608260323ebb0f"
+      },
+      {
+        "path": "/assets/checkbox-BhWEAysu.js",
+        "status": 200,
+        "sha256": "5864f8be814dfbabf7196a271d93d6d766c89ad99bcbf64f564be51dbd2961ea"
+      },
+      {
+        "path": "/assets/SiteCtaSection-tg7yhyle.js",
+        "status": 200,
+        "sha256": "88e8f17c847e1a02f9aae59b87e1fbcd34f89cfc037a42f6e8cbd10f2720231c"
+      },
+      {
+        "path": "/assets/Cart-4LkSRgoJ.js",
+        "status": 200,
+        "sha256": "777c52903bba344b43956ac3e54ad9d45eb8e11790cd7b89c39f83902b3aefc2"
+      },
+      {
+        "path": "/assets/AdminKnowledgeTestQuestions-CRCAnjIm.js",
+        "status": 200,
+        "sha256": "ae996966a956292e040a119c7cbf540e02018a5cf35cd65b6de596c17e80c5f0"
+      },
+      {
+        "path": "/assets/BeginnerDrivingLessons-Cdy0yI5N.js",
+        "status": 200,
+        "sha256": "f6e9873c099212a03018b201c82ce8a24a94e725a642b429ac5a45debd959ec2"
+      },
+      {
+        "path": "/assets/AdminSeo-CyIO6P7f.js",
+        "status": 200,
+        "sha256": "8a45b6302e84a7f35a8502918ac6379a633b7d7105572e25f90153d0961ca69a"
+      },
+      {
+        "path": "/assets/log-out-CsaZlGsu.js",
+        "status": 200,
+        "sha256": "654e9da2504e70d1bd07fd02c033f628111a1166335039e499599b6c55ce8f3c"
+      },
+      {
+        "path": "/assets/AdminPortalShell-CwI3TVaT.js",
+        "status": 200,
+        "sha256": "10de783c4fdc8c2688ccfd80616066f8747f6fb49405c6b07b287f89251e7a4a"
+      },
+      {
+        "path": "/assets/chevron-left-jeVEDuq0.js",
+        "status": 200,
+        "sha256": "cfbcacd9b68d868d2b4861ffdaf302a67f27a960622f9416ba85442f36010896"
+      },
+      {
+        "path": "/assets/Blog-BobkYPpi.js",
+        "status": 200,
+        "sha256": "3704cb2be30972ea3b3c65e56a9b3a3a995c180bab0f9e167a2388eaa6704a2e"
+      },
+      {
+        "path": "/assets/useQuery-CmvWYrd9.js",
+        "status": 200,
+        "sha256": "33b2eae078c582f055d8d5f9d5dd8f66425772de60dc0108d8f524cbed9a8b5e"
+      },
+      {
+        "path": "/assets/AdminLeads-CPObZgRU.js",
+        "status": 200,
+        "sha256": "1ce8550114bcb7460d5e5e0ff8e0a28312b064a3d4604f3a799da9f3547f304d"
+      },
+      {
+        "path": "/assets/book-open-6XdzKbsI.js",
+        "status": 200,
+        "sha256": "924d924bb3984726a1cbe749618ae93e206cddc1a4d0c8d0e80489bda02856ae"
+      },
+      {
+        "path": "/assets/publicBlog-CTlIXsyf.js",
+        "status": 200,
+        "sha256": "7b967839908ba6c88d1294646542991ff4d7c8794d6ef8de485ed16ea792c82b"
+      },
+      {
+        "path": "/assets/arrow-down-DD9hfC2f.js",
+        "status": 200,
+        "sha256": "12d41d8a23b96705ca9a67331b307741596611b17343c5a7098a205738157fbf"
+      },
+      {
+        "path": "/assets/index-B8uTRVR5.js",
+        "status": 200,
+        "sha256": "d4c896f9ef77174840bee903a97286c79c34e106d92d6f190d0cdaa9d48d1d5f"
+      },
+      {
+        "path": "/assets/FreeTrial-CvbQZDiK.js",
+        "status": 200,
+        "sha256": "2d2bfa080976da78d40041c40ca8956f66dcaf50fd9fb9568a77054cb4ce3888"
+      },
+      {
+        "path": "/assets/plus-DRAJh41i.js",
+        "status": 200,
+        "sha256": "f8fb27fc9f224ae4e37ff38208a935769d708be8f9d6037b8ad5b03779d1ff03"
+      },
+      {
+        "path": "/assets/Policies-D39iQVoz.js",
+        "status": 200,
+        "sha256": "cfb08e7a2ab877ac557eb17a5e21c0587b313412c9c6d22113c838c5f8643d54"
+      },
+      {
+        "path": "/assets/Apply-DDF0XcKj.js",
+        "status": 200,
+        "sha256": "6c668a7d421333ac6f4cfdd9e1e2934d87b8c32c05dad9179e3f09522b7ba814"
+      },
+      {
+        "path": "/assets/LanguageLessonFacts-CwWj8yVG.js",
+        "status": 200,
+        "sha256": "1cad5e9a17220858d828064549b66e4eaf1722f62cb2d302199b102a5f7bb7a2"
+      },
+      {
+        "path": "/assets/seo.worker-Csx-DUyY.js",
+        "status": 200,
+        "sha256": "26795b14daa2126f61a15439c4e9695f8e17a49fccfae4be5bc99b8209580861"
+      },
+      {
+        "path": "/assets/AdminRateLimits-BTX1SoTk.js",
+        "status": 200,
+        "sha256": "d0ca9ae02be0595ddcb67111790038766444543be74ceca481ae20133417889d"
+      },
+      {
+        "path": "/assets/policyIcons-DapqpZQg.js",
+        "status": 200,
+        "sha256": "c1b9e18d65533fda0b2140fe49b7b8e5358d064f27b818ecb4cf0affee81d68b"
+      },
+      {
+        "path": "/assets/customClassPlan-BCUOvfKE.js",
+        "status": 200,
+        "sha256": "ec169717d922be719505cdd00fb3debaa8331708012acdca37ff13499535674d"
+      },
+      {
+        "path": "/assets/ExtraProductPage-BefbBUCJ.js",
+        "status": 200,
+        "sha256": "3a68686fca246136a69639ecd0d59270fe91509136b723e8a788f1447d3c5205"
+      },
+      {
+        "path": "/assets/AdminInvoices-CUSl86F8.js",
+        "status": 200,
+        "sha256": "9e3400e068746604250afefe5c243236138746df8653481e7aaa3052a5f049f3"
+      },
+      {
+        "path": "/assets/rotate-ccw-DLwKfs7I.js",
+        "status": 200,
+        "sha256": "95c4dca53ce9d58b4b0de2cdcca8fb547c509bb91baf6d93dfe14d233b565751"
+      },
+      {
+        "path": "/assets/adminCrudApi-C28PtUdO.js",
+        "status": 200,
+        "sha256": "65cc5599169ccc60db91e9f88f00af6dea9f482f67af25bcb2fcf6493add8a27"
+      },
+      {
+        "path": "/assets/AdminOrders-BwlsTAIQ.js",
+        "status": 200,
+        "sha256": "a4179f1e9ab8b9552bb11e55dd8aa1713e7bac41edfe469061940ed750e8cabe"
+      },
+      {
+        "path": "/assets/gift-B2Xm9vzq.js",
+        "status": 200,
+        "sha256": "223c8f4d461e941950dbdd4bf970c08f465eb89a41c27b72d2d5c97e4a767081"
+      },
+      {
+        "path": "/assets/play-B2QxFJhO.js",
+        "status": 200,
+        "sha256": "836f844f3f213fdfc66c789c3c304bc88ab6f1ffc6462ad5bbfe4909041b3e5d"
+      },
+      {
+        "path": "/assets/ParkingSimulator-Cw51Embg.js",
+        "status": 200,
+        "sha256": "4e8d525e70df6d1e3b4a863f364805d9d458ee5515b8585c77a0ad3d809454f7"
+      },
+      {
+        "path": "/assets/calendar-clock-BbcabpaC.js",
+        "status": 200,
+        "sha256": "aa3e1935cfbf59c080d6c0a2132fd644062b4351ee02ecd8ace6311690ad30bb"
+      },
+      {
+        "path": "/assets/AnalysisWorkerWrapper-wCZyq1l8.js",
+        "status": 200,
+        "sha256": "fcc8dd3536964440aeb187ccf47ce538dfc4e1e47d76c571f35c71236d1c3d29"
+      },
+      {
+        "path": "/assets/AdminStatusBadge-DxGVlC1U.js",
+        "status": 200,
+        "sha256": "1422f30bffd9b1598ffa15249d44b81ad4e9404b17e624a9cf73d22ad0f68dbc"
+      },
+      {
+        "path": "/assets/index-DTutQNzZ.js",
+        "status": 200,
+        "sha256": "9e0fbc2891d71aeafaa8410e429526a7cf307cc03b1203112f126f30337edd52"
+      },
+      {
+        "path": "/assets/index-DFxKZhyR.js",
+        "status": 200,
+        "sha256": "650ccfe63ef6d7d63b7613748cb7340812316063f64b8e638ef1e8088158b00e"
+      },
+      {
+        "path": "/assets/arrow-left-BlCKp_sw.js",
+        "status": 200,
+        "sha256": "61abb1067bef865694262c041df208ec75237f0a2d015eb6fa139cd2dce90a3e"
+      },
+      {
+        "path": "/assets/arrow-right-BHKrXHMq.js",
+        "status": 200,
+        "sha256": "6f35ed9071dba35261b7b64dd4701c88c95935a7bc2fac8cba9571ed0557feb7"
+      },
+      {
+        "path": "/assets/AuthorBioCard-DUOc61fE.js",
+        "status": 200,
+        "sha256": "159b7aa12742a42f7b5c097ca22dc69c5ec597b28657586f82aace05f7f81c1b"
+      },
+      {
+        "path": "/assets/CheckoutSecurePayment-Cx1h-dXQ.js",
+        "status": 200,
+        "sha256": "73cb9451b2ca421e59ef429e05ff21589032cbf5161ae409658f9d280d6acf36"
+      },
+      {
+        "path": "/assets/PaymentPlanOptions-BKjvLTFM.js",
+        "status": 200,
+        "sha256": "cf34a302c017f611e5581f499415507389d31f86d95ab14b62c7ffaf023bb628"
+      },
+      {
+        "path": "/assets/eye-CuOKww2h.js",
+        "status": 200,
+        "sha256": "c08bfe09252e23d07e5d0e3dcfc73e51109a5203606aabe0705ad1ba6cdc373d"
+      },
+      {
+        "path": "/assets/popover-DEyHGPAc.js",
+        "status": 200,
+        "sha256": "6f6a502e0592d9241ceebf5fac6195310a5a41353d2b9f072275154db9bf60ba"
+      },
+      {
+        "path": "/assets/Index-DhLijnfh.js",
+        "status": 200,
+        "sha256": "55d77b7a7b36d0eb0594312af0d2743fb4567a15aca9477f84e93c98febf5932"
+      },
+      {
+        "path": "/assets/SeoPageEditor-BmC2v0Ig.js",
+        "status": 200,
+        "sha256": "be840b8a79e355cd034f1958342038dd581f3f682326c7aa346526467c38ed53"
+      },
+      {
+        "path": "/assets/upload-DD27Mm3q.js",
+        "status": 200,
+        "sha256": "061c3b005c60d35e73db23e9244c30eddf25a239fa6325c6ee6c8eff49f5e664"
+      },
+      {
+        "path": "/assets/AdminAffiliates-Prq8atJs.js",
+        "status": 200,
+        "sha256": "926265f1be78ada0c5428796efeb8077996ae55d6650cb2b696abf4287d16907"
+      },
+      {
+        "path": "/assets/AdminCommissions-S0E0M4kw.js",
+        "status": 200,
+        "sha256": "5e9588217845d4d2e36e2a8ec8f08cff5386109554e621870a7d20f303e69795"
+      },
+      {
+        "path": "/assets/car-U-UmYN4w.js",
+        "status": 200,
+        "sha256": "0c3b63fab72d9531542f5e83cf14942f119907824ae510818c3c861c1ad133b5"
+      },
+      {
+        "path": "/assets/circle-alert-DNLhPkd-.js",
+        "status": 200,
+        "sha256": "e8a2e1a7c5de651ede6ff0ca05271cf5c9aa76b6b68c955d109ed30c0ffcdfaa"
+      },
+      {
+        "path": "/assets/trash-2-CAYegwEJ.js",
+        "status": 200,
+        "sha256": "0aaef2efb85b2a926f4725f2e515448978e464423cbb5254aee2f685918af404"
+      },
+      {
+        "path": "/assets/MultilingualDrivingLessons-C95hFoud.js",
+        "status": 200,
+        "sha256": "b733600da054f263e703cb64c8169222c4ff7aeb4ed5c7624662edac199de261"
+      },
+      {
+        "path": "/assets/courseService-Dfbfoq8h.js",
+        "status": 200,
+        "sha256": "2baf5663101fb326b2fb82963c47b61125b92d866839fb45a47f11232261332d"
+      },
+      {
+        "path": "/assets/Search-COlxA2cv.js",
+        "status": 200,
+        "sha256": "cd2e8f4f28d8b613e8fe7a2ddddfad3f27cd90df8a449144ae97962a190d5fa0"
+      },
+      {
+        "path": "/assets/circle-x-D9Arvm8u.js",
+        "status": 200,
+        "sha256": "c36350eb495c20fb39dbaafc267abe473884e303da35de4e587d2aa02fbe5dfa"
+      },
+      {
+        "path": "/assets/index-DQlRLtQ1.js",
+        "status": 200,
+        "sha256": "5fdcad2d82a8c7dac86bb54de2004f7dabf6ec349c103efa82075982e51443fa"
+      },
+      {
+        "path": "/assets/RenderedCaptureButton-euGophcu.js",
+        "status": 200,
+        "sha256": "55011fec85d10c77a82d997575059c259e1cadb7e27ddaec34dcb2320e24dbf2"
+      },
+      {
+        "path": "/assets/clock-3-CRFXoVv0.js",
+        "status": 200,
+        "sha256": "3ca2b7965a9375809d6614ccdaa00c92daccb5d60bc0e7cf9e542a99bdb5759b"
+      },
+      {
+        "path": "/assets/Contact-Di22EFnX.js",
+        "status": 200,
+        "sha256": "7a69e1c4c1eeb1e9c07e06f7a2718cc71a9a5488504f0e3c2b9ec010d608bcaf"
+      },
+      {
+        "path": "/assets/AdminGiftVouchers-D8iWlkZG.js",
+        "status": 200,
+        "sha256": "df006ba9d27bf985c544c6902d1c4dd4b92adea06d2097c48d89fe45cc40ba01"
+      },
+      {
+        "path": "/assets/AdminRouteGuard-BM5NFgP4.js",
+        "status": 200,
+        "sha256": "37a770e98ac17e95d784303e48bd13c938e4d63e0b6c316a7bb436c192560b88"
+      },
+      {
+        "path": "/assets/check-B-qhaNad.js",
+        "status": 200,
+        "sha256": "babe36a958ca17e1f5855f8a487e2d39cabca5da73e6c721bf6031a04b36d732"
+      },
+      {
+        "path": "/assets/admin-CsWx38BO.js",
+        "status": 200,
+        "sha256": "81e8744ea3e651e9d7f77fc122cad52c9d617dc6b1dafa43daf6c3ead97edbd8"
+      },
+      {
+        "path": "/assets/adminQueries-DWJAu5sa.js",
+        "status": 200,
+        "sha256": "99efb50659ec7beb6dfbdcc9931803139005940590dc52ee855b9622698c664b"
+      },
+      {
+        "path": "/assets/smartphone-CcQ5hJbW.js",
+        "status": 200,
+        "sha256": "ff7733dbc7a0ea121c24e0f5b292a87e6da20a85e15f3d93bf56c53910d25556"
+      },
+      {
+        "path": "/assets/AdminJsonDialog-DekJVhUv.js",
+        "status": 200,
+        "sha256": "87cedfe05d62ef9bc39ef4088074a30eba9738717836f9904c76d0d19fa613b8"
+      },
+      {
+        "path": "/assets/FreeTrial-C0kBl4q8.js",
+        "status": 200,
+        "sha256": "ea1e550367d3a42e4a62adb241f62289d0c37f653e000944222a28ad3491b7c7"
+      },
+      {
+        "path": "/assets/HiringDashboard-Cezro9qG.js",
+        "status": 200,
+        "sha256": "711bc06fb1832d8768c1a15b5e6ad49d283be476ba1ef56e69dac2f72a4cbede"
+      },
+      {
+        "path": "/assets/refresh-cw-DmHoDFqM.js",
+        "status": 200,
+        "sha256": "ce74b25db4fc05fd655f3b650dcece0c69eddad40987a54414a3581ce76d1ca0"
+      },
+      {
+        "path": "/assets/textarea-DOTgIjHW.js",
+        "status": 200,
+        "sha256": "6dcd7e449f7f49aee61473ad4e1a6355a69a8911a329e91b2e76e5eac0cff0ca"
+      },
+      {
+        "path": "/assets/PolicyDetail-C_ro7FLV.js",
+        "status": 200,
+        "sha256": "27910db76ad2f004e7e7729a49c3f746888cc31ccf1633e3c58932bc9e3e1323"
+      },
+      {
+        "path": "/assets/list-checks-DqoXOwfh.js",
+        "status": 200,
+        "sha256": "ded18f7d28ef8be1b881cf0e1dffb5be7d2c62f1addef3cb9ea634a0db14307a"
+      },
+      {
+        "path": "/assets/AffiliateSignup-D5Q9wwVm.js",
+        "status": 200,
+        "sha256": "c1a4842c9080033443b2442613917491a64860688de645c3c2bbea61a6345820"
+      },
+      {
+        "path": "/assets/siteSearch-D2IVwpcM.js",
+        "status": 200,
+        "sha256": "3d6df0eb1f3571b84b05e54e0b79c306cc591bcfc1ba6aa8844bbf0a2a548074"
+      },
+      {
+        "path": "/assets/Partnerships-B5kW1HDh.js",
+        "status": 200,
+        "sha256": "81d7bfb7d3e08e5148e1eaf183036b756d57286f64a2341feaf4ad0b1655522e"
+      },
+      {
+        "path": "/assets/ReferralTerms-jGw7E9TD.js",
+        "status": 200,
+        "sha256": "7543e19b97fe226573e34c08233ab829132511fa7894c313d0b65057bed7e01a"
+      },
+      {
+        "path": "/assets/dialog-CngYdsGT.js",
+        "status": 200,
+        "sha256": "9dba7b6249820e7cd401ef5ac699dd1af8ca6e619b9f75364d41ec8b0bacc7d4"
+      },
+      {
+        "path": "/assets/file-text-BWzrxtNq.js",
+        "status": 200,
+        "sha256": "d214417ab91e5f7ffa466e32f8abdd980fdf10f637c14c380483b98d138eab61"
+      },
+      {
+        "path": "/assets/CustomPackagePromoCard-CBrUwi87.js",
+        "status": 200,
+        "sha256": "5064d04584519d2567137452de6eeb7f8d602b25eb40e641e60d9011bc17f6d4"
+      },
+      {
+        "path": "/assets/SeoLandingPage-DpNMoeFW.js",
+        "status": 200,
+        "sha256": "c80f36116b2750aa0de3abac97463473e0b02f85353c24fecaea56a4163eb425"
+      },
+      {
+        "path": "/assets/briefcase-BSKUVXU2.js",
+        "status": 200,
+        "sha256": "c94020f7918c15d66cda5d5b7521c894c1633d025194d5cca1f82dfe315c30dc"
+      },
+      {
+        "path": "/assets/circle-check-W2G8gEpv.js",
+        "status": 200,
+        "sha256": "eb149203c7ed4cb5e3df0ea80c7fa73d5d1da08367b473e4f72c10c425087db1"
+      },
+      {
+        "path": "/assets/save-Ct3iZHuC.js",
+        "status": 200,
+        "sha256": "5f8324d05fd081c1b9bede9e39c081cb0d3323a7a683888acba76e499a771537"
+      },
+      {
+        "path": "/assets/Checkout-BFb4xor6.js",
+        "status": 200,
+        "sha256": "ad18aa483b473e44669ac9ed43429934dfc58690b93beb7f0521f1afb35656ef"
+      },
+      {
+        "path": "/assets/SeoBlogs-Dj5_qlkO.js",
+        "status": 200,
+        "sha256": "9e086729cdee0ac8ef0585a356c6db010b3dd35b59c4c0bbb5d970556645cacf"
+      },
+      {
+        "path": "/assets/index-CgkTmSUZ.js",
+        "status": 200,
+        "sha256": "7bf4445a7884933b0398b25ce3132fa0e4d733755a7aaedb8062c10795768a7a"
+      },
+      {
+        "path": "/assets/PaidLandingPage-CG6BW_hE.js",
+        "status": 200,
+        "sha256": "18be2a53d383004c0ed3b72945e126f8c1d180792d75d2eaf0feb945c7531a73"
+      },
+      {
+        "path": "/assets/minus-fbGc-Gzc.js",
+        "status": 200,
+        "sha256": "81482cbb5c0bd9b09087bbe9740c09ab075bd7b51a191f8fc454c1dce5f02068"
+      },
+      {
+        "path": "/assets/useRoadTestSelection-D_rOOnfe.js",
+        "status": 200,
+        "sha256": "f06a40f35a914d0304e54ec82ba8d905cbb10941b1f627bc457ca7677cc2bbc1"
+      },
+      {
+        "path": "/assets/Courses-BeIPPdQe.js",
+        "status": 200,
+        "sha256": "2e7ab39368a50d22b992c76836ad8e96897b473d79967f4a1cad5e09dee75706"
+      },
+      {
+        "path": "/assets/ProductDetailTemplate-BJFJeYNa.js",
+        "status": 200,
+        "sha256": "aae437c1fe87e59c042b4a808ac9068604437de9d0199322efcd334b6d463d8d"
+      },
+      {
+        "path": "/assets/multilingualPage-CXmorpUZ.js",
+        "status": 200,
+        "sha256": "6fa753bdb34124927d94df4794afac30d3dbbd74a6054b06eea0690242e09e1b"
+      },
+      {
+        "path": "/assets/LanguageDrivingLessons-5NlLWOzp.js",
+        "status": 200,
+        "sha256": "f0e7f1582575962148f70f9b12a2bdd1390be2b765a9d0bcf9b210e21cd037ff"
+      },
+      {
+        "path": "/assets/table-DtgnLZGk.js",
+        "status": 200,
+        "sha256": "9e971892df670a54f2d82c8b8c419c13ef7c9d8a50bbcf31df0aac3c016251db"
+      },
+      {
+        "path": "/assets/NativeLanguageLessons-BCXkejOb.js",
+        "status": 200,
+        "sha256": "cb781e05bdbaa62077f7da75a5df42d4752b5df2be4826db09fb5e34a914591b"
+      },
+      {
+        "path": "/assets/alert-dialog-ETXhcYFn.js",
+        "status": 200,
+        "sha256": "4c04f9a4795f20dd9d3a43ba36c5484e2167c36e494049e66ebc10f08b3ce54d"
+      },
+      {
+        "path": "/assets/CheckoutPayment-Cx1h-dXQ.js",
+        "status": 200,
+        "sha256": "73cb9451b2ca421e59ef429e05ff21589032cbf5161ae409658f9d280d6acf36"
+      },
+      {
+        "path": "/assets/BranchLandingPage-DaTfIvX1.js",
+        "status": 200,
+        "sha256": "1008a57feb9f0416722b3b9fd34da2ca19b88976688951781d614700434fd262"
+      },
+      {
+        "path": "/assets/usePublicCourses-BPEYjCnj.js",
+        "status": 200,
+        "sha256": "cd2c71b4bec851bdf0eb9cc923a7bf81116fea9b972e4f0eec74035540cfb093"
+      },
+      {
+        "path": "/public-seo-metadata.json",
+        "status": 200,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "path": "/parking-simulator/index.html",
+        "status": 200,
+        "sha256": "24608701a31512359b47d0602ffb412113a39807f52f19865a6c9793fb52f542"
+      },
+      {
+        "path": "/assets/user-plus-cMKgkUyE.js",
+        "status": 200,
+        "sha256": "d189609dcab98a18461b8daca1b2cbc7f3c8ca777ff2f67624643491db5b0a28"
+      },
+      {
+        "path": "/seo-inventory.json",
+        "status": 200,
+        "sha256": "138339cb6b20c853ddd7655bd211ecbb1bf430ea73d4327bb88e4b5177b4f27f"
+      }
+    ],
+    "routes": [
+      {
+        "route": "/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/packages/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/packages/fresh-start/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/courses/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/courses/parking-course/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/courses/make-your-own-class/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/checkout",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/contact/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/nervous-driver-lessons-victoria/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/free-trial/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/locations/victoria-james-bay/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/lp/driving-lessons-victoria/",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      },
+      {
+        "route": "/admin/seo",
+        "status": 200,
+        "entry": "/assets/index-CgkTmSUZ.js"
+      }
+    ]
+  },
+  "rollback": {
+    "instructions": "From a clean checkout of the current public_html branch, revert this deployment commit and push normally. Verify the homepage entry and booking pages afterwards. Do not force-push or reset unrelated work.",
+    "commands": [
+      "git revert --no-edit 602a255cce1e9b132dcf028c144ece3d34fc49c8",
+      "git push origin HEAD:public_html"
+    ],
+    "databaseRollbackRequired": false
+  }
+}
