@@ -65,7 +65,7 @@ export const beginnerLandingWhatsApp = {
    names are exactly as they appear publicly on the profile. Do not edit the wording
    of a quote: a tidied-up review is no longer the reviewer's words.
 
-   rating/reviewCount were re-checked against the live Google listing on 2026-10-14.
+   rating/reviewCount were re-checked against the live Google listing on January 2, 2027 (Asia/Karachi).
    Re-check them before each campaign, since ratings move. */
 /* Reviews tab of the Google Business Profile. The !9m1!1b1 segment is what opens
    straight onto reviews; the ?entry= and g_ep= params were session tracking and
@@ -73,8 +73,8 @@ export const beginnerLandingWhatsApp = {
 export const googleReviewsUrl =
   "https://www.google.com/maps/place/Shanaya's+Driving+School/@48.4514745,-123.5207662,17z/data=!4m8!3m7!1s0x548f0dbc0a227e83:0xf890ce589bc36216!8m2!3d48.451471!4d-123.5181913!9m1!1b1!16s%2Fg%2F11nk25xtf2";
 export const rating: number | null = 4.9;
-export const reviewCount: number | null = 52;
-export const ratingCheckedOn = "November 23, 2026";
+export const reviewCount: number | null = 61;
+export const ratingCheckedOn = "January 2, 2027";
 
 export const reviews: BeginnerLandingReview[] = [
   {

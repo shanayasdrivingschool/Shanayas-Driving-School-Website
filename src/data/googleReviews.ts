@@ -3,7 +3,8 @@ export type GoogleReview = {
   quote: string | null;
   name: string;
   source: "Google review";
-  publishedAtDate: string;
+  publishedAtDate: string | null;
+  hasDirectReviewLink?: boolean;
   stars: number;
   avatarUrl: string;
   reviewUrl: string;
@@ -17,7 +18,31 @@ export type GoogleReview = {
  * All 52 records retained, including lower ratings and text-free ratings.
  * Public excerpts preserve customer wording; owner replies are excluded.
  */
-export const googleReviews = [
+// Two additional excerpts observed live January 2, 2027; only relative dates
+// were exposed. Source and limitations: docs/google-reviews-refresh-20270102.md.
+export const googleReviews: GoogleReview[] = [
+  {
+    "id": "google-priyanka-vekariya-20270102",
+    "quote": "I had a wonderful experience learning with Azhar. He is very confident, patient, and professional in the way he teaches. …",
+    "name": "priyanka vekariya",
+    "source": "Google review",
+    "publishedAtDate": null,
+    "stars": 5,
+    "avatarUrl": "",
+    "reviewUrl": "https://www.google.com/maps?cid=17911042598018179606",
+    "hasDirectReviewLink": false
+  },
+  {
+    "id": "google-h-enriquez-20270102",
+    "quote": "… My instructor was patient, knowledgeable, and made me feel completely comfortable behind the wheel from day one. …",
+    "name": "H Enriquez",
+    "source": "Google review",
+    "publishedAtDate": null,
+    "stars": 5,
+    "avatarUrl": "",
+    "reviewUrl": "https://www.google.com/maps?cid=17911042598018179606",
+    "hasDirectReviewLink": false
+  },
   {
     "id": "Ci9DQUlRQUNvZENodHljRjlvT25OTmRFTm5OM1ZLWVRsbFQyMDNaMmh1WDNWT1ZVRRAB",
     "quote": "Azy visited my home to provide a free trial for my daughter, who has not been successful 2 times in passing the road test,…",
@@ -543,5 +568,5 @@ export const googleReviews = [
 // Selected recent five-star experiences, ordered newest first. This is not
 // the complete review feed or the school’s aggregate rating.
 export const featuredGoogleReviews = googleReviews.filter((review) =>
-  ["Amy Christy", "Enoch Teye mensah", "Dallas Leck", "Komal Rash", "SHUBAM SHARMA", "Tesamae Padon", "Grace Wahl", "Salma Baid", "Danica Rabosa", "Lovejeet Multani", "Kayley L", "Carls Jr"].includes(review.name) && review.stars === 5 && review.quote,
+  ["priyanka vekariya", "H Enriquez", "Amy Christy", "Enoch Teye mensah", "Dallas Leck", "Komal Rash", "SHUBAM SHARMA", "Tesamae Padon", "Grace Wahl", "Salma Baid", "Danica Rabosa", "Lovejeet Multani", "Kayley L", "Carls Jr"].includes(review.name) && review.stars === 5 && review.quote,
 );

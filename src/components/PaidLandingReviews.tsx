@@ -79,10 +79,10 @@ export default function PaidLandingReviews({ reviews = featuredGoogleReviews, pr
                           </div>
                           <div>
                             <p className="font-bold text-slate-950">{review.name}</p>
-                            <p className="mt-0.5 text-xs text-slate-500">Google review · {new Intl.DateTimeFormat("en-CA", { month: "short", year: "numeric", timeZone: "America/Vancouver" }).format(new Date(review.publishedAtDate))}</p>
+                            <p className="mt-0.5 text-xs text-slate-500">Google review{review.publishedAtDate && <> · {new Intl.DateTimeFormat("en-CA", { month: "short", year: "numeric", timeZone: "America/Vancouver" }).format(new Date(review.publishedAtDate))}</>}</p>
                           </div>
                         </div>
-                        <a href={review.reviewUrl} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-2 text-sm`} aria-label={`Read ${review.name}’s full Google review`}>Read their review <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                        <a href={review.reviewUrl} target="_blank" rel="noopener noreferrer" className={`${textLink} mt-2 text-sm`} aria-label={review.hasDirectReviewLink === false ? `View Google reviews for Shanaya’s Driving School` : `Read ${review.name}’s full Google review`}>{review.hasDirectReviewLink === false ? "View Google reviews" : "Read their review"} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
                       </figcaption>
                     </figure>
                   </div>
