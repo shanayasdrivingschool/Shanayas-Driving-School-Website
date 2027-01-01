@@ -1,3 +1,4 @@
+import CallbackBookingLink from "@/components/CallbackBookingLink";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { bookingEnquiryContext } from "@/lib/bookingEnquiryContext";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
@@ -135,7 +136,8 @@ function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant 
       <p className="text-sm leading-relaxed text-slate-600">By submitting your consultation request, you ask us to contact you about your enquiry. <Link to="/policies/privacy-policy" className="font-medium text-[#1d52a1] underline underline-offset-4">Privacy policy</Link>.</p>
       {failure && <p ref={failureRef} tabIndex={-1} role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{failure}</p>}
 
-    </form>
+    <div className="mt-3"><CallbackBookingLink /></div>
+      </form>
   );
 }
 

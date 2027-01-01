@@ -1,0 +1,32 @@
+[
+  {
+    "check": "public availability contains only slot instants",
+    "status": 200,
+    "slots": 1450,
+    "firstSlot": {
+      "endsAt": "2027-01-02T01:45:00+00:00",
+      "startsAt": "2027-01-02T01:30:00+00:00"
+    }
+  },
+  {
+    "check": "anonymous callback_bookings access denied",
+    "status": 401
+  },
+  {
+    "check": "anonymous callback_settings access denied",
+    "status": 401
+  },
+  {
+    "check": "anonymous callback_closed_dates access denied",
+    "status": 401
+  },
+  {
+    "check": "direct reservation bypass denied",
+    "status": 401
+  },
+  {
+    "check": "invalid callback rejected without lead",
+    "status": 400,
+    "error": "invalid_callback_details"
+  }
+]

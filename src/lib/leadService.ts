@@ -67,6 +67,7 @@ export type PaidLeadAttribution = {
 };
 
 type FreeTrialLeadInput = {
+  callbackStart?: string;
   requestedService?: string;
   preferredContactMethod?: "phone" | "email";
   testCentre?: string;
@@ -373,7 +374,7 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
   const email = normalizeSingle(input.email ?? "");
   const note = normalizeSingle(input.note ?? "");
 
-  await insertLead({
+  return insertLead({
     lead_type: "student_assessment",
     form_location: input.formLocation,
     landing_variant: input.landingVariant,
@@ -383,6 +384,7 @@ export const submitFreeTrialLead = async (input: FreeTrialLeadInput) => {
     source_page: input.sourcePage,
     payload: {
       request_type: input.intent,
+      ...(input.callbackStart ? { callback_start: input.callbackStart, callback_timezone: "America/Vancouver" } : {}),
       ...(input.requestedService ? { requested_service: input.requestedService, preferred_contact_method: input.preferredContactMethod, test_centre: normalizeSingle(input.testCentre ?? "") || undefined } : {}),
       ...(input.ontendoAnswers ? { ontendo_answers: input.ontendoAnswers } : {}),
       ...(input.pickupAddress ? { pickup_address: normalizeSingle(input.pickupAddress), preferred_date: normalizeSingle(input.preferredDate ?? ""), preferred_time: normalizeSingle(input.preferredTime ?? ""), time_zone: "America/Vancouver" } : {}),

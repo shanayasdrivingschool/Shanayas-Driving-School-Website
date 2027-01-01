@@ -490,7 +490,7 @@ Deno.serve(async (request) => {
     );
   }
 
-  const { data: saved, error } = await admin.rpc(SUBMIT_LEAD_FUNCTION, {
+  const { data: saved, error } = await admin.rpc(lead.payload.callback_start ? "book_callback_with_lead" : SUBMIT_LEAD_FUNCTION, {
     p_lead_type: lead.lead_type,
     p_full_name: lead.full_name,
     p_email: lead.email,
@@ -506,6 +506,9 @@ Deno.serve(async (request) => {
 
     if (
       [
+        "invalid_callback_details",
+        "callback_slot_unavailable",
+        "callback_request_already_used",
         "invalid_coupon_payload",
         "invalid_coupon_code",
         "coupon_not_active",
@@ -522,7 +525,7 @@ Deno.serve(async (request) => {
   }
 
   if (!saved?.duplicate) await notifyNewLead(lead);
-  return jsonResponse(200, { ok: true, lead_id: saved.id, duplicate: Boolean(saved.duplicate) }, corsHeaders);
+  return jsonResponse(200, { ok: true, lead_id: saved.id, duplicate: Boolean(saved.duplicate), ...(saved.callback ? { callback: saved.callback } : {}) }, corsHeaders);
 });
 
 

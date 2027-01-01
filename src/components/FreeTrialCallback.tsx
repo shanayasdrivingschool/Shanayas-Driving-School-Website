@@ -1,3 +1,4 @@
+import CallbackBookingLink from "@/components/CallbackBookingLink";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
 import { consultationCourses } from "@/data/consultationCourses";
@@ -98,6 +99,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
           <button type="submit" disabled={busy} className="trial-submit !mt-0 flex-1">{busy ? "Sending your request…" : step === 1 ? "Next" : "Book My Free Consultation"}</button>
         </div>
         <p className="mt-4 text-xs leading-relaxed text-slate-600">By submitting, you ask us to contact you about this enquiry. No payment details needed. <Link to="/policies/privacy-policy" className="text-[#1d52a1] underline">Privacy policy</Link>.</p>
+      <div className="mt-3"><CallbackBookingLink /></div>
       </form>}
     </DialogContent>
   </Dialog>;

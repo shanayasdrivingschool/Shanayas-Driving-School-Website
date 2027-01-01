@@ -1,3 +1,4 @@
+import CallbackBookingLink from "@/components/CallbackBookingLink";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { readPaidLandingAttribution } from "@/lib/paidLandingAttribution";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type RefObject } from "react";
@@ -161,7 +162,8 @@ export default function RoadTestEnquiry({ rentalOnly = false, promotion, sourceP
     </div>
     {step === 2 && <MarketingEmailConsent checked={marketingConsent} onChange={setMarketingConsent} disabled={busy} email={email} />}
     <p className="text-sm leading-relaxed text-slate-600">No payment required. By submitting, you ask Shanaya’s Driving School to contact you about this enquiry. <Link to="/policies/privacy-policy" className="underline underline-offset-4">Privacy policy</Link>.</p>
-  </form>;
+  <div className="mt-3"><CallbackBookingLink /></div>
+      </form>;
   if (formLocation === "embedded") return content;
   return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl p-5 sm:p-7" onCloseAutoFocus={event => { if (triggerRef?.current) { event.preventDefault(); triggerRef.current.focus(); } }} onOpenAutoFocus={event => { if (sent) { event.preventDefault(); statusRef.current?.focus(); } else if (step === 2) { event.preventDefault(); areaRef.current?.focus(); } }}>
     <DialogTitle className="pr-7 text-2xl font-bold">{sent ? "Enquiry received" : "Check road-test availability"}</DialogTitle>

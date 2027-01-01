@@ -447,6 +447,11 @@ const publicPages = [
       "Learn about Shanaya's Driving School, its Langford Class 5 and 7 directory listing, supportive training approach, and student-first instruction.",
   },
   {
+    path: "/book-callback/",
+    title: "Book a Callback | Shanaya’s Driving School",
+    description: "Choose an available date and time for a phone callback from Shanaya’s Driving School. Discuss lessons, prices and your next step.",
+  },
+  {
     path: "/contact/",
     title: "Contact Shanaya's Driving School",
     description:

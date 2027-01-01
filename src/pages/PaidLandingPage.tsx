@@ -1,3 +1,4 @@
+import CallbackBookingLink from "@/components/CallbackBookingLink";
 import { selectionHref } from "@/lib/bookingNavigation";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
@@ -157,7 +158,8 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
       <p className="text-center text-sm text-slate-600">No payment required to enquire.</p>
       {submitError && <p ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-800 focus:outline-none focus:ring-2 focus:ring-red-300">{submitError}</p>}
       <p className="text-xs leading-relaxed text-slate-500">By submitting, you ask Shanaya’s Driving School to contact you about this enquiry. <Link to="/policies/privacy-policy" className="text-[#1d52a1] underline underline-offset-2">Privacy policy</Link>.</p>
-    </form>
+    <div className="mt-3"><CallbackBookingLink /></div>
+      </form>
   );
 
   // Form state lives outside the portalled content so closing and reopening

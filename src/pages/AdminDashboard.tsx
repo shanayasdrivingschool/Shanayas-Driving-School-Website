@@ -1,3 +1,4 @@
+import CallbackAgenda from "@/components/admin/CallbackAgenda";
 import { useQuery } from "@tanstack/react-query";
 import AdminMetricCard from "@/components/admin/AdminMetricCard";
 import AdminPortalShell from "@/components/admin/AdminPortalShell";
@@ -21,6 +22,7 @@ const AdminDashboard = () => {
       pageTitle="Dashboard"
       pageDescription="Enquiries, orders, and referral activity at Shanaya’s Driving School"
     >
+      <CallbackAgenda />
       {dashboardQuery.isLoading ? (
         <div className={`${adminSurfaceClassName} text-sm text-slate-600`}>Loading admin dashboard...</div>
       ) : dashboardQuery.isError || !dashboardQuery.data ? (

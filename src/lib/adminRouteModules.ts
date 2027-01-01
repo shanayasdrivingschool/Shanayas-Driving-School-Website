@@ -8,6 +8,7 @@ type AdminRouteModule = () => Promise<{ default: ComponentType }>;
    someone adds a page. The specifiers stay literal so Vite can still split each page into
    its own chunk. */
 export const ADMIN_ROUTE_MODULES = {
+  "/admin/callbacks": () => import("@/pages/AdminCallbacks"),
   "/admin/dashboard": () => import("@/pages/AdminDashboard"),
   "/admin/invoices": () => import("@/pages/AdminInvoices"),
   "/admin/courses": () => import("@/pages/AdminCourses"),

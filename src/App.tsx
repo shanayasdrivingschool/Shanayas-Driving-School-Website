@@ -77,6 +77,8 @@ const SeoLogin = lazy(() => import("./pages/SeoLogin"));
 const AdminSeo = lazy(() => import("./pages/AdminSeo"));
 const SeoPageEditor = lazy(() => import("./pages/SeoPageEditor"));
 const SeoBlogs = lazy(() => import("./pages/SeoBlogs"));
+const BookCallback = lazy(() => import("@/pages/BookCallback"));
+const AdminCallbacks = lazy(ADMIN_ROUTE_MODULES["/admin/callbacks"]);
 const AdminDashboard = lazy(ADMIN_ROUTE_MODULES["/admin/dashboard"]);
 const AdminInvoices = lazy(ADMIN_ROUTE_MODULES["/admin/invoices"]);
 const AdminCourses = lazy(ADMIN_ROUTE_MODULES["/admin/courses"]);
@@ -184,6 +186,7 @@ const App = () => (
                 <Route path="/payment-plan-options" element={<PaymentPlanOptions />} />
                 <Route path="/packages/:slug" element={<AvailabilityGuard><PackageProductPage /></AvailabilityGuard>} />
                 <Route path="/about" element={<About />} />
+                <Route path="/book-callback" element={<BookCallback />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/newcomers-guide" element={<PublicRedirect to="/blog/newcomers-guide-bc/" />} />
                 <Route path="/knowledge-test-practice" element={<KnowledgeTestPractice />} />
@@ -220,6 +223,7 @@ const App = () => (
                   <Route path="/seo/blogs-preview" element={<SeoAuthProvider><SeoBlogs previewMode /></SeoAuthProvider>} />
                 ) : null}
                 <Route element={<AdminAuthProvider><AdminRouteGuard /></AdminAuthProvider>}>
+                  <Route path="/admin/callbacks" element={<AdminCallbacks />} />
                   <Route path="/admin/dashboard" element={<AdminDashboard />} />
                   <Route path="/admin/invoices" element={<AdminInvoices />} />
                   <Route path="/admin/courses" element={<AdminCourses />} />
