@@ -1,10 +1,12 @@
+import ContextualNavigation from "@/components/navigation/ContextualNavigation";
 import ContactSection from "@/components/ContactSection";
 import BranchOffices from "@/components/BranchOffices";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube, type LucideIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
+import { footerGroups } from "@/data/navigation";
 import BrandWaveDivider from "@/components/BrandWaveDivider";
-import { policyLinks } from "virtual:site-summaries";
-import { REFERRAL_TERMS_PATH } from "@/data/referralTerms";
+
+
 
 const WhatsAppIcon = ({ size = 14 }: { size?: number }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -38,6 +40,7 @@ const optionalSocialLinks = [
 
 const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
   <>
+  <ContextualNavigation />
   {showLeadForm && <ContactSection />}
   <footer id="contact" className="relative overflow-hidden bg-[#1d52a1] pb-10 pt-[132px] sm:pt-[168px] lg:pt-[208px]">
     <BrandWaveDivider className="absolute inset-x-0 top-0 z-[8] h-[132px] sm:h-[168px] lg:h-[208px]" flipY />
@@ -51,7 +54,7 @@ const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
         backgroundPosition: "center top",
       }}
     />
-    <div className="relative z-[2] mx-auto grid max-w-6xl gap-10 px-4 text-white sm:px-6 md:grid-cols-2 md:gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,0.85fr)]">
+    <div className="relative z-[2] mx-auto max-w-7xl space-y-10 px-4 text-white sm:px-6">
       <div className="mx-auto flex max-w-[320px] flex-col items-center text-center md:mx-0 md:items-start md:text-left">
         <Link to="/" className="inline-block w-[138px] md:w-[164px]" aria-label="Go to home page">
           <img
@@ -108,132 +111,9 @@ const SiteFooter = ({ showLeadForm = true }: { showLeadForm?: boolean }) => (
         </div>
       </div>
 
-      <div className="grid gap-8 sm:grid-cols-2">
-        <div className="w-full text-left">
-          <p className="mb-4 text-left text-lg font-bold uppercase text-black md:text-xl">Menu</p>
-          <ul className="space-y-2 font-semibold text-white">
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <Link to="/courses">Courses</Link>
-            </li>
-            <li>
-              <Link to="/driving-lessons">Driving Lessons</Link>
-            </li>
-            <li>
-              <Link to="/icbc-approved-driving-school">Licensed Driving School</Link>
-            </li>
-            <li>
-              <Link to="/bc-graduated-licensing-program">BC Graduated Licensing (GLP)</Link>
-            </li>
-            <li>
-              <Link to="/driving-instructor-victoria">Driving Instructor Victoria</Link>
-            </li>
-            <li>
-              <Link to="/driver-education-training">Driver Education &amp; Training</Link>
-            </li>
-            <li>
-              <Link to="/locations/langford/">Driving Lessons Langford</Link>
-            </li>
-            <li>
-              <Link to="/driving-lessons-colwood">Driving Lessons Colwood</Link>
-            </li>
-            <li>
-              <Link to="/driving-lessons-saanich">Driving Lessons Saanich</Link>
-            </li>
-            <li>
-              <Link to="/driving-lessons-view-royal">Driving Lessons View Royal</Link>
-            </li>
-            <li>
-              <Link to="/nervous-driver-lessons-victoria">Nervous Driver Lessons</Link>
-            </li>
-            <li>
-              <Link to="/courses/defensive-driving-course">Defensive Driving</Link>
-            </li>
-            <li>
-              <Link to="/road-test-prep">Road Test Prep</Link>
-            </li>
-            <li>
-              <Link to="/road-test-prep-victoria">Road Test Prep Victoria</Link>
-            </li>
-            <li>
-              <Link to="/mock-road-test-victoria">Mock Road Test Victoria</Link>
-            </li>
-            <li>
-              <Link to="/road-test-vehicle">Road Test Vehicle</Link>
-            </li>
-            <li>
-              <Link to="/intensive-driving-course">Intensive Course</Link>
-            </li>
-            <li>
-              <Link to="/pricing">Pricing</Link>
-            </li>
-            <li>
-              <Link to="/faq">FAQ</Link>
-            </li>
-            <li>
-              <Link to="/packages">Packages</Link>
-            </li>
-            <li>
-              <a href="/giftcard">View Gift Voucher</a>
-            </li>
-            <li>
-              <Link to="/payment-plan-options">Payment Plans</Link>
-            </li>
-            <li>
-              <Link to="/extras/car-rental">Road Test Car Rental</Link>
-            </li>
-            <li>
-              <Link to="/about">About</Link>
-            </li>
-            <li>
-              <Link to="/blog/newcomers-guide-bc">Driver's Licence Guide</Link>
-            </li>
-            <li>
-              <Link to="/knowledge-test-guide">Knowledge Test Guide</Link>
-            </li>
-            <li>
-              <Link to="/blog">Blog</Link>
-            </li>
-            <li>
-              <Link to="/partnerships">Partnerships</Link>
-            </li>
-            <li>
-              <Link to="/multilingual-driving-lessons/">Language support</Link>
-            </li>
-            <li>
-              <Link to="/careers">Careers</Link>
-            </li>
-            <li>
-              <Link to="/affiliate/signup">Ruley Rewards Program</Link>
-            </li>
-            <li>
-              <Link to="/contact">Contact</Link>
-            </li>
-            <li>
-              <Link to="/courses/make-your-own-class#product-location">Book Lessons</Link>
-            </li>
-            <li>
-              <Link to="/free-trial/">Free Trial Lesson</Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className="w-full text-left">
-          <p className="mb-4 text-left text-lg font-bold uppercase text-black md:text-xl">Policies</p>
-          <ul className="space-y-2 font-semibold text-white">
-            {policyLinks.map((policy) => (
-              <li key={policy.id}>
-                <Link to={policy.href}>{policy.label}</Link>
-              </li>
-            ))}
-            <li>
-              <Link to={REFERRAL_TERMS_PATH}>Ruley Rewards Program Terms</Link>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <nav aria-label="Footer navigation" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+        {footerGroups.map(group => <div key={group.label}><h2 className="mb-4 text-base font-bold uppercase text-white">{group.label}</h2><ul className="space-y-1">{group.children?.map(item => <li key={item.href}><Link placement="footer" to={item.href!} className="inline-flex min-h-11 items-center text-sm font-semibold text-white/90 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{item.label}</Link></li>)}</ul></div>)}
+      </nav>
 
       <BranchOffices />
     </div>

@@ -10,11 +10,11 @@ export const sanitizeBlogHtml = (value: string) => {
 
 const escapeHtml = (value: string) =>
   value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+    .split("&").join("&amp;")
+    .split("<").join("&lt;")
+    .split(">").join("&gt;")
+    .split('"').join("&quot;")
+    .split("'").join("&#39;");
 
 const safeBlockHref = (block: BlogContentBlock) => {
   const url = block.url?.trim() ?? "";
@@ -63,4 +63,3 @@ export const blogBlocksPlainText = (blocks: BlogContentBlock[]) => {
   if (typeof DOMParser === "undefined") return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   return new DOMParser().parseFromString(html, "text/html").body.textContent?.replace(/\s+/g, " ").trim() ?? "";
 };
-import type { BlogContentBlock } from "@/lib/blogAdmin";

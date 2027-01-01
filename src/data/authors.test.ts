@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { authors, publishedAuthors, resolveAuthor, type Author } from "./authors";
 import { creditedArticles } from "@/lib/authorCredits";
-import { blogPosts } from "./blogPosts";
+import { activeBlogPosts as blogPosts } from "./blogPosts";
 import {
   authorPersonId,
   authorProfileUrl,

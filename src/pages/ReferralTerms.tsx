@@ -11,10 +11,10 @@ import {
 
 const normalizeProgramName = (text: string) =>
   text
-    .replaceAll("Ruley Rewards Referral Program", "Ruley Rewards Program")
-    .replaceAll("misuses the referral program", "misuses the Ruley Rewards Program")
-    .replaceAll("terminate the referral program", "terminate the Ruley Rewards Program")
-    .replaceAll("administering the referral program", "administering the Ruley Rewards Program");
+    .split("Ruley Rewards Referral Program").join("Ruley Rewards Program")
+    .split("misuses the referral program").join("misuses the Ruley Rewards Program")
+    .split("terminate the referral program").join("terminate the Ruley Rewards Program")
+    .split("administering the referral program").join("administering the Ruley Rewards Program");
 
 const ReferralTerms = () => (
   <main className="bg-white text-[#202121]">

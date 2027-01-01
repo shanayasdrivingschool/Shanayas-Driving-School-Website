@@ -1,3 +1,4 @@
+import { readNavigationChoice, rememberNavigationArea } from "./navigationState";
 import { calculateCheckoutTotals } from "../../supabase/functions/_shared/checkoutPricing";
 import { roadTestLocationOptions, serviceLocationsById } from "@/data/serviceLocations";
 import type { LessonDurationMinutes } from "@/data/productTypes";
@@ -14,8 +15,8 @@ const durationKey = (courseId: string) => `shanayas_booking_duration_v1:${course
 const read = (key: string) => { try { return sessionStorage.getItem(key) ?? ""; } catch { return ""; } };
 const write = (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch { /* URL state still works. */ } };
 export const validBookingLocation = (id: string) => roadTestLocationOptions.some(l => l.id === id) ? id : "";
-export const readBookingLocation = () => validBookingLocation(read(LOCATION_KEY));
-export const rememberBookingLocation = (id: string) => write(LOCATION_KEY, validBookingLocation(id));
+export const readBookingLocation = () => validBookingLocation(readNavigationChoice().location) || validBookingLocation(read(LOCATION_KEY));
+export const rememberBookingLocation = (id: string) => { write(LOCATION_KEY, validBookingLocation(id)); rememberNavigationArea(id); };
 export const readBookingDuration = (id: string): LessonDurationMinutes | undefined => {
   const value = Number(read(durationKey(id)));
   return value === 60 || value === 90 ? value : undefined;

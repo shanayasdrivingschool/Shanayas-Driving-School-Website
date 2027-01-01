@@ -17,7 +17,7 @@ export default function NativeLanguageContent({ page, form }: { page: NativeLang
     </div></header>
     <div className="native-main">
       <section className="language-hero" aria-labelledby="language-title"><div className="language-wrap">
-        <nav className="native-breadcrumbs" aria-label={ui.hub}><a href="/multilingual-driving-lessons/">{ui.hub} ({ui.englishNote})</a><span aria-hidden="true"> / </span><span aria-current="page">{page.native}</span></nav>
+        <nav className="native-breadcrumbs" aria-label="Breadcrumb"><a href="/">{ui.home}</a><span aria-hidden="true"> / </span><a href="/multilingual-driving-lessons/">{ui.hub}</a><span aria-hidden="true"> / </span><span aria-current="page">{page.native}</span></nav>
         <div className="language-hero-grid"><div className="language-intro">
           <p className="language-eyebrow">{ui.footer}</p><h1 id="language-title">{page.heading}</h1><p className="language-lead">{page.intro}</p>
           <div className="native-actions"><a className="language-button" href="#language-enquiry" data-language-cta="native-hero-enquire">{ui.enquire}<span aria-hidden="true">↗</span></a><a href="tel:+12505423673" data-language-cta="native-hero-call">{ui.call} <bdi>250-542-3673</bdi></a></div>

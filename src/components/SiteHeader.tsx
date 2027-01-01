@@ -1,9 +1,12 @@
-import { type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
+import { activeNavigationCategory, navigationItems as navItems, type NavigationItem as NavItem } from "@/data/navigation";
+import { trackNavigation } from "@/lib/navigationAnalytics";
+import "./navigation/navigation.css";
+import { lazy, Suspense, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ChevronDown, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useCart } from "@/components/cart/CartProvider";
-import type { SiteSearchItem } from "@/data/siteSearch";
 
 type SiteHeaderProps = {
   tone?: "light" | "dark" | "brand";
@@ -16,59 +19,11 @@ const logoUrl = "/logos/Driving School Logo Vertical - white.png";
    keeps the white one. */
 const darkToneLogoUrl = "/logos/Driving School Logo Vertical.png";
 
-type NavItem = {
-  label: string;
-  href?: string;
-  children?: NavItem[];
-  activePrefixes?: string[];
-};
-
 type HeaderLayoutMode = "desktop" | "compact" | "compact-minimal";
-
 const DESKTOP_HEADER_BREAKPOINT = 1100;
-
-const navItems: NavItem[] = [
-  { label: "Home", href: "/", activePrefixes: ["/"] },
-  { label: "Packages", href: "/packages", activePrefixes: ["/packages"] },
-  { label: "Courses", href: "/courses", activePrefixes: ["/courses", "/course-quiz"] },
-  { label: "About", href: "/about", activePrefixes: ["/about"] },
-  {
-    label: "Locations",
-    children: [
-      { label: "Langford", href: "/locations/langford/", activePrefixes: ["/locations/langford"] },
-      { label: "Victoria", href: "/driving-lessons", activePrefixes: ["/driving-lessons"] },
-      { label: "James Bay", href: "/locations/victoria-james-bay/", activePrefixes: ["/locations/victoria-james-bay"] },
-      { label: "Colwood", href: "/driving-lessons-colwood", activePrefixes: ["/driving-lessons-colwood"] },
-      { label: "Saanich", href: "/driving-lessons-saanich", activePrefixes: ["/driving-lessons-saanich"] },
-      { label: "View Royal", href: "/driving-lessons-view-royal", activePrefixes: ["/driving-lessons-view-royal"] },
-      { label: "Sidney", href: "/driving-lessons-sidney", activePrefixes: ["/driving-lessons-sidney"] },
-      { label: "Metchosin", href: "/driving-lessons-metchosin", activePrefixes: ["/driving-lessons-metchosin"] },
-      { label: "Sooke", href: "/driving-lessons-sooke", activePrefixes: ["/driving-lessons-sooke"] },
-      { label: "Duncan", href: "/driving-lessons-duncan", activePrefixes: ["/driving-lessons-duncan"] },
-      { label: "Salt Spring", href: "/driving-lessons-salt-spring", activePrefixes: ["/driving-lessons-salt-spring"] },
-      { label: "Esquimalt", href: "/driving-lessons-esquimalt", activePrefixes: ["/driving-lessons-esquimalt"] },
-      { label: "Oak Bay", href: "/driving-lessons-oak-bay", activePrefixes: ["/driving-lessons-oak-bay"] },
-    ],
-  },
-  {
-    label: "Resources",
-    children: [
-      { label: "Driver's Licence Guide", href: "/blog/newcomers-guide-bc", activePrefixes: ["/blog/newcomers-guide-bc"] },
-      { label: "Knowledge Test Guide", href: "/knowledge-test-guide", activePrefixes: ["/knowledge-test-guide"] },
-      { label: "Language support", href: "/multilingual-driving-lessons/", activePrefixes: ["/multilingual-driving-lessons"] },
-      { label: "Blog", href: "/blog", activePrefixes: ["/blog"] },
-      { label: "Partnerships", href: "/partnerships", activePrefixes: ["/partnerships"] },
-    ],
-  },
-  {
-    label: "Careers",
-    children: [
-      { label: "Ruley Rewards Program", href: "/affiliate/signup", activePrefixes: ["/affiliate"] },
-      { label: "Now hiring", href: "/careers", activePrefixes: ["/careers"] },
-    ],
-  },
-  { label: "Contact", href: "/contact", activePrefixes: ["/contact"] },
-];
+const dropdownId = (label: string) => `desktop-dropdown-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const MobileSearch = lazy(() => import("./navigation/MobileSearch"));
+const SiteSearchDialog = lazy(() => import("./navigation/SiteSearchDialog"));
 
 /* Persist pill position across re-mounts so it can animate from previous location */
 let _savedPill = { left: 0, width: 0, opacity: 0 };
@@ -76,7 +31,6 @@ let _savedPill = { left: 0, width: 0, opacity: 0 };
 const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
   const { itemCount } = useCart();
   const location = useLocation();
-  const navigate = useNavigate();
   const isInvertedTone = tone !== "dark";
   const usesPersistentSolidHeader = tone === "dark" || tone === "brand";
   const textClass = isInvertedTone ? "text-white" : "text-slate-900";
@@ -91,30 +45,17 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
       ? "relative h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white backdrop-blur-sm transition-colors hover:bg-white/10"
       : "relative h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition-colors hover:bg-slate-50";
   const mobileActionButtonClass =
-    "relative h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20";
+    "relative h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20";
   const compactBookingButtonClass =
     "shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E6242A] px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#C41E23] sm:px-6 sm:text-sm";
   const currentPath = location.pathname;
   const currentHash = location.hash;
   const cartCountLabel = itemCount > 99 ? "99+" : itemCount.toString();
   const shouldShowCartCount = itemCount > 0;
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<SiteSearchItem[]>([]);
-
-  useEffect(() => {
-    let active = true;
-    setSearchResults([]);
-    if (searchQuery.trim()) {
-      // The search catalogue contains article bodies. Load it only when a
-      // visitor searches, rather than through the shared error-page header.
-      void import("@/data/siteSearch").then(({ searchSite }) => {
-        if (active) setSearchResults(searchSite(searchQuery, 6));
-      }).catch(() => { if (active) setSearchResults([]); });
-    }
-    return () => { active = false; };
-  }, [searchQuery]);
-
-  const getPathFromHref = (href: string) => href.split("#")[0];
+  const [searchOpen, setSearchOpen] = useState(false);
+  const mobilePanelRef = useRef<HTMLElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const getPathFromHref = (href: string) => href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   const getHashFromHref = (href: string) => {
     const hashIndex = href.indexOf("#");
     return hashIndex >= 0 ? href.slice(hashIndex) : "";
@@ -125,7 +66,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         return currentPath === "/";
       }
 
-      return currentPath === prefix || currentPath.startsWith(`${prefix}/`);
+      return currentPath.replace(/\/$/, "") === prefix.replace(/\/$/, "") || currentPath.startsWith(`${prefix.replace(/\/$/, "")}/`);
     });
   const isLinkActive = (item: NavItem) => {
     if (!item.href) {
@@ -158,8 +99,6 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
   const desktopActionsMeasureRef = useRef<HTMLDivElement>(null);
   const compactActionsMeasureRef = useRef<HTMLDivElement>(null);
   const minimalActionsMeasureRef = useRef<HTMLDivElement>(null);
-  const searchContainerRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
   const lastScrollY = useRef(0);
   const scrollFrameRef = useRef<number | null>(null);
@@ -170,13 +109,12 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
   const [hoverDropdownLabel, setHoverDropdownLabel] = useState<string | null>(null);
   const [pinnedDropdownLabel, setPinnedDropdownLabel] = useState<string | null>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileDropdownState, setMobileDropdownState] = useState<Record<string, boolean>>({});
   const [headerLayoutMode, setHeaderLayoutMode] = useState<HeaderLayoutMode>("compact-minimal");
   const openDropdownLabel = pinnedDropdownLabel ?? hoverDropdownLabel;
 
-  const activeIndex = navItems.findIndex((item) => isItemActive(item));
+  const activeIndex = navItems.findIndex((item) => item.label === activeNavigationCategory(currentPath, currentHash));
   const showDesktopNav = headerLayoutMode === "desktop";
   const showCompactBookingCta = !showDesktopNav && headerLayoutMode === "compact";
 
@@ -185,26 +123,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
     setPinnedDropdownLabel(null);
   };
 
-  const closeSearchPanel = () => {
-    setIsSearchFocused(false);
-  };
 
-  const navigateToSearch = (rawQuery: string, closeMobileMenu = false) => {
-    const nextQuery = rawQuery.trim();
-    closeSearchPanel();
-
-    if (closeMobileMenu) {
-      setMobileMenuOpen(false);
-      setMobileDropdownState({});
-    }
-
-    if (!nextQuery) {
-      navigate("/search");
-      return;
-    }
-
-    navigate(`/search?q=${encodeURIComponent(nextQuery)}`);
-  };
 
   useEffect(() => {
     if (!showDesktopNav) {
@@ -252,18 +171,8 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
     setMobileMenuOpen(false);
     setMobileDropdownState({});
     closeDesktopDropdowns();
-  }, [currentPath]);
+  }, [currentPath, currentHash]);
 
-  useEffect(() => {
-    if (currentPath === "/search") {
-      const params = new URLSearchParams(location.search);
-      setSearchQuery(params.get("q")?.trim() ?? "");
-      return;
-    }
-
-    setSearchQuery("");
-    closeSearchPanel();
-  }, [currentPath, location.search]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -275,7 +184,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
 
   useEffect(() => {
     closeDesktopDropdowns();
-    closeSearchPanel();
+
 
     if (showDesktopNav) {
       setMobileMenuOpen(false);
@@ -284,7 +193,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
   }, [showDesktopNav]);
 
   useEffect(() => {
-    if (!openDropdownLabel && !isSearchFocused) return;
+    if (!openDropdownLabel) return;
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
@@ -293,17 +202,14 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         closeDesktopDropdowns();
       }
 
-      if (searchContainerRef.current && !searchContainerRef.current.contains(target)) {
-        closeSearchPanel();
-      }
     };
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
 
       closeDesktopDropdowns();
-      closeSearchPanel();
-      searchInputRef.current?.blur();
+
+      linkRefs.current[navItems.findIndex(item => item.label === openDropdownLabel)]?.focus();
     };
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -313,21 +219,34 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
       document.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleEscape);
     };
-  }, [isSearchFocused, openDropdownLabel]);
+  }, [openDropdownLabel]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
+    const panel = mobilePanelRef.current;
+    const root = document.getElementById("root");
+    const previousInert = root?.inert ?? false;
+    if (root) root.inert = true;
+    const first = panel?.querySelector<HTMLElement>('button, a[href], input');
+    first?.focus();
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key !== "Tab" || !panel) return;
+      const controls = [...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     };
-
+    const trigger = menuTriggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onEscape);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (root) root.inert = previousInert;
+      trigger?.focus();
       window.removeEventListener("keydown", onEscape);
     };
   }, [mobileMenuOpen]);
@@ -432,8 +351,8 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         nextIsHeaderVisible = true;
         nextUseSolidHeader = true;
       } else {
-        nextIsHeaderVisible = false;
-        nextUseSolidHeader = usesPersistentSolidHeader;
+        nextIsHeaderVisible = true;
+        nextUseSolidHeader = true;
       }
 
       setIsHeaderVisible((previous) => (previous === nextIsHeaderVisible ? previous : nextIsHeaderVisible));
@@ -468,6 +387,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
       const itemKey = getNavItemKey(item, parentKey);
       const paddingStyle = { paddingLeft: `${12 + depth * 16}px` };
 
+      if (item.children?.length && depth > 0) return <div key={itemKey} className="py-2"><p className="px-3 py-2 text-xs font-bold uppercase tracking-wide text-white/50">{item.label}</p>{renderMobileNavItems(item.children, itemKey, 1)}</div>;
       if (item.children?.length) {
         const isMobileDropdownOpen = Boolean(mobileDropdownState[itemKey]);
 
@@ -475,13 +395,13 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
           <div key={itemKey} className="space-y-1 py-1">
             <button
               type="button"
-              onClick={() =>
+              onClick={() => { trackNavigation("category_click", "mobile_menu");
                 setMobileDropdownState((prev) => ({
                   ...prev,
                   [itemKey]: !prev[itemKey],
-                }))
+                })); }
               }
-              className="flex w-full items-center justify-between rounded-xl py-2.5 pr-3 text-left text-sm font-medium text-white/90 transition-colors hover:bg-white/10"
+              className="flex min-h-11 w-full items-center justify-between rounded-xl py-2.5 pr-3 text-left text-sm font-medium text-white/90 transition-colors hover:bg-white/10"
               style={paddingStyle}
               aria-expanded={isMobileDropdownOpen}
               aria-label={`Toggle ${item.label} menu`}
@@ -498,97 +418,24 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
                 isMobileDropdownOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
-              <div className="min-h-0 space-y-1">{renderMobileNavItems(item.children, itemKey, depth + 1)}</div>
+              <div className="min-h-0 space-y-1">{isMobileDropdownOpen ? renderMobileNavItems(item.children, itemKey, depth + 1) : null}</div>
             </div>
           </div>
         );
       }
 
       const isActive = item.href ? isLinkActive(item) : false;
-      const linkClass = `block rounded-xl py-2.5 pr-3 text-sm font-medium transition-colors ${
+      const linkClass = `block min-h-11 rounded-xl py-2.5 pr-3 text-sm font-medium transition-colors ${
         isActive ? "bg-white text-[#1d52a1]" : "text-white/90 hover:bg-white/10"
       }`;
 
-      return item.href!.includes("#") ? (
-        <a
-          key={itemKey}
-          href={item.href}
-          onClick={() => {
-            setMobileMenuOpen(false);
-            setMobileDropdownState({});
-          }}
-          className={linkClass}
-          style={paddingStyle}
-        >
-          {item.label}
-        </a>
-      ) : (
-        <Link
-          key={itemKey}
-          to={item.href!}
-          onClick={() => {
-            setMobileMenuOpen(false);
-            setMobileDropdownState({});
-          }}
-          className={linkClass}
-          style={paddingStyle}
-        >
-          {item.label}
-        </Link>
-      );
+      return <Link key={itemKey} to={item.href!} placement="mobile_menu" aria-current={isActive ? "page" : undefined} onClick={() => { setMobileMenuOpen(false); setMobileDropdownState({}); }} className={linkClass} style={paddingStyle}>{item.label}</Link>;
     });
 
   const renderDesktopDropdownItems = (items: NavItem[], parentKey: string): ReactNode =>
-    items.map((item) => {
-      const itemKey = getNavItemKey(item, parentKey);
-      const isActive = isItemActive(item);
-      const itemClassName = `block px-5 py-2.5 text-sm font-medium transition-colors ${
-        isActive
-          ? "bg-[#1d52a1]/10 text-[#1d52a1]"
-          : "text-slate-700 hover:bg-slate-50 hover:text-[#1d52a1]"
-      }`;
+    items.map(group => <div key={`${parentKey}-${group.label}`}><p className="px-3 pb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{group.label}</p><ul>{(group.children ?? [group]).map(item => <li key={item.href}><Link placement="desktop_menu" to={item.href!} aria-current={isLinkActive(item) ? "page" : undefined} onClick={closeDesktopDropdowns} className={`block min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 ${isLinkActive(item) ? "bg-blue-50 text-[#1d52a1]" : "text-slate-700 hover:bg-blue-50 hover:text-[#1d52a1]"}`}><span>{item.label}</span>{item.description && <span className="mt-1 block text-xs font-normal leading-relaxed text-slate-500">{item.description}</span>}</Link></li>)}</ul></div>);
 
-      if (item.children?.length) {
-        return (
-          <div key={itemKey} className="group/submenu relative">
-            <button
-              type="button"
-              className={`${itemClassName} flex w-full items-center justify-between gap-3`}
-            >
-              <span>{item.label}</span>
-              <ChevronDown className="-rotate-90 h-4 w-4 transition-transform duration-200 group-hover/submenu:translate-x-0.5" />
-            </button>
-            <div className="pointer-events-none absolute left-full top-0 z-10 pl-2 opacity-0 transition-all duration-200 ease-out group-hover/submenu:pointer-events-auto group-hover/submenu:translate-y-0 group-hover/submenu:opacity-100 group-focus-within/submenu:pointer-events-auto group-focus-within/submenu:opacity-100">
-              <div className="min-w-[220px] rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
-                {renderDesktopDropdownItems(item.children, itemKey)}
-              </div>
-            </div>
-          </div>
-        );
-      }
-
-      return item.href!.includes("#") ? (
-        <a
-          key={itemKey}
-          href={item.href}
-          onClick={() => closeDesktopDropdowns()}
-          className={itemClassName}
-        >
-          {item.label}
-        </a>
-      ) : (
-        <Link
-          key={itemKey}
-          to={item.href!}
-          onClick={() => closeDesktopDropdowns()}
-          className={itemClassName}
-        >
-          {item.label}
-        </Link>
-      );
-    });
-
-  const mobileMenu = (
+  const mobileMenu = mobileMenuOpen ? (
     <div
       className={`fixed inset-0 z-[200] transition-all duration-300 ${
         showDesktopNav ? "hidden" : ""
@@ -602,7 +449,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         onClick={() => setMobileMenuOpen(false)}
         aria-label="Close mobile menu overlay"
       />
-      <aside
+      <aside ref={mobilePanelRef} role="dialog" aria-modal="true" aria-label="Website navigation"
         className={`absolute right-0 top-0 h-full w-[86%] max-w-[320px] overflow-y-auto overscroll-contain bg-[#0f172a] px-6 pb-8 pt-6 shadow-2xl transition-transform duration-300 ${
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
@@ -622,92 +469,25 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mb-6">
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              navigateToSearch(searchQuery, true);
-            }}
-            className="relative"
-          >
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/60" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search the site"
-              className="w-full rounded-full border border-white/15 bg-white/10 py-3 pl-11 pr-4 text-sm text-white placeholder:text-white/60 focus:border-white/35 focus:outline-none focus:ring-2 focus:ring-white/20"
-              aria-label="Search the website"
-            />
-          </form>
-          {searchQuery.trim() ? (
-            <div className="mt-3 space-y-2">
-              {searchResults.slice(0, 4).map((result) => (
-                <Link
-                  key={`${result.type}-${result.href}`}
-                  to={result.href}
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setMobileDropdownState({});
-                  }}
-                  className="block rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-colors hover:bg-white/10"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/55">{result.type}</p>
-                  <p className="mt-1 text-sm font-semibold text-white">{result.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-white/70">{result.description}</p>
-                </Link>
-              ))}
-              <button
-                type="button"
-                onClick={() => navigateToSearch(searchQuery, true)}
-                className="text-sm font-semibold text-[#F5C518] transition-colors hover:text-[#ffd74d]"
-              >
-                View all results
-              </button>
-            </div>
-          ) : null}
-        </div>
+        <Suspense fallback={<p>Loading search…</p>}><MobileSearch onSelect={() => setMobileMenuOpen(false)} /></Suspense>
 
-        <nav className="space-y-1">{renderMobileNavItems(navItems)}</nav>
-        <div className="mt-6 border-t border-white/15 pt-5">
-          <Link
-            to="/courses/make-your-own-class#product-location"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setMobileDropdownState({});
-            }}
-            className="inline-flex w-full items-center justify-center rounded-full bg-[#E6242A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C41E23]"
-          >
-            Book your driving lesson
-          </Link>
-          <Link
-            to="/cart"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setMobileDropdownState({});
-            }}
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            View cart
-            <span className="inline-flex min-w-[1.5rem] items-center justify-center rounded-full bg-[#E6242A] px-2 py-0.5 text-xs font-black text-white">
-              {cartCountLabel}
-            </span>
-          </Link>
+        <nav aria-label="Mobile navigation" className="space-y-1">{renderMobileNavItems(navItems)}</nav>
+        <div className="mt-6 space-y-2 border-t border-white/15 pt-5">
+          {[["Contact Us", "/contact/"], ["Find My Course", "/course-quiz"], ["Request a Free Trial", "/free-trial/"], ["Book Now", "/courses/"], [`View Cart (${cartCountLabel})`, "/cart"]].map(([label, href]) => <Link key={href} to={href} placement="mobile_action" onClick={() => setMobileMenuOpen(false)} className={`flex min-h-11 w-full items-center justify-center rounded-full px-4 py-3 text-sm font-bold ${label === "Book Now" ? "bg-[#E6242A] text-white" : "border border-white/20 text-white hover:bg-white/10"}`}>{label}</Link>)}
         </div>
       </aside>
     </div>
-  );
+  ) : null;
 
   const headerBar = (
-    <header
+    <header data-site-header
       className={`fixed inset-x-0 top-0 z-[110] transition-all duration-300 ${
         isHeaderVisible || mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
       } ${
@@ -720,7 +500,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1640px] px-4 sm:px-6 lg:px-8">
         <div ref={headerRowRef} className="flex items-center justify-between gap-3 py-4 md:py-5">
           <Link
             ref={logoRef}
@@ -738,7 +518,9 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
 
           <nav
             ref={navRef}
-            className={`relative min-w-0 items-center gap-0.5 text-sm font-medium xl:gap-1.5 xl:text-base ${textClass} ${
+            aria-label="Main navigation"
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) closeDesktopDropdowns(); }}
+            className={`relative min-w-0 items-center gap-0.5 text-sm font-medium xl:gap-1 xl:text-sm ${textClass} ${
               showDesktopNav ? "flex" : "hidden"
             }`}
           >
@@ -756,16 +538,16 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
             />
 
             {navItems.map((item, index) => {
-              const isActive = isItemActive(item);
+              const isActive = index === activeIndex;
               const linkClass = isActive
-                ? "relative z-10 rounded-full px-3.5 py-2 text-[#E6242A] transition-colors duration-300"
-                : `relative z-10 rounded-full px-3.5 py-2 transition-colors duration-300 ${textClass}`;
+                ? "relative z-10 rounded-full px-2 py-3 text-[#E6242A] transition-colors duration-300"
+                : `relative z-10 rounded-full px-2 py-3 transition-colors duration-300 ${textClass}`;
 
               if (item.children) {
                 return (
                   <div
                     key={item.label}
-                    className="relative"
+                    className="static"
                     onMouseEnter={() => {
                       if (pinnedDropdownLabel) return;
                       if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
@@ -783,18 +565,15 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
                       }}
                       className={`${linkClass} inline-flex items-center gap-1`}
                       onClick={() => {
-                        closeSearchPanel();
+                        trackNavigation("category_open", "desktop_header");
+
                         setHoverDropdownLabel(null);
                         setPinnedDropdownLabel((previous) => (previous === item.label ? null : item.label));
                       }}
-                      onFocus={() => {
-                        if (!pinnedDropdownLabel) {
-                          setHoverDropdownLabel(item.label);
-                        }
-                      }}
                       aria-expanded={openDropdownLabel === item.label}
-                      aria-haspopup="menu"
-                      aria-controls={`desktop-dropdown-${item.label}`}
+                      aria-haspopup="true"
+                      onKeyDown={event => { if (event.key === "ArrowDown") { event.preventDefault(); setPinnedDropdownLabel(item.label); requestAnimationFrame(() => document.getElementById(dropdownId(item.label))?.querySelector<HTMLAnchorElement>("a")?.focus()); } }}
+                      aria-controls={dropdownId(item.label)}
                     >
                       {item.label}
                       <ChevronDown
@@ -804,14 +583,14 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
                       />
                     </button>
                     <div
-                      id={`desktop-dropdown-${item.label}`}
-                      className={`absolute left-1/2 top-full z-50 min-w-[200px] -translate-x-1/2 origin-top pt-2 transition-all duration-200 ease-out ${
+                      id={dropdownId(item.label)}
+                      className={`fixed left-1/2 top-full z-50 w-[min(920px,calc(100vw-2rem))] -translate-x-1/2 origin-top pt-2 transition-all duration-200 ease-out ${
                         openDropdownLabel === item.label
                           ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
-                          : "pointer-events-none -translate-y-1 scale-95 opacity-0"
+                          : "hidden"
                       }`}
                     >
-                      <div className={`rounded-xl border border-slate-200 bg-white py-2 shadow-xl ${item.label === "Locations" ? "max-h-[calc(100dvh-160px)] overflow-y-auto overscroll-contain" : ""}`}>
+                      <div className="grid max-h-[calc(100dvh-160px)] grid-cols-3 gap-5 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-5 shadow-xl" onKeyDown={event => { if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return; const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>("a")]; const index = links.indexOf(document.activeElement as HTMLAnchorElement); if (index < 0) return; event.preventDefault(); links[event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length]?.focus(); }}>
                         {renderDesktopDropdownItems(item.children, item.label)}
                       </div>
                     </div>
@@ -848,11 +627,12 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
           </nav>
 
           <div className="flex items-center gap-3">
+            <button type="button" aria-label="Search the website" onClick={() => setSearchOpen(true)} className={`${desktopCartButtonBaseClass} ${showDesktopNav ? "inline-flex" : "hidden"}`}><Search className="h-5 w-5" /></button>
             <Link
-              to="/courses/make-your-own-class#product-location"
+              placement="header_booking" to="/courses/"
               className={`${compactBookingButtonClass} ${showCompactBookingCta ? "inline-flex" : "hidden"}`}
             >
-              Book your driving lesson
+              Book Now
             </Link>
             <Link
               to="/cart"
@@ -878,15 +658,16 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
                 </span>
               ) : null}
             </Link>
+            <Link to="/free-trial/" placement="header_free_trial" className={`min-h-11 items-center rounded-full border px-3 text-sm font-bold ${textClass} ${showDesktopNav ? "inline-flex" : "hidden"}`}>Free Trial</Link>
             <div className={`${desktopActionShellBaseClass} ${showDesktopNav ? "flex" : "hidden"}`}>
               <Link
-                to="/courses/make-your-own-class#product-location"
+                placement="header_booking" to="/courses/"
                 className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E6242A] px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#C41E23] xl:px-7 xl:text-sm"
               >
-                Book your driving lesson
+                Book Now
               </Link>
               <a
-                href="tel:+12505423673"
+                href="tel:+12505423673" onClick={() => trackNavigation("phone_click", "header", "tel:+12505423673")}
                 className="flex flex-col items-start px-4 pr-5"
                 aria-label="Call now at 250-542-3673"
               >
@@ -902,6 +683,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className={`${mobileActionButtonClass} ${showDesktopNav ? "hidden" : "inline-flex"}`}
+              ref={menuTriggerRef}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -913,16 +695,16 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-0">
           <nav
             ref={desktopNavMeasureRef}
-            className={`absolute left-0 top-0 flex items-center gap-0.5 text-sm font-medium xl:gap-1.5 xl:text-base ${textClass}`}
+            className={`absolute left-0 top-0 flex items-center gap-0.5 text-sm font-medium xl:gap-1 xl:text-sm ${textClass}`}
           >
             {navItems.map((item) =>
               item.children ? (
-                <span key={item.label} className="inline-flex items-center gap-1 rounded-full px-3.5 py-2">
+                <span key={item.label} className="inline-flex items-center gap-1 rounded-full px-2 py-3">
                   {item.label}
                   <ChevronDown className="h-4 w-4" />
                 </span>
               ) : (
-                <span key={item.label} className="rounded-full px-3.5 py-2">
+                <span key={item.label} className="rounded-full px-2 py-3">
                   {item.label}
                 </span>
               ),
@@ -930,12 +712,13 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
           </nav>
 
           <div ref={desktopActionsMeasureRef} className="absolute left-0 top-0 flex items-center gap-3 whitespace-nowrap">
+            <span className={`${desktopCartButtonBaseClass} inline-flex`}><Search className="h-5 w-5" /></span><span className="inline-flex min-h-11 items-center rounded-full border px-3 text-sm font-bold">Free Trial</span>
             <span className={`${desktopCartButtonBaseClass} inline-flex`}>
               <ShoppingCart className="h-5 w-5" />
             </span>
             <div className={`${desktopActionShellBaseClass} flex`}>
               <span className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E6242A] px-5 py-2.5 text-[13px] font-bold text-white xl:px-7 xl:text-sm">
-                Book your driving lesson
+                Book Now
               </span>
               <span className="flex flex-col items-start px-4 pr-5">
                 <span className={`text-[10px] font-bold uppercase leading-none tracking-[0.18em] ${callNowLabelClass}`}>
@@ -949,7 +732,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
           </div>
 
           <div ref={compactActionsMeasureRef} className="absolute left-0 top-0 flex items-center gap-3 whitespace-nowrap">
-            <span className={`${compactBookingButtonClass} inline-flex`}>Book your driving lesson</span>
+            <span className={`${compactBookingButtonClass} inline-flex`}>Book Now</span>
             <span className={`${mobileActionButtonClass} inline-flex`}>
               <ShoppingCart className="h-5 w-5" />
               {shouldShowCartCount ? (
@@ -986,6 +769,7 @@ const SiteHeader = ({ tone = "light", className = "" }: SiteHeaderProps) => {
       <div className={`h-[65.5px] md:h-[76.5px] ${className}`} />
       {typeof document !== "undefined" ? createPortal(headerBar, document.body) : headerBar}
       {typeof document !== "undefined" ? createPortal(mobileMenu, document.body) : null}
+      {searchOpen && <Suspense fallback={null}><SiteSearchDialog open={searchOpen} onOpenChange={setSearchOpen} /></Suspense>}
     </>
   );
 };

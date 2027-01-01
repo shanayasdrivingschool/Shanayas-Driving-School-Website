@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
 import BrandWaveDivider from "@/components/BrandWaveDivider";
 import HomeOffers from "@/components/HomeOffers";
 import CustomPackagePromoCard from "@/components/CustomPackagePromoCard";
@@ -228,7 +228,7 @@ const HeroBackgroundMedia = () => {
       cancelIdleCallback?: (handle: number) => void;
     };
 
-    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    let timeoutId: number | null = null;
     let idleId: number | null = null;
 
     const scheduleVideoLoad = () => {
@@ -386,7 +386,7 @@ const Index = () => {
               </p>
               <div className="mt-6 responsive-cta-row justify-start md:gap-4">
                 <Link
-                  to="/courses/make-your-own-class#product-location"
+                  to="/courses/"
                   className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-[#E6242A] px-8 py-3 text-center text-[clamp(1rem,1.35vw,1.2rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#C41E23] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-10 md:py-3.5"
                 >
                   Book now
@@ -395,7 +395,7 @@ const Index = () => {
                   to="#contact-enquiry"
                   className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-[#E6242A] bg-transparent px-8 py-3 text-center text-[clamp(1rem,1.35vw,1.2rem)] font-medium text-white transition-colors hover:border-[#C41E23] hover:bg-[#E6242A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto md:px-10 md:py-3.5"
                 >
-                  Talk to sales
+                  Get a Free Consultation
                 </Link>
               </div>
               <img

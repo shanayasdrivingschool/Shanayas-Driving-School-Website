@@ -1,0 +1,266 @@
+
+> vite_react_shadcn_ts@0.0.0 prebuild
+> node scripts/build-christmas-form.mjs
+
+Christmas form built: lead-form-ciJ4x363.js (5605 bytes); submission code loads on demand.
+
+> vite_react_shadcn_ts@0.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 2553 modules transformed.
+rendering chunks...
+[plugin:vite:reporter] [plugin vite:reporter] 
+(!) /Users/muhammadabubakar/Driving-School-Website/node_modules/yoastseo/build/scoring/interpreters/scoreToRating.js is dynamically imported by /private/tmp/shanayas-navigation-release-20270102/src/lib/seoAnalyzer.js but also statically imported by /private/tmp/shanayas-navigation-release-20270102/src/lib/seo/seoWorkerClient.js, dynamic import will not move module into another chunk.
+
+computing gzip size...
+public_html/index.html                                           12.11 kB │ gzip:   3.65 kB
+public_html/assets/seo.worker-4EnlhAOa.js                     1,415.66 kB
+public_html/assets/admin-ISATNyWT.css                             0.69 kB │ gzip:   0.37 kB
+public_html/assets/booking-flow-CR10d2Ye.css                      1.72 kB │ gzip:   0.65 kB
+public_html/assets/Index-CIx-k_cx.css                             3.64 kB │ gzip:   1.29 kB
+public_html/assets/RoadTestAssessment-C9sxJusk.css                4.21 kB │ gzip:   1.21 kB
+public_html/assets/GiftCard-vP-P_ugR.css                          7.83 kB │ gzip:   2.46 kB
+public_html/assets/ParkingSimulator-CevOAQcE.css                 10.04 kB │ gzip:   2.74 kB
+public_html/assets/FreeTrial-CNqvLaVJ.css                        13.49 kB │ gzip:   2.97 kB
+public_html/assets/index-DfR69q5r.css                           177.35 kB │ gzip:  29.80 kB
+public_html/assets/index-DpAR18ay.js                              0.14 kB │ gzip:   0.14 kB
+public_html/assets/headingAnchor-DZAKViTd.js                      0.15 kB │ gzip:   0.14 kB
+public_html/assets/CheckoutPayment-CoVnwFAW.js                    0.16 kB │ gzip:   0.16 kB
+public_html/assets/CheckoutSecurePayment-CoVnwFAW.js              0.16 kB │ gzip:   0.16 kB
+public_html/assets/index-3jzCvZRA.js                              0.23 kB │ gzip:   0.21 kB
+public_html/assets/AdminStatusBadge-VaNQs0_2.js                   0.23 kB │ gzip:   0.21 kB
+public_html/assets/index-DpHhl6gO.js                              0.23 kB │ gzip:   0.17 kB
+public_html/assets/beginnerCourseLanding-Q34l_stc.js              0.28 kB │ gzip:   0.25 kB
+public_html/assets/minus-BsrB3Txb.js                              0.29 kB │ gzip:   0.24 kB
+public_html/assets/chevron-right-CzXGJ_sK.js                      0.29 kB │ gzip:   0.24 kB
+public_html/assets/check-DiNMZKY2.js                              0.29 kB │ gzip:   0.24 kB
+public_html/assets/chevron-up-qReXcpoG.js                         0.30 kB │ gzip:   0.25 kB
+public_html/assets/chevron-left-W3UWTUXr.js                       0.30 kB │ gzip:   0.25 kB
+public_html/assets/play-B6fVlcbY.js                               0.30 kB │ gzip:   0.25 kB
+public_html/assets/financing-DCAQb-0O.js                          0.31 kB │ gzip:   0.24 kB
+public_html/assets/useSeoSession-Be6q1rpg.js                      0.31 kB │ gzip:   0.25 kB
+public_html/assets/BlogSeoManager-B40wu2nK.js                     0.32 kB │ gzip:   0.24 kB
+public_html/assets/plus-CMXXy_Qq.js                               0.32 kB │ gzip:   0.25 kB
+public_html/assets/arrow-left-BkwMtiKf.js                         0.33 kB │ gzip:   0.27 kB
+public_html/assets/arrow-up-right-BK_bo2wD.js                     0.33 kB │ gzip:   0.26 kB
+public_html/assets/arrow-down-CiGQSlHL.js                         0.33 kB │ gzip:   0.27 kB
+public_html/assets/useAdminSession-DO-LAH5I.js                    0.34 kB │ gzip:   0.27 kB
+public_html/assets/circle-check-D9UMgkCA.js                       0.35 kB │ gzip:   0.27 kB
+public_html/assets/clock-Bo8RkwVU.js                              0.35 kB │ gzip:   0.27 kB
+public_html/assets/clock-3-DyJDjX0f.js                            0.36 kB │ gzip:   0.28 kB
+public_html/assets/smartphone-C0tbevXt.js                         0.36 kB │ gzip:   0.28 kB
+public_html/assets/rotate-ccw-DNYnFeTv.js                         0.36 kB │ gzip:   0.28 kB
+public_html/assets/user-Ctl8lHut.js                               0.37 kB │ gzip:   0.28 kB
+public_html/assets/credit-card-B_pFs78U.js                        0.38 kB │ gzip:   0.29 kB
+public_html/assets/circle-x-BA9eC9ib.js                           0.38 kB │ gzip:   0.28 kB
+public_html/assets/briefcase-fXYOp7UZ.js                          0.39 kB │ gzip:   0.30 kB
+public_html/assets/copy-DBreT_20.js                               0.41 kB │ gzip:   0.31 kB
+public_html/assets/circle-alert-C49ecph8.js                       0.42 kB │ gzip:   0.29 kB
+public_html/assets/external-link-k8BIhOxi.js                      0.42 kB │ gzip:   0.30 kB
+public_html/assets/upload-CUA8gWw5.js                             0.43 kB │ gzip:   0.31 kB
+public_html/assets/map-pin-UsvMHz8q.js                            0.43 kB │ gzip:   0.33 kB
+public_html/assets/log-out-NVZHO0Vg.js                            0.43 kB │ gzip:   0.32 kB
+public_html/assets/download-DyihpTXM.js                           0.43 kB │ gzip:   0.32 kB
+public_html/assets/triangle-alert-BAa_uBux.js                     0.43 kB │ gzip:   0.31 kB
+public_html/assets/book-open-CSlRoSxl.js                          0.45 kB │ gzip:   0.31 kB
+public_html/assets/wallet-QNAmvEku.js                             0.46 kB │ gzip:   0.31 kB
+public_html/assets/AdminMetricCard-Cy_218ml.js                    0.46 kB │ gzip:   0.29 kB
+public_html/assets/users-C_Zvr6HC.js                              0.47 kB │ gzip:   0.33 kB
+public_html/assets/user-plus-jEHOy1SN.js                          0.48 kB │ gzip:   0.33 kB
+public_html/assets/shield-check-CBwYhBeO.js                       0.49 kB │ gzip:   0.35 kB
+public_html/assets/refresh-cw-CFKq2Jor.js                         0.49 kB │ gzip:   0.33 kB
+public_html/assets/save-hHfLo9ZD.js                               0.50 kB │ gzip:   0.33 kB
+public_html/assets/graduation-cap-Bnz_CyqL.js                     0.50 kB │ gzip:   0.35 kB
+public_html/assets/file-text-B0gUG1qc.js                          0.50 kB │ gzip:   0.32 kB
+public_html/assets/admin-BJauVes2.js                              0.51 kB │ gzip:   0.33 kB
+public_html/assets/exportCsv-Biojm-Mb.js                          0.52 kB │ gzip:   0.37 kB
+public_html/assets/gift-BBahtFUZ.js                               0.52 kB │ gzip:   0.35 kB
+public_html/assets/trash-2-CxrD0UQq.js                            0.53 kB │ gzip:   0.35 kB
+public_html/assets/calendar-clock-civnkSk2.js                     0.55 kB │ gzip:   0.36 kB
+public_html/assets/car-_m5pLmO_.js                                0.58 kB │ gzip:   0.39 kB
+public_html/assets/PickupPolicyReminder-BO4lM1FV.js               0.60 kB │ gzip:   0.41 kB
+public_html/assets/AnimatedSection-D8gkLXoz.js                    0.62 kB │ gzip:   0.43 kB
+public_html/assets/star-DcRWahlE.js                               0.64 kB │ gzip:   0.40 kB
+public_html/assets/AffiliateStatusBadge-BpEeor6D.js               0.65 kB │ gzip:   0.38 kB
+public_html/assets/useRoadTestSelection-Bud6mOmO.js               0.75 kB │ gzip:   0.39 kB
+public_html/assets/usePublicCourses-DYeWTFMJ.js                   0.75 kB │ gzip:   0.48 kB
+public_html/assets/SeoRouteGuard-K4uHNalb.js                      0.77 kB │ gzip:   0.49 kB
+public_html/assets/Breadcrumbs-XdOi_ckU.js                        0.80 kB │ gzip:   0.48 kB
+public_html/assets/list-checks-BM2GXuRT.js                        0.81 kB │ gzip:   0.39 kB
+public_html/assets/BeginnerDrivingLessons-CD2OOsvO.js             0.84 kB │ gzip:   0.47 kB
+public_html/assets/search-check-COaNfj30.js                       0.90 kB │ gzip:   0.45 kB
+public_html/assets/ReferralRedirect-UPxhtZeW.js                   0.93 kB │ gzip:   0.57 kB
+public_html/assets/eye-Bl39gl7x.js                                0.97 kB │ gzip:   0.45 kB
+public_html/assets/ConsultationCourseChoices-3Rf1mkV9.js          0.98 kB │ gzip:   0.58 kB
+public_html/assets/textarea-1W2xDumq.js                           1.00 kB │ gzip:   0.42 kB
+public_html/assets/CustomPackagePromoCard-C2CwDhpN.js             1.01 kB │ gzip:   0.60 kB
+public_html/assets/checkoutInvoiceService-YmAsk8FS.js             1.01 kB │ gzip:   0.55 kB
+public_html/assets/styles-oN8xLA7F.js                             1.06 kB │ gzip:   0.57 kB
+public_html/assets/tslib.es6-eMSY344_.js                          1.08 kB │ gzip:   0.54 kB
+public_html/assets/vehiclePhotos-DVDLeK-1.js                      1.10 kB │ gzip:   0.39 kB
+public_html/assets/AdminRouteGuard-F_SjAcay.js                    1.13 kB │ gzip:   0.65 kB
+public_html/assets/adminAccess-Ce4x4pwa.js                        1.14 kB │ gzip:   0.64 kB
+public_html/assets/styles-BoN3ZqFg.js                             1.20 kB │ gzip:   0.47 kB
+public_html/assets/button-ByymzuWz.js                             1.26 kB │ gzip:   0.62 kB
+public_html/assets/policyIcons-BGPahdZu.js                        1.29 kB │ gzip:   0.65 kB
+public_html/assets/adminQueries-qEynK6JP.js                       1.33 kB │ gzip:   0.56 kB
+public_html/assets/PromotionDetails-CzG8SV1o.js                   1.39 kB │ gzip:   0.72 kB
+public_html/assets/customClassPlan-B6pyl9Jr.js                    1.39 kB │ gzip:   0.62 kB
+public_html/assets/couponService-SKf0Z-ji.js                      1.47 kB │ gzip:   0.71 kB
+public_html/assets/table-BMrJVgbd.js                              1.49 kB │ gzip:   0.52 kB
+public_html/assets/useProductSelection-B5Mk3WSZ.js                1.73 kB │ gzip:   0.92 kB
+public_html/assets/index-DRv3GahQ.js                              1.83 kB │ gzip:   0.86 kB
+public_html/assets/MobileSearch-nm4WH2jg.js                       1.85 kB │ gzip:   1.02 kB
+public_html/assets/RenderedCaptureButton-BVx8UaXB.js              1.85 kB │ gzip:   0.97 kB
+public_html/assets/courseService-CQFs86kf.js                      2.07 kB │ gzip:   0.90 kB
+public_html/assets/analytics-w8-ozPtc.js                          2.11 kB │ gzip:   0.79 kB
+public_html/assets/giftVoucherService-fjpTW0P1.js                 2.14 kB │ gzip:   1.16 kB
+public_html/assets/dialog-Bz-pPJMe.js                             2.17 kB │ gzip:   0.84 kB
+public_html/assets/SiteCtaSection-RxxSolco.js                     2.19 kB │ gzip:   1.05 kB
+public_html/assets/SiteSearchDialog-CPSz4OQF.js                   2.43 kB │ gzip:   1.30 kB
+public_html/assets/publicBlog-BEnF9Xme.js                         2.60 kB │ gzip:   1.32 kB
+public_html/assets/PageNameSection-Dv4qgGQG.js                    2.64 kB │ gzip:   1.26 kB
+public_html/assets/checkoutPaymentSession-CLAr3wvD.js             2.73 kB │ gzip:   0.86 kB
+public_html/assets/Search-D0s1tdjy.js                             2.78 kB │ gzip:   1.43 kB
+public_html/assets/Unauthorized-ZXZZKUIn.js                       2.91 kB │ gzip:   1.22 kB
+public_html/assets/BadRequest-B_E6vL-k.js                         2.92 kB │ gzip:   1.23 kB
+public_html/assets/Forbidden-DFnSBPtX.js                          2.92 kB │ gzip:   1.23 kB
+public_html/assets/AffiliateLogin-pttKfcy2.js                     3.25 kB │ gzip:   1.44 kB
+public_html/assets/tabs-GmB8kojL.js                               3.29 kB │ gzip:   1.38 kB
+public_html/assets/progress-CthtQ231.js                           3.35 kB │ gzip:   1.56 kB
+public_html/assets/capture-BOxfkBDi.js                            3.44 kB │ gzip:   1.73 kB
+public_html/assets/index-CXNJJd1R.js                              3.53 kB │ gzip:   1.61 kB
+public_html/assets/PaymentPlanOptions-GrTg8i69.js                 3.60 kB │ gzip:   1.46 kB
+public_html/assets/AuthorProfile-6hU-875T.js                      3.71 kB │ gzip:   1.47 kB
+public_html/assets/PackageProductPage-CbIVcfhm.js                 3.75 kB │ gzip:   1.84 kB
+public_html/assets/SeoPageEditor-mmwOi6Qq.js                      3.86 kB │ gzip:   1.87 kB
+public_html/assets/checkbox-CfWgV_10.js                           3.90 kB │ gzip:   1.73 kB
+public_html/assets/SafetyStandardsSection-CMCYDFug.js             3.99 kB │ gzip:   1.70 kB
+public_html/assets/stripeClient-BO0vEP2y.js                       4.13 kB │ gzip:   1.95 kB
+public_html/assets/AdminLogin-Du6W8Kqr.js                         4.21 kB │ gzip:   1.74 kB
+public_html/assets/seoApi-C8rBRfTE.js                             4.23 kB │ gzip:   1.63 kB
+public_html/assets/stripeCheckoutService-C-rFjz9L.js              4.42 kB │ gzip:   1.65 kB
+public_html/assets/Policies-fuvG6Q8r.js                           4.69 kB │ gzip:   1.77 kB
+public_html/assets/blogHtml-CL6wLb12.js                           4.78 kB │ gzip:   2.06 kB
+public_html/assets/About-CHUBnpjL.js                              4.85 kB │ gzip:   1.89 kB
+public_html/assets/LanguageLessonFacts-B1XtIMbB.js                4.87 kB │ gzip:   1.67 kB
+public_html/assets/alert-dialog-B3Zdm29v.js                       5.20 kB │ gzip:   1.99 kB
+public_html/assets/AuthorBioCard-kVGQEF9v.js                      5.32 kB │ gzip:   2.34 kB
+public_html/assets/AdminDashboard-BL18Ms2E.js                     5.33 kB │ gzip:   1.57 kB
+public_html/assets/multilingualPage-BZW67_qg.js                   5.49 kB │ gzip:   2.39 kB
+public_html/assets/SeoLogin-C8-HXEiR.js                           5.50 kB │ gzip:   2.12 kB
+public_html/assets/AdminPortalShell-DAHPzD8b.js                   5.82 kB │ gzip:   2.24 kB
+public_html/assets/NotFound-CMznd6rU.js                           5.96 kB │ gzip:   2.39 kB
+public_html/assets/index-BPuO5Xr0.js                              6.70 kB │ gzip:   2.57 kB
+public_html/assets/PolicyDetail-D1v9H4e9.js                       6.74 kB │ gzip:   2.33 kB
+public_html/assets/accordion-BwKkUJC4.js                          6.80 kB │ gzip:   2.53 kB
+public_html/assets/popover-BwzC6MCF.js                            6.87 kB │ gzip:   2.57 kB
+public_html/assets/ReferralTerms-DZtgHTcY.js                      6.88 kB │ gzip:   1.95 kB
+public_html/assets/ExtraProductPage-Bz3D4uh3.js                   7.85 kB │ gzip:   2.43 kB
+public_html/assets/SearchResults-5wyMH5yR.js                      8.18 kB │ gzip:   3.33 kB
+public_html/assets/GiftCard-DVDIWXbh.js                           8.38 kB │ gzip:   3.14 kB
+public_html/assets/AdminJsonDialog-TYUmLq6l.js                    8.62 kB │ gzip:   2.76 kB
+public_html/assets/Contact-DjCZlSDe.js                            8.75 kB │ gzip:   3.07 kB
+public_html/assets/CheckoutSuccess-BnAs7pI3.js                    8.94 kB │ gzip:   2.84 kB
+public_html/assets/AdminRateLimits-B_dVwhHm.js                    9.49 kB │ gzip:   3.43 kB
+public_html/assets/branchLocations-C7xFkwVW.js                    9.71 kB │ gzip:   3.42 kB
+public_html/assets/useQuery-CddyMlxt.js                          10.45 kB │ gzip:   3.73 kB
+public_html/assets/AdminReferrals-CaK8j9YG.js                    10.52 kB │ gzip:   3.82 kB
+public_html/assets/responsiveImages-Cunnf3nm.js                  10.56 kB │ gzip:   2.10 kB
+public_html/assets/HiringDashboard-DG4ujcrC.js                   10.77 kB │ gzip:   3.43 kB
+public_html/assets/MultilingualDrivingLessons-8qHdgrEW.js        10.90 kB │ gzip:   3.34 kB
+public_html/assets/AffiliateDashboard-uG1d-Vkh.js                10.98 kB │ gzip:   3.15 kB
+public_html/assets/AdminInvoices-CvL0qs6B.js                     11.27 kB │ gzip:   4.04 kB
+public_html/assets/RoadTestAssessment-DH6GfoJr.js                11.30 kB │ gzip:   3.72 kB
+public_html/assets/BranchLandingPage-BzRXqwGX.js                 11.30 kB │ gzip:   3.56 kB
+public_html/assets/BlogPost-BXu5-rdf.js                          11.34 kB │ gzip:   4.16 kB
+public_html/assets/AdminCoupons-BN4huuqr.js                      11.52 kB │ gzip:   4.01 kB
+public_html/assets/referralTerms-Dx_HaJOd.js                     11.57 kB │ gzip:   4.08 kB
+public_html/assets/AdminCommissions-DRGU1VMe.js                  11.79 kB │ gzip:   3.88 kB
+public_html/assets/AdminPayouts-CXNyeNEo.js                      11.94 kB │ gzip:   3.93 kB
+public_html/assets/RoadTestEnquiry-CHyM8su1.js                   11.98 kB │ gzip:   4.28 kB
+public_html/assets/Blog-Vvs5Lpc4.js                              12.02 kB │ gzip:   3.61 kB
+public_html/assets/AnalysisWorkerWrapper-DKWN053c.js             12.32 kB │ gzip:   3.29 kB
+public_html/assets/leadService-BgPAJ8Vh.js                       12.68 kB │ gzip:   4.24 kB
+public_html/assets/AdminAffiliates-DiJTKJnP.js                   13.09 kB │ gzip:   4.45 kB
+public_html/assets/ProductDetailTemplate-Cps7S3qb.js             14.13 kB │ gzip:   3.50 kB
+public_html/assets/AdminLeads-4PDLxWUr.js                        14.15 kB │ gzip:   4.25 kB
+public_html/assets/AdminCourses-HcBvC2EP.js                      14.36 kB │ gzip:   4.71 kB
+public_html/assets/FreeTrial-Dkub_mfb.js                         14.39 kB │ gzip:   6.03 kB
+public_html/assets/Cart-C8wUF9gf.js                              14.43 kB │ gzip:   3.89 kB
+public_html/assets/AdminOrders-BC47UTxq.js                       14.84 kB │ gzip:   4.93 kB
+public_html/assets/AdminKnowledgeTestQuestions-DeWtoLpx.js       15.71 kB │ gzip:   5.52 kB
+public_html/assets/index-D41ggJxB.js                             15.91 kB │ gzip:   6.06 kB
+public_html/assets/Courses-TdHAjVIM.js                           16.21 kB │ gzip:   5.34 kB
+public_html/assets/SeoLandingPage-CfIUZgVf.js                    16.28 kB │ gzip:   4.55 kB
+public_html/assets/adminCrudApi-DpBCelg5.js                      18.08 kB │ gzip:   5.42 kB
+public_html/assets/Careers-BbGnM7JT.js                           19.53 kB │ gzip:   5.93 kB
+public_html/assets/roadTestRentalPromotionPolicy-DjnpYaeu.js     19.80 kB │ gzip:   5.17 kB
+public_html/assets/learnerSupportPages-CFarCRtF.js               19.87 kB │ gzip:   6.31 kB
+public_html/assets/Apply-Dt4kga1a.js                             20.47 kB │ gzip:   5.68 kB
+public_html/assets/EmployeeApply-DV_wvvhj.js                     21.27 kB │ gzip:   5.64 kB
+public_html/assets/Partnerships-DkwQLhqb.js                      22.30 kB │ gzip:   7.02 kB
+public_html/assets/FreeTrial-Dex7gV18.js                         23.30 kB │ gzip:   7.29 kB
+public_html/assets/LanguageEnquiryForm-7PzuSAhe.js               23.53 kB │ gzip:   7.14 kB
+public_html/assets/VehicleGallery-557nO3pU.js                    23.77 kB │ gzip:   9.55 kB
+public_html/assets/AffiliateSignup-Kplmt0RR.js                   23.88 kB │ gzip:   6.06 kB
+public_html/assets/switch-DQGwZ1J6.js                            26.99 kB │ gzip:   9.36 kB
+public_html/assets/KnowledgeTestGuide-BlbTUzJn.js                28.05 kB │ gzip:   7.80 kB
+public_html/assets/SeoPanel-vdi2vWAN.js                          28.72 kB │ gzip:  10.09 kB
+public_html/assets/AdminGiftVouchers-BdqQuGfa.js                 29.96 kB │ gzip:  10.80 kB
+public_html/assets/localLessonPages-CC1kJFZF.js                  30.69 kB │ gzip:   8.93 kB
+public_html/assets/KnowledgeTestPractice-CN6qnHVD.js             33.40 kB │ gzip:   9.64 kB
+public_html/assets/affiliateApi-CGrGua5H.js                      34.48 kB │ gzip:   8.63 kB
+public_html/assets/AdminSeo-DpjpuXgX.js                          34.59 kB │ gzip:  11.08 kB
+public_html/assets/CourseQuiz-BpgtzXgm.js                        36.13 kB │ gzip:   9.64 kB
+public_html/assets/Index-CubtTPnC.js                             37.15 kB │ gzip:  11.45 kB
+public_html/assets/CourseProductPage-DXVgXcwu.js                 38.80 kB │ gzip:  12.39 kB
+public_html/assets/ParkingSimulator-ZWY4SOH5.js                  39.61 kB │ gzip:  14.00 kB
+public_html/assets/LanguageDrivingLessons-DJd17SdR.js            40.39 kB │ gzip:   9.12 kB
+public_html/assets/Packages-Db9M6mAg.js                          41.62 kB │ gzip:  11.16 kB
+public_html/assets/knowledgeTestService-CNBm0W5r.js              48.62 kB │ gzip:  11.77 kB
+public_html/assets/Faq-BpBAx2qT.js                               58.95 kB │ gzip:  20.00 kB
+public_html/assets/NativeLanguageLessons-CkVFaesE.js             61.06 kB │ gzip:  25.10 kB
+public_html/assets/Checkout-DpH9U9Of.js                          61.66 kB │ gzip:  17.58 kB
+public_html/assets/Paper-BXg3NG9u.js                             75.55 kB │ gzip:  27.76 kB
+public_html/assets/SeoAssessmentList-noatSAhW.js                 76.14 kB │ gzip:  28.93 kB
+public_html/assets/seoLandingPages-BNhmhO4w.js                   89.28 kB │ gzip:  22.64 kB
+public_html/assets/SeoBlogs-DWC15_9-.js                          90.36 kB │ gzip:  24.77 kB
+public_html/assets/policies-4VlxT2qW.js                          93.65 kB │ gzip:  28.28 kB
+public_html/assets/PaidLandingPage-DyI5UzND.js                  140.57 kB │ gzip:  39.32 kB
+public_html/assets/supabaseClient-D0lKOmBW.js                   193.58 kB │ gzip:  50.86 kB
+public_html/assets/blogPosts-CYy2p9Ey.js                        411.70 kB │ gzip: 103.54 kB
+public_html/assets/index-D-UWISR-.js                            780.90 kB │ gzip: 234.63 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1m 20s
+
+> vite_react_shadcn_ts@0.0.0 postbuild
+> node scripts/generate-static-seo-pages.mjs && node scripts/build-parking-simulator.mjs
+
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Generated static SEO HTML for 149 routes (40 blog posts pre-rendered).
+SEO Studio: 109 page inventory entries, 0 published overrides.
+vite v5.4.21 building for production...
+transforming...
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1590 modules transformed.
+rendering chunks...
+computing gzip size...
+../../public_html/parking-simulator/assets/favicon-D_ESSNy9.svg    0.35 kB │ gzip:  0.24 kB
+../../public_html/parking-simulator/index.html                     1.48 kB │ gzip:  0.61 kB
+../../public_html/parking-simulator/assets/index-CHRIRyzx.css     10.20 kB │ gzip:  2.78 kB
+../../public_html/parking-simulator/assets/index-DmgP51v5.js     198.94 kB │ gzip: 64.58 kB
+✓ built in 6.61s

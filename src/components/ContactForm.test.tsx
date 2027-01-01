@@ -25,7 +25,7 @@ const fillValid = () => {
   fill("Email address", "alex@example.com"); fill("Phone number", "250-555-0123");
 };
 const next = () => { fireEvent.click(screen.getByRole("button", { name: "Next" })); };
-const choose = (name = "Road Test Package") => fireEvent.click(screen.getByRole("radio", { name, exact: true }));
+const choose = (name = "Road Test Package") => fireEvent.click(screen.getByRole("radio", { name }));
 const submit = () => fireEvent.submit(screen.getByRole("form", { name: "Contact our team" }));
 
 describe("shared contact form", () => {

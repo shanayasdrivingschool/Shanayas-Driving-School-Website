@@ -1,0 +1,45 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/multilingualPublication.test.ts > multilingual article publication revisions > accepts CMS updates on 2026-12-21
+ FAIL  src/lib/multilingualPublication.test.ts > multilingual article publication revisions > accepts CMS updates on 2026-12-22
+AssertionError: expected 'Moving to B.C.: A Driving Guide for N…' to be 'New CMS revision' // Object.is equality
+
+Expected: "New CMS revision"
+Received: "Moving to B.C.: A Driving Guide for Newcomers in Victoria"
+
+ ❯ src/lib/multilingualPublication.test.ts:16:93
+     14|   it.each(["2026-12-21", "2026-12-22"])("accepts CMS updates on %s", d…
+     15|     const updated = { ...current, title: "New CMS revision", dateModif…
+     16|     expect(mergePublicBlogPosts([updated]).find(post => post.slug === …
+       |                                                                                             ^
+     17|   });
+     18| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/data/authors.test.ts > author registry > credits every article to a published person or the responsible school
+AssertionError: /blog/how-to-book-icbc-road-test-victoria: expected undefined to be 'Shanaya\'s Driving School' // Object.is equality
+
+- Expected: 
+"Shanaya's Driving School"
+
++ Received: 
+undefined
+
+ ❯ src/data/authors.test.ts:99:44
+     97|         // attribution merely to make a new school-authored article pa…
+     98|         const post = blogPosts.find((entry) => `/blog/${entry.slug}` =…
+     99|         expect(post?.author, article.path).toBe("Shanaya's Driving Sch…
+       |                                            ^
+    100|       }
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  3 failed | 23 passed (26)
+   Start at  01:44:57
+   Duration  18.72s (transform 2.07s, setup 500ms, collect 4.18s, tests 8.38s, environment 3.36s, prepare 810ms)
+

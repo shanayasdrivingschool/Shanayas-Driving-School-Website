@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/navigation/Breadcrumbs";
 import { enquiryHref } from "@/lib/bookingNavigation";
 import LocationContact from "@/components/LocationContact";
 import { branchLocations } from "virtual:site-summaries";
@@ -11,14 +12,14 @@ import { getPolicyIcon } from "@/data/policyIcons";
 
 const normalizeProgramName = (text: string) =>
   text
-    .replaceAll("Ruley Rewards referrals", "Ruley Rewards Program activity")
-    .replaceAll("Ruley Rewards Referral Program", "Ruley Rewards Program")
-    .replaceAll("participating in referral programs", "participating in the Ruley Rewards Program")
-    .replaceAll("Referral Program Data", "Ruley Rewards Program Data")
-    .replaceAll("Referral program participation", "Ruley Rewards Program participation")
-    .replaceAll("administer referral program tracking", "administer Ruley Rewards Program tracking")
-    .replaceAll("Participants in the referral program", "Participants in the Ruley Rewards Program")
-    .replaceAll("services, or referral program", "services, or the Ruley Rewards Program");
+    .split("Ruley Rewards referrals").join("Ruley Rewards Program activity")
+    .split("Ruley Rewards Referral Program").join("Ruley Rewards Program")
+    .split("participating in referral programs").join("participating in the Ruley Rewards Program")
+    .split("Referral Program Data").join("Ruley Rewards Program Data")
+    .split("Referral program participation").join("Ruley Rewards Program participation")
+    .split("administer referral program tracking").join("administer Ruley Rewards Program tracking")
+    .split("Participants in the referral program").join("Participants in the Ruley Rewards Program")
+    .split("services, or referral program").join("services, or the Ruley Rewards Program");
 
 const publicPolicies = sitePolicies;
 
@@ -51,7 +52,7 @@ const PolicyDetail = () => {
 
   return (
     <main className="policy-detail-page bg-white text-[#202121]">
-      <PageNameSection
+      <PageNameSection showBreadcrumbs={false}
         eyebrow={statusLabel}
         title={<span className="text-white">{normalizedPolicy.label}</span>}
         description={normalizedPolicy.cardDescription}
@@ -59,13 +60,7 @@ const PolicyDetail = () => {
       />
 
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
-          <Link to="/policies" className="font-semibold text-slate-600 transition-colors hover:text-[#1d52a1]">
-            Policies
-          </Link>
-          <span aria-hidden="true" className="text-slate-300">/</span>
-          <span aria-current="page" className="text-slate-400">{normalizedPolicy.label}</span>
-        </nav>
+        <Breadcrumbs />
 
         <div className="mt-8 flex items-center gap-2 text-[#E6242A]">
           <Icon className="h-4 w-4" aria-hidden="true" />
@@ -193,7 +188,7 @@ const PolicyDetail = () => {
                 Contact us
               </Link>
               <Link
-                to={policyId === "49-99-road-test-readiness-assessment" ? enquiryHref("mock-test-promotion") : policyId === "99-road-test-car-rental" ? enquiryHref("rental-promotion") : "/courses/make-your-own-class#product-location"}
+                to={policyId === "49-99-road-test-readiness-assessment" ? enquiryHref("mock-test-promotion") : policyId === "99-road-test-car-rental" ? "/road-test-vehicle?enquiry=rental-promotion#car-availability" : "/courses/"}
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-[#1d52a1] hover:text-[#1d52a1]"
               >
                 Book a lesson

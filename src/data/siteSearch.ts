@@ -1,3 +1,6 @@
+import { lessonLanguages } from "@/data/lessonLanguages";
+import { sitePolicies } from "@/data/policies";
+import type { BlogPostData } from "@/data/blogPosts";
 import { multilingualPage } from "@/data/multilingualPage";
 import { branchLocations } from "@/data/branchLocations";
 import { blogPosts } from "@/data/blogPosts";
@@ -5,7 +8,7 @@ import { courseCatalog } from "@/data/courseCatalog";
 import { packageCatalog } from "@/data/packageCatalog";
 import { seoLandingPages } from "@/data/seoLandingPages";
 
-export type SiteSearchItemType = "Page" | "Package" | "Course" | "Resource" | "Blog";
+export type SiteSearchItemType = "Page" | "Package" | "Course" | "Resource" | "Blog" | "Location" | "Language" | "Policy";
 
 export type SiteSearchItem = {
   title: string;
@@ -101,7 +104,7 @@ const seoLandingSearchItems: SiteSearchItem[] = seoLandingPages.map((page) => ({
   title: page.h1,
   description: page.metaDescription,
   href: page.path,
-  type: "Page",
+  type: /^driving-lessons(?:-|$)/.test(page.id) ? "Location" : "Page",
   keywords: [page.eyebrow, page.targetKeyword, page.id],
 }));
 
@@ -115,9 +118,18 @@ const blogSearchItems: SiteSearchItem[] = blogPosts.map((post) => ({
 
 export const siteSearchIndex: SiteSearchItem[] = [
   ...staticSearchItems,
+  { title: "Free Trial", description: "Request a trial and have the team confirm the arrangements.", href: "/free-trial/", type: "Page", keywords: ["trial", "free", "book"] },
+  { title: "Find My Course", description: "Take the course recommendation quiz.", href: "/course-quiz", type: "Resource", keywords: ["quiz", "recommendation", "choose"] },
+  { title: "Free Knowledge Practice Test", description: "Practise knowledge-test questions.", href: "/knowledge-test-practice", type: "Resource", keywords: ["practice", "quiz", "knowledge", "test"] },
+  { title: "Parking Simulator", description: "Explore the parking practice game.", href: "/parking-simulator/", type: "Resource", keywords: ["parking", "game", "simulator"] },
+  { title: "Gift Vouchers", description: "Check and redeem an existing gift voucher.", href: "/giftcard/", type: "Page", keywords: ["gift", "voucher", "redeem"] },
+  { title: "Payment Plans", description: "Read the payment-plan options and terms.", href: "/payment-plan-options/", type: "Page", keywords: ["instalment", "installment", "payment", "finance"] },
+  { title: "Check Car Availability", description: "Enquire about a car for your road test.", href: "/road-test-vehicle?enquiry=car-availability#car-availability", type: "Page", keywords: ["rental", "car", "availability", "road", "test", "book"] },
+  ...lessonLanguages.flatMap(language => [{ title: `${language.name} lesson information`, description: "Language options and a support enquiry form. Confirm teaching availability before booking.", href: language.path, type: "Language" as const, keywords: [language.name, language.native] }, ...(language.code === "en" ? [] : [{ title: `${language.native} — ${language.name}`, description: "Read information in this language and enquire about support.", href: language.nativePath, type: "Language" as const, keywords: [language.name, language.native] }])]),
+  ...sitePolicies.map(policy => ({title: policy.label, description: policy.cardDescription, href: policy.href, type: "Policy" as const})),
   { title: "Multilingual driving lessons", description: multilingualPage.description, href: multilingualPage.path, type: "Page", keywords: ["language", "multilingual", "preferred language", "language support"] },
   ...seoLandingSearchItems,
-  ...branchLocations.map(branch => ({ title: branch.label, description: branch.description, href: branch.path, type: "Page" as const, keywords: [branch.city, branch.street, ...branch.areas] })),
+  ...branchLocations.map(branch => ({ title: branch.label, description: branch.description, href: branch.path, type: "Location" as const, keywords: [branch.city, branch.street, ...branch.areas] })),
   ...packageSearchItems,
   ...courseSearchItems,
   ...blogSearchItems,
@@ -125,7 +137,7 @@ export const siteSearchIndex: SiteSearchItem[] = [
 
 const normalizeSearchText = (value: string) => value.trim().toLowerCase();
 
-export const searchSite = (query: string, limit = 8): SiteSearchItem[] => {
+export const searchSite = (query: string, limit = 8, publishedPosts?: BlogPostData[]): SiteSearchItem[] => {
   const normalizedQuery = normalizeSearchText(query);
 
   if (!normalizedQuery) {
@@ -134,7 +146,12 @@ export const searchSite = (query: string, limit = 8): SiteSearchItem[] => {
 
   const terms = normalizedQuery.split(/\s+/).filter(Boolean);
 
-  return siteSearchIndex
+  const liveBlogs: SiteSearchItem[] = publishedPosts?.map(post => ({ title: post.title, description: post.description, href: `/blog/${post.slug}/`, type: "Blog", keywords: [post.category] })) ?? [];
+  const commercial = /\b(book|booking|buy|price|prices|pricing|cost|package|rental|availability)\b/.test(normalizedQuery);
+  const educational = /\b(how|why|guide|tips|rules|learn)\b/.test(normalizedQuery);
+  const index = [...siteSearchIndex.filter(item => !publishedPosts || item.type !== "Blog"), ...liveBlogs];
+  const unique = [...new Map(index.map(item => [item.href.replace(/\/$/, ""), item])).values()];
+  return unique.filter(item => !/^\/(admin|seo|checkout|cart|ref|affiliate|careers\/dashboard)(?:\/|$)/.test(item.href))
     .map((item) => {
       const title = item.title.toLowerCase();
       const description = item.description.toLowerCase();
@@ -143,7 +160,7 @@ export const searchSite = (query: string, limit = 8): SiteSearchItem[] => {
       const type = item.type.toLowerCase();
       let score = 0;
 
-      for (const term of terms) {
+      for (const term of terms.filter(term => !["a", "the", "to", "for", "how", "book", "booking", "buy"].includes(term))) {
         let termScore = 0;
 
         if (title.startsWith(term)) termScore += 9;
@@ -161,6 +178,8 @@ export const searchSite = (query: string, limit = 8): SiteSearchItem[] => {
         score += termScore;
       }
 
+      if (commercial && ["Course", "Package", "Page"].includes(item.type)) score += 12;
+      if (educational && ["Blog", "Resource"].includes(item.type)) score += 12;
       return { item, score };
     })
     .filter((entry): entry is { item: SiteSearchItem; score: number } => Boolean(entry))

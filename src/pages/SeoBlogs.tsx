@@ -167,12 +167,12 @@ const textareaClassName = "rounded-xl border-slate-200 leading-relaxed";
 const richContentClassName = "space-y-5 text-[17px] leading-8 text-slate-700 [&_a]:font-semibold [&_a]:text-[#1d52a1] [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-[#1d52a1] [&_blockquote]:bg-blue-50 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_h1]:pt-5 [&_h1]:text-4xl [&_h1]:font-black [&_h1]:leading-tight [&_h1]:text-slate-900 [&_h2]:pt-5 [&_h2]:text-3xl [&_h2]:font-black [&_h2]:leading-tight [&_h2]:text-slate-900 [&_h3]:pt-4 [&_h3]:text-2xl [&_h3]:font-black [&_h3]:text-slate-900 [&_h4]:pt-3 [&_h4]:text-xl [&_h4]:font-black [&_h5]:pt-2 [&_h5]:text-lg [&_h5]:font-black [&_h6]:pt-2 [&_h6]:text-base [&_h6]:font-black [&_li]:ml-6 [&_ol]:list-decimal [&_table]:w-full [&_table]:min-w-[40rem] [&_table]:border-collapse [&_table]:text-sm [&_td]:border [&_td]:border-slate-200 [&_td]:p-3 [&_th]:border [&_th]:border-slate-200 [&_th]:bg-slate-100 [&_th]:p-3 [&_th]:text-left [&_ul]:list-disc";
 
 const escapeEditorText = (value: string) => value
-  .replaceAll("&", "&amp;")
-  .replaceAll("<", "&lt;")
-  .replaceAll(">", "&gt;")
-  .replaceAll('"', "&quot;")
-  .replaceAll("'", "&#39;")
-  .replaceAll("\n", "<br>");
+  .split("&").join("&amp;")
+  .split("<").join("&lt;")
+  .split(">").join("&gt;")
+  .split('"').join("&quot;")
+  .split("'").join("&#39;")
+  .split("\n").join("<br>");
 
 const getEditorHtml = (block: BlogContentBlock) =>
   block.html?.trim() ? block.html : `<p>${escapeEditorText(block.text)}</p>`;

@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2027-01-01T21:06:29.789528+00:00",
+  "publicationState": "implemented locally; not deployed",
+  "sourceFileCount": 58,
+  "productionBundle": "passed",
+  "staticRoutes": 149,
+  "prerenderedBlogPosts": 40,
+  "standaloneParkingBuild": "passed",
+  "fullSuite": {
+    "passed": 388,
+    "failed": 3,
+    "skipped": 8,
+    "failuresReproducedBeforeChanges": true
+  },
+  "focusedRegressionTestsPassed": 23,
+  "finalInventoryAndBookingTestsPassed": 15,
+  "navigationLint": "passed: no errors or warnings",
+  "typeDiagnosticsUnchanged": true,
+  "responsiveWidths": [
+    320,
+    375,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "browserUncaughtApplicationExceptions": 0,
+  "bookingJourneyWidths": [
+    390,
+    1440
+  ],
+  "staticMetadata": {
+    "compared": 150,
+    "metadataDifferences": [],
+    "duplicateBreadcrumbScripts": []
+  },
+  "liveLeadOrPaymentSubmitted": false
+}

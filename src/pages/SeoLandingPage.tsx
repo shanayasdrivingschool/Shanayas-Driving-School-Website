@@ -1,7 +1,12 @@
+import RoadTestEnquiry from "@/components/RoadTestEnquiry";
+import PromotionDetails from "@/components/navigation/PromotionDetails";
+import { useSearchParams } from "react-router-dom";
+import { readNavigationChoice } from "@/lib/navigationState";
 import { contextualContentHref, pageBookingHref, selectionHref, validPricedLocation } from "@/lib/bookingNavigation";
 import { VehicleGallerySection } from "@/components/VehicleGallery";
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
 import PageNameSection from "@/components/PageNameSection";
 import { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";
 import SiteFooter from "@/components/SiteFooter";
@@ -15,6 +20,7 @@ type SeoLandingPageProps = {
 
 const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const page = seoLandingPagesById[pageId];
 
   if (!page) {
@@ -23,7 +29,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
 
   const primaryHref = pageBookingHref(page.id, page.booking?.ctaHref);
   const secondaryHref = page.id === "pricing" ? "#contact-enquiry" : selectionHref("/courses", { location: validPricedLocation(page.id.replace(/^driving-lessons-/, "")) || undefined });
-  const primaryLabel = page.primaryCtaLabel ?? "Book a lesson";
+  const primaryLabel = page.id === "road-test-vehicle" ? "Check Car Availability" : page.primaryCtaLabel ?? "Book a lesson";
   const secondaryLabel = page.secondaryCtaLabel ?? "View courses";
   const isInformationGuide = [
     "icbc-approved-driving-school",
@@ -254,7 +260,7 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
             <div>
               <h2 className="text-3xl font-black leading-tight text-[#1d52a1] sm:text-4xl">{page.booking.title}</h2>
               <p className="mt-5 leading-relaxed text-slate-600">{page.booking.body}</p>
-              <Link to={primaryHref} className={`${siteCtaPrimaryClassName} mt-6`}>{page.booking.ctaLabel ?? "Enquire about a lesson"}</Link>
+              <Link to={primaryHref} className={`${siteCtaPrimaryClassName} mt-6`}>{page.id === "road-test-vehicle" ? primaryLabel : page.booking.ctaLabel ?? "Enquire about a lesson"}</Link>
             </div>
             <div>
               <h3 className="text-xl font-bold text-slate-900">Details to discuss before booking</h3>
@@ -384,8 +390,9 @@ const SeoLandingPage = ({ pageId }: SeoLandingPageProps) => {
         </section>
       ) : null}
 
+      {page.id === "road-test-vehicle" && <section id="car-availability" className="scroll-mt-36 bg-slate-50 px-4 py-12"><div className="mx-auto max-w-2xl"><h2 className="mb-4 text-3xl font-black text-[#1d52a1]">Check Car Availability</h2><p className="mb-6">Send your requirements, even if your test is not booked yet. Our team will confirm availability and pricing before any reservation.</p><PromotionDetails /><RoadTestEnquiry sourcePage="/road-test-vehicle" service="lesson-road-test-prep-course" rentalOnly promotion={params.get("enquiry") === "rental-promotion" ? "$99 road-test car rental promotion" : undefined} onServiceChange={() => {}} locationId={params.get("location") || readNavigationChoice().location} formLocation="embedded" /></div></section>}
       <VehicleGallerySection />
-      <SiteFooter />
+      <SiteFooter showLeadForm={page.id !== "road-test-vehicle"} />
     </main>
   );
 };

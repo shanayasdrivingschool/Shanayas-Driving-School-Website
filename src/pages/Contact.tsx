@@ -1,3 +1,5 @@
+import Breadcrumbs from "@/components/navigation/Breadcrumbs";
+import PromotionDetails from "@/components/navigation/PromotionDetails";
 import LocationContact from "@/components/LocationContact";
 import { branchLocations } from "virtual:site-summaries";
 import ContactForm from "@/components/ContactForm";
@@ -26,8 +28,8 @@ const reachCards = [
     icon: Briefcase,
     title: "Sales & Enquiries",
     text: "Ready to start driving? Contact our sales team to ask about lesson options, current instructor availability, and scheduling.",
-    link: "mailto:book@drivingschoolbc.ca",
-    linkLabel: "Talk to sales",
+    link: "#contact-enquiry",
+    linkLabel: "Get a Free Consultation",
   },
 ];
 
@@ -90,6 +92,7 @@ const Contact = () => {
       </section>
 
       {/* â”€â”€â”€ 3. Contact Details + Form (side by side) â”€â”€â”€ */}
+      <Breadcrumbs />
       <section id="contact-enquiry" className="bg-[#F2F2F2] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-center text-6xl font-black text-gray-300/80 sm:text-7xl lg:text-8xl">Connect</p>
@@ -113,7 +116,7 @@ const Contact = () => {
               </p>
 
               <div className="mt-5">
-                <ContactForm stacked />
+                <PromotionDetails /><ContactForm stacked />
               </div>
             </div>
           </div>

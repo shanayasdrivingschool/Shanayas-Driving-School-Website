@@ -1,3 +1,4 @@
+import { useCartEdit } from "@/hooks/useCartEdit";
 import { useProductSelection } from "@/hooks/useProductSelection";
 import { ArrowRight, Check, MapPin, ShoppingCart } from "lucide-react";
 import { useMemo } from "react";
@@ -23,10 +24,11 @@ const relatedCourseIdsByExtraId: Record<string, string[]> = {
 
 const ExtraProductPage = () => {
   const { slug } = useParams();
+  const cartEdit = useCartEdit("extra", slug ?? "");
   const { addExtra } = useCart();
   const { toast } = useToast();
   const extra = slug ? optionalExtrasById[slug] : undefined;
-  const { location: selectedLocationId, setLocation: setSelectedLocationId } = useProductSelection(`extra:${slug ?? ""}`);
+  const { location: selectedLocationId, setLocation: setSelectedLocationId, quantity } = useProductSelection(`extra:${slug ?? ""}`);
 
   const selectedLocation = serviceLocationsById[selectedLocationId] ?? officeLocation;
   const relatedCourses = useMemo(
@@ -42,6 +44,7 @@ const ExtraProductPage = () => {
   }
 
   const handleAddToCart = () => {
+    if (cartEdit.isEditing) { cartEdit.save({ locationId: selectedLocation.id, quantity }); return; }
     clearCheckoutPaymentSession();
     addExtra({ extraId: extra.id, locationId: selectedLocation.id });
     toast({
@@ -185,7 +188,7 @@ const ExtraProductPage = () => {
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-black"
                   >
                     <ShoppingCart className="h-4 w-4" />
-                    Add to cart
+                    {cartEdit.isEditing ? cartEdit.label : "Add to cart"}
                   </button>
                   <Link
                     to="/cart"

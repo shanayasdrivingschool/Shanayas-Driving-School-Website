@@ -1,3 +1,4 @@
+import { useCartEdit } from "@/hooks/useCartEdit";
 import { useProductSelection } from "@/hooks/useProductSelection";
 import { selectionHref } from "@/lib/bookingNavigation";
 import { useMemo } from "react";
@@ -11,6 +12,7 @@ import NotFound from "@/pages/NotFound";
 
 const PackageProductPage = () => {
   const { slug } = useParams();
+  const cartEdit = useCartEdit("package", slug ?? "");
   const product = slug ? packageCatalogById[slug] : undefined;
   const coursesQuery = usePublicCourses();
   const courses = coursesQuery.data;
@@ -113,8 +115,9 @@ const PackageProductPage = () => {
       browseSectionTitle="Compare other package options"
       browseItems={otherPackages}
       primaryCta={{
-        label: "Proceed to checkout",
-        href: `/checkout?${checkoutParams.toString()}`,
+        label: cartEdit.isEditing ? cartEdit.label : "Proceed to checkout",
+        href: cartEdit.isEditing ? undefined : `/checkout?${checkoutParams.toString()}`,
+        onClick: cartEdit.isEditing ? () => cartEdit.save({ locationId: selectedLocation.id, quantity: selection.quantity, customization: { ...cartEdit.original?.customization, lessonDurationMinutes: selectedLessonDuration } }) : undefined,
       }}
       secondaryCta={{
         label: "Contact us",

@@ -1,3 +1,4 @@
+import { replaceCartEntry } from "@/lib/cartEditing";
 import {
   createContext,
   useCallback,
@@ -50,6 +51,7 @@ type CartContextValue = {
   addCourse: (input: AddCourseInput) => void;
   addExtra: (input: AddExtraInput) => void;
   addPackage: (input: AddPackageInput) => void;
+  replaceItem: (entryKey: string, replacement: CartEntry) => boolean;
   removeItem: (entryKey: string) => void;
   updateQuantity: (entryKey: string, quantity: number) => void;
   clearCart: () => void;
@@ -177,6 +179,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     addEntry("extra", extraId, locationId);
   }, [addEntry]);
 
+  const replaceItem = useCallback((entryKey: string, replacement: CartEntry) => {
+    if (!replaceCartEntry(entries, entryKey, replacement)) return false;
+    setEntries(current => replaceCartEntry(current, entryKey, replacement) ?? current);
+    return true;
+  }, [entries]);
+
   const removeItem = useCallback((entryKey: string) => {
     setEntries((current) =>
       current.filter((entry) => getCartItemKey(entry.itemType, entry.productId, entry.locationId) !== entryKey),
@@ -220,6 +228,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       addCourse,
       addExtra,
       addPackage,
+      replaceItem,
       removeItem,
       updateQuantity,
       clearCart,
@@ -234,6 +243,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       itemCount,
       items,
       pricingSummary,
+      replaceItem,
       removeItem,
       subtotal,
       total,

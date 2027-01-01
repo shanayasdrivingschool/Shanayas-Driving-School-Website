@@ -1,7 +1,7 @@
 import { enquiryHref } from "@/lib/bookingNavigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
 import "./HomeOffers.css";
 
 const offers = [
@@ -35,7 +35,7 @@ const offers = [
   {
     id: "rental",
     title: "Road-test car rental",
-    href: enquiryHref("rental-promotion"),
+    href: "/road-test-vehicle?enquiry=rental-promotion#car-availability",
     price: "$99",
     image: "rental-natural",
     imageWidth: 1448,
@@ -129,11 +129,11 @@ export default function HomeOffers() {
           }}
         >
           {offers.map((offer) => (
-            <Link
-              key={offer.id}
+            <article key={offer.id} className={`offer-card offer-${offer.id}`}><Link
+              placement="promotion"
               to={offer.href}
               aria-labelledby={`offer-${offer.id}-action offer-${offer.id}-title`}
-              className={`offer-card offer-${offer.id}`}
+              className="flex flex-1 flex-col"
             >
               <div className="offer-copy">
                 <h3 id={`offer-${offer.id}-title`}>{offer.title}</h3>
@@ -141,7 +141,7 @@ export default function HomeOffers() {
                   <p className={`offer-price${offer.price ? "" : " offer-highlight"}`}>{offer.price ?? offer.highlight}</p>
                 </div>
                 <span className="offer-action">
-                  <span id={`offer-${offer.id}-action`}>Book now</span>
+                  <span id={`offer-${offer.id}-action`}>{offer.id === "instalments" ? "View Payment Plans" : offer.id === "heroes" ? "Check Eligibility" : offer.id === "rental" ? "Check Availability" : "Book now"}</span>
                   <ArrowUpRight size={20} aria-hidden="true" />
                 </span>
               </div>
@@ -165,7 +165,7 @@ export default function HomeOffers() {
                   />
                 </picture>
               </div>
-            </Link>
+            </Link>{["readiness", "rental"].includes(offer.id) && <Link to={offer.id === "rental" ? "/policies/99-road-test-car-rental" : "/policies/49-99-road-test-readiness-assessment"} className="flex min-h-11 items-center justify-center px-4 text-sm font-semibold underline">Offer terms and eligibility</Link>}</article>
           ))}
         </div>
         <div className="offers-controls">

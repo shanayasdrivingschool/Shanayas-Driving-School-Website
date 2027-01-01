@@ -1,0 +1,43 @@
+
+ RUN  v3.2.4 /Users/muhammadabubakar/Driving-School-Website
+
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+stderr | src/pages/RoadTestFlow.test.tsx > road-test enquiry flow > preselects 'Road-test car and warm-up' and sends a phone-only enquiry once after storage
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+(node:60925) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/pages/RoadTestFlow.test.tsx (8 tests) 11329ms
+   ✓ road-test enquiry flow > preselects 'Road-test car and warm-up' and sends a phone-only enquiry once after storage  1444ms
+   ✓ road-test enquiry flow > preselects 'Mock road test' and sends a phone-only enquiry once after storage  830ms
+   ✓ road-test enquiry flow > preselects 'Road-test preparation lesson' and sends a phone-only enquiry once after storage  572ms
+   ✓ road-test enquiry flow > accepts email only, retains entries through failure, and retries with the same ID  760ms
+   ✓ road-test course configuration > offers all seven requested locations and blocks unpriced checkout for 'lesson-road-test-prep-course'  3601ms
+   ✓ road-test course configuration > offers all seven requested locations and blocks unpriced checkout for 'mock-test-evaluation'  1881ms
+   ✓ road-test course configuration > offers all seven requested locations and blocks unpriced checkout for 'road-test-prep-course'  1751ms
+   ✓ road-test course configuration > keeps both mock durations consistent through browser back, reload and a cart return  439ms
+stderr | src/components/navigation/RentalEnquiry.test.tsx > sends test time and rental preferences through the existing lead answers, retaining the promotion
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/navigation/RentalEnquiry.test.tsx (2 tests) 139ms
+stderr | src/components/ScrollToTop.test.tsx > waits for a lazy builder on a fresh /packages#custom-package-builder navigation and focuses its heading
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/ScrollToTop.test.tsx (3 tests) 60ms
+ ✓ src/lib/navigation.test.ts (8 tests) 531ms
+stderr | src/hooks/useProductSelection.test.tsx > restores explicit checkout choices, then keeps edits across away/back and refresh
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/hooks/useProductSelection.test.tsx (2 tests) 95ms
+
+ Test Files  5 passed (5)
+      Tests  23 passed (23)
+   Start at  01:52:30
+   Duration  31.73s (transform 5.93s, setup 784ms, collect 9.85s, tests 12.15s, environment 4.52s, prepare 1.52s)
+

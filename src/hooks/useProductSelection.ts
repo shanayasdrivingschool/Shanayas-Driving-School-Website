@@ -1,3 +1,4 @@
+import { readNavigationChoice, rememberNavigationArea } from "@/lib/navigationState";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { validPricedLocation, defaultBookingLocation, type BookingSelection } from "@/lib/bookingNavigation";
@@ -16,7 +17,7 @@ export function useProductSelection(key: string, defaultDuration?: 60 | 90) {
   const [params, setParams] = useSearchParams();
   const saved = read(key) ?? {};
   const durationValue = Number(params.get("duration") ?? saved.duration ?? defaultDuration);
-  const location = validPricedLocation(params.get("location")) || validPricedLocation(saved.location) || defaultBookingLocation;
+  const location = validPricedLocation(params.get("location")) || validPricedLocation(readNavigationChoice().location) || validPricedLocation(saved.location) || defaultBookingLocation;
   const duration = durationValue === 60 || durationValue === 90 ? durationValue : defaultDuration;
   const quantity = Math.max(1, bounded(params.get("quantity") ?? saved.quantity ?? 1, 1, 20));
   const lessons = bounded(params.get("lessons") ?? saved.lessons ?? 0, 0, 10);
@@ -33,5 +34,5 @@ export function useProductSelection(key: string, defaultDuration?: 60 | 90) {
     next.set(name, String(value));
     return next;
   }, { replace: true });
-  return { location, duration, quantity, lessons, setLocation: (value: string) => update("location", value), setDuration: (value: 60 | 90) => update("duration", value), setQuantity: (value: number) => update("quantity", value), setLessons: (value: number) => update("lessons", value) };
+  return { location, duration, quantity, lessons, setLocation: (value: string) => { rememberNavigationArea(value); update("location", value); }, setDuration: (value: 60 | 90) => update("duration", value), setQuantity: (value: number) => update("quantity", value), setLessons: (value: number) => update("lessons", value) };
 }

@@ -1,7 +1,10 @@
+import { readNavigationChoice, navigationHref } from "@/lib/navigationState";
+import { useNavigate } from "react-router-dom";
 import { selectionHref, validPricedLocation } from "@/lib/bookingNavigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, CarFront, GraduationCap, Minus, Plus, Trash2 } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
 import { useCart } from "@/components/cart/CartProvider";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
@@ -69,9 +72,10 @@ const courseFaqs = [
 ];
 
 const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority: boolean }) => {
+  const navigate = useNavigate();
   const image = getResponsiveImage(course.image);
   const [params] = useSearchParams();
-  const location = serviceLocationsById[validPricedLocation(params.get("location"))] ?? officeLocation;
+  const location = serviceLocationsById[validPricedLocation(params.get("location") || readNavigationChoice().location)] ?? officeLocation;
   const { addCourse, items, removeItem, updateQuantity } = useCart();
   const { toast } = useToast();
   const isBlue = course.tone.includes("202121");
@@ -93,6 +97,8 @@ const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority:
     : "inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border-2 border-[#1d52a1] px-5 py-3 text-xs font-bold text-[#1d52a1] transition-colors hover:bg-[#1d52a1] hover:text-white sm:px-7 sm:text-sm";
 
   const handleAddCourse = () => {
+    const target = navigationHref(`/courses/${course.id}`, params.get("location") || readNavigationChoice().location);
+    if (target.startsWith("/contact")) { navigate(target); return; }
     addCourse({ courseId: course.id, locationId: location.id });
     toast({
       title: "Course added to cart",
@@ -150,7 +156,7 @@ const CourseCard = ({ course, priority }: { course: CourseCatalogItem; priority:
 
         <div className="mt-auto pt-6 responsive-cta-row">
           <Link
-            to={selectionHref(`/courses/${course.id}`, { location: location.id })}
+            to={selectionHref(`/courses/${course.id}`, { location: params.get("location") || readNavigationChoice().location || location.id })}
             aria-label={`Open ${course.title}`}
             className={viewCourseClassName}
           >

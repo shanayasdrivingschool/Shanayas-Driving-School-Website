@@ -1,8 +1,10 @@
+import Breadcrumbs from "@/components/navigation/Breadcrumbs";
 import { ReactNode, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
 
 type PageNameSectionProps = {
   title: ReactNode;
+  showBreadcrumbs?: boolean;
   actions?: ReactNode;
   eyebrow: string;
   description: string;
@@ -19,6 +21,7 @@ type PageNameSectionProps = {
 
 const PageNameSection = ({
   title,
+  showBreadcrumbs = true,
   actions,
   eyebrow,
   description,
@@ -35,7 +38,7 @@ const PageNameSection = ({
   const [imageLoaded, setImageLoaded] = useState(false);
 
   return (
-  <section
+  <><section
     className={`relative isolate w-full overflow-hidden text-white ${minHeightClassName}`}
   >
     <div className="absolute inset-0 z-0">
@@ -99,7 +102,7 @@ const PageNameSection = ({
         />
       </svg>
     </div>
-  </section>
+  </section>{showBreadcrumbs && <Breadcrumbs />}</>
   );
 };
 

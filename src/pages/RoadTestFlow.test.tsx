@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({ invoke: vi.fn(), addCourse: vi.fn() }));
 vi.mock("@/lib/supabaseClient", () => ({ supabase: { functions: { invoke: mocks.invoke } } }));
 vi.mock("@/lib/captcha", () => ({ getCaptchaVerification: vi.fn(async () => ({ provider: null, token: null, action: null })) }));
 vi.mock("@/hooks/usePublicCourses", () => ({ usePublicCourses: () => ({ data: courseCatalog }) }));
-vi.mock("@/components/cart/CartProvider", () => ({ useCart: () => ({ addCourse: mocks.addCourse, itemCount: 0 }) }));
+vi.mock("@/components/cart/CartProvider", () => ({ useCart: () => ({ addCourse: mocks.addCourse, itemCount: 0, entries: [], replaceItem: vi.fn() }) }));
 vi.mock("@/components/SiteFooter", () => ({ default: () => null }));
 const events = () => window.dataLayer.filter((e: { event?: string }) => e.event === "lead_submit");
 const Back = () => { const navigate = useNavigate(); return <button onClick={() => navigate(-1)}>Browser back</button>; };

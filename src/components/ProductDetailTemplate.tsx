@@ -1,7 +1,7 @@
 import { VehicleGallerySection } from "@/components/VehicleGallery";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, BookOpen, CarFront, Check, CheckCircle2, ChevronDown, Clock3, GraduationCap, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
 import PageNameSection from "@/components/PageNameSection";
 import SiteFooter from "@/components/SiteFooter";
 import { siteCtaPrimaryClassName, siteCtaSecondaryClassName } from "@/components/SiteCtaSection";

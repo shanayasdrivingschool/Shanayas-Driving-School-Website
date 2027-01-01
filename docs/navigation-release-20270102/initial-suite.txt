@@ -1,0 +1,411 @@
+
+> vite_react_shadcn_ts@0.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v3.2.4 /private/tmp/shanayas-navigation-release-20270102
+
+ ❯ src/data/authors.test.ts (11 tests | 1 failed) 21ms
+   ✓ author registry > holds the staff named by the owner 3ms
+   ✓ author registry > claims no credential, experience date or profile that was not supplied 1ms
+   ✓ author registry > uses unique ids and requires the fields a profile page renders 3ms
+   ✓ author registry > resolves only published authors, so unknown ids fall back to the org byline 0ms
+   ✓ author registry > keeps every author id referenced by credited content resolvable 0ms
+   × author registry > credits every article to a published person or the responsible school 9ms
+     → /blog/how-to-book-icbc-road-test-victoria: expected undefined to be 'Shanaya\'s Driving School' // Object.is equality
+   ✓ author schema > builds a Person node that resolves to the profile page 2ms
+   ✓ author schema > omits optional fields instead of emitting empty ones 1ms
+   ✓ author schema > wraps the Person in a ProfilePage, which is what Google expects 0ms
+   ✓ author schema > references the author by @id and name for Article.author 0ms
+   ✓ author schema > builds trailing-slash profile URLs whether or not the origin has one 0ms
+ ❯ src/lib/multilingualPublication.test.ts (3 tests | 2 failed) 25ms
+   ✓ multilingual article publication revisions > keeps a new source revision when an older CMS snapshot exists 5ms
+   × multilingual article publication revisions > accepts CMS updates on 2026-12-21 16ms
+     → expected 'Moving to B.C.: A Driving Guide for N…' to be 'New CMS revision' // Object.is equality
+   × multilingual article publication revisions > accepts CMS updates on 2026-12-22 2ms
+     → expected 'Moving to B.C.: A Driving Guide for N…' to be 'New CMS revision' // Object.is equality
+(node:62668) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/pages/PaidLandingPage.test.tsx > paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'victoria'
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/PaidLandingPage.test.tsx (41 tests) 22141ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'victoria'  1258ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'near-me'  557ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'pricing'  625ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'beginner'  653ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'confidence'  580ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'icbc'  1001ms
+   ✓ paid landing callbacks > keeps the landing-page structure and intent-specific pricing on 'road-test-confidence'  731ms
+   ✓ paid landing callbacks > carries the selected confidence package into the callback and stored enquiry  368ms
+   ✓ paid landing callbacks > separates dialog opens from the first field edit and deduplicates engagement  668ms
+   ✓ paid landing callbacks > links 'near-me' course cards to their booking pages without opening a callback  334ms
+   ✓ paid landing callbacks > stores email, selected course and attribution, and counts only a stored lead  771ms
+   ✓ paid landing callbacks > retains form progress on CTA clicks and failed requests, and reuses the lead ID on retry  1139ms
+   ✓ paid landing callbacks > validates both steps before captcha and does not count captcha failures as conversions  3046ms
+   ✓ paid landing callbacks > accepts Just Searching Now as a course choice  391ms
+   ✓ playbook variant enquiries > renders the 'victoria-next-step' audience with the compact lead form  326ms
+   ✓ playbook variant enquiries > preserves variant, chosen lesson, contact details and ad attribution through submission  351ms
+   ✓ conversion coverage for every paid landing page > '/lp/driving-lessons-victoria': embedded and popup use confirmed IDs with independent new enquiries  699ms
+   ✓ conversion coverage for every paid landing page > '/lp/driving-school-near-me': embedded and popup use confirmed IDs with independent new enquiries  1145ms
+   ✓ conversion coverage for every paid landing page > '/lp/driving-lesson-prices': embedded and popup use confirmed IDs with independent new enquiries  743ms
+   ✓ conversion coverage for every paid landing page > '/lp/icbc-road-test-preparation': embedded and popup use confirmed IDs with independent new enquiries  357ms
+   ✓ conversion coverage for every paid landing page > '/lp/beginner-driving-lessons': embedded and popup use confirmed IDs with independent new enquiries  450ms
+   ✓ conversion coverage for every paid landing page > '/lp/nervous-driver-lessons': embedded and popup use confirmed IDs with independent new enquiries  1150ms
+   ✓ conversion coverage for every paid landing page > '/lp/icbc-driving-lessons': embedded and popup use confirmed IDs with independent new enquiries  525ms
+   ✓ conversion coverage for every paid landing page > '/lp/road-test-confidence': embedded and popup use confirmed IDs with independent new enquiries  528ms
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+stderr | src/pages/RoadTestFlow.test.tsx > road-test enquiry flow > preselects 'Road-test car and warm-up' and sends a phone-only enquiry once after storage
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+(node:62748) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/pages/RoadTestFlow.test.tsx (8 tests) 12531ms
+   ✓ road-test enquiry flow > preselects 'Road-test car and warm-up' and sends a phone-only enquiry once after storage  1187ms
+   ✓ road-test enquiry flow > preselects 'Mock road test' and sends a phone-only enquiry once after storage  580ms
+   ✓ road-test enquiry flow > preselects 'Road-test preparation lesson' and sends a phone-only enquiry once after storage  422ms
+   ✓ road-test enquiry flow > accepts email only, retains entries through failure, and retries with the same ID  306ms
+   ✓ road-test course configuration > offers all seven requested locations and blocks unpriced checkout for 'lesson-road-test-prep-course'  3512ms
+   ✓ road-test course configuration > offers all seven requested locations and blocks unpriced checkout for 'mock-test-evaluation'  3005ms
+   ✓ road-test course configuration > offers all seven requested locations and blocks unpriced checkout for 'road-test-prep-course'  2807ms
+   ✓ road-test course configuration > keeps both mock durations consistent through browser back, reload and a cart return  633ms
+stderr | src/pages/AdminSeo.test.tsx > site-wide SEO workflows > filters missing keyphrases and groups duplicate published keyphrases
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/AdminSeo.test.tsx (25 tests) 6735ms
+   ✓ site-wide SEO workflows > filters missing keyphrases and groups duplicate published keyphrases  365ms
+   ✓ site-wide SEO workflows > explains 19 completed readability-only analyses instead of labelling them stale  310ms
+   ✓ clickable health categories > opens exactly the items counted in SEO health: Good  377ms
+   ✓ clickable health categories > opens exactly the items counted in SEO health: Unscored / stale  326ms
+   ✓ clickable health categories > opens exactly the items counted in SEO health: Noindex  314ms
+   ✓ clickable health categories > opens exactly the items counted in SEO health: Non-English  587ms
+   ✓ clickable health categories > clears conflicting search, content-type and document restrictions and opens the content tab  427ms
+   ✓ clickable health categories > supports empty categories and restores all items without discarding draft edits  402ms
+(node:62799) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/pages/FreeTrial.test.tsx > free trial request > shows one short step at a time and sends the complete request only on final confirmation
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/FreeTrial.test.tsx (8 tests) 3347ms
+   ✓ free trial request > shows one short step at a time and sends the complete request only on final confirmation  1266ms
+   ✓ free trial request > retains entered values when going back and editing the review  312ms
+   ✓ free trial request > locks navigation and prevents duplicate requests while saving  498ms
+   ✓ free trial hero callback > uses two callback steps, preserves details and course choice, and sends the selected course  483ms
+stderr | src/pages/ParkingSimulator.test.tsx > parking controls and lifecycle > drives via the keyboard, pauses, releases held inputs, and resumes without acceleration
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/ParkingSimulator.test.tsx (10 tests) 1775ms
+   ✓ parking controls and lifecycle > supports simultaneous touch steering and throttle, and releases cancelled pointers  553ms
+(node:62813) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/components/PartnershipEnquiryForm.test.tsx (6 tests) 985ms
+   ✓ partnership enquiry > saves a contact lead with organisation details, consent and attribution, then records conversion  519ms
+(node:62828) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/components/LanguageEnquiryForm.test.tsx (19 tests) 941ms
+(node:62830) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/pages/GiftCard.test.tsx > gift voucher page > opens the voucher directly from a scanned gift link
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/pages/GiftCard.test.tsx > refreshes released credit without replacing the open letter
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+
+stderr | src/pages/GiftCard.test.tsx > refreshes released credit without replacing the open letter
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+
+stderr | src/pages/GiftCard.test.tsx > refreshes released credit without replacing the open letter
+Warning: An update to GiftCard inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at GiftCard (/private/tmp/shanayas-navigation-release-20270102/src/pages/GiftCard.tsx:61:44)
+    at Router (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1207:17)
+    at MemoryRouter (/Users/muhammadabubakar/Driving-School-Website/node_modules/react-router/dist/umd/react-router.development.js:1101:7)
+
+ ✓ src/pages/GiftCard.test.tsx (8 tests) 645ms
+(node:62854) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/pages/CheckoutGiftVoucher.test.tsx > gift voucher checkout > requires explicit preparation and confirmation for a fully covered booking without Stripe
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/CheckoutGiftVoucher.test.tsx (4 tests) 698ms
+(node:62857) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/components/seo/SeoPanel.test.tsx > shared worker SEO panel > debounces input for 500ms and exposes feedback in the SEO tab
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/seo/SeoPanel.test.tsx (7 tests) 1543ms
+   ✓ shared worker SEO panel > debounces input for 500ms and exposes feedback in the SEO tab  497ms
+   ✓ shared worker SEO panel > toggles real Yoast marks in a disposable preview  478ms
+(node:62860) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/components/ContactForm.test.tsx > shared contact form > requires all three contact fields before showing the five course choices
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/ContactForm.test.tsx (9 tests) 1092ms
+(node:62864) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/pages/AdminGiftVouchers.test.tsx (4 tests) 997ms
+   ✓ admin gift voucher QR codes > automatically shows the QR code and matching details link after issuance  404ms
+(node:62875) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | src/pages/RoadTestAssessment.test.tsx > sends the assessment callback to Admin with the dedicated offer and source instead of the free trial
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/RoadTestAssessment.test.tsx (1 test) 4131ms
+   ✓ sends the assessment callback to Admin with the dedicated offer and source instead of the free trial  4129ms
+(node:62901) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/components/admin/GiftVoucherQr.test.tsx (1 test) 197ms
+ ✓ src/components/seo/CaptureAccordion.test.tsx (1 test) 165ms
+stderr | src/components/BranchBookingForm.test.tsx > branch booking request > sends the selected branch and source URL without implying a confirmed lesson
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/BranchBookingForm.test.tsx (2 tests) 243ms
+ ✓ src/lib/parking/physics.test.ts (15 tests) 760ms
+   ✓ collision and completion rules > diagonal-60-reverse: an independently constructed straight–arc–straight manoeuvre fits without collisions  525ms
+ ✓ src/components/MarketingEmailConsent.test.tsx (3 tests) 211ms
+ ✓ src/lib/seo/capture.test.ts (4 tests) 96ms
+stderr | src/components/PublicRedirect.test.tsx > retains attribution and anchors on legacy public redirects
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/PublicRedirect.test.tsx (1 test) 78ms
+stderr | src/components/navigation/RentalEnquiry.test.tsx > sends test time and rental preferences through the existing lead answers, retaining the promotion
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/navigation/RentalEnquiry.test.tsx (2 tests) 677ms
+   ✓ sends test time and rental preferences through the existing lead answers, retaining the promotion  581ms
+stderr | src/hooks/useProductSelection.test.tsx > restores explicit checkout choices, then keeps edits across away/back and refresh
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/hooks/useProductSelection.test.tsx (2 tests) 149ms
+stderr | src/lib/marketingTiming.test.ts > marketing loading timing > initialises optional GA/Meta queues before deferring their network scripts
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/lib/marketingTiming.test.ts (17 tests) 280ms
+ ✓ src/lib/seo/markers.test.ts (3 tests) 98ms
+(node:62970) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/confirmedLeadTracking.test.ts (10 tests) 414ms
+ ✓ src/lib/blogHtml.test.ts (7 tests) 165ms
+ ✓ src/lib/publicBlog.test.ts (2 tests) 132ms
+stderr | src/components/ScrollToTop.test.tsx > waits for a lazy builder on a fresh /packages#custom-package-builder navigation and focuses its heading
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/ScrollToTop.test.tsx (3 tests) 79ms
+ ✓ src/lib/seo/guidance.test.ts (8 tests) 253ms
+stdout | src/lib/seo/buildArtifacts.test.ts > static and runtime metadata parity > exports inventory and applies only published metadata to static HTML and runtime JSON
+SEO Studio: 1 page inventory entries, 1 published overrides.
+
+ ✓ src/lib/seo/buildArtifacts.test.ts (1 test) 176ms
+ ✓ src/lib/navigation.test.ts (9 tests) 148ms
+stderr | src/hooks/useCheckoutSelection.test.tsx > preserves the requested custom lesson count and 60-minute duration without a saved plan
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/hooks/useCheckoutSelection.test.tsx (8 tests) 83ms
+ ✓ src/lib/seoMetadata.test.ts (3 tests) 193ms
+ ✓ src/lib/metaLeadTracking.test.ts (6 tests) 85ms
+ ✓ src/lib/leadAttribution.test.ts (10 tests) 73ms
+ ✓ src/lib/seo/model.test.ts (4 tests) 122ms
+ ✓ src/lib/seoAnalyzer.test.ts (3 tests) 96ms
+(node:63085) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/knowledgeTestService.test.ts (4 tests) 198ms
+ ✓ src/lib/roadTestBooking.test.ts (14 tests) 36ms
+ ✓ src/lib/bookingNavigation.test.ts (6 tests) 80ms
+ ✓ src/test/metaConversions.test.ts (12 tests) 64ms
+ ✓ src/lib/seoCrudApi.test.ts (2 tests) 26ms
+ ✓ src/lib/giftVoucherService.test.ts (5 tests) 25ms
+ ✓ src/lib/parking/impacts.test.ts (6 tests) 36ms
+(node:63156) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/marketingConsentPersistence.test.ts (4 tests) 28ms
+ ✓ src/lib/parking/sound.test.ts (4 tests) 52ms
+ ✓ src/data/paidLandingVariants.test.ts (2 tests) 20ms
+ ✓ src/data/paidLandingPages.test.ts (5 tests) 41ms
+ ✓ src/lib/adminRateLimitsStreaming.test.ts (4 tests) 35ms
+(node:63188) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/seo/captureSave.test.ts (3 tests) 59ms
+ ✓ src/lib/blogAdmin.test.ts (7 tests) 9ms
+ ✓ src/data/branchLocations.test.ts (3 tests) 44ms
+ ✓ src/lib/cart.test.ts (4 tests) 111ms
+ ✓ src/lib/parking/sensors.test.ts (3 tests) 12ms
+ ✓ src/lib/giftVouchers.test.ts (7 tests) 17ms
+ ✓ src/lib/parking/camera.test.ts (3 tests) 5ms
+ ✓ src/lib/affiliateProgram.test.ts (3 tests) 6ms
+ ✓ src/test/example.test.ts (1 test) 5ms
+ ↓ src/lib/seo/seoWorkerClient.integration.test.ts (8 tests | 8 skipped)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/authors.test.ts > author registry > credits every article to a published person or the responsible school
+AssertionError: /blog/how-to-book-icbc-road-test-victoria: expected undefined to be 'Shanaya\'s Driving School' // Object.is equality
+
+- Expected: 
+"Shanaya's Driving School"
+
++ Received: 
+undefined
+
+ ❯ src/data/authors.test.ts:99:44
+     97|         // attribution merely to make a new school-authored article pa…
+     98|         const post = blogPosts.find((entry) => `/blog/${entry.slug}` =…
+     99|         expect(post?.author, article.path).toBe("Shanaya's Driving Sch…
+       |                                            ^
+    100|       }
+    101|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/multilingualPublication.test.ts > multilingual article publication revisions > accepts CMS updates on 2026-12-21
+ FAIL  src/lib/multilingualPublication.test.ts > multilingual article publication revisions > accepts CMS updates on 2026-12-22
+AssertionError: expected 'Moving to B.C.: A Driving Guide for N…' to be 'New CMS revision' // Object.is equality
+
+Expected: "New CMS revision"
+Received: "Moving to B.C.: A Driving Guide for Newcomers in Victoria"
+
+ ❯ src/lib/multilingualPublication.test.ts:16:93
+     14|   it.each([current.dateModified, new Date(Date.parse(current.dateModif…
+     15|     const updated = { ...current, title: "New CMS revision", dateModif…
+     16|     expect(mergePublicBlogPosts([updated]).find(post => post.slug === …
+       |                                                                                             ^
+     17|   });
+     18| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed | 58 passed | 1 skipped (61)
+      Tests  3 failed | 388 passed | 8 skipped (399)
+   Start at  02:10:43
+   Duration  242.11s (transform 9.10s, setup 10.46s, collect 29.28s, tests 63.49s, environment 89.87s, prepare 16.23s)
+

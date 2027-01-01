@@ -1,3 +1,6 @@
+import AvailabilityGuard from "@/components/navigation/AvailabilityGuard";
+import NavigationState from "@/components/navigation/NavigationState";
+import MobileActions from "@/components/navigation/MobileActions";
 import PublicRedirect from "@/components/PublicRedirect";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -115,6 +118,8 @@ const App = () => (
         <Toaster />
         <Sonner />
         <ScrollToTop />
+        <NavigationState />
+        <MobileActions />
         <RouteSeoManager />
         <MarketingScripts />
         <ReferralTracker />
@@ -166,8 +171,8 @@ const App = () => (
                 <Route path="/bc-graduated-licensing-program" element={<SeoLandingPage pageId="bc-graduated-licensing-program" />} />
                 <Route path="/driving-instructor-victoria" element={<SeoLandingPage pageId="driving-instructor-victoria" />} />
                 <Route path="/driver-education-training" element={<SeoLandingPage pageId="driver-education-training" />} />
-                <Route path="/courses/:slug" element={<CourseProductPage />} />
-                <Route path="/extras/:slug" element={<ExtraProductPage />} />
+                <Route path="/courses/:slug" element={<AvailabilityGuard><CourseProductPage /></AvailabilityGuard>} />
+                <Route path="/extras/:slug" element={<AvailabilityGuard><ExtraProductPage /></AvailabilityGuard>} />
                 <Route path="/course-quiz" element={<CourseQuiz />} />
                 <Route path="/packages" element={<Packages />} />
                 <Route path="/cart" element={<Cart />} />
@@ -177,7 +182,7 @@ const App = () => (
                 <Route path="/checkout/payment" element={<CheckoutSecurePayment />} />
                 <Route path="/checkout/success" element={<CheckoutSuccess />} />
                 <Route path="/payment-plan-options" element={<PaymentPlanOptions />} />
-                <Route path="/packages/:slug" element={<PackageProductPage />} />
+                <Route path="/packages/:slug" element={<AvailabilityGuard><PackageProductPage /></AvailabilityGuard>} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/newcomers-guide" element={<PublicRedirect to="/blog/newcomers-guide-bc/" />} />

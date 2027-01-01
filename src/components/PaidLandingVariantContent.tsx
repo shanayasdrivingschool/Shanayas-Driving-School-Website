@@ -15,7 +15,7 @@ export function LandingHeroProof({ review }: { review: GoogleReview }) {
         <span className="font-bold">{review.name}</span>
         <a href={review.reviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[#1d52a1] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">Read Google review</a>
       </figcaption>
-      <p className="mt-1 text-xs leading-relaxed text-slate-500">One learner’s experience. Individual results vary.</p>
+      <p className="mt-1 text-xs leading-relaxed text-slate-500">Real lessons. Patient instructors. Your licence, sooner.</p>
     </figure>
   </aside>;
 }

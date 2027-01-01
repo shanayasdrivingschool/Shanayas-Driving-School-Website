@@ -1,3 +1,4 @@
+import { breadcrumbPath, navigationBreadcrumbs } from "../src/lib/navigationBreadcrumbs.js";
 import { buildSeoStudioArtifacts } from "./build-seo-studio-artifacts.mjs";
 import { buildSitemap } from "../supabase/functions/_shared/siteSitemap.js";
 import { renderBranchBody, renderBranchFooter, renderLocationContact } from "./render-branch-pages.mjs";
@@ -1017,7 +1018,7 @@ const buildBreadcrumbSchema = (breadcrumbs) => {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: `${siteOrigin}${crumb.path}`,
+      item: `${siteOrigin}${breadcrumbPath(crumb.path)}`,
     })),
   };
 };
@@ -1885,7 +1886,8 @@ const renderPageHtml = (template, page, content) => {
       ? content.authorSchema.buildProfilePageJsonLd(siteOrigin, page.author, `${siteOrigin}/#organization`)
       : null,
   );
-  html = insertJsonLd(html, "breadcrumb-schema", isCanonicalPage ? buildBreadcrumbSchema(page.breadcrumbs) : null);
+  const navigationTrail = navigationBreadcrumbs(page.path, page.title, page.breadcrumbs);
+  html = insertJsonLd(html, "breadcrumb-schema", isCanonicalPage ? buildBreadcrumbSchema(navigationTrail) : null);
 
   const blogSlug = page.path.match(/^\/blog\/([^/]+)\/$/)?.[1];
   const post = blogSlug ? content.blogPosts.get(blogSlug) : undefined;
@@ -2001,6 +2003,10 @@ const renderPageHtml = (template, page, content) => {
   if (page.path === "/") {
     let headingIndex = 0;
     html = html.replace(/<h([1-6])([^>]*)>/g, (tag, level, attributes) => /\bid=/.test(attributes) ? tag : `<h${level} id="home-section-${++headingIndex}"${attributes}>`);
+  }
+  if (navigationTrail.length && !/aria-label=["']Breadcrumb/i.test(html)) {
+    const trail = `<nav aria-label="Breadcrumb"><ol>${navigationTrail.map((crumb, i) => `<li>${i === navigationTrail.length - 1 ? `<span aria-current="page">${escapeHtml(crumb.name)}</span>` : `<a href="${escapeHtml(crumb.path)}">${escapeHtml(crumb.name)}</a>`}</li>`).join("")}</ol></nav>`;
+    html = html.replace(/(<main\b[^>]*>)/i, `$1${trail}`);
   }
   return html;
 };
@@ -2250,11 +2256,11 @@ for (const page of pages) {
 
   /* Mirrors the visible Home / Blog / <category> trail in src/pages/BlogPost.tsx.
      Google only renders breadcrumb rich results when the markup matches what the
-     reader sees, so the last crumb is the category shown there, not the headline. */
+     reader sees, so the last crumb is the article headline shown there. */
   page.breadcrumbs = post.breadcrumbSchemaEnabled === false ? [] : [
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog/" },
-    { name: post.category, path: page.path },
+    { name: post.title, path: page.path },
   ];
   page.canonicalPath = post.canonicalPath;
 

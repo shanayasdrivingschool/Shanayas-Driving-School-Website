@@ -261,7 +261,7 @@ const KnowledgeTestPractice = () => {
               Home
             </Link>
             <span className="text-white/40">/</span>
-            <span className="text-white/55">Knowledge Test Practice</span>
+            <span aria-current="page" className="text-white/55">Class 5 and 7 Knowledge Test Practice</span>
           </nav>
 
           <h1

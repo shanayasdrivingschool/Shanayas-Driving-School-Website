@@ -7,7 +7,7 @@ const id = "00000000-0000-4000-8000-000000000001";
 const secondId = "00000000-0000-4000-8000-000000000002";
 const context = { intent: "contact", sourcePage: "/contact?email=private@example.com", emailProvided: true, leadId: id, leadType: "contact", formLocation: "embedded" as const };
 const lead = { fullName: "Private Name", email: "private@example.com", phone: "2505550123", message: "Private enquiry", leadId: "client-not-database-id" };
-const events = () => window.dataLayer.filter(e => e.event === "lead_submit");
+const events = () => window.dataLayer.filter((e): e is Record<string, unknown> => typeof e === "object" && e !== null && "event" in e && e.event === "lead_submit");
 beforeEach(() => { vi.restoreAllMocks(); mocks.invoke.mockReset(); window.dataLayer = []; delete window.sdsConfirmedLeadEvents; sessionStorage.clear(); window.history.replaceState({}, "", "/"); });
 
 describe("backend-confirmed conversion ownership", () => {

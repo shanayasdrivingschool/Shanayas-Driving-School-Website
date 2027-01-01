@@ -15,7 +15,7 @@ export default function LanguageLessonContent({ page, header, form }: Props) {
     <div className="language-header">{header}</div>
     <section className="language-hero" aria-labelledby="language-title">
       <div className="language-wrap">
-        <nav className="language-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/multilingual-driving-lessons/">Multilingual lessons</a><span aria-hidden="true">/</span><span aria-current="page">{page.name}</span></nav>
+        <nav className="language-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/multilingual-driving-lessons/">Multilingual lessons</a><span aria-hidden="true">/</span><span aria-current="page">{page.breadcrumbs[page.breadcrumbs.length - 1].name}</span></nav>
         <div className="language-hero-grid">
           <div className="language-intro language-enter">
             <p className="language-eyebrow">Victoria &amp; Langford · {page.name} {page.instructorSpoken ? "lessons" : "information"}</p>

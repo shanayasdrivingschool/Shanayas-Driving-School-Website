@@ -1,0 +1,26 @@
+[data-site-header] a:focus-visible, [data-site-header] button:focus-visible,
+[aria-label="Website navigation"] a:focus-visible, [aria-label="Website navigation"] button:focus-visible {
+  outline: 3px solid #f5b13a; outline-offset: 3px;
+}
+.site-mobile-actions { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+/* The site uses an 88% root font size; rem-based h-11 is less than 44px. */
+[data-site-header] a, [data-site-header] button,
+[aria-label="Website navigation"] a, [aria-label="Website navigation"] button,
+[aria-label="Website navigation"] input,
+footer nav a, .site-search-dialog a, .site-search-dialog button, .site-search-dialog input {
+  min-height: 44px;
+}
+[data-site-header] button, [data-site-header] a[aria-label^="Open cart"],
+[aria-label="Website navigation"] button, .site-search-dialog button { min-width: 44px; }
+.site-mobile-actions a { min-height: 48px; min-width: 44px; }
+@media (max-width: 767px) {
+  body[data-mobile-navigation] { --mobile-navigation-height: calc(72px + env(safe-area-inset-bottom)); padding-bottom: var(--mobile-navigation-height); }
+  body[data-mobile-navigation] button[aria-label="Scroll to top"] { bottom: calc(var(--mobile-navigation-height) + 16px); }
+  body:has([role="dialog"]) .site-mobile-actions,
+  body:has([data-cookie-banner]) .site-mobile-actions { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site-header], [data-site-header] *, [aria-label="Website navigation"], [aria-label="Website navigation"] *, .site-mobile-actions * {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}

@@ -1,3 +1,4 @@
+import { cartEditHref } from "@/lib/cartEditing";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { FINANCING_PAYMENT_METHODS } from "@/lib/financing";
@@ -941,7 +942,7 @@ const Checkout = () => {
     "Complete the billing details before paying.";
 
   const editSelectionHref =
-    !isInvoiceCheckout && isUsingDirectSelection ? activeItems[0]?.editHref ?? "/packages" : null;
+    !isInvoiceCheckout && activeItems.length === 1 ? (isUsingDirectSelection ? activeItems[0].editHref : cartEditHref(activeItems[0].editHref, activeItems[0].key, "checkout")) : null;
   const shouldShowCatalogEmptyState = !isInvoiceCheckout && activeItems.length === 0;
   const shouldShowInvoiceUnavailable = isInvoiceCheckout && !invoiceQuery.isLoading && !activeInvoice;
 
@@ -1577,6 +1578,7 @@ const Checkout = () => {
                             <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
                               <div className="min-w-0">
                                 <h3 className="text-base font-semibold leading-tight text-slate-900">{item.title}</h3>
+                                {!isUsingDirectSelection && <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1d52a1] underline" to={cartEditHref(item.editHref, item.key, "checkout")}>Edit selection</Link>}
                                 <p className="mt-1 text-sm text-slate-500">{item.locationName}</p>
                                 <p className="mt-2 text-sm text-slate-600">
                                   Qty {item.quantity}

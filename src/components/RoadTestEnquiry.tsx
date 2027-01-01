@@ -7,6 +7,7 @@ import { roadTestLocationOptions } from "@/data/serviceLocations";
 import { isRoadTestService, readBookingLocation, rememberBookingLocation, roadTestServices, type RoadTestServiceId } from "@/lib/roadTestBooking";
 import { getCaptchaVerification } from "@/lib/captcha";
 
+const enquiryAreas = [...roadTestLocationOptions, { id: "esquimalt", name: "Esquimalt" }, { id: "oak-bay", name: "Oak Bay" }, { id: "view-royal", name: "View Royal" }];
 const fieldClass = "mt-1.5 min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-300";
 const buttonClass = "min-h-12 rounded-full bg-[#C91F24] px-6 py-3 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-60";
 const validPhone = (value: string) => /^\+?[\d\s().-]+$/.test(value.trim()) && /^\d{10,15}$/.test(value.replace(/\D/g, ""));
@@ -14,6 +15,8 @@ const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.tr
 
 type Props = {
   sourcePage: string;
+  rentalOnly?: boolean;
+  promotion?: string;
   service: RoadTestServiceId | "";
   onServiceChange: (service: RoadTestServiceId | "") => void;
   locationId?: string;
@@ -25,7 +28,7 @@ type Props = {
 };
 
 /** State lives outside the dialog portal so closing it preserves an enquiry. */
-export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, locationId, landingPageId = "road-test", formLocation, open, onOpenChange, triggerRef }: Props) {
+export default function RoadTestEnquiry({ rentalOnly = false, promotion, sourcePage, service, onServiceChange, locationId, landingPageId = "road-test", formLocation, open, onOpenChange, triggerRef }: Props) {
   const id = useId();
   const attribution = useMemo(() => readPaidLandingAttribution(landingPageId), [landingPageId]);
   const [name, setName] = useState("");
@@ -36,6 +39,10 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
   const [testStatus, setTestStatus] = useState("not-booked");
   const [testCentre, setTestCentre] = useState("");
   const [testDate, setTestDate] = useState("");
+  const [testTime, setTestTime] = useState("");
+  const [licenceClass, setLicenceClass] = useState("Class 7");
+  const [rentalNeed, setRentalNeed] = useState("Vehicle rental");
+  const [warmupNeed, setWarmupNeed] = useState("Please advise");
   const [step, setStep] = useState(1);
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -51,6 +58,7 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
   useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
   useEffect(() => { if (sent) statusRef.current?.focus(); }, [sent]);
   const selected = roadTestServices.find(s => s.id === service);
+  const isRental = service === "lesson-road-test-prep-course";
   const asksAboutTest = service === "lesson-road-test-prep-course" || service === "mock-test-evaluation";
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -66,7 +74,7 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
     try {
       const captcha = await getCaptchaVerification("paid_landing_lead_submit");
       const { submitFreeTrialLead } = await import("@/lib/leadService");
-      const areaName = roadTestLocationOptions.find(l => l.id === area)?.name;
+      const areaName = enquiryAreas.find(l => l.id === area)?.name;
       const booked = asksAboutTest && testStatus === "booked";
       const answers = [
         { question: "Requested service", answer: selected.name },
@@ -75,14 +83,17 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
         ...(asksAboutTest ? [{ question: "ICBC road test booking", answer: booked ? "Booked" : "Not booked yet" }] : []),
         ...(booked && testCentre.trim() ? [{ question: "Test centre", answer: testCentre.trim() }] : []),
         ...(booked && testDate ? [{ question: "Test date", answer: testDate }] : []),
+        ...(booked && testTime ? [{ question: "Test time", answer: testTime }] : []),
+        ...(isRental ? [{ question: "Licence class", answer: licenceClass }, { question: "Vehicle rental requirement", answer: rentalNeed }, { question: "Warm-up lesson requirement", answer: warmupNeed }] : []),
+        ...(promotion ? [{ question: "Requested promotion", answer: promotion }] : []),
       ];
       await submitFreeTrialLead({
         fullName: name.trim(), phone: phone.trim(), email: email.trim() || undefined,
         intent: "lesson_plan_request", sourcePage, formLocation, leadId: leadId.current,
-        goal: selected.name, requestedService: service, preferredContactMethod: method,
+        goal: promotion || selected.name, requestedService: service, preferredContactMethod: method,
         serviceArea: area || undefined, testDate: booked ? testDate : undefined,
         testCentre: booked ? testCentre.trim() : undefined,
-        note: `Availability enquiry: ${selected.name}. No lesson, vehicle or ICBC test appointment has been booked.${area === "saanich" ? " Saanich quote and pickup confirmation requested." : ""}`,
+        note: `Availability enquiry: ${promotion || selected.name}. No lesson, vehicle or ICBC test appointment has been booked.${area === "saanich" ? " Saanich quote and pickup confirmation requested." : ""}`,
         ontendoAnswers: answers, attribution,
         marketingConsent, consentTimestamp: new Date().toISOString(),
         captchaProvider: captcha.provider ?? undefined, captchaToken: captcha.token ?? undefined, captchaAction: captcha.action ?? undefined,
@@ -107,8 +118,8 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
     <p className="text-sm font-semibold text-slate-600" aria-live="polite">Step {step} of 2</p>
     <fieldset disabled={busy} className="space-y-4">
       <label className="block text-sm font-semibold" htmlFor={`${id}-service`}>Requested service
-        <select id={`${id}-service`} value={service} onChange={event => onServiceChange(isRoadTestService(event.target.value) ? event.target.value : "")} required className={fieldClass}>
-          <option value="">Choose a service</option>{roadTestServices.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+        <select id={`${id}-service`} disabled={rentalOnly} value={service} onChange={event => onServiceChange(isRoadTestService(event.target.value) ? event.target.value : "")} required className={fieldClass}>
+          <option value="">Choose a service</option>{roadTestServices.map(s => <option key={s.id} value={s.id}>{rentalOnly && s.id === "lesson-road-test-prep-course" ? "Road-test vehicle availability" : s.name}</option>)}
         </select>
       </label>
       {step === 1 ? <>
@@ -122,7 +133,7 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
       </> : <>
         <label className="block text-sm font-semibold" htmlFor={`${id}-area`}>Preferred area (optional)
           <select ref={areaRef} id={`${id}-area`} value={area} onChange={event => { setArea(event.target.value); rememberBookingLocation(event.target.value); }} className={fieldClass}>
-            <option value="">Not sure yet</option>{roadTestLocationOptions.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
+            <option value="">Not sure yet</option>{enquiryAreas.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
           </select>
         </label>
         {area === "saanich" && <p className="text-sm text-slate-600">We’ll confirm your Saanich pickup arrangements and quote before you book.</p>}
@@ -133,8 +144,14 @@ export default function RoadTestEnquiry({ sourcePage, service, onServiceChange, 
           {testStatus === "booked" && <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-semibold" htmlFor={`${id}-centre`}>Test centre (optional)<input id={`${id}-centre`} value={testCentre} maxLength={120} onChange={event => setTestCentre(event.target.value)} className={fieldClass} /></label>
             <label className="block text-sm font-semibold" htmlFor={`${id}-date`}>Test date (optional)<input id={`${id}-date`} type="date" value={testDate} onChange={event => setTestDate(event.target.value)} className={fieldClass} /></label>
+            {isRental && <label className="block text-sm font-semibold" htmlFor={`${id}-time`}>Test time (optional)<input id={`${id}-time`} type="time" value={testTime} onChange={event => setTestTime(event.target.value)} className={fieldClass} /></label>}
           </div>}
         </>}
+        {isRental && <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm font-semibold" htmlFor={`${id}-licence`}>Licence class<select id={`${id}-licence`} value={licenceClass} onChange={e => setLicenceClass(e.target.value)} className={fieldClass}>{["Class 7", "Class 5", "Other / please advise"].map(v => <option key={v}>{v}</option>)}</select></label>
+          <label className="block text-sm font-semibold" htmlFor={`${id}-rental`}>Vehicle rental requirement<select id={`${id}-rental`} value={rentalNeed} onChange={e => setRentalNeed(e.target.value)} className={fieldClass}>{["Vehicle rental", "Vehicle rental and preparation", "Please advise"].map(v => <option key={v}>{v}</option>)}</select></label>
+          <label className="block text-sm font-semibold" htmlFor={`${id}-warmup`}>Warm-up lesson requirement<select id={`${id}-warmup`} value={warmupNeed} onChange={e => setWarmupNeed(e.target.value)} className={fieldClass}>{["Please advise", "Yes, please", "No additional warm-up requested"].map(v => <option key={v}>{v}</option>)}</select></label>
+        </div>}
         {contactField(method === "phone" ? "email" : "phone", false)}
       </>}
     </fieldset>

@@ -1,0 +1,5 @@
+Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Generated static SEO HTML for 149 routes (40 blog posts pre-rendered).
+SEO Studio: 109 page inventory entries, 0 published overrides.

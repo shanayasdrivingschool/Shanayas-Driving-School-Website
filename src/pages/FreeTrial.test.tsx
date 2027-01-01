@@ -122,7 +122,7 @@ describe("free trial hero callback", () => {
     dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByLabelText("Full name")).toHaveValue("Test Callback");
     expect(dialog.getAllByRole("textbox").map(input => input.getAttribute("name"))).toEqual(["fullName", "email", "phone"]);
-    fireEvent.click(dialog.getByRole("button", { name: "Next", exact: true }));
+    fireEvent.click(dialog.getByRole("button", { name: "Next" }));
     expect(mocks.captcha).not.toHaveBeenCalled();
     expect(mocks.submit).not.toHaveBeenCalled();
     expect(dialog.queryByRole("textbox")).not.toBeInTheDocument();
@@ -130,14 +130,14 @@ describe("free trial hero callback", () => {
     fireEvent.submit(dialog.getByRole("form"));
     expect(dialog.getByRole("alert")).toHaveTextContent("Choose a course");
     expect(mocks.submit).not.toHaveBeenCalled();
-    fireEvent.click(dialog.getByRole("radio", { name: "Single Lesson or Refresher", exact: true }));
-    fireEvent.click(dialog.getByRole("button", { name: "Back", exact: true }));
+    fireEvent.click(dialog.getByRole("radio", { name: "Single Lesson or Refresher" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Back" }));
     expect(dialog.getByLabelText("Full name")).toHaveValue("Test Callback");
-    fireEvent.click(dialog.getByRole("button", { name: "Next", exact: true }));
+    fireEvent.click(dialog.getByRole("button", { name: "Next" }));
     fireEvent.click(dialog.getByRole("button", { name: "Close" }));
     fireEvent.click(screen.getByRole("button", { name: "Book My Free Consultation" }));
     dialog = within(screen.getByRole("dialog"));
-    expect(dialog.getByRole("radio", { name: "Single Lesson or Refresher", exact: true })).toBeChecked();
+    expect(dialog.getByRole("radio", { name: "Single Lesson or Refresher" })).toBeChecked();
     mocks.submit.mockRejectedValueOnce(new Error("offline"));
     fireEvent.submit(dialog.getByRole("form"));
     await waitFor(() => expect(dialog.getByRole("alert")).toHaveTextContent("couldn’t be sent"));

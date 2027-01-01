@@ -1,3 +1,6 @@
+import { usePublicBlogPosts } from "@/lib/publicBlog";
+import { SearchResults, SearchFallback } from "@/components/navigation/SearchResults";
+import { trackNavigation } from "@/lib/navigationAnalytics";
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Search } from "lucide-react";
@@ -10,7 +13,8 @@ const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
   const [searchValue, setSearchValue] = useState(query);
-  const results = searchSite(query, 24);
+  const { posts } = usePublicBlogPosts();
+  const results = searchSite(searchValue, 50, posts);
 
   useEffect(() => {
     setSearchValue(query);
@@ -18,6 +22,7 @@ const SearchPage = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    trackNavigation("search_submit", "search_page", "/search");
     const nextQuery = searchValue.trim();
 
     if (!nextQuery) {
@@ -65,52 +70,9 @@ const SearchPage = () => {
       <AnimatedSection>
         <section className="py-14 sm:py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            {!query ? (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
-                <p className="text-lg font-semibold text-slate-900">Start with a keyword.</p>
-                <p className="mt-2 text-sm text-slate-500">
-                  Try terms like "knowledge test", "parking", "fresh start", or "road test".
-                </p>
-              </div>
-            ) : results.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
-                <p className="text-lg font-semibold text-slate-900">No results found for "{query}".</p>
-                <p className="mt-2 text-sm text-slate-500">
-                  Try a broader term or search by package, course, or resource name.
-                </p>
-              </div>
-            ) : (
-              <>
-                <p className="text-sm font-medium text-slate-500">
-                  {results.length} result{results.length === 1 ? "" : "s"} for "{query}"
-                </p>
-                <div className="mt-6 space-y-4">
-                  {results.map((result) => (
-                    <Link
-                      key={`${result.type}-${result.href}`}
-                      to={result.href}
-                      className="group block rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#1d52a1]/40 hover:shadow-md"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <span className="inline-flex rounded-full bg-[#1d52a1]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#1d52a1]">
-                            {result.type}
-                          </span>
-                          <h2 className="mt-3 text-xl font-black text-slate-900 transition-colors group-hover:text-[#1d52a1]">
-                            {result.title}
-                          </h2>
-                          <p className="mt-2 text-sm leading-relaxed text-slate-600">{result.description}</p>
-                          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                            {result.href}
-                          </p>
-                        </div>
-                        <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#1d52a1]" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </>
-            )}
+            <p role="status" className="text-sm text-slate-600">{!searchValue.trim() ? "Start typing to find courses, locations and resources." : `${results.length} results for “${searchValue}”`}</p>
+            {results.length ? <SearchResults results={results} query={searchValue} /> : <SearchFallback />}
+
           </div>
         </section>
       </AnimatedSection>

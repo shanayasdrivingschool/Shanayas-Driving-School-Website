@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/navigation/Breadcrumbs";
 import { VehicleGallerySection } from "@/components/VehicleGallery";
 import LocationContact from "@/components/LocationContact";
 import { Link } from "react-router-dom";
@@ -30,6 +31,7 @@ export default function BranchLandingPage({ branchId }: { branchId: BranchLocati
           </div>
         </section>
       </div>
+      <Breadcrumbs />
       {branch.lessonGuide ? (
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-3xl font-black text-[#1d52a1]">{branch.lessonGuide.introTitle}</h2>

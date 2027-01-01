@@ -1,3 +1,5 @@
+import { readNavigationChoice } from "@/lib/navigationState";
+import { roadTestLocationOptions } from "@/data/serviceLocations";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import { englishLanguageFormCopy, type LanguageFormCopy } from "@/data/languageFormCopy";
@@ -18,7 +20,7 @@ type Props = { copy?: LanguageFormCopy; languageOptions?: string[]; language?: s
 
 export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, languageOptions = multilingualPage.languages, language, defaultLanguage = "", sourcePage = baseContext.sourcePage, onLanguageChange, onStatusChange }: Props = {}) {
   const context = useMemo(() => ({ ...baseContext, sourcePage, landingPageId: sourcePage.replace(/^\/+|\/+$/g, "").replace(/\//g, "-") }), [sourcePage]);
-  const [localValues, setValues] = useState(() => ({ ...initial, language: defaultLanguage }));
+  const [localValues, setValues] = useState(() => ({ ...initial, language: defaultLanguage, area: roadTestLocationOptions.find(area => area.id === readNavigationChoice().location)?.name || readNavigationChoice().location.replace(/-/g, " ") }));
   const values = { ...localValues, language: language ?? localValues.language };
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [marketingConsent, setMarketingConsent] = useState(false);

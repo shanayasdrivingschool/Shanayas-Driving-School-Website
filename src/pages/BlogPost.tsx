@@ -184,7 +184,7 @@ const BlogPost = () => {
       <section className="relative bg-[#1d52a1] text-white">
         <SiteHeader tone="brand" />
         <div className="mx-auto w-full max-w-[1200px] px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-semibold">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             <Link to="/" className="text-white/80 transition-colors hover:text-white">
               Home
             </Link>
@@ -193,7 +193,7 @@ const BlogPost = () => {
               Blog
             </Link>
             <span className="text-white/40">/</span>
-            <span className="truncate text-white/55">{post.category}</span>
+            <span aria-current="page" className="min-w-0 text-white/70">{post.title}</span>
           </nav>
 
           <h1 className="mt-6 max-w-3xl text-[clamp(1.9rem,4.6vw,3rem)] font-black leading-[1.08]" style={{ textWrap: "balance" }}>

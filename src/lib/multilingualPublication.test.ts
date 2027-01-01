@@ -11,7 +11,7 @@ describe("multilingual article publication revisions", () => {
     expect(posts.find(post => post.slug === current.slug)?.title).toBe(current.title);
     expect(posts.find(post => post.slug === current.slug)?.canonicalPath).toBe("/blog/newcomers-guide-bc/");
   });
-  it.each(["2026-12-21", "2026-12-22"])("accepts CMS updates on %s", dateModified => {
+  it.each([current.dateModified, new Date(Date.parse(current.dateModified) + 86_400_000).toISOString().slice(0, 10)])("accepts CMS updates on %s", dateModified => {
     const updated = { ...current, title: "New CMS revision", dateModified };
     expect(mergePublicBlogPosts([updated]).find(post => post.slug === current.slug)?.title).toBe(updated.title);
   });

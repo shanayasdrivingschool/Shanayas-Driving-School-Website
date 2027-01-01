@@ -1,3 +1,6 @@
+import { useSearchParams } from "react-router-dom";
+import { readNavigationChoice, rememberNavigationArea, isNavigationArea } from "@/lib/navigationState";
+import { validPricedLocation } from "@/lib/bookingNavigation";
 import { PACKAGE_BUILDER_HREF, selectionHref } from "@/lib/bookingNavigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -17,7 +20,8 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { NavigationLink as Link } from "@/components/navigation/NavigationLink";
 import { useCart } from "@/components/cart/CartProvider";
 import CustomPackagePromoCard from "@/components/CustomPackagePromoCard";
 import PageNameSection from "@/components/PageNameSection";
@@ -308,6 +312,9 @@ const BundleDiscountProgress = ({
 
 const Packages = () => {
   const navigate = useNavigate();
+  const [navigationParams, setNavigationParams] = useSearchParams();
+  const requestedArea = navigationParams.get("location") || readNavigationChoice().location;
+  const needsAreaQuote = isNavigationArea(requestedArea) && !validPricedLocation(requestedArea);
   const { addCourse, addPackage, entries, items, removeItem, updateQuantity } = useCart();
   const { toast } = useToast();
   const isMobile = useIsMobile();
@@ -331,7 +338,8 @@ const Packages = () => {
   const [isCustomCourseListOpen, setIsCustomCourseListOpen] = useState(() => restoredDraft?.isCustomCourseListOpen ?? false);
   const [selectedCourseIds, setSelectedCourseIds] = useState<string[]>(() => restoredDraft?.selectedCourseIds ?? []);
   const [showFullCustomBuilder, setShowFullCustomBuilder] = useState(() => restoredDraft?.showFullCustomBuilder ?? false);
-  const [selectedCustomLocationId, setSelectedCustomLocationId] = useState(() => restoredDraft?.selectedCustomLocationId ?? officeLocation.id);
+  const [selectedCustomLocationId, setSelectedCustomLocationId] = useState(() => validPricedLocation(new URLSearchParams(window.location.search).get("location")) || validPricedLocation(readNavigationChoice().location) || restoredDraft?.selectedCustomLocationId || officeLocation.id);
+  useEffect(() => { const area = validPricedLocation(navigationParams.get("location")); if (area) setSelectedCustomLocationId(area); }, [navigationParams]);
   const [isCustomLocationMenuOpen, setIsCustomLocationMenuOpen] = useState(false);
   const [activeDetailCourseId, setActiveDetailCourseId] = useState<string | null>(null);
   const [hasReviewedPlan, setHasReviewedPlan] = useState(false);
@@ -349,22 +357,22 @@ const Packages = () => {
             buildCartItem({
               itemType: "package",
               productId: pkg.id,
-              locationId: officeLocation.id,
+              locationId: selectedCustomLocation.id,
               quantity: 1,
             }),
           ])
           .filter((entry): entry is [string, NonNullable<ReturnType<typeof buildCartItem>>] => Boolean(entry[1])),
       ),
-    [],
+    [selectedCustomLocation.id],
   );
   const packageCardQuantities = useMemo(
     () =>
       Object.fromEntries(
         items
-          .filter((item) => item.itemType === "package" && item.locationId === officeLocation.id)
+          .filter((item) => item.itemType === "package" && item.locationId === selectedCustomLocation.id)
           .map((item) => [item.productId, item.quantity]),
       ) as Record<string, number>,
-    [items],
+    [items, selectedCustomLocation.id],
   );
   const customPackageSubtotal = Number(
     selectedCustomCourses
@@ -544,7 +552,8 @@ const Packages = () => {
 
   const handleAddPackage = (packageId: string) => {
     const cartItem = packageCardItems[packageId];
-    addPackage({ packageId, locationId: officeLocation.id });
+    if (needsAreaQuote) { navigate(`/contact?enquiry=lesson-goals&package=${packageId}&location=${requestedArea}#contact-enquiry`); return; }
+    addPackage({ packageId, locationId: selectedCustomLocation.id });
     toast({
       title: "Package added to cart",
       description: cartItem
@@ -554,6 +563,7 @@ const Packages = () => {
   };
 
   const addSelectedCustomCoursesToCart = () => {
+    if (needsAreaQuote) { navigate(`/contact?enquiry=lesson-goals&location=${requestedArea}#contact-enquiry`); return; }
     const existingKeys = new Set(
       entries.map((entry) => getCartItemKey(entry.itemType, entry.productId, entry.locationId)),
     );
@@ -597,6 +607,7 @@ const Packages = () => {
 
   return (
     <main className={`bg-white text-[#202121] ${isMobile ? "pb-24" : ""}`}>
+      {needsAreaQuote && <div role="status" className="bg-blue-50 p-4 text-center text-blue-900">Your selected area requires an availability and pricing confirmation. <Link className="underline" to={`/contact?enquiry=lesson-goals&location=${requestedArea}#contact-enquiry`}>Request your area quote</Link>. Prices below are for the displayed priced area; choose a different area in the builder to change it.</div>}
       <PageNameSection
         eyebrow=""
         title={<span className="text-white">Driving lesson packages</span>}
@@ -685,7 +696,7 @@ const Packages = () => {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(getCartItemKey("package", pkg.id, officeLocation.id), packageQuantity - 1)
+                              updateQuantity(getCartItemKey("package", pkg.id, selectedCustomLocation.id), packageQuantity - 1)
                             }
                             className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#F2F2F2]"
                             aria-label={`Decrease quantity for ${pkg.title}`}
@@ -698,7 +709,7 @@ const Packages = () => {
                           <button
                             type="button"
                             onClick={() =>
-                              updateQuantity(getCartItemKey("package", pkg.id, officeLocation.id), packageQuantity + 1)
+                              updateQuantity(getCartItemKey("package", pkg.id, selectedCustomLocation.id), packageQuantity + 1)
                             }
                             className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-[#F2F2F2]"
                             aria-label={`Increase quantity for ${pkg.title}`}
@@ -708,7 +719,7 @@ const Packages = () => {
                         </div>
                         <button
                           type="button"
-                          onClick={() => removeItem(getCartItemKey("package", pkg.id, officeLocation.id))}
+                          onClick={() => removeItem(getCartItemKey("package", pkg.id, selectedCustomLocation.id))}
                           className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#E6242A] hover:text-[#E6242A]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -959,7 +970,7 @@ const Packages = () => {
                                     key={location.id}
                                     type="button"
                                     onClick={() => {
-                                      setSelectedCustomLocationId(location.id);
+                                      setSelectedCustomLocationId(location.id); rememberNavigationArea(location.id); setNavigationParams(current => { const next = new URLSearchParams(current); next.set("location", location.id); return next; }, { replace: true });
                                       setIsCustomLocationMenuOpen(false);
                                     }}
                                     className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors ${
@@ -1020,7 +1031,7 @@ const Packages = () => {
                         ) : null}
 
                         <Link
-                          to={selectionHref(`/courses/${selectedCustomCourses[0]?.id ?? availableCustomCourses[0]?.id ?? "make-your-own-class"}`, { location: selectedCustomLocation.id })}
+                          to={selectionHref(`/courses/${selectedCustomCourses[0]?.id ?? availableCustomCourses[0]?.id ?? "make-your-own-class"}`, { location: needsAreaQuote ? requestedArea : selectedCustomLocation.id })}
                           onClick={(event) => {
                             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                             event.preventDefault();
@@ -1294,7 +1305,7 @@ const Packages = () => {
                   {selectedCourseIds.includes(activeDetailCourse.id) ? "Review plan" : "Add to plan"}
                 </button>
                 <Link
-                  to={selectionHref(`/courses/${activeDetailCourse.id}`, { location: selectedCustomLocation.id })}
+                  to={selectionHref(`/courses/${activeDetailCourse.id}`, { location: needsAreaQuote ? requestedArea : selectedCustomLocation.id })}
                   className="inline-flex flex-1 items-center justify-center rounded-full border-2 border-[#1d52a1] px-6 py-3 text-sm font-bold text-[#1d52a1] transition-colors hover:bg-[#1d52a1] hover:text-white"
                 >
                   Open full course page
@@ -1417,7 +1428,7 @@ const Packages = () => {
                           key={location.id}
                           type="button"
                           onClick={() => {
-                            setSelectedCustomLocationId(location.id);
+                            setSelectedCustomLocationId(location.id); rememberNavigationArea(location.id); setNavigationParams(current => { const next = new URLSearchParams(current); next.set("location", location.id); return next; }, { replace: true });
                             setIsCustomLocationMenuOpen(false);
                           }}
                           className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors ${

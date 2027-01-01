@@ -23,7 +23,8 @@ const ScrollToTop = () => {
           if (!target.isConnected) return;
           settled = true;
           observer.disconnect();
-          const margin = Math.max(112, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+          const headerHeight = document.querySelector<HTMLElement>("[data-site-header]")?.getBoundingClientRect().height ?? 0;
+          const margin = Math.max(112, headerHeight + 12, parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
           window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin), behavior: "auto" });
           const focus = target.matches("h1,h2,h3,input,select,textarea,button,a") ? target : target.querySelector<HTMLElement>("h1,h2,h3,input,select,textarea,button,a") ?? target;
           if (!focus.matches("input,select,textarea,button,a,[tabindex]")) focus.setAttribute("tabindex", "-1");

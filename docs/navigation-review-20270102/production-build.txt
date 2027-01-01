@@ -1,0 +1,45 @@
+../../../private/tmp/shanayas-navigation-build/assets/SeoLandingPage-DYU-93wx.js                    16.28 kB │ gzip:   4.55 kB
+../../../private/tmp/shanayas-navigation-build/assets/adminCrudApi-CPtRLzkV.js                      18.08 kB │ gzip:   5.42 kB
+../../../private/tmp/shanayas-navigation-build/assets/Careers-MR4lwOH1.js                           19.53 kB │ gzip:   5.92 kB
+../../../private/tmp/shanayas-navigation-build/assets/roadTestRentalPromotionPolicy-DjnpYaeu.js     19.80 kB │ gzip:   5.17 kB
+../../../private/tmp/shanayas-navigation-build/assets/learnerSupportPages-CFarCRtF.js               19.87 kB │ gzip:   6.31 kB
+../../../private/tmp/shanayas-navigation-build/assets/Apply-li4uXXBk.js                             20.47 kB │ gzip:   5.68 kB
+../../../private/tmp/shanayas-navigation-build/assets/EmployeeApply-Bje-DhFr.js                     21.27 kB │ gzip:   5.64 kB
+../../../private/tmp/shanayas-navigation-build/assets/Partnerships-CbvwJyD8.js                      22.30 kB │ gzip:   7.02 kB
+../../../private/tmp/shanayas-navigation-build/assets/FreeTrial-uN4FoDNK.js                         23.30 kB │ gzip:   7.29 kB
+../../../private/tmp/shanayas-navigation-build/assets/LanguageEnquiryForm-B6CEqI1n.js               23.53 kB │ gzip:   7.14 kB
+../../../private/tmp/shanayas-navigation-build/assets/VehicleGallery-DYL9sYxI.js                    23.77 kB │ gzip:   9.55 kB
+../../../private/tmp/shanayas-navigation-build/assets/AffiliateSignup-LE8KuQ5O.js                   23.97 kB │ gzip:   6.10 kB
+../../../private/tmp/shanayas-navigation-build/assets/switch-B56A76gZ.js                            26.99 kB │ gzip:   9.36 kB
+../../../private/tmp/shanayas-navigation-build/assets/KnowledgeTestGuide-B4lnkT8M.js                28.05 kB │ gzip:   7.80 kB
+../../../private/tmp/shanayas-navigation-build/assets/SeoPanel-CSXHkQsY.js                          28.72 kB │ gzip:  10.09 kB
+../../../private/tmp/shanayas-navigation-build/assets/AdminGiftVouchers-B0LGdXg8.js                 29.96 kB │ gzip:  10.79 kB
+../../../private/tmp/shanayas-navigation-build/assets/localLessonPages-CC1kJFZF.js                  30.69 kB │ gzip:   8.93 kB
+../../../private/tmp/shanayas-navigation-build/assets/KnowledgeTestPractice-D4oej2OL.js             33.40 kB │ gzip:   9.64 kB
+../../../private/tmp/shanayas-navigation-build/assets/affiliateApi-DDyLkA2N.js                      34.48 kB │ gzip:   8.63 kB
+../../../private/tmp/shanayas-navigation-build/assets/AdminSeo-RTfv8PcR.js                          34.59 kB │ gzip:  11.08 kB
+../../../private/tmp/shanayas-navigation-build/assets/CourseQuiz-BeBLcsEe.js                        36.13 kB │ gzip:   9.64 kB
+../../../private/tmp/shanayas-navigation-build/assets/Index-Ceus50nq.js                             37.15 kB │ gzip:  11.45 kB
+../../../private/tmp/shanayas-navigation-build/assets/CourseProductPage-DUznW3Xy.js                 38.80 kB │ gzip:  12.39 kB
+../../../private/tmp/shanayas-navigation-build/assets/ParkingSimulator-6JwdW2D7.js                  39.61 kB │ gzip:  14.00 kB
+../../../private/tmp/shanayas-navigation-build/assets/LanguageDrivingLessons-wuxTcrUz.js            40.39 kB │ gzip:   9.13 kB
+../../../private/tmp/shanayas-navigation-build/assets/Packages-BTIDGhL9.js                          41.62 kB │ gzip:  11.15 kB
+../../../private/tmp/shanayas-navigation-build/assets/knowledgeTestService-CNBm0W5r.js              48.62 kB │ gzip:  11.77 kB
+../../../private/tmp/shanayas-navigation-build/assets/Faq-C4u30OW0.js                               58.95 kB │ gzip:  19.99 kB
+../../../private/tmp/shanayas-navigation-build/assets/NativeLanguageLessons-DCO5f6aB.js             61.06 kB │ gzip:  25.11 kB
+../../../private/tmp/shanayas-navigation-build/assets/Checkout-CzcuZFBw.js                          61.66 kB │ gzip:  17.58 kB
+../../../private/tmp/shanayas-navigation-build/assets/Paper-B4qQoYVp.js                             75.55 kB │ gzip:  27.76 kB
+../../../private/tmp/shanayas-navigation-build/assets/SeoAssessmentList-BzR8L1Ec.js                 76.14 kB │ gzip:  28.93 kB
+../../../private/tmp/shanayas-navigation-build/assets/seoLandingPages-BNhmhO4w.js                   89.28 kB │ gzip:  22.64 kB
+../../../private/tmp/shanayas-navigation-build/assets/SeoBlogs-JqCQlWhV.js                          90.35 kB │ gzip:  24.78 kB
+../../../private/tmp/shanayas-navigation-build/assets/policies-B00h1SZd.js                          94.09 kB │ gzip:  28.47 kB
+../../../private/tmp/shanayas-navigation-build/assets/PaidLandingPage-DZMLMIAM.js                  140.56 kB │ gzip:  39.32 kB
+../../../private/tmp/shanayas-navigation-build/assets/supabaseClient-D0lKOmBW.js                   193.58 kB │ gzip:  50.86 kB
+../../../private/tmp/shanayas-navigation-build/assets/blogPosts-5g3CMvVo.js                        429.00 kB │ gzip: 105.74 kB
+../../../private/tmp/shanayas-navigation-build/assets/index-D-PTpnAS.js                            780.99 kB │ gzip: 234.67 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 29.69s

@@ -1,0 +1,19 @@
+
+> vite_react_shadcn_ts@0.0.0 test
+> vitest run --maxWorkers=1 src/data/authors.test.ts src/lib/multilingualPublication.test.ts src/lib/publicBlog.test.ts src/lib/confirmedLeadTracking.test.ts
+
+
+ RUN  v3.2.4 /private/tmp/shanayas-navigation-release-20270102
+
+ ✓ src/lib/multilingualPublication.test.ts (3 tests) 11ms
+ ✓ src/data/authors.test.ts (11 tests) 19ms
+(node:63341) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/confirmedLeadTracking.test.ts (10 tests) 81ms
+ ✓ src/lib/publicBlog.test.ts (2 tests) 44ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  02:14:57
+   Duration  40.83s (transform 5.82s, setup 1.22s, collect 10.30s, tests 155ms, environment 11.49s, prepare 6.17s)
+

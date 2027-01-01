@@ -1,3 +1,4 @@
+import { cartEditHref } from "@/lib/cartEditing";
 import { ArrowRight, ChevronDown, Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -247,7 +248,7 @@ const Cart = () => {
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="min-w-0">
                                     <Link
-                                      to={item.editHref}
+                                      to={cartEditHref(item.editHref, item.key, "cart")}
                                       className="block break-words text-[15px] font-medium leading-tight text-slate-900 transition-colors hover:text-[#1d52a1] sm:text-base"
                                     >
                                       {item.title}

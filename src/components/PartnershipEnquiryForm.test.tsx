@@ -8,7 +8,7 @@ vi.mock("@/lib/analytics", () => ({ pushLeadConversion: mocks.conversion, pushLa
 vi.mock("@/lib/metaLeadTracking", async importOriginal => ({ ...await importOriginal<typeof import("@/lib/metaLeadTracking")>(), trackStoredMetaLead: mocks.stored }));
 afterEach(cleanup);
 beforeEach(() => { vi.clearAllMocks();sessionStorage.clear();mocks.invoke.mockResolvedValue({ error: null, data: { ok: true, lead_id: "00000000-0000-4000-8000-000000000001" } });mocks.captcha.mockResolvedValue({provider:"turnstile",token:"test-token",action:"partnership_enquiry"}); });
-const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), {target:{value}});
+const fill = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), {target:{value}});
 const submit = () => fireEvent.submit(screen.getByRole("form", {name:"Partnership enquiry"}));
 const setup = () => {
  render(<PartnershipEnquiryForm />);

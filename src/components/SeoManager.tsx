@@ -1,3 +1,5 @@
+import { breadcrumbPath, navigationBreadcrumbs } from "@/lib/navigationBreadcrumbs.js";
+import { publishBreadcrumbs } from "@/lib/breadcrumbStore";
 import { usePublishedSeoMetadata } from "@/lib/seo/usePublishedSeoMetadata";
 import { homeSeo, buildHomePageSchema } from "@/data/homeSeo";
 import { useEffect, useMemo } from "react";
@@ -498,7 +500,7 @@ const buildBreadcrumbJsonLd = (breadcrumbs?: SeoBreadcrumb[]): JsonLdObject | nu
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: toAbsoluteUrl(toCanonicalPath(crumb.path)),
+      item: toAbsoluteUrl(breadcrumbPath(crumb.path)),
     })),
   };
 };
@@ -603,12 +605,12 @@ const getSeoForPath = (rawPathname: string, blogPosts: BlogPostData[]): SeoDetai
         path,
         canonicalPath: post.canonicalPath,
         type: "article",
-        /* Mirrors the visible Home / Blog / <category> trail rendered by
+        /* Mirrors the visible Home / Blog / <article title> trail rendered by
            src/pages/BlogPost.tsx, and the same trail the static generator emits. */
-        breadcrumbs: post.breadcrumbSchemaEnabled === false ? undefined : [
+        breadcrumbs: post.breadcrumbSchemaEnabled === false ? [] : [
           { name: "Home", path: "/" },
           { name: "Blog", path: "/blog/" },
-          { name: post.category, path: `${path}/` },
+          { name: post.title, path: `${path}/` },
         ],
         article: {
           articleType: post.schemaType,
@@ -771,7 +773,9 @@ const SeoManager = ({ blogPosts = EMPTY_BLOG_POSTS }: { blogPosts?: BlogPostData
         ? buildProfilePageJsonLd(SITE_ORIGIN, seo.author, `${SITE_ORIGIN}/#organization`)
         : null,
     );
-    setJsonLd("breadcrumb-schema", isCanonicalPage ? buildBreadcrumbJsonLd(seo.breadcrumbs) : null);
+    const crumbs = navigationBreadcrumbs(seo.path, seo.title, seo.breadcrumbs);
+    publishBreadcrumbs({ path: seo.path, crumbs });
+    setJsonLd("breadcrumb-schema", isCanonicalPage ? buildBreadcrumbJsonLd(crumbs) : null);
   }, [seo, publishedOverride]);
 
   return null;

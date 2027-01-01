@@ -1,3 +1,4 @@
+import { useCartEdit } from "@/hooks/useCartEdit";
 import { useProductSelection } from "@/hooks/useProductSelection";
 import { selectionHref } from "@/lib/bookingNavigation";
 import RoadTestEnquiry from "@/components/RoadTestEnquiry";
@@ -40,6 +41,7 @@ const MAX_CUSTOM_CLASS_COUNT = 12;
 
 const CourseProductPage = () => {
   const { slug } = useParams();
+  const cartEdit = useCartEdit("course", slug ?? "");
   const navigate = useNavigate();
   const { addCourse } = useCart();
   const { toast } = useToast();
@@ -52,8 +54,8 @@ const CourseProductPage = () => {
   const course = slug ? courseById[slug] : undefined;
   const selection = useProductSelection(`course:${slug ?? ""}`);
   const { location: selectedLocationId, setLocation: setSelectedLocationId, quantity: selectedClassCount, setQuantity: setSelectedClassCount, duration: selectedLessonDurationOverride, setDuration: setSelectedLessonDurationOverride, lessons: selectedAddOnLessonCount, setLessons: setSelectedAddOnLessonCount } = selection;
-  const [learningObjective, setLearningObjective] = useState(() => readCustomClassPlan(slug ?? "", selectedLocationId)?.learningObjective ?? "");
-  useEffect(() => { setLearningObjective(readCustomClassPlan(slug ?? "", selectedLocationId)?.learningObjective ?? ""); }, [slug, selectedLocationId]);
+  const [learningObjective, setLearningObjective] = useState(() => cartEdit.original?.customization?.learningObjective ?? readCustomClassPlan(slug ?? "", selectedLocationId)?.learningObjective ?? "");
+  useEffect(() => { if (cartEdit.isEditing) return; setLearningObjective(readCustomClassPlan(slug ?? "", selectedLocationId)?.learningObjective ?? ""); }, [slug, selectedLocationId, cartEdit.isEditing]);
 
   const roadSelection = useRoadTestSelection(slug ?? "");
   const isRoadCourse = isRoadTestService(slug ?? "");
@@ -129,13 +131,14 @@ const CourseProductPage = () => {
 
   const handleAddToCart = () => {
     if (!knownLocation) { setEnquiryOpen(true); return; }
+    if (cartEdit.isEditing) { cartEdit.save({ locationId: selectedLocation.id, quantity: selectedClassCount, customization: { ...cartEdit.original?.customization, ...(isCustomClassCourse ? customClassCustomization : courseCustomization) } }); return; }
     clearCheckoutPaymentSession();
     rememberCustomClassPlan();
     addCourse({
       courseId: course.id,
       locationId: selectedLocation.id,
       quantity: isCustomClassCourse ? selectedClassCount : undefined,
-      customization: isCustomClassCourse ? customClassCustomization : courseCustomization,
+      customization: { ...cartEdit.original?.customization, ...(isCustomClassCourse ? customClassCustomization : courseCustomization) },
     });
     toast({
       title: "Course added to cart",
@@ -148,6 +151,7 @@ const CourseProductPage = () => {
   };
   const handleBuyNow = () => {
     if (!knownLocation) { setEnquiryOpen(true); return; }
+    if (cartEdit.isEditing) { cartEdit.save({ locationId: selectedLocation.id, quantity: selectedClassCount, customization: { ...cartEdit.original?.customization, ...(isCustomClassCourse ? customClassCustomization : courseCustomization) } }); return; }
     clearCheckoutPaymentSession();
     rememberCustomClassPlan();
     const searchParams = new URLSearchParams({
@@ -407,11 +411,11 @@ const CourseProductPage = () => {
       browseSectionTitle="Packages that include this course"
       browseItems={browsePackages}
       primaryCta={{
-        label: isRoadCourse && !knownLocation ? "Request availability and quote" : "Buy now",
+        label: cartEdit.isEditing ? cartEdit.label : isRoadCourse && !knownLocation ? "Request availability and quote" : "Buy now",
         onClick: handleBuyNow,
       }}
       secondaryCta={{
-        label: "Add to cart",
+        label: cartEdit.isEditing ? cartEdit.label : "Add to cart",
         onClick: !isRoadCourse || knownLocation ? handleAddToCart : undefined,
       }}
     />

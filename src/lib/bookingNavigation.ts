@@ -22,6 +22,8 @@ export function selectionHref(path: string, selection: Partial<BookingSelection>
 export const enquiryTopics: Record<string, { label: string; course: string }> = {
   "mock-test-promotion": { label: "$49.99 Mock Test promotion — confirm eligibility and availability", course: "Mock Road Test" },
   "rental-promotion": { label: "$99 road-test car rental promotion — confirm required lesson, eligibility and availability", course: "Road Test Package" },
+  "gift-voucher": { label: "Gift voucher enquiry", course: "Just Searching Now" },
+  "language-support": { label: "Language support enquiry", course: "Just Searching Now" },
   "offers": { label: "Current offers and eligibility", course: "Just Searching Now" },
   "lesson-goals": { label: "Lesson goals and progress", course: "Single Lesson or Refresher" },
   "readiness": { label: "Road-test readiness", course: "Mock Road Test" },
@@ -43,12 +45,13 @@ export function pageBookingHref(pageId: string, configured?: string) {
   if (configured?.startsWith("/free-trial")) return "/free-trial/#trial-booking-title";
   const topic = ({ "driving-lesson-discounts-victoria": "offers", "driving-lesson-progress-victoria": "lesson-goals", "road-test-readiness-victoria": "readiness" } as Record<string, string>)[pageId];
   if (topic) return enquiryHref(topic, "", true);
+  if (pageId === "road-test-vehicle") return "#car-availability";
   if (pageId === "pricing") return "/packages";
   const course = ({ "road-test-prep": "road-test-prep-course", "road-test-prep-victoria": "road-test-prep-course", "mock-road-test-victoria": "mock-test-evaluation", "road-test-vehicle": "lesson-road-test-prep-course", "intensive-driving-course": "beginner-driving-course" } as Record<string, string>)[pageId];
   const area = pageId.replace(/^driving-lessons-/, "");
   if (pageId === "driving-lessons-saanich" || pageId === "driving-lessons-view-royal" || pageId === "driving-lessons-esquimalt" || pageId === "driving-lessons-oak-bay") return enquiryHref("lesson-goals", area, true);
   if (course) return `/courses/${course}#product-location`;
-  if (pageId === "driving-lessons" || validPricedLocation(area)) return selectionHref("/courses/make-your-own-class", { location: validPricedLocation(area) || undefined }, "#product-location");
+  if (pageId === "driving-lessons" || validPricedLocation(area)) return selectionHref("/courses/", { location: validPricedLocation(area) || undefined }, "#product-location");
   return configured ?? enquiryHref("lesson-goals", "", true);
 }
 
