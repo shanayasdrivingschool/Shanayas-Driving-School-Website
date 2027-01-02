@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import CallbackBookingLink from "@/components/CallbackBookingLink";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import ConsultationCourseChoices from "@/components/ConsultationCourseChoices";
@@ -80,7 +81,7 @@ export default function FreeTrialCallback({ open, onOpenChange, triggerRef, cont
     <DialogContent className="free-trial-page trial-callback-dialog" onCloseAutoFocus={event => { event.preventDefault(); triggerRef.current?.focus(); }} onOpenAutoFocus={event => { if (sent) { event.preventDefault(); resultRef.current?.focus(); } else if (step === 2) { event.preventDefault(); courseRef.current?.focus(); } }}>
       <DialogTitle className="pr-6 text-2xl font-black text-[#1d52a1]">{sent ? "Callback request received" : "Book My Free Consultation"}</DialogTitle>
       <DialogDescription>{sent ? "Thank you for contacting Shanaya’s Driving School." : context.description}</DialogDescription>
-      {sent ? <p ref={resultRef} tabIndex={-1} role="status" className="text-sm leading-relaxed">Our team will call you to discuss availability and arrange the next step. No lesson time has been reserved.</p> :
+      {sent ? <><p ref={resultRef} tabIndex={-1} role="status" className="text-sm leading-relaxed">Our team will call you to discuss availability and arrange the next step. No lesson time has been reserved.</p><CallbackThankYouButton sourcePage={context.sourcePage} /></> :
       <form aria-label="Request a callback" noValidate onSubmit={submit} aria-busy={busy}>
         <p className="mb-4 text-sm font-semibold text-slate-600" aria-live="polite">Step {step} of 2</p>
         {step === 1 ? <fieldset disabled={busy} className="trial-fields">

@@ -23,7 +23,8 @@ describe("partnership enquiry", () => {
   await waitFor(()=>expect(screen.getByRole("status")).toHaveTextContent("Your partnership enquiry is with us"));
   expect(screen.getByRole("status")).toHaveFocus();
   expect(mocks.invoke).toHaveBeenCalledWith("submit-lead",{body:expect.objectContaining({lead_type:"contact",source_page:"/partnerships",full_name:"Alex Example",email:"alex@example.com",phone:"250-555-0123",captcha_token:"test-token",captcha_action:"partnership_enquiry",payload:expect.objectContaining({request_type:"partnership_enquiry",organisation:"Example Organisation",organisation_type:"Local business / employer",partnership_interest:"Employee or student lessons",message:"Lessons for staff in Langford",contact_consent:true,marketing_consent:false,consent_timestamp:expect.any(String),client_lead_id:expect.any(String),attribution:expect.objectContaining({landing_page_id:"partnerships",utm_source:"partner-newsletter"})})})});
-  expect(mocks.conversion).toHaveBeenCalledTimes(1);expect(mocks.stored).toHaveBeenCalledTimes(1);expect(mocks.start).toHaveBeenCalledTimes(1);
+  expect(mocks.conversion).toHaveBeenCalledTimes(1);expect(mocks.stored).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("link", { name: "Book a time to call" })).toHaveAttribute("href", expect.stringContaining("/book-callback/?from="));expect(mocks.start).toHaveBeenCalledTimes(1);
   expect(JSON.stringify(mocks.conversion.mock.calls)).not.toContain("alex@example.com");
  });
  it("accepts blank optional fields and blocks concurrent submissions until storage confirms", async () => {

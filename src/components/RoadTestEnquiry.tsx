@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import CallbackBookingLink from "@/components/CallbackBookingLink";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { readPaidLandingAttribution } from "@/lib/paidLandingAttribution";
@@ -114,6 +115,7 @@ export default function RoadTestEnquiry({ rentalOnly = false, promotion, sourceP
   const content = sent ? <div ref={statusRef} role="status" tabIndex={-1} className="rounded-xl bg-blue-50 p-5 focus:outline-none focus:ring-2 focus:ring-blue-300">
     <h3 className="text-xl font-bold">Thanks, we got your enquiry.</h3>
     <p className="mt-2">Our team will contact you to confirm availability and the next step. No lesson, vehicle or ICBC test appointment has been booked.</p>
+    <CallbackThankYouButton />
     <button type="button" className="mt-4 min-h-12 font-semibold text-[#1d52a1] underline" onClick={() => { leadId.current = crypto.randomUUID(); lock.current = false; setSent(false); setStep(1); setError(""); requestAnimationFrame(() => document.getElementById(`${id}-name`)?.focus()); }}>Start another enquiry</button>
   </div> : <form aria-label={formLocation === "popup" ? "Request a callback" : "Contact our team"} noValidate onSubmit={submit} aria-busy={busy} className="space-y-4">
     <p className="text-sm font-semibold text-slate-600" aria-live="polite">Step {step} of 2</p>

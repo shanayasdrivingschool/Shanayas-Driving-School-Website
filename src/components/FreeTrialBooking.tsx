@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
@@ -158,6 +159,7 @@ export default function FreeTrialBooking() {
                 <p><strong>Requested pickup</strong>{values.address}, {values.city}</p>
               </div>
               <p className="trial-confirm-note">Your time is not reserved yet. We’ll agree on the appointment, pickup point and 30–60 minute duration with you.</p>
+              <CallbackThankYouButton sourcePage="/free-trial/" />
               <a href="tel:+12505423673" className="trial-submit">Need to change it? Call us <Phone strokeWidth={1.5} size={18} aria-hidden="true" /></a>
               <Link to="/" className="trial-back">Back to the homepage</Link>
             </div>

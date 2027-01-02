@@ -41,6 +41,7 @@ describe("language support enquiry", () => {
     fireEvent.submit(form);
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(page.form.bookingNote));
     expect(screen.getByRole("status")).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Book a time to call" })).toHaveAttribute("href", expect.stringContaining("/book-callback/?from="));
     expect(mocks.invoke.mock.calls[1][1].body.source_page).toBe(page.path);
     expect(mocks.invoke.mock.calls[1][1].body.phone).toBe("250-555-0123");
     expect(mocks.invoke.mock.calls[1][1].body.payload.goal).toBe(`Language support: ${page.native}`);

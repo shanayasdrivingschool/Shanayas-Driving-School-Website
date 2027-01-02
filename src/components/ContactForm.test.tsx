@@ -80,6 +80,7 @@ describe("shared contact form", () => {
       payload: expect.objectContaining({ message: "Free consultation requested. Course interest: Road Test Package. Enquiry context: Preferred area: Colwood. Availability and final booking terms require confirmation.", client_lead_id: expect.any(String) }),
     }) });
     expect(mocks.stored).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("link", { name: "Book a time to call" })).toHaveAttribute("href", expect.stringContaining("/book-callback/?from="));
   });
 
   it("keeps values on failure and retries with the same lead identity", async () => {

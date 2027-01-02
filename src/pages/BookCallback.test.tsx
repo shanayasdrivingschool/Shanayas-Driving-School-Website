@@ -17,6 +17,31 @@ async function fill(){await screen.findByText("1. Choose your date and time");co
 beforeEach(()=>{api.availability.mockReset().mockResolvedValue(available);api.submit.mockReset();});
 afterEach(()=>{cleanup();clients.splice(0).forEach(c=>c.clear());});
 describe("scheduled callback journey",()=>{
+ it("shows the calendar and times first, then opens and focuses the details step",async()=>{
+  mount();await screen.findByText("1. Choose your date and time");
+  expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button",{name:"Confirm callback"})).not.toBeInTheDocument();
+  const day=screen.getAllByRole("gridcell").find(b=>b.textContent==="4"&&!b.hasAttribute("disabled"));fireEvent.click(day!);
+  expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button",{name:/9:00/}));
+  expect(screen.getByRole("heading",{name:"2. Your contact details"})).toHaveFocus();
+  expect(screen.queryByRole("region",{name:"Callback date"})).not.toBeInTheDocument();
+  expect(api.submit).not.toHaveBeenCalled();
+ });
+ it("keeps contact details when going back to change time",async()=>{
+  mount();await fill();fireEvent.click(screen.getByRole("button",{name:"Change date or time"}));
+  expect(screen.getByRole("heading",{name:"1. Choose your date and time"})).toHaveFocus();
+  expect(screen.getByRole("button",{name:/9:00/})).toHaveAttribute("aria-pressed","true");
+  fireEvent.click(screen.getByRole("button",{name:/9:00/}));
+  expect(screen.getByLabelText("Full name")).toHaveValue("Callback Test");
+  expect(screen.getByLabelText("Phone number")).toHaveValue("2505550100");
+  expect(api.submit).not.toHaveBeenCalled();
+ });
+ it("does not submit a booking from the date and time step",async()=>{
+  mount();await screen.findByText("1. Choose your date and time");
+  fireEvent.submit(screen.getByRole("form",{name:"Book a scheduled callback"}));
+  expect(api.submit).not.toHaveBeenCalled();
+ });
  it("books selected instant, preserves source and confirms only server success",async()=>{
   api.submit.mockResolvedValue({callback:{...slot,id:"test",status:"scheduled"}});mount();await fill();
   fireEvent.click(screen.getByRole("button",{name:"Confirm callback"}));await screen.findByText("Your callback is booked");
@@ -25,7 +50,7 @@ describe("scheduled callback journey",()=>{
  });
  it("keeps details and refreshes slots after a reservation conflict",async()=>{
   api.submit.mockRejectedValue(new Error("callback_slot_unavailable"));mount();await fill();fireEvent.click(screen.getByRole("button",{name:"Confirm callback"}));
-  await screen.findByText(/Someone just booked/);expect(screen.getByLabelText("Full name")).toHaveValue("Callback Test");expect(screen.queryByText("Your callback is booked")).not.toBeInTheDocument();await waitFor(()=>expect(api.availability.mock.calls.length).toBeGreaterThan(1));expect(screen.getByRole("button",{name:"Confirm callback"})).toBeDisabled();
+  await screen.findByText(/Someone just booked/);expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();expect(screen.queryByText("Your callback is booked")).not.toBeInTheDocument();await waitFor(()=>expect(api.availability.mock.calls.length).toBeGreaterThan(1));fireEvent.click(screen.getByRole("button",{name:/9:00/}));expect(screen.getByLabelText("Full name")).toHaveValue("Callback Test");
  });
  it("does not confirm a lead response without a reserved callback",async()=>{
   api.submit.mockResolvedValue({ok:true,lead_id:"only-a-lead"});mount();await fill();fireEvent.click(screen.getByRole("button",{name:"Confirm callback"}));await screen.findByText(/couldn’t confirm/);expect(screen.queryByText("Your callback is booked")).not.toBeInTheDocument();

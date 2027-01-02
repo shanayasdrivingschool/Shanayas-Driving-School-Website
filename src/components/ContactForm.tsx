@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import CallbackBookingLink from "@/components/CallbackBookingLink";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { bookingEnquiryContext } from "@/lib/bookingEnquiryContext";
@@ -84,6 +85,7 @@ function ContactFormFields({ sourcePage, stacked, landingPageId, landingVariant 
     <div ref={statusRef} role="status" tabIndex={-1} className="rounded-2xl border border-blue-200 bg-blue-50 p-6 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-300">
       <h3 className="text-2xl font-bold">Thanks, we got your consultation request.</h3>
       <p className="mt-3 leading-relaxed">Our team will contact you to arrange your free consultation. Your request does not confirm a lesson booking.</p>
+      <CallbackThankYouButton sourcePage={sourcePage} />
     </div>
   );
 

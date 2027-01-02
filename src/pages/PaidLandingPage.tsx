@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import CallbackBookingLink from "@/components/CallbackBookingLink";
 import { selectionHref } from "@/lib/bookingNavigation";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
@@ -127,6 +128,7 @@ const CallbackDialog = ({ config, tracking, open, onOpenChange, triggerRef, sele
     <div ref={successRef} tabIndex={-1} role="status" className="rounded-xl bg-slate-50 p-5 focus:outline-none focus:ring-2 focus:ring-blue-300">
       <Check className="h-8 w-8 text-emerald-700" aria-hidden="true" />
       <p className="mt-3 text-sm leading-relaxed text-slate-600">{config.conversion.thankYouCopy}</p>
+      <CallbackThankYouButton />
       <CallLink tracking={tracking} location="success" className="mt-4 border border-[#1d52a1] text-[#1d52a1]" />
     </div>
   ) : (

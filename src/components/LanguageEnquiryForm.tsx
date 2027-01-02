@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import { readNavigationChoice } from "@/lib/navigationState";
 import { roadTestLocationOptions } from "@/data/serviceLocations";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
@@ -102,6 +103,7 @@ export default function LanguageEnquiryForm({ copy = englishLanguageFormCopy, la
     <h3 className="mt-4 text-3xl font-bold text-[#17354a]">{copy.successHeading}</h3>
     <p className="mt-5 leading-7 text-slate-600">{copy.success}</p>
     <p className="mt-4 text-sm leading-6 text-slate-600">{copy.bookingNote}</p>
+    <CallbackThankYouButton sourcePage={context.sourcePage} />
     <a href="tel:+12505423673" className="mt-6 inline-flex min-h-11 items-center font-bold text-[#1d52a1] underline">{copy.call}</a>
   </div>;
 

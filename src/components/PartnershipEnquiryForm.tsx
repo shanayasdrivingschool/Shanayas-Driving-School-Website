@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -64,7 +65,7 @@ export default function PartnershipEnquiryForm() {
       setFailure("Your enquiry couldn’t be sent. Your details are still here — please try again, or call 250-542-3673.");
     } finally { setBusy(false); }
   };
-  if (sent) return <div ref={successRef} tabIndex={-1} role="status" className="rounded-2xl border border-blue-200 bg-blue-50 p-7 outline-none sm:p-10"><CheckCircle2 className="h-10 w-10 text-[#1d52a1]" aria-hidden="true" /><h3 className="mt-5 text-2xl font-bold text-slate-900">Your partnership enquiry is with us.</h3><p className="mt-4 text-base leading-7 text-slate-700">Thank you. Our team will follow up using the contact details you provided to discuss your organisation and the next step.</p><p className="mt-4 text-sm leading-6 text-slate-600">This is an enquiry, not a confirmed partnership or lesson booking.</p><a href="tel:+12505423673" className="mt-6 inline-flex min-h-11 items-center font-bold text-[#1d52a1] underline underline-offset-4">Call 250-542-3673</a></div>;
+  if (sent) return <div ref={successRef} tabIndex={-1} role="status" className="rounded-2xl border border-blue-200 bg-blue-50 p-7 outline-none sm:p-10"><CheckCircle2 className="h-10 w-10 text-[#1d52a1]" aria-hidden="true" /><h3 className="mt-5 text-2xl font-bold text-slate-900">Your partnership enquiry is with us.</h3><p className="mt-4 text-base leading-7 text-slate-700">Thank you. Our team will follow up using the contact details you provided to discuss your organisation and the next step.</p><p className="mt-4 text-sm leading-6 text-slate-600">This is an enquiry, not a confirmed partnership or lesson booking.</p><CallbackThankYouButton sourcePage="/partnerships/" /><a href="tel:+12505423673" className="mt-6 inline-flex min-h-11 items-center font-bold text-[#1d52a1] underline underline-offset-4">Call 250-542-3673</a></div>;
   return <form onSubmit={submit} noValidate aria-label="Partnership enquiry" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
     <h3 className="text-2xl font-bold text-slate-900">Start the conversation</h3><p className="mt-3 text-sm leading-6 text-slate-600">Fields marked optional can be left blank. No payment or commitment is needed.</p>
     <fieldset disabled={busy} className="mt-6 grid min-w-0 gap-5 [&>div]:min-w-0 sm:grid-cols-2">

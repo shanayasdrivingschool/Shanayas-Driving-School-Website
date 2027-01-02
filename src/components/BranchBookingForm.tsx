@@ -1,3 +1,4 @@
+import CallbackThankYouButton from "@/components/CallbackThankYouButton";
 import MarketingEmailConsent from "@/components/MarketingEmailConsent";
 import PickupPolicyReminder from "@/components/PickupPolicyReminder";
 import { useRef, useState, type FormEvent } from "react";
@@ -45,7 +46,7 @@ export default function BranchBookingForm({ branch }: { branch: BranchLocation }
       lock.current = false;
     } finally { setBusy(false); }
   };
-  if (sent) return <div className="rounded-xl bg-blue-50 p-6"><p role="status" className="text-lg text-slate-900">Your request for {branch.label} has been received. We will contact you to confirm availability, lesson details and price. Your lesson is not booked until confirmed.</p><PickupPolicyReminder className="mt-4" /></div>;
+  if (sent) return <div className="rounded-xl bg-blue-50 p-6"><p role="status" className="text-lg text-slate-900">Your request for {branch.label} has been received. We will contact you to confirm availability, lesson details and price. Your lesson is not booked until confirmed.</p><CallbackThankYouButton sourcePage={branch.path} /><PickupPolicyReminder className="mt-4" /></div>;
   return (
     <form onSubmit={submit} aria-label={`Booking request for ${branch.label}`} className="grid gap-5 sm:grid-cols-2">
       <p className="sm:col-span-2 font-semibold">Requesting: {branch.label}</p>
