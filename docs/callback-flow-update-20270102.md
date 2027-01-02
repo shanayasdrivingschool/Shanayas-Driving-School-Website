@@ -1,6 +1,6 @@
 # Callback booking flow update — January 2, 2027
 
-Publication: implemented locally; deployment verification pending.
+Publication: **live confirmed**, January 2, 2027.
 
 The callback page now begins with a calendar on the left and available times on the right on desktop (stacked below the medium breakpoint). Selecting a slot opens a separate contact-details step. Back navigation preserves details, date and time; keyboard focus follows the step heading. Submission is only possible from the details step. Server conflicts return the customer to time selection while retaining their contact details. The existing availability, reservation and admin pipelines are unchanged.
 
@@ -15,4 +15,8 @@ Verification performed:
 
 Copy verification is limited to functional interface labels and the existing, tested callback route. No new service, pricing or driving-instruction claim is introduced. This is not a full-page editorial review.
 
-Rollback: revert this frontend release commit on `public_html` normally, without force push. The previous release is `e3304a2b`. Callback data and settings remain intact.
+Rollback: revert this frontend release commit on `public_html` normally, without force push. The original previous release is `e3304a2b`; this update was published as `60456f61`, followed by title correction `0e965fe7`. Source commits: `2b9463bd` and `2fa2a58a`. Callback data and settings remain intact.
+
+The live assessment thank-you screen displayed the red callback action, and clicking it opened the calendar with `/apply/` retained as source. The check exposed an existing incorrect browser title on `/thank-you`; a dedicated Thank You title and noindex metadata were added to the client and static generator. Static HTML assertions confirm its title and noindex directive and exclusion from the sitemap. All 336 URLs from the first flow release passed byte checks (14 transient propagation misses passed on retry). No customer data or reservation was created by these checks.
+
+Final deployment verification: all 336 final changed/added URLs matched the built release (four propagation misses passed on targeted retry). The live `/thank-you/` response has the corrected title and noindex directive. Live availability remains on the existing backend and schedule.
